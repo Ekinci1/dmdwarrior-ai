@@ -45,12 +45,12 @@ Yerel preview sayfasında mevcut sayfa yapısını taklit eden `<link rel="canon
 
 ## 4. Gerçek WordPress'te canlıya geçiş için ön koşullar
 
-1. **Gate 5 onayı** (tasarım + yerleşim, onaylandı) ve **Gate 6** güvenlik/CORS onayı + **Phase 6 kodunun deploy edilmesi** (henüz deploy edilmedi; canlı Phase 5 kodu CORS içermez).
-2. **CORS allowlist (Phase 6 kodunda hazır):** WordPress sayfası `https://dmdwarrior.com` üzerindeyken widget `https://ai.dmdwarrior.com/api/search` (JSON POST, `Content-Type: application/json`) ve `/ui/locales/*.json` / modül JS isteklerini **cross-origin** yapacaktır. Phase 6 kodu `ALLOWED_ORIGINS=https://dmdwarrior.com` için tam eşleşmeli CORS + `OPTIONS` preflight + gerekli `Access-Control-Allow-*` başlıklarını içerir; wildcard/path/http origin kabul edilmez. Canlı ortamda env'in bu değerde olduğu deploy sonrası doğrulanmalıdır (`curl -H "Origin: https://dmdwarrior.com" -I https://ai.dmdwarrior.com/api/search` preflight: 204 + ACAO).
-3. **Staging WordPress sayfası:** Canlı sayfalara dokunmadan ayrı bir staging sayfasında Custom HTML bloğu ile 10 dil, mobil/desktop, performans ve erişilebilirlik kontrolü.
-4. **Performans ölçümü:** Gerçek staging sayfasında widget öncesi/sonrası Core Web Vitals ve sayfa yükü karşılaştırması; lazy loader'ın FCP/LCP'yi bozmaması.
+1. **Gate 5 onayı** (tasarım + yerleşim, onaylandı) ve **Gate 6** güvenlik/CORS onayı + **Phase 6 kodu deploy edildi** (canlı smoke 43/43 PASS; CORS preflight 204/403, ACAO, strict CSP doğrulandı).
+2. **CORS allowlist (canlıda aktif):** WordPress sayfası `https://dmdwarrior.com` üzerindeyken widget `https://ai.dmdwarrior.com/api/search` (JSON POST, `Content-Type: application/json`) ve `/ui/locales/*.json` / modül JS isteklerini **cross-origin** yapacaktır. Canlı `ALLOWED_ORIGINS=https://dmdwarrior.com` için tam eşleşmeli CORS + `OPTIONS` preflight + gerekli `Access-Control-Allow-*` başlıkları doğrulandı; wildcard/path/http origin kabul edilmez.
+3. **Staging WordPress sayfası:** Canlı sayfalara dokunmadan ayrı bir staging sayfasında Custom HTML bloğu ile 10 dil, mobil/desktop, performans ve erişilebilirlik kontrolü (henüz yapılmadı).
+4. **Performans ölçümü:** Gerçek staging sayfasında widget öncesi/sonrası Core Web Vitals ve sayfa yükü karşılaştırması; lazy loader'ın FCP/LCP'yi bozmaması (Phase 7).
 
-Yukarıdaki maddeler tamamlanmadan canlı WordPress'e embed eklenmemelidir. Phase 6 kodu deploy edildiğinde statik dosyalar `web/` altından Express ile ve uygulama güvenlik başlıklarıyla sunulur (Passenger `public/` doğrudan sunumu devre dışı kalır).
+Yukarıdaki maddeler tamamlanmadan canlı WordPress'e embed eklenmemelidir. Phase 6 kodu canlıda; statik dosyalar `web/` altından Express ile güvenlik başlıklarıyla sunuluyor; launcher stilleri strict CSP uyumlu harici `launcher.css` dosyasından gelir (inline stil yok).
 
 ## 5. SEO ve gizlilik notları
 

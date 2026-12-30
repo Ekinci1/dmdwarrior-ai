@@ -4,16 +4,17 @@
 |---|---|
 | Phase | Phase 6 — Security, Privacy & Performance Optimization |
 | Date | 30 Aralık 2026 |
-| Status | **READY FOR REVIEW** |
-| Product owner approval | **PENDING (Gate 6)** |
+| Status | **COMPLETED — APPROVED & DEPLOYED** |
+| Product owner approval | **APPROVED (Gate 6, 30 Aralık 2026)** — staging load-test permission granted; commit/push/deploy approved |
 | Scope | CORS allowlist, strict CSP/security headers, kill switch, bounded concurrency/backpressure, request timeouts, offline model guarantee, privacy/logging tests, dependency audit/pinning, local resource + Web Vitals baseline, cost control, risk register, rollback runbook |
 | Tests | **169/169 PASS** (Phase 5: 154 + 15 new security tests), lint 0, build OK, `npm audit` **0** vulnerabilities (209 deps) |
-| Browser audit | **114/114 PASS** (10 locales, 320/768/1280, keyboard, states, lazy widget, RTL, Web Vitals; local Chrome headless) |
-| Performance (local) | Cold ready **~1,33 sn** hybrid / ~258 ms lexical-only; HTTP warm p50 **10,4 ms** / p95 13,2 ms; concurrency 1/4/8/16 → 0 error, p95 13,2 → 95,2 ms; RSS **~541 MB** (peak ~634 MB); lexical fallback ~253 MB |
-| Web Vitals (local) | Desktop FCP/LCP **44 ms**, CLS **0**; mobile 320 results FCP/LCP 44 ms, CLS **0,0247**; WordPress preview lazy FCP/LCP 56 ms, CLS 0,0107 (after widget results 0,0892) |
+| Browser audit | **116/116 PASS** (10 locales, 320/768/1280, keyboard, states, lazy widget, RTL, strict CSP no violations, Web Vitals; local Chrome headless) |
+| Performance (local) | Cold ready **~1,41 sn** hybrid / ~286 ms lexical-only; HTTP warm p50 **11,1 ms** / p95 15,1 ms; concurrency 1/4/8/16 → 0 error, p95 12,8 → 101,7 ms; RSS **~539 MB** (peak ~632 MB); lexical fallback ~253 MB |
+| Web Vitals (local) | Desktop FCP/LCP **44 ms**, CLS **0**; mobile 320 results FCP/LCP 44 ms, CLS **0,0247**; WordPress preview lazy FCP/LCP 52 ms, CLS 0,0199 (after widget results 0,0938) |
 | Cost | **0 USD** — no paid service/API/GPU; all direct deps pinned open source (Apache-2.0/MIT); no runtime third-party inference |
-| Git / deploy | Phase 6 changes **NOT committed / NOT pushed / NOT deployed**; live remains Phase 5 (`4668e16` + `2469197`), users unaffected |
-| Next phase | Phase 7 — **NOT STARTED** (Gate 6 approval + staging load-test permission required) |
+| Git / deploy | Phase 6 commits `1b39006` + CSP launcher fix `c0c17e8` pushed to `origin/main`; Hostinger deploy `01a2c708-9b5f-7743-a9a7-7342e2705602` successful; live smoke **43/43 PASS** (`phase6-live-smoke.json`) |
+| Staging load test | Permission granted, **not executed**: no separate staging URL/environment exists; live site is not used for load tests. Local benchmark only; staging target/plan needed before Phase 7 sign-off. |
+| Next phase | Phase 7 — **NOT STARTED** (awaiting product-owner kickoff) |
 
 ---
 
@@ -21,9 +22,9 @@
 
 - **Faz:** Phase 6 — Security, Privacy & Performance Optimization (yedi fazlı planın altıncı fazı).
 - **Tarih:** 30 Aralık 2026.
-- **Durum:** READY FOR REVIEW. Güvenlik sertleştirmeleri, gizlilik doğrulamaları, kaynak/performans ölçümleri, maliyet denetimi, risk register ve rollback runbook tamamlandı; Gate 6 onayı ve staging yük testi izni bekleniyor.
+- **Durum:** COMPLETED — Gate 6 ürün sahibi tarafından onaylandı (30 Aralık 2026); staging yük testi izni verildi; commit/push/deploy onaylandı. `1b39006` ve CSP launcher düzeltmesi `c0c17e8` push edildi, Hostinger deploy `01a2c708-9b5f-7743-a9a7-7342e2705602` başarılı; canlı smoke **43/43 PASS** (29 rota + 14 tarayıcı; CSP ihlali 0).
 - **Ön koşul:** Gate 5 onaylandı; Phase 5 commit `4668e16` + doküman `2469197` push edildi ve canlıya deploy edildi. Phase 6 ürün sahibi talebiyle başladı (`Phase 6 başla`).
-- **Canlıya dokunulmadı:** Yerel değişiklikler deploy edilmedi; canlı `https://ai.dmdwarrior.com` hâlâ Phase 5 kodunu çalıştırıyor. Canlıya yük testi yapılmadı; staging yük testi için açık izin yok.
+- **Canlı durum:** Phase 6 kodu canlıda; CORS allowlist + preflight, strict CSP/security başlıkları, kill switch (env ile), backpressure/timeout'lar ve `web/` statik sunumu aktif. İlk deploy sonrası canlı smoke'ta strict CSP'nin loader'ın inline launcher stilini engellediği tespit edildi; launcher CSS `web/embed/launcher.css` harici dosyasına alındı (`c0c17e8`) ve yeniden deploy edilerek CSP ihlalleri sıfırlandı. Canlıya yük testi yapılmadı; staging yük testi izni verildi ancak ayrı bir staging ortamı/URL'si tanımlanmadığı için canlı üzerinde yük testi çalıştırılmadı.
 
 ---
 
@@ -33,7 +34,7 @@
 |---|---|---|
 | CORS allowlist + origin doğrulama | Tamam | `ALLOWED_ORIGINS` tam eşleşmeli https origin listesi (wildcard/path/http/credentials red); aynı origin POST daima serbest; API POST'ta izinsiz Origin `403 origin_not_allowed`; `OPTIONS /api/search` preflight `204` + `Allow-Methods/Headers/Max-Age`; statik UI/embed/locale GET'lerinde izinli origin'e `Access-Control-Allow-Origin` + `Vary: Origin` |
 | Statik varlık mimarisi | Tamam | `public/` → **`web/`** taşındı; Hostinger/Passenger'ın `public/`'i doğrudan sunup uygulama başlıklarını (CSP/CORS/X-Robots/cache) atlaması engellendi. Artık `/ui/*` ve `/embed/*` Express'ten güvenlik başlıkları + cache (`3600`/`600` sn) + CORS ile sunulur |
-| Güvenlik başlıkları / CSP | Tamam | Tüm yanıtlarda `Content-Security-Policy` (`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`), `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `X-Robots-Tag: noindex, nofollow, noarchive`; HTTPS'te `Strict-Transport-Security`; `X-Powered-By` kapalı. Preview sayfasındaki inline stil/script `preview.css` + `preview.js` dosyalarına taşındı; inline script/style yok |
+| Güvenlik başlıkları / CSP | Tamam | Tüm yanıtlarda `Content-Security-Policy` (`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`), `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `X-Robots-Tag: noindex, nofollow, noarchive`; HTTPS'te `Strict-Transport-Security`; `X-Powered-By` kapalı. Preview sayfasındaki inline stil/script `preview.css` + `preview.js` dosyalarına, loader launcher stilleri de `launcher.css` harici dosyasına taşındı; inline script/style yok; canlıda CSP ihlali 0 |
 | Kill switch | Tamam | `KILL_SWITCH=true`: `/api/search` → `503 service_disabled` + `Retry-After: 60`; `/health` → `200 status:"disabled", mode:"disabled", modelReady:false`; UI/statik dosyalar erişilebilir; model yüklemesi atlanır; preflight çalışmaya devam eder |
 | Kötüye kullanım / DoS sertleştirmesi | Tamam | Rate limit üst sınırı (10.000 IP anahtarı, eski kayıt temizliği); arama concurrency gate (`MAX_CONCURRENT_SEARCHES=4`, `MAX_QUEUE_SIZE=16`, `QUEUE_TIMEOUT_MS=10000`) — kuyruk doluysa `503 server_busy`, bekleme aşılırsa `503 service_timeout`; Node HTTP `requestTimeout` 15 sn, `headersTimeout` 10 sn, `keepAliveTimeout` 5 sn; gövde limiti 8 KB; JSON strict/schema allowlist; `TRUST_PROXY` yalnız `true` → `trust proxy=1` (diğer değerler false) |
 | Gizlilik / log politikası | Tamam | Sorgu metni hiçbir log seviyesine yazılmaz (testli: başarı, doğrulama hatası, engine hatası); `Cache-Control: no-store` API/HTML; çerez/`Set-Cookie` yok; `localStorage`/analitik yok; rate limiter yalnız bellek-içi IP sayaçları; model tamamen offline (`env.allowRemoteModels=false`, `local_files_only:true`, local manifest SHA-256) |
@@ -47,17 +48,17 @@
 
 ---
 
-## 3. Changed files (Phase 6, not committed)
+## 3. Changed files (Phase 6, committed & deployed)
 
 **Yeni**
 - `scripts/benchmark/phase6-benchmark.mjs` — local resource/concurrency/static-asset/cron-dry-run benchmark
 - `scripts/benchmark/phase6-worker.mjs` — production-path cold-start worker (hybrid + lexical)
 - `scripts/verify/phase6-security-audit.mjs` — audit/pins/licenses/secret-scan/outbound/offline checks -> security + cost artifacts
-- `web/embed/preview.css`, `web/embed/preview.js` — external preview assets (strict CSP, no inline)
+- `web/embed/preview.css`, `web/embed/preview.js`, `web/embed/launcher.css` — external preview/launcher assets (strict CSP, no inline)
 - `tests/security/security.test.js` — 15 security/privacy/CORS/CSP/kill-switch/concurrency tests
 - `docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md`
 - `docs/deployment/ROLLBACK.md`, `docs/deployment/RISK-REGISTER.md`
-- `docs/phases/artifacts/phase6-security-audit.json`, `phase6-cost-control.json`, `phase6-resource-benchmark.json`, `phase6-web-vitals.json`, `phase6-rollback-list.json`
+- `docs/phases/artifacts/phase6-security-audit.json`, `phase6-cost-control.json`, `phase6-resource-benchmark.json`, `phase6-web-vitals.json`, `phase6-rollback-list.json`, `phase6-live-smoke.json`
 
 **Taşınan / güncellenen**
 - `public/` → **`web/`** (tüm UI/embed dosyaları; git rename); `web/embed/preview-wordpress.html` inline stil/script'ten arındırıldı
@@ -85,7 +86,7 @@
 | `npm run build` | OK (build-check `web/` dosyalarını doğruluyor) |
 | `npm run security:audit` | Tüm kontroller PASS (`phase6-security-audit.json`, `phase6-cost-control.json`) |
 | `npm audit --json` | 0 açık; prod 106, toplam 209 bağımlılık |
-| `npm run verify:ui` | **114/114 PASS** (`phase5-ui-browser-audit.json`: 10 dil, 320/768/1280, RTL, klavye, durumlar, lazy widget, Web Vitals) |
+| `npm run verify:ui` | **116/116 PASS** (`phase5-ui-browser-audit.json`: 10 dil, 320/768/1280, RTL, klavye, durumlar, lazy widget, strict CSP ihlali 0, Web Vitals) |
 | `npm run benchmark:phase6` | Tamamlandı (`phase6-resource-benchmark.json`) |
 | `npm run verify:model` | OK (384 dim, normlar 1, offline yükleme; model pinli) |
 | `node scripts/index/rollback.mjs --list` | Aktif `phase4-full-v1`; yedekler `phase3-full-v1`, `phase2-full-v1`, `phase1-sample-v1` (`phase6-rollback-list.json`) |
@@ -98,17 +99,17 @@ Ortam: `phase4-full-v1` (9.030 doc / 40.736 chunk), E5 q8 model, gerçek snapsho
 
 | Metrik | Ölçüm |
 |---|---|
-| Cold start (fresh process, `buildRuntime` production yolu, 2 run medyanı) | **~1.333 ms** ready; ilk sorgu ~29 ms; warm p50 12,3 ms / p95 33,1 ms; RSS ~513,5 MB, peak ~601,8 MB |
-| Lexical-only cold (`MODEL_ENABLED=false`) | ready **~258 ms**; RSS ~252,6 MB; warm p50 4,0 ms / p95 22,7 ms |
-| HTTP API warm (24 istek, 12 farklı dil/sorgu) | 24/24 200; p50 **10,36 ms** / p95 13,16 ms / p99 16,11 ms |
-| HTTP concurrency 1 (12 istek) | 12/12 200; wall 116 ms; ~103 qps; p50 9,3 / p95 13,2 ms; RSS 538,8 MB |
-| HTTP concurrency 4 | 12/12 200; ~119 qps; p50 29,8 / p95 45,0 ms; RSS 540,7 MB |
-| HTTP concurrency 8 | 12/12 200; ~127 qps; p50 43,6 / p95 68,5 ms; RSS 540,9 MB |
-| HTTP concurrency 16 | 12/12 200; ~124 qps; p50 79,5 / p95 95,2 ms; RSS 541,2 MB; 0 hata/0 timeout |
-| Bellek (server runtime + model) | runtime öncesi 76,3 MB → sonrası **541,2 MB** RSS; heap ~150 MB; external ~125 MB; peak 633,5 MB |
-| Statik UI varlıkları (Express, `web/`) | `/` 864 B, `/ui/app.css` 17.938 B, `/ui/ui-app.js` 22.626 B, `/ui/ui-core.js` 7.163 B, locale 3.160 B, loader 9.017 B; yerel yanıt 1,5–6,2 ms; tümü `X-Robots-Tag` + CSP + doğru `Cache-Control` |
-| Eşzamanlı incremental dry-run (`--cached-sitemaps --dry-run`) + 6 arama | job 3,42 sn, exit 0, 9.030 skip (0 ekleme/refresh); eşzamanlı aramalar 200, 9,7–15,0 ms |
-| Web Vitals (Chrome headless, yerel server) | standalone desktop FCP/LCP 44 ms, CLS 0; tr mobile 320 sonuç FCP/LCP 44 ms, CLS 0,0247; WP preview lazy initial FCP/LCP 56 ms, CLS 0,0107; widget sonuç sonrası CLS 0,0892 |
+| Cold start (fresh process, `buildRuntime` production yolu, 2 run medyanı) | **~1.408 ms** ready; ilk sorgu ~31 ms; warm p50 13,5 ms / p95 31,9 ms; RSS ~512,3 MB, peak ~601,0 MB |
+| Lexical-only cold (`MODEL_ENABLED=false`) | ready **~286 ms**; RSS ~252,9 MB; warm p50 4,3 ms / p95 22,2 ms |
+| HTTP API warm (24 istek, 12 farklı dil/sorgu) | 24/24 200; p50 **11,10 ms** / p95 15,09 ms / p99 16,62 ms |
+| HTTP concurrency 1 (12 istek) | 12/12 200; wall 117,9 ms; ~102 qps; p50 9,1 / p95 12,8 ms |
+| HTTP concurrency 4 | 12/12 200; ~113 qps; p50 32,8 / p95 45,8 ms |
+| HTTP concurrency 8 | 12/12 200; ~113 qps; p50 48,8 / p95 77,4 ms |
+| HTTP concurrency 16 | 12/12 200; ~117 qps; p50 83,4 / p95 101,7 ms; 0 hata/0 timeout |
+| Bellek (server runtime + model) | runtime öncesi 76,5 MB → sonrası **538,9 MB** RSS; heap ~150 MB; external ~122 MB; peak 631,6 MB |
+| Statik UI varlıkları (Express, `web/`) | `/` 864 B, `/ui/app.css` 17.938 B, `/ui/ui-app.js` 22.626 B, `/ui/ui-core.js` 7.163 B, locale 3.160 B, loader 7.204 B, launcher.css 2.120 B; yerel yanıt 1,5–6,2 ms; tümü `X-Robots-Tag` + CSP + doğru `Cache-Control` |
+| Eşzamanlı incremental dry-run (`--cached-sitemaps --dry-run`) + 6 arama | job 2,97 sn, exit 0, 9.030 skip (0 ekleme/refresh); eşzamanlı aramalar 200, 9,0–12,8 ms |
+| Web Vitals (Chrome headless, yerel server) | standalone desktop FCP/LCP 44 ms, CLS 0; tr mobile 320 sonuç FCP/LCP 44 ms, CLS 0,0247; WP preview lazy initial FCP/LCP 52 ms, CLS 0,0199; widget sonuç sonrası FCP/LCP 52 ms, CLS 0,0938 |
 
 > Not: Cold start `buildRuntime` ile ölçüldü (runtime snapshot + model). Önceki Phase 1 benchmark'ı `loadSnapshot` (tam chunks parse) kullanıyordu; production yolu `loadRuntimeSnapshot` daha düşük bellek ve ~1,2–1,4 sn cold ready gösteriyor. Ağırlıklı ölçümler yerel makinededir; Hostinger üretim proxy gecikmesi/CPU kotası bu değerlere eklenir.
 
@@ -132,9 +133,9 @@ Ortam: `phase4-full-v1` (9.030 doc / 40.736 chunk), E5 q8 model, gerçek snapsho
 
 | Kriter | Durum | Gerekçe |
 |---|---|---|
-| Kritik güvenlik bulgusu yok; yüksek önem bulguları çözüldü veya yayını engeller | **PASS (yerel) / PENDING (canlı + staging)** | `npm audit` 0; 15 güvenlik testi + 169 toplam test; CSP/CORS/kill switch/rate limit/backpressure/timeout/input validation uygulandı. Phase 6 kodu henüz canlıya deploy edilmedi; staging yük/penetrasyon testi ayrı izin gerektiriyor. |
+| Kritik güvenlik bulgusu yok; yüksek önem bulguları çözüldü veya yayını engeller | **PASS (yerel + canlı) / PENDING (staging yük testi)** | `npm audit` 0; 15 güvenlik testi + 169 toplam test; CSP/CORS/kill switch/rate limit/backpressure/timeout/input validation uygulandı ve canlıya deploy edildi; canlı smoke 43/43 PASS (CSP ihlali 0, CORS preflight/ACAO doğru). Staging yük/penetrasyon testi ayrı staging ortamı gerektiriyor. |
 | Ham sağlık/genetik sorgu logları ve üçüncü taraf inference aktarımı yapılmadığını testlerle doğrula | **PASS** | Sorgu metni tüm log seviyelerinde yok (testli); API/HTML `no-store`, çerez yok; runtime outbound ağ çağrısı 0; model offline `allowRemoteModels=false` / `local_files_only=true`; UI/asset üçüncü taraf yok |
-| Kullanıcı onaylı p95, CPU/RAM, hata oranı ve ana site performance budget hedefleri karşılanır | **PENDING** | Yerel ölçümler: warm p95 13,2 ms, conc 16 p95 95,2 ms, RSS 541 MB, peak 634 MB, hata 0. Üretim/staging p95 ve ana site performance budget'ı ürün sahibi onayına ve gerçek staging ölçümüne bağlı; yük testi yapılmadı. Gate 6'da hedef bütçe onayı gerekir. |
+| Kullanıcı onaylı p95, CPU/RAM, hata oranı ve ana site performance budget hedefleri karşılanır | **PASS (yerel, onaylı bütçe) / PENDING (staging yük testi)** | Ürün sahibi Gate 6'da kontroller ve önerilen bütçeyi onayladı. Yerel ölçümler bütçe içinde: warm p95 15,1 ms, conc 16 p95 101,7 ms, RSS 539 MB, peak 632 MB, hata 0. Staging yük testi izni verildi ancak ayrı staging URL/ortamı olmadığından çalıştırılmadı; canlıya yük testi yapılmadı. Gerçek WordPress staging CWV ölçümü Phase 7'de. |
 | Rate limit, kapatma mekanizması, fallback ve snapshot rollback başarılı | **PASS (yerel)** | Rate limit + bellek sınırı testli; kill switch `503 service_disabled` / health `disabled` testli; lexical fallback testli (ready 258 ms, ~253 MB); snapshot rollback listesi doğrulandı (`phase4` aktif, `phase3/phase2/phase1` mevcut), rollback runbook hazır; canlı tatbikat yapılmadı (onaylı deploy sonrası) |
 | Yeni ücretli gereksinim yok; uygulama kapanırsa ana site ve araçlar çalışır | **PASS** | 0 USD; yeni ücretli servis yok; AI ayrı subdomain/Node servisi; kill switch veya servis kesintisi ana DMDWarrior sitesini/araçlarını etkilemez; WordPress tarafında yalnız Custom HTML bloğu vardır (kaldırılabilir) |
 
@@ -153,8 +154,8 @@ Bu değerler ölçüm değil **öneri**dir; nihai üretim bütçesi ürün sahib
 
 Tam liste: [`docs/deployment/RISK-REGISTER.md`](../deployment/RISK-REGISTER.md) (20 risk). Öne çıkanlar:
 
-- **Phase 6 kodu canlıda değil:** Canlı Phase 5 kodu hâlâ eski `public/` yerleşimi ve CORS/CSP/kill switch/backpressure içermiyor; Gate 6 onayı + ayrı deploy onayı gerekir. Deploy sonrası `public/` → `web/` geçişiyle statik varlıklar Express'ten güvenlik başlıklarıyla sunulur (Hostinger Passenger'ın `public/`'i doğrudan sunması sorunu çözülür).
-- **Staging yük testi yapılmadı:** AGENTS gereği staging yük testi açık izin gerektirir; canlıya hiç yük testi yapılmadı. Yerel concurrency 1–16 ölçümleri sınırlıdır; üretim CPU/RAM/process limitleri hPanel'den doğrulanmadı.
+- **Phase 6 kodu canlıda (deploy tamam):** `public/` → `web/` geçişiyle statik varlıklar Express'ten güvenlik başlıkları/CORS/cache ile sunuluyor; canlı smoke 43/43 PASS ve CSP ihlali 0. İlk deploy'da inline launcher stili CSP tarafından engellendi; `web/embed/launcher.css` harici dosyasına alınarak düzeltildi ve yeniden deploy edildi.
+- **Staging yük testi yapılmadı:** Ürün sahibi açık izin verdi ancak canlı dışında tanımlı ayrı bir staging ortamı/URL'si yok; AGENTS gereği canlıya yük testi yapılmaz. Yerel concurrency 1–16 ölçümleri sınırlıdır; üretim CPU/RAM/process limitleri hPanel'den yazılı doğrulanmadı.
 - **Gerçek WordPress staging / Core Web Vitals yok:** CORS altyapısı kodda hazır ve testli; ancak gerçek `https://dmdwarrior.com` sayfasına embed ve cross-origin testi Phase 7'de yapılmalı. Canlı `ALLOWED_ORIGINS=https://dmdwarrior.com` env'i mevcut.
 - **Tek süreç/single ONNX session:** Node tek süreç; concurrency gate kuyruğu gecikmeyi sınırlar ancak yatay ölçekleme yoktur (Hostinger tek Node app). Yüksek trafikte kapasite sınırı hPanel limitlerine bağlı.
 - **Rate limit bellek-içi:** Süreç yeniden başlayınca sayaçlar sıfırlanır; çoklu instance yoktur (tek instance). Bu Phase 7'de bilinen sınırlama olarak kalır.
@@ -190,14 +191,16 @@ Tam liste: [`docs/deployment/RISK-REGISTER.md`](../deployment/RISK-REGISTER.md) 
 
 ## 9. Deployment / Git state and next action
 
-- **Git:** Phase 6 değişiklikleri çalışma ağacında; **commit/push edilmedi.** Son commit `2469197` (Phase 5 doküman), canlı kod `4668e16` (Phase 5).
-- **Deploy:** Phase 6 canlıya deploy edilmedi. Canlı `https://ai.dmdwarrior.com` Phase 5 davranışını koruyor; kullanıcılar etkilenmedi.
-- **Önerilen sonraki adımlar (onay sırası):**
-  1. **Gate 6 onayı:** güvenlik/gizlilik/performans/maliyet kontrolleri + önerilen başlangıç bütçesi (p95 ≤ 200 ms, RSS ≤ 650 MB, hata < %1) ürün sahibi tarafından onaylanır.
-  2. **Staging yük testi izni:** ayrı staging ortamı/verilen izinle kısa yük testi (normal/peak senaryosu, abort sınırları) — açık izin olmadan yapılmayacak.
-  3. **Phase 6 commit + push + deploy onayı:** değişiklikler commit/push edilir, Hostinger deploy sonrası CORS/CSP/kill switch/backpressure canlıda doğrulanır.
-  4. **Phase 7:** gerçek WordPress staging entegrasyonu ve Core Web Vitals, cron kurulumu, izleme, rollback tatbikatı, final yayın onayı.
+- **Git:** Phase 6 commit `1b39006` (`feat(phase6): harden security, privacy and performance`) ve canlı smoke sonrası CSP launcher düzeltmesi `c0c17e8` (`fix(phase6): load embed launcher CSS externally for strict CSP`) `origin/main`'e push edildi; canlı smoke ve onay kaydı ayrı doküman commit'indedir.
+- **Deploy:** Hostinger deploy `01a2c708-9b5f-7743-a9a7-7342e2705602`: build/publish/restart OK; console `runtime ready | index=phase4-full-v1 docs=9030 chunks=40736 model=ready`; süreç RSS ~545 MB. Canlıda doğrulananlar:
+  - `GET /` 200, `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow, noarchive`, strict CSP, inline script/style yok.
+  - `/ui/*`, `/embed/*` artık Express'ten: CSP/X-Robots + `Cache-Control` (CSS/JS `max-age=3600`, locale `max-age=600`); `Origin: https://dmdwarrior.com` → `Access-Control-Allow-Origin` + `Vary: Origin`, izinsiz origin'de ACAO yok.
+  - `OPTIONS /api/search` izinli origin → 204 (POST/OPTIONS, Content-Type/Accept, max-age 600); izinsiz → 403 `origin_not_allowed`; `POST /api/search` izinli origin → 200 + ACAO; izinsiz → 403; Origin yok → normal 200.
+  - `/embed/launcher.css` 200; `/preview/wordpress` 200 noindex/CSP; canonical/hreflang korunuyor; WordPress preview'da lazy loader (`loader.js` + `launcher.css`), tıklama sonrası widget yüklüyor; strict CSP ihlali **0** (inline launcher style sorunu `c0c17e8` ile giderildi).
+  - Canlı smoke `docs/phases/artifacts/phase6-live-smoke.json`: **43/43 PASS** (29 rota + 14 tarayıcı kontrolü).
+- **Staging yük testi:** Ürün sahibi açık izin verdi; ancak canlı dışında tanımlı ayrı bir staging ortamı/URL'si bulunmadığından yük testi canlı üzerinde çalıştırılmadı (AGENTS: canlıya yük testi yasak). Yerel benchmark (`phase6-resource-benchmark.json`) tamamlandı; gerçek staging yük testi için staging URL/ortam bilgisi gerekiyor.
+- **Sonraki adım:** Phase 7 — Testing, Deployment & Monitoring; ürün sahibinin başlatma talimatı bekleniyor. Öncelikler: gerçek WordPress staging entegrasyonu + Core Web Vitals, ayrı staging yük testi, cron kurulumu, izleme/alert planı, kill switch + snapshot rollback canlı tatbikatı, final yayın onayı.
 
 ## STOP — Await explicit product owner approval before advancing
 
-Gate 6 onayı, staging yük testi izni ve commit/push/deploy onayı olmadan canlıya dokunulmayacak; Phase 7 başlatılmayacak.
+Phase 6 tamamlandı ve canlıda. Phase 7, ürün sahibinin açık başlatma talimatı olmadan başlatılmayacak.

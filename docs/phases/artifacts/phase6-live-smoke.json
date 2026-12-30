@@ -1,0 +1,447 @@
+{
+  "generatedAt": "2026-12-30T13:00:22.580Z",
+  "baseUrl": "https://ai.dmdwarrior.com",
+  "routeChecks": [
+    {
+      "name": "health",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "ms": 304,
+        "body": {
+          "status": "ok",
+          "service": "dmdwarrior-ai",
+          "index_version": "phase4-full-v1",
+          "documents": 9030,
+          "chunks": 40736,
+          "mode": "hybrid",
+          "modelReady": true
+        }
+      }
+    },
+    {
+      "name": "root_ui_csp_noindex",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "ms": 223.3,
+        "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none', upgrade-insecure-requests",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "robots_txt",
+      "pass": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "locale_en",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_tr",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_zh",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_hi",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_es",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_fr",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_de",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_pt",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_ru",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "locale_ar",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "ui_css",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "ui_app_js",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "ui_core_js",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "page_js",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "loader_js",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "launcher_css",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "widget_js",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "preview_css",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "preview_js",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "public, max-age=3600",
+        "acao": "https://dmdwarrior.com",
+        "xr": "noindex, nofollow, noarchive",
+        "deniedAcao": null
+      }
+    },
+    {
+      "name": "preview_html",
+      "pass": true,
+      "detail": {
+        "http": 200,
+        "cache": "no-store"
+      }
+    },
+    {
+      "name": "cors_preflight_allowed",
+      "pass": true,
+      "detail": {
+        "status": 204,
+        "acao": "https://dmdwarrior.com",
+        "methods": "POST, OPTIONS"
+      }
+    },
+    {
+      "name": "cors_preflight_disallowed",
+      "pass": true,
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "name": "api_post_allowed_origin",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "acao": "https://dmdwarrior.com"
+      }
+    },
+    {
+      "name": "api_post_disallowed_origin",
+      "pass": true,
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "name": "api_get_405",
+      "pass": true,
+      "detail": {
+        "status": 405
+      }
+    },
+    {
+      "name": "static_missing_404",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    }
+  ],
+  "browserChecks": [
+    {
+      "name": "live_en_rendered",
+      "pass": true,
+      "detail": {
+        "dir": "ltr",
+        "cspViolations": []
+      }
+    },
+    {
+      "name": "live_en_search",
+      "pass": true,
+      "detail": {
+        "count": 5,
+        "firstType": "tool",
+        "related": 3,
+        "focused": true,
+        "cspViolations": [],
+        "ms": 168.1
+      }
+    },
+    {
+      "name": "live_en_320_no_overflow",
+      "pass": true,
+      "detail": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "ok": true
+      }
+    },
+    {
+      "name": "live_tr_rendered",
+      "pass": true,
+      "detail": {
+        "dir": "ltr",
+        "cspViolations": []
+      }
+    },
+    {
+      "name": "live_tr_search",
+      "pass": true,
+      "detail": {
+        "count": 5,
+        "firstType": "tool",
+        "related": 2,
+        "focused": true,
+        "cspViolations": [],
+        "ms": 170.7
+      }
+    },
+    {
+      "name": "live_tr_320_no_overflow",
+      "pass": true,
+      "detail": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "ok": true
+      }
+    },
+    {
+      "name": "live_ar_rendered",
+      "pass": true,
+      "detail": {
+        "dir": "rtl",
+        "cspViolations": []
+      }
+    },
+    {
+      "name": "live_ar_search",
+      "pass": true,
+      "detail": {
+        "count": 5,
+        "firstType": "tool",
+        "related": 3,
+        "focused": true,
+        "cspViolations": [],
+        "ms": 155.8
+      }
+    },
+    {
+      "name": "live_ar_320_no_overflow",
+      "pass": true,
+      "detail": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "ok": true
+      }
+    },
+    {
+      "name": "live_preview_lazy",
+      "pass": true,
+      "detail": {
+        "resources": [
+          "/embed/preview.css",
+          "/embed/loader.js",
+          "/embed/preview.js",
+          "/embed/launcher.css"
+        ],
+        "cspViolations": []
+      }
+    },
+    {
+      "name": "live_preview_widget_loaded",
+      "pass": true,
+      "detail": {
+        "resources": [
+          "/embed/preview.css",
+          "/embed/loader.js",
+          "/embed/preview.js",
+          "/embed/launcher.css",
+          "/ui/app.css",
+          "/embed/widget.js",
+          "/ui/ui-app.js",
+          "/ui/ui-core.js",
+          "/ui/locales/en.json"
+        ],
+        "inputFocused": true,
+        "cspViolations": []
+      }
+    },
+    {
+      "name": "live_preview_seo_tags_preserved",
+      "pass": true,
+      "detail": {
+        "canonicalCount": 1,
+        "hreflangCount": 3
+      }
+    },
+    {
+      "name": "live_preview_search",
+      "pass": true,
+      "detail": {
+        "count": 5,
+        "firstType": "tool",
+        "related": 3,
+        "cspViolations": []
+      }
+    },
+    {
+      "name": "live_preview_320_no_overflow",
+      "pass": true,
+      "detail": {
+        "vw": 320,
+        "scrollWidth": 320,
+        "ok": true
+      }
+    }
+  ],
+  "summary": {
+    "routePassed": 29,
+    "routeTotal": 29,
+    "browserPassed": 14,
+    "browserTotal": 14,
+    "allPass": true
+  }
+}
