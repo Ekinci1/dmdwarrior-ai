@@ -95,7 +95,7 @@ Notes:
 | `npm run lint` | yes | ESLint 10 flat config (`eslint.config.js`) |
 | `npm run discover:sources` | yes | Read-only sitemap + WP REST discovery -> `local-data/discovery/` |
 | `npm run fetch:sample` | yes | Low-volume fetch of the 100-doc sample corpus -> `local-data/sample-corpus.jsonl` |
-| `npm run index:sample` | yes | Build the Phase 1 100-doc sample snapshot with local E5 embeddings (offline) |
+| `npm run index:sample` | yes | Dispatcher: builds the Phase 1 100-doc sample snapshot when `local-data/sample-corpus.jsonl` exists locally; on a fresh clone/deployment (no local-data) runs the safe build check instead. Explicit dev builder: `npm run index:sample:dev` |
 | `npm run inventory` | yes | Build full content inventory from fresh public sitemaps -> `local-data/inventory/` |
 | `npm run index:job -- --mode incremental --dry-run` | yes | Plan a full/incremental indexing job without fetching pages or writing records |
 | `npm run index:job -- --mode incremental` | yes | Execute an incremental content job (fetch changed/new pages, verify removals, checkpoint/resume, lock) |

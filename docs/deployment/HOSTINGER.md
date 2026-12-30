@@ -95,6 +95,10 @@ TRUST_PROXY=false
 - Disk: runtime paketi ~276 MB + `node_modules` (~birkaç yüz MB).
 - Üretimde tam indeks yeniden üretimi bu makinede yapılmaz; yeni snapshot yerelde üretilip yüklenir. Cron yalnızca onaylı Phase 6/7 planıyla kurulur.
 
+## 6.1 Hostinger Build Command hâlâ `npm run index:sample` diyorsa
+
+Bazı Hostinger panelleri build komutunu otomatik/daha önce kaydedilmiş olarak `npm run index:sample` çalıştırabilir. Bunu düzeltmek için panelde Build Command alanını `npm run build` yapın. Ek güvence olarak repodaki `index:sample` betiği artık bir yönlendiricidir: `local-data/sample-corpus.jsonl` yoksa (temiz klon/deploy) hata vermek yerine güvenli ön kontrolü (`build-check`) çalıştırır; yerelde korpus varsa Phase 1 örnek indeksini eskisi gibi üretir (açık geliştirme komutu: `npm run index:sample:dev`).
+
 ## 7. Sık yapılan hatalar
 
 - ❌ Build command = `npm run index:sample` → `ENOENT local-data/sample-corpus.jsonl`.
