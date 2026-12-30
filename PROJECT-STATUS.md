@@ -4,10 +4,10 @@
 - **Belge sürümü:** PROJECT-SPECIFICATION.md v1.0
 - **Son faz:** Phase 3 — Multilingual AI & Hybrid Search Engine
 - **Güncel durum:** **READY FOR REVIEW** (API, hibrit motor, tam korpus etiket/kalibrasyon, bellek optimizasyonu ve testler tamamlandı; Gate 3 onayı bekleniyor)
-- **Onay durumu:** Gate 1 (Phase 1) ve Gate 2 (Phase 2) onaylandı. **Gate 3 onayı bekleniyor.** Phase 3 commit/push onayı bekleniyor. Phase 4 onaylanmadı.
+- **Onay durumu:** Gate 1 (Phase 1) ve Gate 2 (Phase 2) onaylandı. **Gate 3 onayı bekleniyor.** Phase 3 commit + push kullanıcı onayıyla yapıldı (`9689e41`). Phase 4 onaylanmadı.
 - **Sonraki faz (Phase 4):** BAŞLAMADI — Gate 3 onayı olmadan geçilmez
 - **Maliyet:** 0 USD (tek yeni bağımlılık: express 5.3.0, MIT; ücretli servis/API/GPU yok)
-- **Git / deploy:** Phase 1 `8a0f590`, Phase 2 `b4bee8b` → `origin/main` push edildi (repo public). **Phase 3 değişiklikleri commit/push EDİLMEDİ.** Deploy/cron/DNS/WordPress/DB değişikliği yok.
+- **Git / deploy:** Phase 1 `8a0f590`, Phase 2 `b4bee8b`, Phase 3 + deploy düzeltmeleri `9689e41` → `origin/main` push edildi (repo public). Deploy/cron/DNS/WordPress/DB değişikliği yok (Hostinger deploy kullanıcı tarafından yapılacak).
 
 ---
 
@@ -43,7 +43,7 @@ Phase 3 tamamlandı: WP `page` kayıtları ürün sahibi kararıyla indeksten ç
 - **Yapılan düzeltmeler (commit edilmedi):** `npm run build` güvenli build-check (`scripts/verify/build-check.mjs`; local-data/model-cache gerektirmez), `npm run deploy:package` (`scripts/deploy/package-runtime.mjs`; aktif snapshot + modeli doğrulayıp git dışı `runtime-package/` üretir, 16 dosya / 263,8 MB), `src/server/index.js` dostu "Active index snapshot is missing" mesajı, `build-sample-index.mjs` açıklayıcı hata, `.gitignore`'a `runtime-package/`, README + `docs/deployment/HOSTINGER.md` (TR) + AGENTS güncellemeleri.
 - **Doğrulama:** Temiz klon simülasyonu (local-data/model-cache/runtime-package olmadan) → `npm ci` ✓, `npm run build` ✓, `runtime-package` ile `buildRuntime` → `/health` 200 (`phase3-full-v1`, 9150 doc, 41336 chunk, hybrid, modelReady true), arama ✓; runtime yoksa açıklayıcı hata ✓. Testler 107/107, lint 0.
 - **Hostinger'da yapılacak:** Build command = `npm run build` (veya `npm ci`), Start command = `npm run start`, Node 24; `npm run deploy:package` çıktısını kalıcı sunucu klasörüne yükle; env: `HOST=0.0.0.0`, `PORT`, `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`, `RATE_LIMIT_*`, `MAX_BODY_BYTES`, `TRUST_PROXY=false`. Ayrıntı: `docs/deployment/HOSTINGER.md`.
-- **Bekleyen:** Phase 3 + deployment düzeltmelerinin commit + push onayı (push olmadan Hostinger'daki repo eski kalır).
+- **Durum:** Phase 3 + deployment düzeltmeleri commit edilip push edildi (`9689e41`). Hostinger'da Build Command = `npm run build` (veya `npm ci`), Start Command = `npm run start` ayarlanmalı; `runtime-package/` (yerelde hazır, 263,8 MB) sunucuya yüklenip `DATA_DIR`/`MODEL_DIR` ayarlanmalı. Deploy kullanıcı tarafından yapılacak; Gate 3 onayı hâlâ bekliyor.
 
 ## Bekleyen işler / açık noktalar
 
