@@ -113,6 +113,7 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
     'assistantLoading', 'sendLabel', 'newConversation', 'themeLabel', 'themeLight',
     'themeDark', 'themeSystem', 'conversationLabel', 'sourcesHeading', 'userMessageLabel',
     'assistantMessageLabel', 'topicsLabel', 'noscriptNotice', 'medicalNotice', 'adviceNotice',
+    'assistantPreparing', 'errorStarting',
   ];
   const en = locales.en;
   assert.equal(en.productName, 'DMDWarrior AI');
@@ -188,7 +189,7 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
       assert.ok(data.languageNames[key].trim().length > 0);
     }
     if (locale !== 'en') {
-      for (const key of ['headerHeadline', 'welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'sourceStatement', 'newConversation', 'assistantIntro', 'assistantNoResults']) {
+      for (const key of ['headerHeadline', 'welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'sourceStatement', 'newConversation', 'assistantIntro', 'assistantNoResults', 'assistantPreparing', 'errorStarting']) {
         assert.notEqual(data[key], en[key], `${locale}.${key} should be localized`);
       }
       assert.notDeepEqual(data.typeLabels, en.typeLabels, `${locale} source type labels localized`);

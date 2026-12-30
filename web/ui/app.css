@@ -1295,6 +1295,12 @@ body.ddw-standalone {
   color: var(--ddw-danger);
 }
 
+.ddw-msg--preparing .ddw-msg__bubble {
+  border-color: var(--ddw-border-strong);
+  background: var(--ddw-surface-subtle);
+  color: var(--ddw-muted);
+}
+
 .ddw-msg__error-text {
   margin: 4px 0 10px;
   font-size: 0.88rem;

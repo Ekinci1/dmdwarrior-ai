@@ -252,6 +252,19 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
   app.disable('x-powered-by');
   app.set('trust proxy', cfg.trustProxy);
 
+  function runtimeStatus() {
+    let h = { ready: true };
+    try {
+      if (healthInfo) h = healthInfo() || { ready: false };
+    } catch {
+      h = { ready: false, failed: true, phase: 'failed' };
+    }
+    return h;
+  }
+  function isStartupFailure(h) {
+    return h?.failed === true || h?.phase === 'failed' || h?.status === 'unavailable';
+  }
+
   // ---- Security headers + CORS allowlist + kill switch ----
   app.use((req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -388,7 +401,15 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
 
   const jsonBody = express.json({ limit: cfg.maxBodyBytes, strict: true, type: 'application/json' });
 
-  app.post('/api/search', rateLimit, (req, res, next) => {
+  app.post('/api/search', (req, res, next) => {
+    const status = runtimeStatus();
+    if (!status.ready) {
+      const failed = isStartupFailure(status);
+      res.setHeader('Retry-After', failed ? '30' : '5');
+      return res.status(503).json({ status: 'error', error: failed ? 'service_unavailable' : 'service_initializing' });
+    }
+    return next();
+  }, rateLimit, (req, res, next) => {
     if (!req.is('application/json')) {
       return res.status(400).json({ status: 'error', error: 'invalid_content_type' });
     }
@@ -432,6 +453,9 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
       // Never log the query/body. Only a generic error class is emitted to stderr.
       console.error(`[api] search failed (${err?.name || 'Error'})`);
       res.setHeader('Retry-After', '5');
+      if (err?.code === 'service_not_ready' || err?.code === 'service_initializing') {
+        return res.status(503).json({ status: 'error', error: 'service_initializing' });
+      }
       return res.status(503).json({ status: 'error', error: 'service_unavailable' });
     } finally {
       if (release) release();
@@ -444,8 +468,7 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
   });
 
   app.get('/health', (req, res) => {
-    let h = { ready: true };
-    try { if (healthInfo) h = healthInfo() || { ready: false }; } catch { h = { ready: false }; }
+    const h = runtimeStatus();
     if (cfg.killSwitch) {
       return res.status(200).json({
         status: 'disabled',
@@ -457,7 +480,26 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
         modelReady: false,
       });
     }
-    if (!h.ready) return res.status(503).json({ status: 'unavailable' });
+    if (!h.ready) {
+      const failed = isStartupFailure(h);
+      res.setHeader('Retry-After', failed ? '30' : '5');
+      if (failed) {
+        return res.status(503).json({
+          status: 'unavailable',
+          service: SERVICE_NAME,
+          ready: false,
+          phase: 'failed',
+          modelReady: Boolean(h.modelReady),
+        });
+      }
+      return res.status(503).json({
+        status: 'initializing',
+        service: SERVICE_NAME,
+        ready: false,
+        phase: h.phase || 'starting',
+        modelReady: Boolean(h.modelReady),
+      });
+    }
     return res.status(200).json({
       status: 'ok',
       service: SERVICE_NAME,

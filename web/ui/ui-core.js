@@ -300,12 +300,46 @@ export function mapResults(rawResults, locale, messages) {
   return out;
 }
 
+export const PREPARING_MAX_RETRIES = 2;
+export const PREPARING_RETRY_FALLBACK_MS = 1000;
+export const PREPARING_RETRY_MAX_MS = 5000;
+
+export function parseRetryAfterMs(value, { fallbackMs = 1000, maxMs = 5000 } = {}) {
+  const raw = typeof value === 'string' ? value.trim() : '';
+  if (!raw) return fallbackMs;
+  const seconds = Number(raw);
+  if (Number.isFinite(seconds)) return Math.max(0, Math.min(maxMs, Math.round(seconds * 1000)));
+  const at = Date.parse(raw);
+  if (Number.isFinite(at)) return Math.max(0, Math.min(maxMs, at - Date.now()));
+  return fallbackMs;
+}
+
 export function classifyHttpError(httpStatus, errorCode = null) {
   if (errorCode === 'empty_query' || errorCode === 'invalid_query' || errorCode === 'invalid_body' || errorCode === 'invalid_json' || errorCode === 'invalid_content_type' || errorCode === 'invalid_source_type') return 'invalid_query';
   if (errorCode === 'too_long' || errorCode === 'query_too_long') return 'too_long';
+  if (httpStatus === 503 && errorCode === 'service_initializing') return 'initializing';
   if (httpStatus === 429) return 'rate_limited';
   if (httpStatus === 400) return 'invalid_query';
   return 'server';
+}
+
+/**
+ * Bounded auto-retry policy for the transient "search engine is initializing"
+ * response. Returns the delay to wait (ms) or null when the next outcome must
+ * be treated as a visible, final error (prevents an endless loading state).
+ */
+export function preparingRetryDelayMs({
+  httpStatus = 503,
+  errorCode = null,
+  retryAfter = null,
+  attemptIndex = 0,
+  maxRetries = PREPARING_MAX_RETRIES,
+  fallbackMs = PREPARING_RETRY_FALLBACK_MS,
+  maxMs = PREPARING_RETRY_MAX_MS,
+} = {}) {
+  if (classifyHttpError(httpStatus, errorCode) !== 'initializing') return null;
+  if (!Number.isInteger(attemptIndex) || attemptIndex >= maxRetries) return null;
+  return parseRetryAfterMs(retryAfter, { fallbackMs, maxMs });
 }
 
 export function errorMessageKey(kind) {
@@ -314,6 +348,7 @@ export function errorMessageKey(kind) {
     case 'rate_limited': return 'errorRateLimited';
     case 'invalid_query': return 'errorInvalidQuery';
     case 'too_long': return 'errorTooLong';
+    case 'starting': return 'errorStarting';
     default: return 'errorServer';
   }
 }

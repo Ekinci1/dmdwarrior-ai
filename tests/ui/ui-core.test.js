@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   normalizeLocale, detectBrowserLocale, localeDirection, validateQuery, interpolate, message,
   typeLabel, trialStatusLabel, isSafeResultUrl, formatDate, mapResults, classifyHttpError,
-  errorMessageKey, SUPPORTED_LOCALES, LOCALE_ROUTES, mainSiteNavUrls, headerNavItems,
+  errorMessageKey, parseRetryAfterMs, preparingRetryDelayMs, SUPPORTED_LOCALES, LOCALE_ROUTES, mainSiteNavUrls, headerNavItems,
   WHATSAPP_CHANNEL_URL, languageLinkLabel,
 } from '../../web/ui/ui-core.js';
 
@@ -171,12 +171,32 @@ test('HTTP error classification maps validation, rate limit and server errors', 
   assert.equal(classifyHttpError(429, 'rate_limited'), 'rate_limited');
   assert.equal(classifyHttpError(500, null), 'server');
   assert.equal(classifyHttpError(503, 'service_unavailable'), 'server');
+  assert.equal(classifyHttpError(503, 'service_initializing'), 'initializing');
   assert.equal(errorMessageKey('network'), 'errorNetwork');
   assert.equal(errorMessageKey('rate_limited'), 'errorRateLimited');
   assert.equal(errorMessageKey('too_long'), 'errorTooLong');
   assert.equal(errorMessageKey('invalid_query'), 'errorInvalidQuery');
   assert.equal(errorMessageKey('server'), 'errorServer');
-  for (const kind of ['network', 'rate_limited', 'invalid_query', 'too_long', 'server']) {
+  assert.equal(errorMessageKey('starting'), 'errorStarting');
+  for (const kind of ['network', 'rate_limited', 'invalid_query', 'too_long', 'server', 'starting']) {
     assert.ok(en[errorMessageKey(kind)].length > 0);
   }
+});
+
+test('parseRetryAfterMs bounds server retry hints and falls back safely', () => {
+  assert.equal(parseRetryAfterMs('5'), 5000);
+  assert.equal(parseRetryAfterMs('0'), 0);
+  assert.equal(parseRetryAfterMs('60', { maxMs: 5000 }), 5000);
+  assert.equal(parseRetryAfterMs('0.5', { fallbackMs: 1000, maxMs: 5000 }), 500);
+  assert.equal(parseRetryAfterMs(null, { fallbackMs: 1200 }), 1200);
+  assert.equal(parseRetryAfterMs('not-a-date', { fallbackMs: 700 }), 700);
+});
+
+test('preparing retry policy is bounded and only applies to transient initialization', () => {
+  assert.equal(preparingRetryDelayMs({ httpStatus: 503, errorCode: 'service_initializing', retryAfter: '5', attemptIndex: 0 }), 5000);
+  assert.equal(preparingRetryDelayMs({ httpStatus: 503, errorCode: 'service_initializing', retryAfter: '1', attemptIndex: 1 }), 1000);
+  assert.equal(preparingRetryDelayMs({ httpStatus: 503, errorCode: 'service_initializing', retryAfter: '5', attemptIndex: 2 }), null, 'no infinite retries');
+  assert.equal(preparingRetryDelayMs({ httpStatus: 503, errorCode: 'service_unavailable', retryAfter: '5', attemptIndex: 0 }), null, 'real failure is not auto-retried');
+  assert.equal(preparingRetryDelayMs({ httpStatus: 429, errorCode: 'rate_limited', retryAfter: '5', attemptIndex: 0 }), null);
+  assert.equal(preparingRetryDelayMs({ httpStatus: 503, errorCode: 'service_initializing', retryAfter: '60', attemptIndex: 0 }), 5000, 'server retry hint capped');
 });

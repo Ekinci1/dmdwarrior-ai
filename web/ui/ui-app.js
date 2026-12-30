@@ -23,6 +23,7 @@ import {
   message,
   errorMessageKey,
   classifyHttpError,
+  preparingRetryDelayMs,
 } from './ui-core.js';
 import {
   buildAssistantReply,
@@ -425,6 +426,41 @@ export async function mountSearchWidget(container, options = {}) {
   let lastAttempt = null;
   let requestSeq = 0;
   let activeController = null;
+  let retryTimer = null;
+
+  function clearPendingRetry() {
+    if (retryTimer) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
+    }
+  }
+
+  function waitForRetry(ms, controller) {
+    return new Promise((resolve, reject) => {
+      const abort = () => {
+        const err = new Error('aborted');
+        err.name = 'AbortError';
+        reject(err);
+      };
+      if (controller.signal.aborted) {
+        abort();
+        return;
+      }
+      const onAbort = () => {
+        if (retryTimer) {
+          clearTimeout(retryTimer);
+          retryTimer = null;
+        }
+        abort();
+      };
+      retryTimer = setTimeout(() => {
+        retryTimer = null;
+        controller.signal.removeEventListener('abort', onAbort);
+        resolve();
+      }, Math.max(0, ms));
+      controller.signal.addEventListener('abort', onAbort, { once: true });
+    });
+  }
 
   const darkMedia = win && typeof win.matchMedia === 'function' ? win.matchMedia('(prefers-color-scheme: dark)') : null;
   function isDarkEffective() {
@@ -536,6 +572,14 @@ export async function mountSearchWidget(container, options = {}) {
     article.appendChild(body);
     log.appendChild(article);
     return article;
+  }
+
+  function markPreparing(article) {
+    if (!article) return;
+    article.classList.add('ddw-msg--preparing');
+    article.setAttribute('data-state', 'preparing');
+    const text = article.querySelector ? article.querySelector('.ddw-msg__loading .ddw-msg__text') : null;
+    if (text) text.textContent = message(messages, 'assistantPreparing') || message(messages, 'assistantLoading');
   }
 
   function createSuggestionList() {
@@ -736,6 +780,7 @@ export async function mountSearchWidget(container, options = {}) {
 
   function newConversation() {
     requestSeq++;
+    clearPendingRetry();
     if (activeController) {
       try { activeController.abort(); } catch { /* noop */ }
       activeController = null;
@@ -758,74 +803,103 @@ export async function mountSearchWidget(container, options = {}) {
     state = 'loading';
     setFormError(null);
     setBusy(true);
+    clearPendingRetry();
     if (activeController) {
       try { activeController.abort(); } catch { /* noop */ }
     }
-    const controller = new AbortController();
-    activeController = controller;
     const reqId = ++requestSeq;
-    let timedOut = false;
-    const timeout = setTimeout(() => { timedOut = true; try { controller.abort(); } catch { /* noop */ } }, 20_000);
     const loadingEl = appendLoadingMessage();
     try {
-      const response = await fetchImpl(`${apiBase}/api/search`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          query: attempt.effectiveQuery,
-          locale,
-          limit: 5,
-          ...(sourceFilter !== 'all' ? { sourceType: sourceFilter } : {}),
-        }),
-        signal: controller.signal,
-      });
-      let payload = null;
-      try { payload = await response.json(); } catch { payload = null; }
-      if (reqId !== requestSeq) return;
-      if (!response.ok) {
-        const kind = classifyHttpError(response.status, payload?.error);
-        loadingEl.remove();
-        if (kind === 'invalid_query' || kind === 'too_long') {
-          state = kind;
-          setFormError(kind);
-          focusInput();
+      for (let attemptIndex = 0; ; attemptIndex++) {
+        if (reqId !== requestSeq) return;
+        const controller = new AbortController();
+        activeController = controller;
+        let timedOut = false;
+        const timeout = setTimeout(() => {
+          timedOut = true;
+          try { controller.abort(); } catch { /* noop */ }
+        }, 20_000);
+        try {
+          const response = await fetchImpl(`${apiBase}/api/search`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              query: attempt.effectiveQuery,
+              locale,
+              limit: 5,
+              ...(sourceFilter !== 'all' ? { sourceType: sourceFilter } : {}),
+            }),
+            signal: controller.signal,
+          });
+          let payload = null;
+          try { payload = await response.json(); } catch { payload = null; }
+          if (reqId !== requestSeq) return;
+          if (!response.ok) {
+            let kind = classifyHttpError(response.status, payload?.error);
+            if (kind === 'initializing') {
+              const retryAfter = typeof response.headers?.get === 'function' ? response.headers.get('Retry-After') : null;
+              const waitMs = preparingRetryDelayMs({
+                httpStatus: response.status,
+                errorCode: payload?.error,
+                retryAfter,
+                attemptIndex,
+              });
+              if (waitMs !== null) {
+                markPreparing(loadingEl);
+                clearTimeout(timeout);
+                await waitForRetry(waitMs, controller);
+                continue;
+              }
+              kind = 'starting';
+            }
+            loadingEl.remove();
+            if (kind === 'invalid_query' || kind === 'too_long') {
+              state = kind;
+              setFormError(kind);
+              focusInput();
+              return;
+            }
+            state = 'error';
+            appendErrorMessage(kind, attempt);
+            const retry = log.querySelector('.ddw-retry');
+            if (retry) { try { retry.focus({ preventScroll: true }); } catch { /* noop */ } }
+            return;
+          }
+          if (!payload || typeof payload !== 'object' || !Array.isArray(payload.results)) {
+            loadingEl.remove();
+            state = 'error';
+            appendErrorMessage('server', attempt);
+            return;
+          }
+          loadingEl.remove();
+          const reply = buildAssistantReply(payload, locale, messages, {
+            query: attempt.originalQuery || attempt.effectiveQuery,
+          });
+          appendAssistantReply(reply);
+          lastTopic = buildLastTopic({
+            originalQuery: attempt.originalQuery,
+            effectiveQuery: attempt.effectiveQuery,
+            response: payload,
+            locale,
+            messages,
+            usedContext: attempt.usedContext,
+          });
+          state = reply.kind === 'ok' ? 'ok' : 'no_results';
           return;
+        } catch (err) {
+          if (reqId !== requestSeq) return;
+          if (err?.name === 'AbortError' && !timedOut) return;
+          loadingEl.remove();
+          state = 'error';
+          appendErrorMessage('network', attempt);
+          return;
+        } finally {
+          clearTimeout(timeout);
         }
-        state = 'error';
-        appendErrorMessage(kind, attempt);
-        const retry = log.querySelector('.ddw-retry');
-        if (retry) { try { retry.focus({ preventScroll: true }); } catch { /* noop */ } }
-        return;
       }
-      if (!payload || typeof payload !== 'object' || !Array.isArray(payload.results)) {
-        loadingEl.remove();
-        state = 'error';
-        appendErrorMessage('server', attempt);
-        return;
-      }
-      loadingEl.remove();
-      const reply = buildAssistantReply(payload, locale, messages, {
-        query: attempt.originalQuery || attempt.effectiveQuery,
-      });
-      appendAssistantReply(reply);
-      lastTopic = buildLastTopic({
-        originalQuery: attempt.originalQuery,
-        effectiveQuery: attempt.effectiveQuery,
-        response: payload,
-        locale,
-        messages,
-        usedContext: attempt.usedContext,
-      });
-      state = reply.kind === 'ok' ? 'ok' : 'no_results';
-    } catch (err) {
-      if (reqId !== requestSeq) return;
-      if (err?.name === 'AbortError' && !timedOut) return;
-      loadingEl.remove();
-      state = 'error';
-      appendErrorMessage('network', attempt);
     } finally {
-      clearTimeout(timeout);
       if (reqId === requestSeq) {
+        clearPendingRetry();
         activeController = null;
         setBusy(false);
       }

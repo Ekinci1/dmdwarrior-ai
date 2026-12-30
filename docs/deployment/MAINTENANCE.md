@@ -1,6 +1,6 @@
 # Maintenance & Monitoring Guide — DMDWarrior AI (Phase 7/8/9)
 
-> Bu belge bakım, izleme ve acil müdahale planını tanımlar. Ücretli servis/APM/analitik kullanılmaz (0 USD hedefi). Ham kullanıcı sorguları hiçbir yerde loglanmaz/saklanmaz. **Canlı (30 Aralık 2026):** son deploy `f733a0f` / snapshot `phase4-full-v1`; `phase8-live-smoke.json` 67/67 PASS, canlı header 10/10 PASS, canlı yanıt medyanı 82,7 ms. **Phase 9 durumu:** yerel uygulama/testler tamamlandı; seed yükleme, cron kurulumu ve deploy ayrı onay bekliyor. Otomatik indeksleme runbook'u: `docs/deployment/AUTOMATED-INDEXING.md`.
+> Bu belge bakım, izleme ve acil müdahale planını tanımlar. Ücretli servis/APM/analitik kullanılmaz (0 USD hedefi). Ham kullanıcı sorguları hiçbir yerde loglanmaz/saklanmaz. **Canlı (30 Aralık 2026):** Phase 9 kodu `f6e36c9`; ürün sahibi `/health` doğrulaması 200 / `modelReady:true` / hybrid / snapshot `live-20261230T183009Z`. **Availability fix durumu:** `service_unavailable` cold-start sorunu için tek app + readiness + UI hazırlanıyor düzeltmesi yerel tamamlandı (`npm test` 229/229, `verify:ui` 125/125); commit/push/deploy onayı bekliyor (rapor §20). Gateway/cron izleme için `docs/deployment/AUTOMATED-INDEXING.md` ve `PHASE-9-LIVE-ROLLOUT.md`.
 
 ## 1. Günlük / haftalık bakım özeti
 
@@ -38,7 +38,7 @@
 | İstek sayısı ve hata oranı | Hostinger erişim logu (URL/status; body yok) | HTTP 5xx < %1; 429 oranı anormal artışta incele |
 | /api/search p50/p95 | Erişim logu süreleri / kontrollü sentetik testler | p95 ≤ 200 ms (Hostinger dahil), yavaşlama trendi yok |
 | Süreç RSS / CPU | hPanel kaynak grafikleri / SSH `ps` | RSS ≤ 700 MB, peak ≤ 750 MB (Phase 8 yerel ölçümü 569–628 MB RSS / 586–686 MB maxRSS); CPU sürekli doygun değil |
-| Soğuk başlangıç / idle restart | console.log (`listening... initializing` → `runtime ready`) | ~1–2 sn; Hostinger idle kapanmalarında ilk istek 503 init sonrası 200 |
+| Soğuk başlangıç / idle restart | console.log (`listening... initializing` → `runtime ready`); `/health` `phase` alanı | ~2,3 sn yerel (`phase: loading_model/loading_index` sırasında SSR/statik 200, `/api/search` 503 `service_initializing` + `Retry-After: 5`; hazır olunca `/health` 200; availability fix deploy sonrası) |
 | No-result oranı (yalnız toplam sayı) | Uygulama sayacı yok; sentetik sorgu örneklemi ve/veya toplam | Ani artışta içerik/indeks kontrolü; sorgu içeriği kaydedilmez |
 | Cron/job durumu (Phase 9) | `npm run sync:status`, `DATA_DIR/jobs/*.json`, cron.log | Son başarılı çalışma `status:"success"`, `snapshot.activated` veya pending=0; son başarısızlık `error_class`; lock çakışması yok; cron.log boyutu eşiğin altında |
 | İndeks güncelliği (Phase 9) | `sync:status`: aktif snapshot created_at, pending, reconcile due/age, `has_excerpts` | Pending 0; reconciliation gecikmesi hedef pencere içinde; yeni içerik 1–2 cron döngüsünde canlıda |

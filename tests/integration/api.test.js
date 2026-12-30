@@ -293,7 +293,8 @@ test('GET /health is safe, whitelisted and reports readiness/mode; methods and u
     try {
       const r = await srv2.get('/health');
       assert.equal(r.status, 503);
-      assert.deepEqual(await r.json(), { status: 'unavailable' });
+      assert.equal(r.headers.get('retry-after'), '5');
+      assert.deepEqual(await r.json(), { status: 'initializing', service: 'dmdwarrior-ai', ready: false, phase: 'starting', modelReady: false });
     } finally { await srv2.close(); }
 
     const wrongHealth = await srv.post('/health', { query: 'x' });
