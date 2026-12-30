@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-30T11:59:31.775Z",
+  "dryRun": false,
+  "inventoryGeneratedAt": "2026-12-30T11:58:46.818Z",
+  "totalRecords": 9030,
+  "bySource": {
+    "clinical_trial": {
+      "total": 520,
+      "cacheMissing": 0,
+      "changed": 520,
+      "contractOk": 520,
+      "contractFail": 0,
+      "issues": {},
+      "hasTrial": 520,
+      "hasTerm": 0,
+      "hasTool": 0,
+      "withModifiedAt": 520,
+      "withRelatedLinks": 0,
+      "relatedLinksTotal": 0
+    },
+    "dictionary": {
+      "total": 3940,
+      "cacheMissing": 0,
+      "changed": 0,
+      "contractOk": 3940,
+      "contractFail": 0,
+      "issues": {},
+      "hasTrial": 0,
+      "hasTerm": 3940,
+      "hasTool": 0,
+      "withModifiedAt": 0,
+      "withRelatedLinks": 0,
+      "relatedLinksTotal": 0
+    },
+    "tool": {
+      "total": 390,
+      "cacheMissing": 0,
+      "changed": 0,
+      "contractOk": 390,
+      "contractFail": 0,
+      "issues": {},
+      "hasTrial": 0,
+      "hasTerm": 0,
+      "hasTool": 390,
+      "withModifiedAt": 0,
+      "withRelatedLinks": 380,
+      "relatedLinksTotal": 980
+    }
+  },
+  "missingCache": [],
+  "changedRecords": 520,
+  "contractFailures": [],
+  "inventoryEntries": 9030,
+  "inventorySha256": "75c391427a3b8cef6549da2be17d74ed429f8501b477acd6822557d2ed4cab4f"
+}

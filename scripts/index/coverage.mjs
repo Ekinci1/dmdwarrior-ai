@@ -62,6 +62,26 @@ async function main() {
   let maxChunks = 0;
   let nctDocs = 0;
   let withModified = 0;
+  const appTypes = ['clinical_trial', 'dictionary', 'tool'];
+  const appCoverage = {};
+  const appIssues = {};
+  for (const type of appTypes) {
+    appCoverage[type] = {
+      total: 0, contractOk: 0, contractFail: 0,
+      byLocale: Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, { published: 0, contractOk: 0, contractFail: 0 }])),
+      ...(type === 'clinical_trial' ? {
+        hasStudyTitle: 0, hasSponsor: 0, hasStatus: 0, hasNct: 0, invalidNctIds: 0, missingNctSample: [],
+        withUpdatedAt: 0, withPublishedAt: 0,
+      } : {}),
+      ...(type === 'dictionary' ? { hasTermName: 0, hasDefinition: 0 } : {}),
+      ...(type === 'tool' ? {
+        hasToolName: 0, hasToolDescription: 0, withRelatedLinks: 0, relatedLinksTotal: 0,
+        relatedLinksVerified: 0, relatedLinksUnverifiedSample: [],
+      } : {}),
+    };
+    appIssues[type] = {};
+  }
+  const inventoryUrlKeys = new Set(invEntries.map((e) => e.url.replace(/\/+$/, '')));
 
   for (const e of invEntries) {
     const rec = records.get(e.document_id);
@@ -105,6 +125,46 @@ async function main() {
     if ((rec.nct_ids || []).length > 0) nctDocs++;
     if (rec.modified_at || rec.published_at) withModified++;
     if (rec.translation_group_id !== `${rec.source_type}:${rec.source_id}`) groupMismatch.push({ document_id: rec.document_id, type: 'translation_group_id' });
+    if (appTypes.includes(rec.source_type)) {
+      const app = appCoverage[rec.source_type];
+      const cell = app.byLocale[rec.locale];
+      app.total++;
+      if (cell) cell.published++;
+      if (rec.app_contract?.ok) {
+        app.contractOk++;
+        if (cell) cell.contractOk++;
+      } else {
+        app.contractFail++;
+        if (cell) cell.contractFail++;
+        for (const issue of rec.app_contract?.issues || ['missing_app_contract']) {
+          appIssues[rec.source_type][issue] = (appIssues[rec.source_type][issue] || 0) + 1;
+        }
+      }
+      if (rec.source_type === 'clinical_trial') {
+        const t = rec.trial;
+        if (t?.studyTitle) app.hasStudyTitle++;
+        if (t?.sponsor) app.hasSponsor++;
+        if (t?.status) app.hasStatus++;
+        if (rec.nct_ids?.length) app.hasNct++;
+        else if (app.missingNctSample.length < 10) app.missingNctSample.push(rec.document_id);
+        for (const id of rec.nct_ids || []) if (!/^NCT\d{8}$/.test(id)) app.invalidNctIds++;
+        if (rec.modified_at) app.withUpdatedAt++;
+        if (rec.published_at) app.withPublishedAt++;
+      } else if (rec.source_type === 'dictionary') {
+        if (rec.term?.name) app.hasTermName++;
+        if (rec.term?.definition) app.hasDefinition++;
+      } else if (rec.source_type === 'tool') {
+        if (rec.tool?.name) app.hasToolName++;
+        if (rec.tool?.description) app.hasToolDescription++;
+        const links = rec.tool?.relatedLinks || [];
+        if (links.length > 0) app.withRelatedLinks++;
+        app.relatedLinksTotal += links.length;
+        for (const link of links) {
+          if (inventoryUrlKeys.has(String(link).replace(/\/+$/, ''))) app.relatedLinksVerified++;
+          else if (app.relatedLinksUnverifiedSample.length < 10) app.relatedLinksUnverifiedSample.push({ document_id: rec.document_id, link });
+        }
+      }
+    }
   }
 
   const urlSet = new Set();
@@ -123,6 +183,10 @@ async function main() {
     all_published_have_chunks: emptyChunks.length === 0,
     no_published_records_outside_inventory: notInInventory.length === 0,
     no_url_or_group_mismatch: groupMismatch.length === 0,
+    all_app_contracts_ok: appTypes.every((t) => appCoverage[t].total > 0 && appCoverage[t].contractFail === 0),
+    all_app_types_available_in_all_locales: appTypes.every((t) => SUPPORTED_LOCALES.every((l) => appCoverage[t].byLocale[l].published > 0 && appCoverage[t].byLocale[l].contractOk > 0)),
+    all_app_nct_ids_valid_format: appCoverage.clinical_trial.invalidNctIds === 0,
+    all_tool_related_links_in_inventory: appCoverage.tool.relatedLinksUnverifiedSample.length === 0,
   };
 
   // Latest full job artifact (if present)
@@ -151,6 +215,7 @@ async function main() {
     recordCounts: counts,
     unavailableReasons,
     coverageByTypeLocale: byTypeLocale,
+    appCoverage: Object.fromEntries(appTypes.map((t) => [t, { ...appCoverage[t], issues: appIssues[t] }])),
     quality: {
       totalChunks,
       avgChunksPerPublishedDoc: published.length ? Number((totalChunks / published.length).toFixed(2)) : 0,
@@ -178,13 +243,14 @@ async function main() {
   if (flag('write-docs')) {
     const docsDir = path.join(ROOT, 'docs', 'phases', 'artifacts');
     await mkdir(docsDir, { recursive: true });
-    const docsArtifact = arg('docs-artifact', 'phase3-coverage.json');
+    const docsArtifact = arg('docs-artifact', 'phase4-coverage.json');
     await writeFile(path.join(docsDir, docsArtifact), JSON.stringify(report, null, 2) + '\n');
   }
   console.log(JSON.stringify({
     inventory: report.inventory,
     recordCounts: report.recordCounts,
     unavailableReasons,
+    appCoverage: report.appCoverage,
     quality: report.quality,
     checks: report.checks,
     allChecksPassed: report.allChecksPassed,

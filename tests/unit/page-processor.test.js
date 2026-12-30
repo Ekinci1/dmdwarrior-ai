@@ -55,6 +55,77 @@ test('clinical trial records only take NCT ids from structured metadata (not rel
   assert.deepEqual(rec.nct_ids, ['NCT04906460']);
 });
 
+test('clinical trial records attach the Phase 4 adapter contract and published dates', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const path = await import('node:path');
+  const fixturesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'fixtures', 'apps');
+  const html = readFileSync(path.join(fixturesDir, 'clinical-trial-wve-n531.html'), 'utf8');
+  const entry = makeEntry({
+    source_type: 'clinical_trial', source_id: 'wve-n531-forward-53-phase-1b-2', locale: 'en',
+    url: 'https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2',
+  });
+  const rec = processPageToRecord({ entry, html, now: new Date('2026-12-30T10:00:00.000Z') });
+  assert.equal(rec.app_contract.adapter, 'clinical_trial');
+  assert.equal(rec.app_contract.ok, true);
+  assert.deepEqual(rec.app_contract.issues, []);
+  assert.equal(rec.trial.sponsor, 'Wave Life Sciences');
+  assert.equal(rec.trial.status, 'ActiveNotRecruiting');
+  assert.deepEqual(rec.nct_ids, ['NCT04906460']);
+  assert.equal(rec.modified_at, '2026-12-17T00:00:00.000Z');
+  assert.equal(rec.published_at, '2026-07-03T00:00:00.000Z');
+});
+
+test('dictionary and tool records attach app metadata; articles do not', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const path = await import('node:path');
+  const fixturesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'fixtures', 'apps');
+  const dictEntry = makeEntry({
+    source_type: 'dictionary', source_id: 'exon-skipping', locale: 'en',
+    url: 'https://dmdwarrior.com/duchenne-dictionary/exon-skipping',
+  });
+  const dict = processPageToRecord({ entry: dictEntry, html: readFileSync(path.join(fixturesDir, 'dictionary-exon-skipping.html'), 'utf8') });
+  assert.equal(dict.app_contract.ok, true);
+  assert.equal(dict.term.name, 'Exon Skipping');
+  assert.match(dict.term.definition, /reading frame/);
+
+  const toolEntry = makeEntry({
+    source_type: 'tool', source_id: 'exon-44-deletion', locale: 'en',
+    url: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-44-deletion',
+  });
+  const related = 'https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd';
+  const tool = processPageToRecord({
+    entry: toolEntry,
+    html: readFileSync(path.join(fixturesDir, 'exon-tool-exon-44.html'), 'utf8'),
+    inventoryUrlSet: new Set([related]),
+  });
+  assert.equal(tool.app_contract.ok, true);
+  assert.equal(tool.tool.name, 'Duchenne Exon Deletion Tool');
+  assert.deepEqual(tool.tool.relatedLinks, [related]);
+
+  const articleEntry = makeEntry({ source_id: 'plain', locale: 'en', url: 'https://dmdwarrior.com/plain/' });
+  const article = processPageToRecord({ entry: articleEntry, html: makeHtml() });
+  assert.equal(article.app_contract, undefined);
+  assert.equal(article.trial, undefined);
+  assert.equal(article.term, undefined);
+  assert.equal(article.tool, undefined);
+});
+
+test('a broken app page keeps its base record usable with a failed contract', () => {
+  const entry = makeEntry({
+    source_type: 'clinical_trial', source_id: 'broken-trial', locale: 'en',
+    url: 'https://dmdwarrior.com/clinical-trials/broken-trial',
+  });
+  const rec = processPageToRecord({ entry, html: makeHtml({ title: 'Broken Trial', body: 'Trial page text without JSON-LD.' }) });
+  assert.equal(rec.status, 'published');
+  assert.equal(rec.app_contract.adapter, 'clinical_trial');
+  assert.equal(rec.app_contract.ok, false);
+  assert.deepEqual(rec.app_contract.issues, ['missing_medical_study_jsonld']);
+  assert.equal(rec.trial, undefined);
+  assert.ok(rec.chunks.length >= 1);
+});
+
 test('article records add NCT ids found in body text', () => {
   const entry = makeEntry({ source_id: 'news', locale: 'en', url: 'https://dmdwarrior.com/news/' });
   const html = makeHtml({ body: 'Results from NCT04768062 and NCT04060199 were discussed.' });

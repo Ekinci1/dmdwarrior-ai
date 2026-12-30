@@ -1,0 +1,170 @@
+{
+  "verifiedAt": "2026-12-30T11:59:58.926Z",
+  "snapshot": "C:\\Users\\ekinc\\AI\\local-data\\index\\snapshots\\phase4-full-v1",
+  "index_version": "phase4-full-v1",
+  "snapshot_files": {
+    "documents.json": {
+      "sha256": "1b6eba1462da385c098ed155d3b0a14bf101c5c30bb7f27a2689c9ee859ce917",
+      "bytes": 10710739
+    },
+    "chunks.json": {
+      "sha256": "00ebb8a23dc4011276a66cf0dad96c53443dbdd07b7af4a313c345d0fa6ce91a",
+      "bytes": 42991790
+    },
+    "vectors.f32": {
+      "sha256": "9609f4b57c3227d859ddc07fe582c01f249ad574d80e60338c765466fed696e5",
+      "bytes": 62570496
+    },
+    "lexical.json": {
+      "sha256": "c9373895a36696052395dd11e6fd9fc07ce78c1368e911723dfec10f0a1ac84f",
+      "bytes": 2458827
+    },
+    "lexical.bin": {
+      "sha256": "e3237177ee53c5d9570fcb459c2350b74e02ca06cc067a7e51348237d437d2ad",
+      "bytes": 16953204
+    }
+  },
+  "total_checks": 23,
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "active.index_version == manifest.index_version",
+      "ok": true,
+      "detail": "phase4-full-v1 / phase4-full-v1"
+    },
+    {
+      "name": "documents == manifest.doc_count",
+      "ok": true,
+      "detail": "9030 / 9030"
+    },
+    {
+      "name": "chunks == manifest.chunk_count",
+      "ok": true,
+      "detail": "40736 / 40736"
+    },
+    {
+      "name": "vectors length == chunks * dim",
+      "ok": true,
+      "detail": "15642624"
+    },
+    {
+      "name": "embedding_dim == 384",
+      "ok": true,
+      "detail": "384"
+    },
+    {
+      "name": "no duplicate document_id",
+      "ok": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "name": "no duplicate URL",
+      "ok": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "name": "all URLs allowed (https, dmdwarrior.com)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all URLs valid public result URLs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all docs have title/description/status/locale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 10 locales represented",
+      "ok": true,
+      "detail": "{\"en\":903,\"tr\":903,\"zh\":903,\"hi\":903,\"es\":903,\"fr\":903,\"de\":903,\"pt\":903,\"ru\":903,\"ar\":903}"
+    },
+    {
+      "name": "all docs have required metadata fields",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all source types present",
+      "ok": true,
+      "detail": "{\"article\":4180,\"clinical_trial\":520,\"dictionary\":3940,\"tool\":390}"
+    },
+    {
+      "name": "no duplicate chunk_id",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "chunk vector offsets contiguous",
+      "ok": true,
+      "detail": "0 bad offsets"
+    },
+    {
+      "name": "chunk text hashes match",
+      "ok": true,
+      "detail": "0 mismatches"
+    },
+    {
+      "name": "no orphan chunks",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "chunk embedding_model matches manifest",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "all chunk vectors L2-normalized",
+      "ok": true,
+      "detail": "0 bad norms"
+    },
+    {
+      "name": "document chunk_count matches chunks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every doc has >=1 chunk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "document chunk ranges contiguous and aligned (if present)",
+      "ok": true,
+      "detail": "0 bad ranges"
+    },
+    {
+      "name": "compact lexical index present and valid",
+      "ok": true,
+      "detail": "postings=2667711 vocab=175616"
+    }
+  ],
+  "counts": {
+    "documents": 9030,
+    "chunks": 40736,
+    "by_locale": {
+      "en": 903,
+      "tr": 903,
+      "zh": 903,
+      "hi": 903,
+      "es": 903,
+      "fr": 903,
+      "de": 903,
+      "pt": 903,
+      "ru": 903,
+      "ar": 903
+    },
+    "by_type": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 3940,
+      "tool": 390
+    },
+    "vectors_bytes": 62570496
+  }
+}

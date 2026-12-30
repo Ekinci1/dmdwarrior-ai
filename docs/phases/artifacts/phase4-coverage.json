@@ -1,0 +1,560 @@
+{
+  "generatedAt": "2026-12-30T12:02:47.155Z",
+  "inventory": {
+    "generatedAt": "2026-12-30T11:58:46.818Z",
+    "totalContentUrls": 9030,
+    "byType": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 3940,
+      "tool": 390
+    },
+    "excludedByReason": {
+      "wp_page_excluded_by_owner": 80,
+      "archive": 70,
+      "hub_page": 390,
+      "dictionary_category_page": 120
+    }
+  },
+  "recordCounts": {
+    "inventory": 9030,
+    "records": 9030,
+    "published": 9030,
+    "unavailable": 0,
+    "missing": 0
+  },
+  "unavailableReasons": {},
+  "coverageByTypeLocale": {
+    "article": {
+      "en": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      }
+    },
+    "clinical_trial": {
+      "en": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      }
+    },
+    "dictionary": {
+      "en": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 394,
+        "published": 394,
+        "unavailable": 0,
+        "missing": 0
+      }
+    },
+    "tool": {
+      "en": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      }
+    }
+  },
+  "appCoverage": {
+    "clinical_trial": {
+      "total": 520,
+      "contractOk": 520,
+      "contractFail": 0,
+      "byLocale": {
+        "en": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "tr": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "zh": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "hi": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "es": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "fr": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "de": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "pt": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "ru": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        },
+        "ar": {
+          "published": 52,
+          "contractOk": 52,
+          "contractFail": 0
+        }
+      },
+      "hasStudyTitle": 520,
+      "hasSponsor": 520,
+      "hasStatus": 520,
+      "hasNct": 510,
+      "invalidNctIds": 0,
+      "missingNctSample": [
+        "clinical_trial:ar:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:de:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:en:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:es:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:fr:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:hi:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:pt:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:ru:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:tr:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy",
+        "clinical_trial:zh:dystrogen-therapeutics-dt-dec01-phase-1-2-clinical-trial-for-duchenne-muscular-dystrophy"
+      ],
+      "withUpdatedAt": 520,
+      "withPublishedAt": 520,
+      "issues": {}
+    },
+    "dictionary": {
+      "total": 3940,
+      "contractOk": 3940,
+      "contractFail": 0,
+      "byLocale": {
+        "en": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "tr": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "zh": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "hi": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "es": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "fr": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "de": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "pt": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "ru": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        },
+        "ar": {
+          "published": 394,
+          "contractOk": 394,
+          "contractFail": 0
+        }
+      },
+      "hasTermName": 3940,
+      "hasDefinition": 3940,
+      "issues": {}
+    },
+    "tool": {
+      "total": 390,
+      "contractOk": 390,
+      "contractFail": 0,
+      "byLocale": {
+        "en": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "tr": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "zh": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "hi": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "es": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "fr": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "de": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "pt": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "ru": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        },
+        "ar": {
+          "published": 39,
+          "contractOk": 39,
+          "contractFail": 0
+        }
+      },
+      "hasToolName": 390,
+      "hasToolDescription": 390,
+      "withRelatedLinks": 380,
+      "relatedLinksTotal": 980,
+      "relatedLinksVerified": 980,
+      "relatedLinksUnverifiedSample": [],
+      "issues": {}
+    }
+  },
+  "quality": {
+    "totalChunks": 40736,
+    "avgChunksPerPublishedDoc": 4.51,
+    "maxChunksPerDoc": 5,
+    "nctDocs": 952,
+    "docsWithDates": 4700,
+    "canonicalMismatchCount": 0,
+    "canonicalMismatchSample": [],
+    "missingTitleCount": 0,
+    "missingDescriptionCount": 0,
+    "emptyChunksCount": 0,
+    "duplicatePublishedUrls": 0
+  },
+  "checks": {
+    "all_inventory_records_processed": true,
+    "no_duplicate_published_urls": true,
+    "all_published_urls_valid_public": true,
+    "all_locales_supported": true,
+    "all_published_have_title_and_description": true,
+    "all_published_have_chunks": true,
+    "no_published_records_outside_inventory": true,
+    "no_url_or_group_mismatch": true,
+    "all_app_contracts_ok": true,
+    "all_app_types_available_in_all_locales": true,
+    "all_app_nct_ids_valid_format": true,
+    "all_tool_related_links_in_inventory": true
+  },
+  "allChecksPassed": true,
+  "missingSample": [],
+  "notInInventory": [],
+  "lastFullJob": {
+    "file": "job-2026-12-30T11-58-46-867Z-ngh9.json",
+    "mode": "incremental",
+    "processed": 0,
+    "total_actions": 0,
+    "counters": {
+      "added": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "kept": 0,
+      "failed": 0,
+      "failed_transient": 0,
+      "failed_blocked": 0,
+      "skipped_unchanged": 9030
+    },
+    "completed": true,
+    "interrupted": false,
+    "failures_total": 0,
+    "failures_sample": []
+  },
+  "activeSnapshot": {
+    "active": {
+      "active": "snapshots/phase4-full-v1",
+      "index_version": "phase4-full-v1",
+      "updated_at": "2026-12-30T11:59:57.475Z"
+    },
+    "index_version": "phase4-full-v1",
+    "doc_count": 9030,
+    "chunk_count": 40736,
+    "documents_by_locale": {
+      "ar": 903,
+      "de": 903,
+      "en": 903,
+      "es": 903,
+      "fr": 903,
+      "hi": 903,
+      "pt": 903,
+      "ru": 903,
+      "tr": 903,
+      "zh": 903
+    },
+    "documents_by_type": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 3940,
+      "tool": 390
+    },
+    "snapshot_matches_published_records": true
+  }
+}

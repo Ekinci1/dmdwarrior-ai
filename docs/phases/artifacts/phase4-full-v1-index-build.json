@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-30T11:59:57.480Z",
+  "snapshotDir": "phase4-full-v1",
+  "docCount": 9030,
+  "chunkCount": 40736,
+  "counts": {
+    "totalRecords": 9030,
+    "publishedRecords": 9030,
+    "unavailableExcluded": 0,
+    "skippedEmptyChunks": 0,
+    "documentsIndexed": 9030,
+    "chunks": 40736,
+    "reusedChunks": 40736,
+    "embeddedChunks": 0
+  },
+  "documentsByLocale": {
+    "ar": 903,
+    "de": 903,
+    "en": 903,
+    "es": 903,
+    "fr": 903,
+    "hi": 903,
+    "pt": 903,
+    "ru": 903,
+    "tr": 903,
+    "zh": 903
+  },
+  "documentsByType": {
+    "article": 4180,
+    "clinical_trial": 520,
+    "dictionary": 3940,
+    "tool": 390
+  },
+  "files": {
+    "documents.json": {
+      "sha256": "1b6eba1462da385c098ed155d3b0a14bf101c5c30bb7f27a2689c9ee859ce917",
+      "bytes": 10710739
+    },
+    "chunks.json": {
+      "sha256": "00ebb8a23dc4011276a66cf0dad96c53443dbdd07b7af4a313c345d0fa6ce91a",
+      "bytes": 42991790
+    },
+    "vectors.f32": {
+      "sha256": "9609f4b57c3227d859ddc07fe582c01f249ad574d80e60338c765466fed696e5",
+      "bytes": 62570496
+    },
+    "lexical.json": {
+      "sha256": "c9373895a36696052395dd11e6fd9fc07ce78c1368e911723dfec10f0a1ac84f",
+      "bytes": 2458827
+    },
+    "lexical.bin": {
+      "sha256": "e3237177ee53c5d9570fcb459c2350b74e02ca06cc067a7e51348237d437d2ad",
+      "bytes": 16953204
+    }
+  },
+  "lexical": {
+    "totalPostings": 2667711,
+    "totalVocab": 175616,
+    "binBytes": 16953204
+  },
+  "metrics": {
+    "model_load_ms": 1351,
+    "embedding_ms": 0,
+    "lexical_build_ms": 6709,
+    "total_build_ms": 9042,
+    "totalRecords": 9030,
+    "publishedRecords": 9030,
+    "unavailableExcluded": 0,
+    "skippedEmptyChunks": 0,
+    "documentsIndexed": 9030,
+    "chunks": 40736,
+    "reused_chunks": 40736,
+    "embedded_chunks": 0,
+    "reuse_source": "phase3-full-v1"
+  }
+}

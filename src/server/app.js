@@ -82,6 +82,25 @@ function sanitizeResult(r) {
   };
   if (r.updatedAt) out.updatedAt = r.updatedAt;
   if (Array.isArray(r.nctIds) && r.nctIds.length > 0) out.nctIds = r.nctIds;
+  // Phase 4 app metadata: only published, allowlisted fields.
+  if (r.trial && typeof r.trial === 'object') {
+    const trial = {};
+    for (const key of ['studyTitle', 'sponsor', 'status', 'statusUrl']) {
+      if (typeof r.trial[key] === 'string' && r.trial[key]) trial[key] = r.trial[key];
+    }
+    if (Object.keys(trial).length > 0) out.trial = trial;
+  }
+  if (typeof r.termName === 'string' && r.termName) out.termName = r.termName;
+  if (Array.isArray(r.relatedLinks)) {
+    const links = [];
+    for (const link of r.relatedLinks) {
+      if (!link || typeof link.url !== 'string' || typeof link.title !== 'string') continue;
+      if (!link.url.startsWith('https://dmdwarrior.com/')) continue;
+      if (!['article', 'clinical_trial', 'dictionary', 'tool'].includes(link.type)) continue;
+      links.push({ title: link.title, url: link.url, type: link.type });
+    }
+    if (links.length > 0) out.relatedLinks = links;
+  }
   return out;
 }
 

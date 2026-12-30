@@ -2,77 +2,71 @@
 
 - **Son güncelleme:** 30 Aralık 2026
 - **Belge sürümü:** PROJECT-SPECIFICATION.md v1.0
-- **Son faz:** Phase 3 — Multilingual AI & Hybrid Search Engine
-- **Güncel durum:** **READY FOR REVIEW** (API, hibrit motor, tam korpus etiket/kalibrasyon, bellek optimizasyonu ve testler tamamlandı; Gate 3 onayı bekleniyor)
-- **Onay durumu:** Gate 1 (Phase 1) ve Gate 2 (Phase 2) onaylandı. **Gate 3 onayı bekleniyor.** Phase 3 commit + push kullanıcı onayıyla yapıldı (`9689e41`). Phase 4 onaylanmadı.
-- **Sonraki faz (Phase 4):** BAŞLAMADI — Gate 3 onayı olmadan geçilmez
-- **Maliyet:** 0 USD (tek yeni bağımlılık: express 5.3.0, MIT; ücretli servis/API/GPU yok)
-- **Git / deploy:** Phase 1 `8a0f590`, Phase 2 `b4bee8b`, Phase 3 + deploy düzeltmeleri `9689e41`, `b258753`, `1ce9dd3`, `0cfcf17`, `3dc8862` → `origin/main` push edildi (repo public). **CANLI:** `https://ai.dmdwarrior.com` Hostinger Node.js 24 üzerinde çalışıyor; `/health` 200 (`phase3-full-v1`, 9150 doc, 41336 chunk, hybrid, modelReady:true). Runtime verisi `/home/u574320886/dmdwarrior-ai-runtime` (264 MB, checksum doğrulandı); Hostinger deployment settings: app_type `express`, build_script `build`, entry_file `src/server/index.js`. Cron/DNS/WordPress/DB değişikliği yok.
+- **Son faz:** Phase 4 — Clinical Trials, Dictionary & Exon Tool Integration
+- **Güncel durum:** **READY FOR REVIEW** (adapter'lar, zenginleştirme, `phase4-full-v1` snapshot, API entegrasyonu, coverage, testler ve rapor tamamlandı; Gate 4 onayı bekleniyor)
+- **Onay durumu:** Gate 1 (Phase 1), Gate 2 (Phase 2) ve Gate 3 (Phase 3) onaylandı. **Gate 4 onayı bekleniyor.** Phase 4 değişiklikleri commit/push edilmedi.
+- **Sonraki faz (Phase 5):** BAŞLAMADI — Gate 4 onayı olmadan geçilmez
+- **Maliyet:** 0 USD (yeni bağımlılık yok; mevcut express 5.3.0 + @huggingface/transformers 4.4.0; ücretli servis/API/GPU yok)
+- **Git / deploy:** Phase 1 `8a0f590`, Phase 2 `b4bee8b`, Phase 3 + deploy düzeltmeleri `9689e41`, `b258753`, `1ce9dd3`, `0cfcf17`, `3dc8862`, `cc2b2f6` → `origin/main` push edildi. **Canlı:** `https://ai.dmdwarrior.com` çalışıyor ve şu an `phase3-full-v1` (9.150 doc / 41.336 chunk) sunuyor. **Phase 4 runtime'ı canlıya deploy edilmedi; yerel aktif snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk).** Cron/DNS/WordPress/DB değişikliği yok.
 
 ---
 
-## Güncel checkpoint
+## Güncel checkpoint (Phase 4)
 
-Phase 3 tamamlandı: WP `page` kayıtları ürün sahibi kararıyla indeksten çıkarıldı (envanter 9.230 → **9.150 doc**); snapshot vector reuse ile **7,9 sn**'de `phase3-full-v1` olarak yenilendi (9.150 doc / 41.336 chunk); kompakt lexical index + runtime loader ile bellek ~1,0–1,1 GB beklentisinden **~510 MB RSS (~584 MB peak)**'e indirildi; hibrit füzyon ve eşikler tam korpusta yeniden kalibre edildi; etiket seti 180 + 40'a genişletildi; **`POST /api/search` + `GET /health`** Express API'si çalışır ve test edildi. Gate 3 onayı bekleniyor.
+Phase 4 tamamlandı: Clinical Trials Hub, Duchenne Dictionary ve Exon Deletion Tool için salt okunur veri sözleşmesi adapter'ları yazıldı; 4.970 uygulama sayfasından 4.850 kayıt önbellekteki yayımlanmış HTML'den zenginleştirildi (0 contract failure); sözlüğün 120 `categories/*` hub URL'si `dictionary_category_page` ile envanterden çıkarıldı (9.150 → **9.030 doc**); `phase4-full-v1` snapshot'ı 40.736 vektörü yeniden kullanarak 9,0 sn'de üretildi; motor tip-duyarlı sıralama (tanım → sözlük, ekzon delesyon → tool) ve API sanitize edilmiş `trial` / `termName` / `relatedLinks` alanlarıyla genişletildi; testler 128/128, coverage 12/12, index verify 23/23, app smoke 40/40, retrieval ana 180 ve held-out 40 sorgu Phase 3 kalitesini koruyor. Gate 4 onayı bekleniyor.
 
-## Tamamlanan işler (Phase 3)
+## Tamamlanan işler (Phase 4)
 
-- **WP sayfaları çıkarıldı:** `wp_page_excluded_by_owner` (80 URL; page kayıtları silindi; incremental job 9.150 skip). Aktif envanter: article 4.180 · clinical_trial 520 · dictionary 4.060 · tool 390 = **9.150**; 915/915 translation group tam; hariç: 80 WP page + 70 arşiv + 390 hub; coverage **8/8 PASS**.
-- **Snapshot `phase3-full-v1`:** 9.150 doc / 41.336 chunk; dosyalar: documents 9,34 MB, chunks 43,67 MB, vectors 63,49 MB, lexical.json 2,46 MB, lexical.bin 17,17 MB (toplam ~136,1 MB); **41.336/41.336 vektör `phase2-full-v1`'den reuse, 0 embedding**; build 7,9 sn (lexical build 6,2 sn); lexical 2.702.800 posting / 175.636 terim; `index:verify` **23/23 PASS**. `phase2-full-v1` ve `phase1-sample-v1` rollback için korunuyor.
-- **Bellek optimizasyonu:** `loadRuntimeSnapshot` (checksum doğrular, chunks.json'ı parse etmez) + `CompactLexicalIndex` (typed-array BM25) + engine chunk metni tutmaz. Ölçüm: runtime load 222 ms; lexical engine init **13 ms** (önce 8.689 ms); model + engine RSS **~510 MB** (önce ~1,0–1,1 GB beklentisi); peak **~584–591 MB**; API cold ready **~1,3 sn**.
-- **Hibrit motor:** `fusion:'weighted'` (semantik cosine + 0,003 × normalize lexical; NCT/ilaç filtresinde clinical_trial +0,03 önceliği); Çince bigramlar kelime-içi; lexical-only gate coverage temelli sıkılaştırıldı; `semanticMinByLocale` tam korpusta yenilendi: en 0.84, tr 0.85, zh 0.88, hi 0.83, es 0.85, fr 0.85, de 0.84, pt 0.86, ru 0.83, ar 0.84.
-- **Etiketli set:** `tests/retrieval/queries.jsonl` **180 sorgu** (10 dil × 18 kategori; yeni: AOC 1044 trial, dystrophin, Nanotrophin, NCT07587242, ekzon 51, AOC 1044 ilaç kodu); `holdout-queries.jsonl` **40 sorgu**; açık-dünya exact skorlama (`allowedDocsForExactQuery`).
-- **Kalite (aktif snapshot):**
-  - Hybrid: pozitif **100/100** (her dilde 10/10 = %100), exact **50/50** (yanlış exact **0**), ilgisiz boş **10/10**, olmayan NCT boş **10/10**, tıbbi öneri uyarısı **10/10**, invariant ihlali 0; p50 9,24 / p95 13,97 ms.
-  - Semantic: 100/100, exact 48/50 (yanlış 0), ilgisiz 10/10, olmayan NCT 10/10.
-  - Lexical-only fallback: 81/100 pozitif, exact 48/50 (yanlış 0), ilgisiz boş 6/10 (bilinen sınırlama), olmayan NCT 10/10; p50 0,82 / p95 2,37 ms.
-  - Held-out: Hybrid **20/20 + 20/20**, Semantic 20/20 + 20/20, Lexical 19/20 + 19/20; ihlal 0.
-- **API:** `src/server/app.js` (`createApp`, `validateSearchBody`, `createMemoryRateLimiter`), `src/server/index.js` (`buildRuntime`, `startServer`); `POST /api/search` (validation, 400/405/413/429/503, sanitize, no-store, rate limit, sorgu loglanmaz), `GET /health` (whitelist alanlar). `npm run start` eklendi. Model yoksa lexical-only başlatma + `mode:"lexical"`/`modelFallback:true` testli. API smoke (`phase3-api-smoke.json`): `/health` OK; warm p50 8,7 / p95 16,1 ms; RSS 540,2 MB / peak 583,9 MB.
-- **Test / lint / audit:** `npm test` **107/107 PASS** (unit 61, integration 35, security 4, retrieval 7); `npm run lint` 0 hata; `npm audit` 0 açık. Yeni testler: `tests/unit/lexical-index.test.js`, `tests/integration/api.test.js`, güncel `tests/retrieval/queries.test.js`, `text.test.js`, `inventory.test.js`, `build.test.js`, `engine.test.js`.
-- **Doküman / artifact:** `docs/phases/PHASE-3-SEARCH-REPORT.md`, `PHASE-3-PLAN.md`, `docs/phases/artifacts/phase3-*.json` (inventory, coverage, job-pages-pruned, index-build, index-verify, runtime-baseline, eval-summary, holdout-eval-summary, api-smoke); README, AGENTS, .env.example, source-access checklist güncellendi.
+- **Adapter'lar (`src/indexer/sources/adapters/`):** `clinical-trial.js` (JSON-LD `MedicalStudy`: studyTitle, sponsor, status/statusUrl, yalnız `NCT\d{8}` identifier'lar, yayımlanmış `lastUpdated`/`createdAt` tarihleri; UI etiketi "Last updated" atlanır; uygunluk/durum tahmini yok), `dictionary.js` (`DefinedTerm` name/definition), `exon-tool.js` (`WebApplication` metadata + yalnız envanterde doğrulanmış `https://dmdwarrior.com` ilgili bağlantılar, maks. 6; mutasyon analizi yok), `index.js` dispatcher (bilinmeyen tür `no_adapter`, asla throw etmez).
+- **Kayıt zenginleştirme:** `scripts/index/enrich-apps.mjs` (`npm run enrich:apps`, `--dry-run` destekli) — mevcut 9.030 kayıttan 4.970 uygulama kaydını tarar; 4.850 kayıt değişti (CT 520, dictionary 3.940, tool 390); cache eksik 0; contract failure 0. CT 520/520'de tarih (`modified_at` 520), 510/520'de NCT (DT-DEC01 × 10 dil kaynakta NCT'siz, boş bırakıldı); dictionary 3.940/3.940 terim+tanım; tool 390/390 metadata, 380/390 ilgili bağlantı, 980/980 bağlantı envanterde doğrulandı (10 `root` sayfası bağlantısız).
+- **Envanter:** `dictionary_category_page` (12 kategori × 10 dil = 120 URL) hariç; aktif envanter **9.030** = article 4.180 · clinical_trial 520 · dictionary 3.940 · tool 390; 903/903 translation group tam (10/10 dil). Hariç toplamı: 80 WP page (ürün sahibi kararı), 70 archive, 390 hub, 120 dictionary category. Incremental job: 9.030/9.030 skip (`lastmod_unchanged`), 0 fetch.
+- **Snapshot `phase4-full-v1`:** 9.030 doc / 40.736 chunk; `--reuse-from phase3-full-v1` ile **40.736/40.736 vektör reuse, 0 embedding**; build 9,0 sn (model 1,35 sn, lexical 6,71 sn); dosyalar: documents 10,71 MB, chunks 42,99 MB, vectors 62,57 MB, lexical.json 2,46 MB, lexical.bin 16,95 MB; lexical 2.667.711 posting / 175.616 terim. `index:verify` **23/23 PASS**. Önceki snapshot'lar (`phase3-full-v1`, `phase2-full-v1`, `phase1-sample-v1`) rollback için korunuyor; `local-data/index/ACTIVE.json` → `phase4-full-v1`.
+- **Sıralama ve API:** `src/search/intents.js` — tanım sorgularında `dictionary` +0,01; ekzon delesyon/duplikasyon sorgularında `tool` +0,015; NCT/ilaç filtresi `clinical_trial` +0,03 korunuyor; hepsi yalnız sıralama bonusu (hard filter veya semantic kapı değişmedi). `src/search/engine.js` sonuçlarına `trial` (studyTitle/sponsor/status/statusUrl), `termName`, `relatedLinks` (snapshot'taki doğrulanmış hedefler, maks. 3) eklendi; `src/server/app.js` `sanitizeResult` allowlist uygular (iç alan/skor/vektör/tanım/mutasyon analizi/`app_contract` dönmez). 10 dilde üç uygulamanın gerçek URL'leri mevcut; dil sürümü yoksa açık `isLanguageFallback: true` İngilizce fallback (sentetik test).
+- **Testler:** `npm test` **128/128 PASS** (önceki 107 + 21 yeni; unit 75, integration 42, security 4, retrieval 7); `npm run lint` 0 hata; `npm audit` 0 açık. Yeni: `tests/unit/app-adapters.test.js` (10; gerçek public sample fixture'ları `tests/fixtures/apps/` + mock sözleşmeler + bozuk/eksik JSON-LD), `tests/integration/app-integration.test.js` (6; ranking, ilgili bağlantılar, fallback, metadata izolasyonu, bozuk kayıt dayanıklılığı); genişletilen: `page-processor.test.js` (3), `inventory.test.js` (1), `api.test.js` (1 sanitize).
+- **Coverage (`phase4-coverage.json`):** **12/12 PASS** (8 temel + `all_app_contracts_ok`, `all_app_types_available_in_all_locales`, `all_app_nct_ids_valid_format`, `all_tool_related_links_in_inventory`).
+- **Retrieval (aktif snapshot `phase4-full-v1`):**
+  - Ana set 180: hybrid pozitif **100/100**, exact **50/50** (yanlış 0), ilgisiz boş **10/10**, olmayan NCT boş **10/10**, tıbbi öneri **10/10**, invariant ihlali 0; p50 8,37 / p95 12,89 ms. Semantic 100/100 + 48/50 (yanlış 0). Lexical-only 81/100 + 48/50 + 6/10 ilgisiz boş (bilinen sınırlama).
+  - Held-out 40: hybrid **20/20** pozitif + **20/20** ilgisiz boş; semantic 20/20 + 20/20; lexical 19/20 + 19/20; ihlal 0.
+- **App smoke (`npm run verify:apps` → `phase4-app-smoke.json`):** gerçek snapshot + model, yerel HTTP API: 3 uygulama × 10 dil **40/40 PASS** (CT 20, Dictionary 10, Tool 10); p50 10,9 ms / p95 48,6 ms; 200, `Cache-Control: no-store`, sorgu yansıtılmıyor, yalnız public alanlar.
+- **Doküman / artifact:** `docs/phases/PHASE-4-INTEGRATION-REPORT.md`; `docs/phases/artifacts/phase4-enrichment.json`, `phase4-full-v1-index-build.json`, `phase4-index-verify.json`, `phase4-coverage.json`, `phase4-eval-summary.json`, `phase4-holdout-eval-summary.json`, `phase4-app-smoke.json`; README, AGENTS güncellendi.
 
-## Phase 1–2 özeti (tamamlandı, Gate 1–2 onaylı)
+## Phase 1–3 özeti (tamamlandı, Gate 1–3 onaylı)
 
-- Phase 1: model E5 q8, 100 doc örneklem, 120+20 sorgu, hybrid 70/70; warm p50 ~4 ms; cold RSS ~450 MB.
-- Phase 2: tam envanter 9.230 (şimdi 9.150), 41.731 chunk (şimdi 41.336), `phase2-full-v1` snapshot, coverage 8/8, verify 21/21, artımlı/rollback testleri, 94 test.
-- Raporlar: `docs/phases/PHASE-1-FEASIBILITY-REPORT.md`, `docs/phases/PHASE-2-INDEXING-REPORT.md`.
-
-## Deployment teşhisi (30 Aralık 2026) — düzeltme hazır, push onayı bekliyor
-
-- **Başarısızlık nedeni:** Hostinger/panel build komutu `npm run index:sample` çalıştırıyor; bu Phase 1 demo aracı git dışı `local-data/sample-corpus.jsonl` (ve `model-cache/`) ister → ENOENT. Ayrıca uzak repo `b4bee8b` (Phase 2) olduğu için `npm run start` script'i ve API kodu henüz push edilmemişti; API ayrıca git dışı runtime verisi (`model-cache` + `local-data/index/phase3-full-v1`) ister. **`sample-corpus.jsonl` commit edilmesi yanlış çözümdür** (100 doc'luk demo; model yok; spec §7 runtime veri/model commit yasağı; üretim 9.150 doc `phase3-full-v1` kullanır).
-- **Yapılan düzeltmeler (commit edilmedi):** `npm run build` güvenli build-check (`scripts/verify/build-check.mjs`; local-data/model-cache gerektirmez), `npm run deploy:package` (`scripts/deploy/package-runtime.mjs`; aktif snapshot + modeli doğrulayıp git dışı `runtime-package/` üretir, 16 dosya / 263,8 MB), `src/server/index.js` dostu "Active index snapshot is missing" mesajı, `build-sample-index.mjs` açıklayıcı hata, `.gitignore`'a `runtime-package/`, README + `docs/deployment/HOSTINGER.md` (TR) + AGENTS güncellemeleri.
-- **Doğrulama:** Temiz klon simülasyonu (local-data/model-cache/runtime-package olmadan) → `npm ci` ✓, `npm run build` ✓, `runtime-package` ile `buildRuntime` → `/health` 200 (`phase3-full-v1`, 9150 doc, 41336 chunk, hybrid, modelReady true), arama ✓; runtime yoksa açıklayıcı hata ✓. Testler 107/107, lint 0.
-- **Hostinger'da yapılacak:** Build command = `npm run build` (veya `npm ci`), Start command = `npm run start`, Node 24; `npm run deploy:package` çıktısını kalıcı sunucu klasörüne yükle; env: `HOST=0.0.0.0`, `PORT`, `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`, `RATE_LIMIT_*`, `MAX_BODY_BYTES`, `TRUST_PROXY=false`. Ayrıntı: `docs/deployment/HOSTINGER.md`.
-- **Durum:** Phase 3 + deployment düzeltmeleri commit edilip push edildi (`9689e41`). Hostinger'da Build Command = `npm run build` (veya `npm ci`), Start Command = `npm run start` ayarlanmalı; `runtime-package/` (yerelde hazır, 263,8 MB) sunucuya yüklenip `DATA_DIR`/`MODEL_DIR` ayarlanmalı. Deploy kullanıcı tarafından yapılacak; Gate 3 onayı hâlâ bekliyor.
+- **Phase 1 (Gate 1):** E5 q8 model, 100 doc örneklem, 120+20 sorgu; hybrid 70/70; warm p50 ~4 ms; cold RSS ~450 MB.
+- **Phase 2 (Gate 2):** tam envanter (o dönem 9.230), `phase2-full-v1` snapshot, coverage 8/8, verify 21/21, incremental/rollback testleri, 94 test.
+- **Phase 3 (Gate 3):** WP page'leri çıkarıldı (9.150 doc / 41.336 chunk); kompakt lexical index + `loadRuntimeSnapshot` ile bellek ~510 MB RSS (~584 MB peak), API cold ready ~1,3 sn; hibrit `weighted` fusion, per-locale `semanticMinByLocale`, exact guardrail'ler; 180 + 40 sorgu (hybrid 100/100, 50/50, 10/10; held-out 20/20 + 20/20); lexical-only 81/100 (bilinen sınırlama); `POST /api/search` + `GET /health`, validation, rate limit, no-store, sanitized output; 107 test.
+- **Hostinger canlı:** Node 24, `app_type: express`, `entry_file: src/server/index.js`, `build_script: build`; `startServer()` portu hemen dinler (`503 initializing`), runtime ~1,3 sn sonra hazır olur (Hostinger 3 sn `listen()` kuralı); runtime verisi `/home/u574320886/dmdwarrior-ai-runtime` (phase3), `DATA_DIR`/`MODEL_DIR` env'leri ayarlı; `/health` 200, canlı smoke (`phase3-live-smoke.json`, `phase3-full-v1`) 200; süreç RSS ~453 MB; RAM/CPU/disk limitleri hPanel'den yazılı doğrulanmadı.
 
 ## Bekleyen işler / açık noktalar
 
-- **Gate 3 onayı (PENDING):** arama kalitesi + API sözleşmesi + bellek/gecikme sonuçları.
-- **Phase 3 commit + push onayı (PENDING):** değişiklikler commit edilmedi.
-- **Phase 4 (başlamadı, Gate 3 sonrası):** Clinical Trials Hub, Duchenne Dictionary, Exon Deletion Tool entegrasyonları; mock/fixture + public sample + data contract testleri; 10 dil coverage/fallback; **CT/sözlük güncelleme tarihleri ve DT-DEC01 NCT'si için kaynak/export değerlendirmesi**; `PHASE-4-INTEGRATION-REPORT.md`.
-- **Hostinger (canlı çalışıyor; üretim sertleştirmesi Phase 6):** Node 24; env: `HOST=0.0.0.0`, `PORT=3000`, `DATA_DIR`/`MODEL_DIR` → `/home/u574320886/dmdwarrior-ai-runtime`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`, `TRUST_PROXY=true`, rate limit 60/60 sn, max body 8192. Canlı süreç RSS ~453 MB. Canlı smoke (`docs/phases/artifacts/phase3-live-smoke.json`): `/health` 200, tr/zh/ar/en aramalar doğru, tıbbi öneri uyarısı, hava durumu no_results, boş sorgu/unsupported locale 400; yanıt süreleri ~80–390 ms. RAM/CPU/cron/disk limit değerleri hâlâ hPanel'den yazılı doğrulanmadı; staging yük testi Phase 6'da izinle yapılacak.
-- **Phase 5 notu:** Arayüz header referansı `https://dmdwarrior.com/duchenne-exon-deletion-tool/`; 10 dil metinleri tarafımızca hazırlanıp onaya sunulacak.
-- **Opsiyonel karar:** lexical-only fallback'te daha az sonuç/uyarı mi yoksa "service unavailable" mi tercih edilir (şu an dürüst mod bildirimiyle çalışıyor).
+- **Gate 4 onayı (PENDING):** entegrasyon doğruluğu + kaynak izinleri; ayrıca **120 sözlük kategori hub'ının indeksten çıkarılması** (9.150 → 9.030) ürün sahibi onayına sunuldu.
+- **Phase 4 commit + push onayı (PENDING):** değişiklikler çalışma ağacında, commit/push edilmedi.
+- **Phase 4 canlıya alma (PENDING, ayrı onay):** `npm run deploy:package` ile phase4 runtime paketi üretilip sunucuya yüklenirse canlı `phase4-full-v1` sunar; şu an canlı `phase3-full-v1`. Deploy yapılmadı.
+- **Phase 5 (başlamadı):** kullanıcı arayüzü + WordPress entegrasyonu; header referansı `https://dmdwarrior.com/duchenne-exon-deletion-tool/`; 10 dil metinleri onaya sunulacak.
+- **Hostinger limitleri (PENDING):** RAM/CPU/process/cron/disk değerleri hPanel'den yazılı doğrulanmadı; staging yük testi Phase 6'da izinle yapılacak.
+- **İsteğe bağlı karar:** lexical-only fallback'te daha az sonuç/uyarı mi yoksa "service unavailable" mi tercih edilir (şu an dürüst mod bildirimiyle çalışıyor).
 
 ## Bilinen limitasyonlar / riskler
 
-- Lexical-only fallback: 81/100 pozitif, ilgisiz 6/10 boş (tr/zh/es/fr sözcük çakışması); model erişilebilirken birincil yol hybrid (%100).
-- API güvenliği temel seviyede: CORS yok, rate limit bellek-içi/tek süreç, gelişmiş DoS/abuse ve proxy güven sınırı Phase 6 kapsamında.
-- Hostinger limitleri doğrulanmadı; ölçülen ~510 MB RSS / ~584 MB peak hedefin içinde görünüyor ancak staging yük testi yapılmadı.
-- CT/sözlük/tool tarihleri yok (4.970 doc); DT-DEC01 (10 CT sayfası) NCT'si yok → Phase 4.
-- Semantic-only modda 2/50 exact vakada beklenen trial sayfası 6. sırada (yanlış exact 0; hybrid 50/50).
-- 8 dilde ana dil hakemliği yok; ilaç alias listesi 4 grupla sınırlı; chunk sınırı 5.
-- Repo public; local-data/model-cache/.env git dışı; Phase 3 commit'inde sadece kod/doküman/artifact olacak.
+- Canlı API hâlâ `phase3-full-v1` (9.150 doc); Phase 4 çıktıları (`trial`/`termName`/`relatedLinks`, 9.030 doc) canlıda yok. Deploy onaylanana kadar canlı Phase 3 davranışı korunur.
+- Dictionary `categories/*` (120 URL) çıkarıldığı için doküman sayısı 9.030; Gate 4'te onaylanmazsa geri eklenebilir (ancak `DefinedTerm` içermedikleri için contract dışı kalırlar).
+- CT `updatedAt` yalnız gün hassasiyetinde yayımlanmış tarih (`YYYY-MM-DD`, ör. `2026-12-17`); DT-DEC01 (10 sayfa) kaynakta NCT'siz, NCT filtresiyle bulunamaz. Sözlük sayfalarında yayımlanmış güncelleme tarihi alanı yok.
+- Lexical-only fallback: 81/100 pozitif, 6/10 ilgisiz boş (model erişilebilirken birincil yol hybrid %100).
+- Tip bonusları yalnız sıralama tercihi; hard guardrail/semantic kapı değişmedi. `definitionBoost 0.01`, `exonToolBoost 0.015` aynı 180 + 40 sorgu setiyle doğrulandı, bağımsız yeni geliştirme seti yok.
+- API güvenliği temel seviyede: CORS yok, rate limit bellek-içi/tek süreç, gelişmiş DoS/abuse ve proxy sertleştirmesi Phase 6 kapsamında.
+- 8 dilde ana dil hakemliği yok; ilaç alias listesi 4 grupla sınırlı; chunk sınırı 5; repo public, `local-data/`, `model-cache/`, `runtime-package/`, `.env` git dışı.
 
 ## Sonraki güvenli adım
 
-Ürün sahibi Gate 3 onayını ve Phase 3 commit/push onayını verir; ardından Phase 4 planı/onayı ile CT/Dictionary/Exon Tool entegrasyonları, tarih/NCT export değerlendirmesi ve `PHASE-4-INTEGRATION-REPORT.md` başlar. Hostinger limitleri geldiğinde staging/deploy planı netleşir. Onay olmadan commit/push/deploy/Phase 4 yok.
+Ürün sahibi Gate 4 onayını (kategori hub'larının çıkarılması dahil) ve Phase 4 commit/push onayını verir; ardından değişiklikler commit edilip `origin/main`'e push edilir. Phase 5'e geçiş Gate 4 onayından sonra yapılır. Phase 4'ün canlıya alınması ayrı deploy onayı gerektirir. Onay olmadan commit/push/deploy/Phase 5 yok.
 
 ## Önemli dosyalar
 
 - `PROJECT-SPECIFICATION.md`, `PROJECT-STATUS.md`, `README.md`, `AGENTS.md`
-- `docs/phases/PHASE-1-FEASIBILITY-REPORT.md`, `PHASE-2-INDEXING-REPORT.md`, **`PHASE-3-SEARCH-REPORT.md`**
-- `docs/phases/PHASE-3-PLAN.md`, `docs/phases/source-access-and-hosting-checklist.md`
-- `docs/phases/artifacts/phase1-*.json`, `phase2-*.json`, `phase3-*.json`
-- `src/server/*`, `src/search/*`, `tests/retrieval/queries.jsonl` (180), `holdout-queries.jsonl` (40)
-- Git dışı: `model-cache/`, `local-data/` (records 9.150, inventory, snapshots `phase3-full-v1` + `phase2-full-v1` + `phase1-sample-v1`, benchmark, coverage, raw cache)
+- `docs/phases/PHASE-1-FEASIBILITY-REPORT.md`, `PHASE-2-INDEXING-REPORT.md`, `PHASE-3-SEARCH-REPORT.md`, **`PHASE-4-INTEGRATION-REPORT.md`**
+- `docs/phases/artifacts/phase1-*.json`, `phase2-*.json`, `phase3-*.json`, **`phase4-*.json`**
+- `src/indexer/sources/adapters/*`, `src/indexer/page-processor.js`, `src/indexer/build.js`, `src/indexer/job.js`, `src/indexer/sources/inventory.js`
+- `src/search/engine.js`, `src/search/intents.js`, `src/server/app.js`, `src/server/runtime.js`, `src/server/index.js`
+- `scripts/index/enrich-apps.mjs`, `scripts/index/coverage.mjs`, `scripts/verify/app-smoke.mjs`
+- `tests/unit/app-adapters.test.js`, `tests/integration/app-integration.test.js`, `tests/fixtures/apps/*`, `tests/retrieval/queries.jsonl` (180), `holdout-queries.jsonl` (40)
+- Git dışı: `model-cache/`, `local-data/` (records 9.030, inventory 9.030, snapshot `phase4-full-v1` + `phase3-full-v1` + `phase2-full-v1` + `phase1-sample-v1`, raw cache, benchmark, coverage, verify)

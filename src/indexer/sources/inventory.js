@@ -87,6 +87,7 @@ export function classifyContentUrl(rawUrl, { allowedHosts = ['dmdwarrior.com'], 
       rest = after.slice(1);
     }
     if (rest.length === 0) return { included: false, reason: 'hub_page', detail: 'dictionary root' };
+    if (rest[0] === 'categories') return { included: false, reason: 'dictionary_category_page', detail: 'dictionary category hub (not a term)' };
     const source_id = rest.join('/');
     return { included: true, record: contentRecord({ source_type: 'dictionary', source_id, locale, url: url.href }) };
   }

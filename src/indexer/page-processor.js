@@ -11,8 +11,34 @@ import {
   summarizeText,
 } from './normalize/html.js';
 import { chunkText } from './normalize/chunk.js';
+import { runAppAdapter } from './sources/adapters/index.js';
 
 export const RECORD_SCHEMA = 1;
+export const APP_SOURCE_TYPES = new Set(['clinical_trial', 'dictionary', 'tool']);
+
+/**
+ * Apply the Phase 4 app adapter (Clinical Trials / Dictionary / Exon Tool) to a
+ * record. Adapter failures are isolated: the base record stays usable and the
+ * contract result is stored in `app_contract` for coverage reporting.
+ */
+export function applyAppExtraction(record, html, { inventoryUrlSet = null } = {}) {
+  if (!APP_SOURCE_TYPES.has(record.source_type)) return record;
+  const ext = runAppAdapter({ source_type: record.source_type, html, url: record.url, inventoryUrlSet });
+  record.app_contract = { adapter: ext.adapter, ok: Boolean(ext.ok), issues: ext.issues || [] };
+  if (record.source_type === 'clinical_trial') {
+    if (ext.trial) record.trial = ext.trial;
+    if (ext.trial?.nctIds?.length) {
+      record.nct_ids = [...new Set([...(record.nct_ids || []), ...ext.trial.nctIds])].filter(Boolean).sort();
+    }
+    if (ext.updatedAt) record.modified_at = ext.updatedAt;
+    if (ext.publishedAt) record.published_at = ext.publishedAt;
+  } else if (record.source_type === 'dictionary') {
+    if (ext.term) record.term = ext.term;
+  } else if (record.source_type === 'tool') {
+    if (ext.tool) record.tool = ext.tool;
+  }
+  return record;
+}
 
 function sha256(text) {
   return createHash('sha256').update(text).digest('hex');
@@ -26,7 +52,7 @@ function sha256(text) {
  * @param {string} [params.previousFirstSeenAt]
  * @param {Date} [params.now]
  */
-export function processPageToRecord({ entry, html, finalUrl = entry.url, previousFirstSeenAt = null, now = new Date() }) {
+export function processPageToRecord({ entry, html, finalUrl = entry.url, previousFirstSeenAt = null, now = new Date(), inventoryUrlSet = null }) {
   const meta = extractMetadata(html);
   const canonical = extractCanonical(html);
   const alternates = extractAlternates(html);
@@ -60,7 +86,7 @@ export function processPageToRecord({ entry, html, finalUrl = entry.url, previou
     } catch { /* invalid canonical URL -> treated as mismatch */ }
   }
 
-  return {
+  const record = {
     record_schema: RECORD_SCHEMA,
     document_id: entry.document_id,
     source_type: entry.source_type,
@@ -89,6 +115,10 @@ export function processPageToRecord({ entry, html, finalUrl = entry.url, previou
     main_text_chars: mainText.length,
     chunks,
   };
+  if (APP_SOURCE_TYPES.has(record.source_type)) {
+    applyAppExtraction(record, html, { inventoryUrlSet });
+  }
+  return record;
 }
 
 /** Build an explicit unavailable marker record (keeps history; excluded from active snapshots). */

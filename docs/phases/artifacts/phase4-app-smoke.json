@@ -1,0 +1,1091 @@
+{
+  "generatedAt": "2026-12-30T12:03:50.892Z",
+  "index_version": "phase4-full-v1",
+  "modelReady": true,
+  "mode": "hybrid",
+  "total": 40,
+  "passed": 40,
+  "failed": 0,
+  "byType": {
+    "clinical_trial": {
+      "total": 20,
+      "passed": 20
+    },
+    "dictionary": {
+      "total": 10,
+      "passed": 10
+    },
+    "tool": {
+      "total": 10,
+      "passed": 10
+    }
+  },
+  "latency_ms": {
+    "p50": 10.9,
+    "p95": 48.6
+  },
+  "checks": [
+    {
+      "query_id": "en-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "tr-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "zh-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "hi-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "es-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "fr-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "de-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "pt-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "ru-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "ar-06-nct",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "en-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "tr-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "zh-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "hi-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "es-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "fr-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "de-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "pt-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "ru-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "ar-01-exon53-trial",
+      "type": "clinical_trial",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "en-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "tr-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "zh-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "hi-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "es-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "fr-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "de-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "pt-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "ru-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "ar-02-exon-skipping",
+      "type": "dictionary",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "en-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "tr-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "zh-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "hi-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "es-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "fr-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "de-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "pt-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "ru-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    },
+    {
+      "query_id": "ar-07-exon44",
+      "type": "tool",
+      "ok": true,
+      "failed": []
+    }
+  ],
+  "results": [
+    {
+      "query_id": "en-06-nct",
+      "locale": "en",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 48.6,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "tr-06-nct",
+      "locale": "tr",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 19.6,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/tr/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "zh-06-nct",
+      "locale": "zh",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 12.4,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/zh/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "hi-06-nct",
+      "locale": "hi",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 12.5,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/hi/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "es-06-nct",
+      "locale": "es",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 10.9,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/es/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "fr-06-nct",
+      "locale": "fr",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 10.1,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/fr/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "de-06-nct",
+      "locale": "de",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 10.5,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/de/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "pt-06-nct",
+      "locale": "pt",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 10,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/pt/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "ru-06-nct",
+      "locale": "ru",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 12.4,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/ru/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "ar-06-nct",
+      "locale": "ar",
+      "type": "clinical_trial",
+      "query": "NCT04906460",
+      "http": 200,
+      "ms": 10.8,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/ar/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "en-01-exon53-trial",
+      "locale": "en",
+      "type": "clinical_trial",
+      "query": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
+      "http": 200,
+      "ms": 14.4,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "tr-01-exon53-trial",
+      "locale": "tr",
+      "type": "clinical_trial",
+      "query": "WVE-N531 FORWARD-53 ekzon 53 atlama çalışması nasıl işliyor?",
+      "http": 200,
+      "ms": 21.3,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/tr/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "zh-01-exon53-trial",
+      "locale": "zh",
+      "type": "clinical_trial",
+      "query": "WVE-N531 FORWARD-53 外显子53跳跃试验是如何进行的？",
+      "http": 200,
+      "ms": 12.3,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/zh/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "hi-01-exon53-trial",
+      "locale": "hi",
+      "type": "clinical_trial",
+      "query": "WVE-N531 FORWARD-53 एक्सॉन 53 स्किपिंग ट्रायल कैसे काम करता है?",
+      "http": 200,
+      "ms": 12.3,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/hi/wave-life-sciences-exon-53-skipping-phase-2-open-label-extension-clinical-trial",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-Label Extension Study to Investigate the Long-term Safety, Tolerability, Pharmacokinetics, and Efficacy of WVE-N531 in Patients With Duchenne Muscular Dystrophy Who Participated in Another Study of WVE-N531",
+          "sponsor": "Wave Life Sciences",
+          "status": "EnrollingByInvitation",
+          "statusUrl": "https://schema.org/EnrollingByInvitation"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "es-01-exon53-trial",
+      "locale": "es",
+      "type": "clinical_trial",
+      "query": "¿Cómo funciona el ensayo de salto del exón 53 WVE-N531 FORWARD-53?",
+      "http": 200,
+      "ms": 10.7,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/es/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "fr-01-exon53-trial",
+      "locale": "fr",
+      "type": "clinical_trial",
+      "query": "Comment fonctionne l'essai de saut de l'exon 53 WVE-N531 FORWARD-53 ?",
+      "http": 200,
+      "ms": 8.8,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/fr/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "de-01-exon53-trial",
+      "locale": "de",
+      "type": "clinical_trial",
+      "query": "Wie funktioniert die WVE-N531 FORWARD-53 Exon-53-Skipping-Studie?",
+      "http": 200,
+      "ms": 10.1,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/de/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "pt-01-exon53-trial",
+      "locale": "pt",
+      "type": "clinical_trial",
+      "query": "Como funciona o estudo de salto do éxon 53 WVE-N531 FORWARD-53?",
+      "http": 200,
+      "ms": 9,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/pt/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "ru-01-exon53-trial",
+      "locale": "ru",
+      "type": "clinical_trial",
+      "query": "Как работает исследование WVE-N531 FORWARD-53 по пропуску экзона 53?",
+      "http": 200,
+      "ms": 9.9,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/ru/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "ar-01-exon53-trial",
+      "locale": "ar",
+      "type": "clinical_trial",
+      "query": "كيف تعمل تجربة WVE-N531 FORWARD-53 لتخطي الإكسون 53؟",
+      "http": 200,
+      "ms": 10.7,
+      "top_type": "clinical_trial",
+      "top_url": "https://dmdwarrior.com/clinical-trials/ar/wve-n531-forward-53-phase-1b-2",
+      "app_metadata": {
+        "trial": {
+          "studyTitle": "An Open-label Phase 1b/2 Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+          "sponsor": "Wave Life Sciences",
+          "status": "ActiveNotRecruiting",
+          "statusUrl": "https://schema.org/ActiveNotRecruiting"
+        }
+      },
+      "ok": true
+    },
+    {
+      "query_id": "en-02-exon-skipping",
+      "locale": "en",
+      "type": "dictionary",
+      "query": "What is exon skipping in Duchenne muscular dystrophy?",
+      "http": 200,
+      "ms": 18.4,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/exon-skipping",
+      "app_metadata": {
+        "termName": "Exon Skipping"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "tr-02-exon-skipping",
+      "locale": "tr",
+      "type": "dictionary",
+      "query": "Duchenne kas distrofisinde ekzon atlama nedir?",
+      "http": 200,
+      "ms": 62.2,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/tr/exon-skipping",
+      "app_metadata": {
+        "termName": "Ekzon Atlama"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "zh-02-exon-skipping",
+      "locale": "zh",
+      "type": "dictionary",
+      "query": "杜兴氏肌营养不良中的外显子跳跃是什么？",
+      "http": 200,
+      "ms": 23.6,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/zh/exon-skipping",
+      "app_metadata": {
+        "termName": "外显子跳跃"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "hi-02-exon-skipping",
+      "locale": "hi",
+      "type": "dictionary",
+      "query": "ड्यूशेन मस्कुलर डिस्ट्रॉफी में एक्सॉन स्किपिंग क्या है?",
+      "http": 200,
+      "ms": 17,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/hi/exon-45-55-skipping",
+      "app_metadata": {
+        "termName": "एक्सॉन 45–55 स्किपिंग"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "es-02-exon-skipping",
+      "locale": "es",
+      "type": "dictionary",
+      "query": "¿Qué es el salto de exón en la distrofia muscular de Duchenne?",
+      "http": 200,
+      "ms": 17.2,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/es/exon-skipping",
+      "app_metadata": {
+        "termName": "Salto de Exón"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "fr-02-exon-skipping",
+      "locale": "fr",
+      "type": "dictionary",
+      "query": "Qu'est-ce que le saut d'exon dans la dystrophie musculaire de Duchenne ?",
+      "http": 200,
+      "ms": 16.5,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/fr/exon-skipping",
+      "app_metadata": {
+        "termName": "Saut d'Exon"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "de-02-exon-skipping",
+      "locale": "de",
+      "type": "dictionary",
+      "query": "Was ist Exon-Skipping bei Duchenne-Muskeldystrophie?",
+      "http": 200,
+      "ms": 17.6,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/de/exon-skipping",
+      "app_metadata": {
+        "termName": "Exon-Skipping"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "pt-02-exon-skipping",
+      "locale": "pt",
+      "type": "dictionary",
+      "query": "O que é salto de éxon na distrofia muscular de Duchenne?",
+      "http": 200,
+      "ms": 18.5,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/pt/exon-skipping",
+      "app_metadata": {
+        "termName": "Salto de Éxon"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "ru-02-exon-skipping",
+      "locale": "ru",
+      "type": "dictionary",
+      "query": "Что такое пропуск экзона при мышечной дистрофии Дюшенна?",
+      "http": 200,
+      "ms": 14.6,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/ru/exon-skipping",
+      "app_metadata": {
+        "termName": "Пропуск экзонов"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "ar-02-exon-skipping",
+      "locale": "ar",
+      "type": "dictionary",
+      "query": "ما هو تخطي الإكسونات في ضمور العضلات الدوشيني؟",
+      "http": 200,
+      "ms": 16,
+      "top_type": "dictionary",
+      "top_url": "https://dmdwarrior.com/duchenne-dictionary/ar/exon-skipping",
+      "app_metadata": {
+        "termName": "تخطي الإكسونات"
+      },
+      "ok": true
+    },
+    {
+      "query_id": "en-07-exon44",
+      "locale": "en",
+      "type": "tool",
+      "query": "exon 44 deletion",
+      "http": 200,
+      "ms": 9.1,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "tr-07-exon44",
+      "locale": "tr",
+      "type": "tool",
+      "query": "ekzon 44 delesyonu",
+      "http": 200,
+      "ms": 8.9,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/tr/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "zh-07-exon44",
+      "locale": "zh",
+      "type": "tool",
+      "query": "外显子44缺失",
+      "http": 200,
+      "ms": 6.5,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/zh/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "hi-07-exon44",
+      "locale": "hi",
+      "type": "tool",
+      "query": "एक्सॉन 44 डिलीशन",
+      "http": 200,
+      "ms": 8,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/hi/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "es-07-exon44",
+      "locale": "es",
+      "type": "tool",
+      "query": "deleción del exón 44",
+      "http": 200,
+      "ms": 6.9,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/es/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "fr-07-exon44",
+      "locale": "fr",
+      "type": "tool",
+      "query": "délétion de l'exon 44",
+      "http": 200,
+      "ms": 10.9,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/fr/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "de-07-exon44",
+      "locale": "de",
+      "type": "tool",
+      "query": "Exon-44-Deletion",
+      "http": 200,
+      "ms": 7.5,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/de/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "pt-07-exon44",
+      "locale": "pt",
+      "type": "tool",
+      "query": "deleção do éxon 44",
+      "http": 200,
+      "ms": 7.7,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/pt/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "ru-07-exon44",
+      "locale": "ru",
+      "type": "tool",
+      "query": "делеция экзона 44",
+      "http": 200,
+      "ms": 7.8,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/ru/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "query_id": "ar-07-exon44",
+      "locale": "ar",
+      "type": "tool",
+      "query": "حذف الإكسون 44",
+      "http": 200,
+      "ms": 9,
+      "top_type": "tool",
+      "top_url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/ar/exon-44-deletion",
+      "app_metadata": {
+        "relatedLinks": [
+          {
+            "title": "What is Exon Deletion in DMD: 5 Powerful Answers - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-deletion-in-duchenne-muscular-dystrophy-dmd/",
+            "type": "article"
+          },
+          {
+            "title": "What is Exon Skipping Therapy in DMD: 5 Amazing Insights to Understand - DMD Warrior",
+            "url": "https://dmdwarrior.com/what-is-exon-skipping-and-how-does-it-work/",
+            "type": "article"
+          },
+          {
+            "title": "Mutations Amenable to Exon 45 Skipping for Duchenne: Full List - DMD Warrior",
+            "url": "https://dmdwarrior.com/mutations-amenable-to-exon-45-skipping/",
+            "type": "article"
+          }
+        ]
+      },
+      "ok": true
+    }
+  ]
+}

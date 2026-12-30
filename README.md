@@ -7,13 +7,14 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Phase 1 report:** [docs/phases/PHASE-1-FEASIBILITY-REPORT.md](docs/phases/PHASE-1-FEASIBILITY-REPORT.md)
 - **Phase 2 report:** [docs/phases/PHASE-2-INDEXING-REPORT.md](docs/phases/PHASE-2-INDEXING-REPORT.md)
 - **Phase 3 report:** [docs/phases/PHASE-3-SEARCH-REPORT.md](docs/phases/PHASE-3-SEARCH-REPORT.md)
+- **Phase 4 report:** [docs/phases/PHASE-4-INTEGRATION-REPORT.md](docs/phases/PHASE-4-INTEGRATION-REPORT.md)
 
-> Current stage: **Phase 3 — Multilingual AI & Hybrid Search Engine (READY FOR REVIEW, Gate 3 pending)**.
-> Phase 1 (`8a0f590`) and Phase 2 (`b4bee8b`) are approved and pushed. Phases 4–7 have not started. Local API exists (`npm run start`); **not deployed**.
+> Current stage: **Phase 4 — Clinical Trials, Dictionary & Exon Tool Integration (READY FOR REVIEW, Gate 4 pending)**.
+> Phases 1–3 are approved; Phase 3 API is live at `https://ai.dmdwarrior.com` (still serving `phase3-full-v1`). Phase 4 local active snapshot is `phase4-full-v1` (9,030 docs); **Phase 4 is not deployed yet** (separate approval required). Phases 5–7 have not started.
 
 ## Architecture
 
-**Phase 2 full content pipeline (active snapshot `phase2-full-v1`):**
+**Full content pipeline (active local snapshot `phase4-full-v1`):**
 
 ```
 DMDWarrior public sitemaps (read-only, allowlisted, low rate)
@@ -23,31 +24,36 @@ DMDWarrior public sitemaps (read-only, allowlisted, low rate)
   -> scripts/index/run-job.mjs           full | incremental | dry-run | limit | resume | lock
        fetch: src/indexer/sources/fetch-page.js   retry/backoff + ok|removed|redirected|blocked|transient
        record: src/indexer/page-processor.js      metadata/chunks/NCT/canonical/content_hash
+       app adapters: src/indexer/sources/adapters/  CT / Dictionary / Exon Tool data contracts
        store: src/indexer/records.js              local-data/content/records/{type}/{locale}/*.json (atomic)
        job: src/indexer/job.js                    checkpoint/resume + safe removal verification
+  -> scripts/index/enrich-apps.mjs       enrich existing app records from cached public HTML (no live fetch)
   -> scripts/index/build-index.mjs       E5 q8 local embeddings -> versioned snapshot (atomic swap)
-       local-data/index/snapshots/phase2-full-v1/
-         9,230 docs · 41,731 chunks · documents.json + chunks.json + vectors.f32 + manifest.json
-  -> scripts/index/coverage.mjs          coverage + quality checks
+       local-data/index/snapshots/phase4-full-v1/
+         9,030 docs · 40,736 chunks · documents.json + chunks.json + vectors.f32 + lexical.json/binary + manifest.json
+  -> scripts/index/coverage.mjs          coverage + app-contract quality checks (12/12)
   -> scripts/index/rollback.mjs          verified rollback to a previous snapshot
 ```
 
 **Phase 1 prototype (retained for comparison/rollback):** `phase1-sample-v1` — 100 docs / 468 chunks, built from `local-data/sample-corpus.jsonl` with `scripts/index/build-sample-index.mjs`.
 
-**Phase 3 search runtime + API (active snapshot `phase3-full-v1`: 9,150 docs · 41,336 chunks):**
+**Search runtime + API (active local snapshot `phase4-full-v1`: 9,030 docs · 40,736 chunks):**
 
 ```
 src/indexer/snapshot.js     loadRuntimeSnapshot: verify all checksums, keep docs+vectors+lexical only
 src/search/lexical-index.js compact precomputed BM25 (lexical.json + lexical.bin, per-locale typed arrays)
-src/search/engine.js        weighted fusion (semantic cosine + 0.003*normalized lexical + NCT/drug trial boost),
-                            exact NCT/exon/drug-alias hard guardrails, locale fallback, calibrated per-locale
-                            semanticMin, lexical-only fallback with coverage gate
+src/search/intents.js       definition / exon-tool intent cues for type-aware ranking (Phase 4)
+src/search/engine.js        weighted fusion (semantic cosine + 0.003*normalized lexical + NCT/drug trial boost
+                            + small dictionary/tool intent boosts), exact NCT/exon/drug-alias hard guardrails,
+                            locale fallback, calibrated per-locale semanticMin, lexical-only fallback gate,
+                            Phase 4 trial/termName/relatedLinks output from snapshot metadata
 src/model/embedder.js       local-only E5 q8 (offline; ~884 ms load)
 src/server/app.js           POST /api/search, GET /health, validation, rate limit, no-store, sanitized output
-src/server/index.js         buildRuntime / startServer (npm run start), offline model, lexical fallback
+src/server/index.js         Hostinger entry point: calls startServer() unconditionally
+src/server/runtime.js       buildRuntime / startServer (binds port first, initializes runtime after), lexical fallback
 ```
 
-**Owner decision (Phase 3):** WordPress `page` records (Home/Contact/Privacy/etc.) are excluded from the AI index (`wp_page_excluded_by_owner`), so the active inventory is 9,150 content pages (4,180 articles · 520 clinical trials · 4,060 dictionary terms · 390 tool pages).
+**Owner decision (Phase 3):** WordPress `page` records (Home/Contact/Privacy/etc.) are excluded from the AI index (`wp_page_excluded_by_owner`). **Phase 4 scope decision (pending Gate 4 confirmation):** 120 dictionary `categories/*` hub URLs without `DefinedTerm` data are excluded as `dictionary_category_page`. Active local inventory: 9,030 content pages (4,180 articles · 520 clinical trials · 3,940 dictionary terms · 390 tool pages).
 
 **API (local):** `npm run start` → `POST /api/search` with `{query, locale?, limit?}` (limit 1–5, query ≤250 code points, JSON ≤8 KB); `GET /health`. Env: `PORT` (3000), `HOST` (127.0.0.1; use `0.0.0.0` behind a host proxy), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED`, `SEARCH_MODE`, `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`. No query logging, `Cache-Control: no-store`, model failure → honest `mode:"lexical"` + `modelFallback:true`.
 
@@ -59,12 +65,15 @@ Key source files:
 | `src/search/identifiers.js` | NCT ids, multilingual exon numbers/ranges, prototype drug alias groups, doc exon tagging |
 | `src/search/guardrails.js` | Prototype medical-advice notice detection (10 languages) |
 | `src/search/bm25.js` | In-memory BM25 with posting lists |
-| `src/search/engine.js` | Hybrid search, hard exact-identifier filters, locale preference + labeled English fallback, relevance gate, lexical fallback |
+| `src/search/engine.js` | Hybrid search, hard exact-identifier filters, locale preference + labeled English fallback, relevance gate, lexical fallback, Phase 4 app metadata output |
+| `src/search/intents.js` | Definition / exon-tool query intent cues used for small type-aware ranking boosts |
+| `src/indexer/sources/adapters/` | Read-only data contracts for Clinical Trials, Dictionary and Exon Tool pages (pure, failure-isolated) |
 | `src/model/embedder.js` | Local-only E5 embedder (`query: ` / `passage: `, mean pooling, L2 normalize) |
 | `src/indexer/snapshot.js` | Checksum-verified snapshot loading + ACTIVE.json resolution |
 | `src/security/url.js` | HTTPS + host allowlist + public-result URL validation |
-| `tests/retrieval/queries.jsonl` | 120 labeled queries (10 locales x 12 categories) |
-| `tests/retrieval/holdout-queries.jsonl` | 20 held-out queries not used for threshold calibration |
+| `tests/retrieval/queries.jsonl` | 180 labeled queries (10 locales x 18 categories, including all 3 app sources) |
+| `tests/retrieval/holdout-queries.jsonl` | 40 held-out queries not used for threshold calibration |
+| `tests/fixtures/apps/` | Real public page fixture snippets for the 3 app adapters |
 | `docs/phases/artifacts/` | Machine-readable Phase 1 evidence (eval, benchmark, verify, inventory) |
 
 ## Requirements
@@ -91,7 +100,7 @@ Notes:
 | Command | Supported | Description |
 |---|---|---|
 | `npm ci` | yes | Reproducible install from lockfile |
-| `npm test` | yes | 107 deterministic unit/integration/security/retrieval-fixture tests (no network, no model needed) |
+| `npm test` | yes | 128 deterministic unit/integration/security/retrieval-fixture tests (no network, no model needed) |
 | `npm run lint` | yes | ESLint 10 flat config (`eslint.config.js`) |
 | `npm run discover:sources` | yes | Read-only sitemap + WP REST discovery -> `local-data/discovery/` |
 | `npm run fetch:sample` | yes | Low-volume fetch of the 100-doc sample corpus -> `local-data/sample-corpus.jsonl` |
@@ -99,14 +108,16 @@ Notes:
 | `npm run inventory` | yes | Build full content inventory from fresh public sitemaps -> `local-data/inventory/` |
 | `npm run index:job -- --mode incremental --dry-run` | yes | Plan a full/incremental indexing job without fetching pages or writing records |
 | `npm run index:job -- --mode incremental` | yes | Execute an incremental content job (fetch changed/new pages, verify removals, checkpoint/resume, lock) |
-| `npm run index:build -- --version phase2-full-v1` | yes | Build a versioned full-site snapshot from `local-data/content/records` (local E5 embeddings) |
-| `npm run index:coverage` | yes | Coverage + data-quality report vs inventory and active snapshot |
+| `npm run enrich:apps` | yes | Enrich CT / Dictionary / Tool records with Phase 4 app-adapter metadata from cached public HTML (no live fetch; `--dry-run` supported) |
+| `npm run index:build -- --version phase4-full-v1 --reuse-from phase3-full-v1` | yes | Build a versioned full-site snapshot from `local-data/content/records` (local E5 embeddings; reuse vectors from previous snapshot) |
+| `npm run index:coverage` | yes | Coverage + data-quality + app-contract report vs inventory and active snapshot (`phase4-coverage.json`) |
 | `npm run index:rollback -- --list` / `-- --to <snapshot>` | yes | List snapshots or activate a verified previous snapshot |
 | `npm run cron:dry-run` | yes | Dry-run plan suitable for a future cron job (no cron installed) |
 | `npm run index:verify` | yes | Verify active snapshot checksums, URLs, vectors, duplicates |
 | `npm run verify:model` | yes | Verify local model loading, dimension, normalization and sanity similarities |
-| `npm run test:retrieval` | yes | Evaluate 120 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase1-eval-summary.json` |
-| `npm run test:retrieval:holdout` | yes | Evaluate the 20 held-out queries (hybrid) |
+| `npm run verify:apps` | yes | Phase 4 app smoke: 40 real queries across CT/Dictionary/Tool in 10 locales via local API -> `docs/phases/artifacts/phase4-app-smoke.json` |
+| `npm run test:retrieval` | yes | Evaluate 180 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase4-eval-summary.json` |
+| `npm run test:retrieval:holdout` | yes | Evaluate the 40 held-out queries (hybrid) |
 | `npm run benchmark` | yes | Cold/warm/concurrency/fallback benchmark -> `docs/phases/artifacts/phase1-benchmark.json` |
 | `npm run build` | yes | Safe deployment build check (Node/deps/sources only; never builds an index, needs no local-data/model-cache) |
 | `npm run deploy:package` | yes | Package active snapshot + local E5 model into git-ignored `runtime-package/` for server upload (`--out <dir>`) |
@@ -142,15 +153,27 @@ Full numbers, evidence and limitations are in the [Phase 2 indexing report](docs
 
 Full numbers, contract and limitations: [Phase 3 search report](docs/phases/PHASE-3-SEARCH-REPORT.md).
 
+## Phase 4 measured results (summary)
+
+- **Active local snapshot `phase4-full-v1`:** 9,030 docs / 40,736 chunks (52 CT · 394 dictionary · 39 tool per locale, plus 418 articles); 40,736/40,736 vectors reused from `phase3-full-v1`, 0 embeddings, **9.0 s** build; lexical 2.67M postings / 175,616 terms. `index:verify` **23/23 PASS**; coverage **12/12 PASS** (including 4 app-contract checks).
+- **App data contracts:** Clinical Trials 520/520 (510 with published NCT; DT-DEC01 pages have no NCT in source, kept empty), Dictionary 3,940/3,940 (term + definition), Tool 390/390 (380 with related links, 980/980 links verified in inventory). 0 contract failures; 120 dictionary category hubs excluded (`dictionary_category_page`, pending Gate 4 confirmation). CT `updatedAt` is read from the published `lastUpdated` date; no eligibility or status is inferred.
+- **Ranking/API:** small type-aware boosts for definition queries (dictionary +0.01) and exon deletion/duplication queries (tool +0.015), keeping all exact-identifier guardrails and semantic gate unchanged. `/api/search` adds sanitized `trial`, `termName`, `relatedLinks` (max 3, verified `https://dmdwarrior.com` links); internals never exposed.
+- **Tests:** **128/128 PASS**, lint 0, `npm audit` 0. New adapter fixtures (real public snippets + mock contracts) and app-integration tests (ranking, fallback, metadata isolation, sanitization).
+- **Retrieval:** 180 main queries hybrid **100/100** positives, **50/50** exact (0 wrong), **10/10** irrelevant empty, **10/10** absent NCT, **10/10** medical-advice notice; held-out 40: **20/20 + 20/20**. No regression vs Phase 3.
+- **App smoke (`npm run verify:apps`):** **40/40 PASS** (CT 20, Dictionary 10, Tool 10) over 10 locales; p50 10.9 ms / p95 48.6 ms.
+
+Full details: [Phase 4 integration report](docs/phases/PHASE-4-INTEGRATION-REPORT.md).
+
 ## Deployment (Hostinger) — quick reference
 
-**Do NOT use `npm run index:sample` as a deployment build command.** It is a Phase 1 dev/demo tool that needs `local-data/sample-corpus.jsonl` and the local ONNX model, both intentionally git-ignored (spec §7). The production API uses the 9,150-doc `phase3-full-v1` snapshot, not the 100-doc sample.
+**Do NOT use `npm run index:sample` as a deployment build command.** It is a Phase 1 dev/demo tool that needs `local-data/sample-corpus.jsonl` and the local ONNX model, both intentionally git-ignored (spec §7). The production API does not use the 100-doc sample.
 
 - **Hostinger Build command:** `npm run build` (safe prerequisite check; needs no `local-data/` or `model-cache/`) or `npm ci`.
-- **Hostinger Start command:** `npm run start` (`node src/server/index.js`). Node.js 24.
-- **Runtime data (not in git):** locally run `npm run deploy:package` → `runtime-package/` (~276 MB: `model-cache/` + `local-data/index/ACTIVE.json` + active snapshot). Upload it to the server's persistent storage (preferably outside the git-cloned app folder) and set `DATA_DIR` and `MODEL_DIR` to it.
+- **Hostinger Start command:** `npm run start` (`node src/server/index.js`). Node.js 24. The entry file calls `startServer()` unconditionally and binds the port immediately (`503 initializing` until runtime ready), as required by Hostinger's 3-second `listen()` rule.
+- **Runtime data (not in git):** locally run `npm run deploy:package` → `runtime-package/` (`model-cache/` + `local-data/index/ACTIVE.json` + active snapshot). Upload it to the server's persistent storage (outside the git-cloned app folder) and set `DATA_DIR` and `MODEL_DIR` to it.
 - **Required env:** `HOST=0.0.0.0`, `PORT` (hosting-provided), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`; optional `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`.
-- **Verify:** `GET /health` → `200` with `index_version:"phase3-full-v1"`, `documents:9150`, `chunks:41336`, `mode:"hybrid"`, `modelReady:true`.
+- **Current live state:** `https://ai.dmdwarrior.com` is running and serves `phase3-full-v1` (9,150 docs / 41,336 chunks). Updating it to `phase4-full-v1` (9,030 docs / 40,736 chunks) requires regenerating `runtime-package/`, uploading runtime data and a deploy; **not done** (separate approval after Gate 4).
+- **Verify current live:** `GET /health` → `200` with `index_version:"phase3-full-v1"`, `documents:9150`, `chunks:41336`, `mode:"hybrid"`, `modelReady:true`. After a Phase 4 deployment expect `phase4-full-v1`, `documents:9030`, `chunks:40736`.
 - Full step-by-step guide (Turkish): [docs/deployment/HOSTINGER.md](docs/deployment/HOSTINGER.md).
 
 ## Data, privacy and cost rules

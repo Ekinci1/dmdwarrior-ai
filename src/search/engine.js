@@ -24,6 +24,7 @@ import {
   docMatchesExonRanges,
 } from './identifiers.js';
 import { detectNotices } from './guardrails.js';
+import { isDefinitionQuery, isExonToolIntent } from './intents.js';
 
 /**
  * Calibration note (Phase 1 sample set; re-validated on the full corpus in Phase 3):
@@ -56,7 +57,10 @@ export const DEFAULT_SEARCH_OPTIONS = {
   lexicalMinCoverage: 0.8,
   lexicalMinTermsLarge: 3,
   lexicalMinCoverageLarge: 0.6,
-  filterTrialBoost: 0.03, // when a drug alias filter is active, prefer clinical_trial pages slightly
+  filterTrialBoost: 0.03, // when a drug alias or NCT filter is active, prefer clinical_trial pages slightly
+  definitionBoost: 0.01, // definition-style queries ("what is X", "X nedir", ...) prefer dictionary terms
+  exonToolBoost: 0.015, // exon deletion/duplication queries prefer Exon Deletion Tool pages
+  maxRelatedLinks: 3, // optional verified related links attached to tool results
   relativeGap: 0.55,
   maxResults: 5,
 };
@@ -76,9 +80,11 @@ export class SearchEngine {
 
     this.docById = new Map();
     this.docIndexById = new Map();
+    this.docByUrlKey = new Map();
     documents.forEach((doc, idx) => {
       this.docById.set(doc.document_id, doc);
       this.docIndexById.set(doc.document_id, idx);
+      this.docByUrlKey.set(String(doc.url).replace(/\/+$/, ''), doc);
     });
 
     // Chunk ranges per document (chunks are contiguous per document in all snapshots).
@@ -331,12 +337,15 @@ export class SearchEngine {
     const {
       fusion, lexicalBoostAlpha, rrfK, wLexical, wSemantic, lexicalMin,
       lexicalMinTerms, lexicalMinCoverage, lexicalMinTermsLarge, lexicalMinCoverageLarge,
-      filterTrialBoost, relativeGap,
+      filterTrialBoost, definitionBoost, exonToolBoost, maxRelatedLinks, relativeGap,
     } = this.options;
     const hasIdentifierFilter = filters.length > 0;
-    // For exact drug-code or NCT queries, prefer the official clinical_trial record
-    // slightly over articles that merely mention the same identifier.
+    // Type-aware ranking cues (Phase 4): prefer the relevant DMDWarrior app page for
+    // the query intent, without excluding other sources from the candidate pool.
     const hasTrialPriorityFilter = filters.some((f) => f.type === 'drug' || f.type === 'nct');
+    const hasExonFilter = filters.some((f) => f.type === 'exon');
+    const definitionIntent = !hasIdentifierFilter && isDefinitionQuery(query);
+    const exonToolIntent = hasExonFilter && isExonToolIntent(query);
     const queryTermCount = new Set(queryTokens).size;
     const lexCoverage = queryTermCount > 0 ? matchedLexTerms / queryTermCount : 0;
     const topSem = semRanked[0]?.score ?? null;
@@ -380,8 +389,11 @@ export class SearchEngine {
             const sem = semDocScores.get(id);
             if (!hasIdentifierFilter && semanticUsed && (sem ?? -1) < semanticMin) continue;
             const lexNorm = (lexDocScores.get(id) || 0) / lexDenom;
-            const trialBoost = hasTrialPriorityFilter && doc.source_type === 'clinical_trial' ? filterTrialBoost : 0;
-            const score = (sem ?? 0) + lexicalBoostAlpha * lexNorm + trialBoost;
+            let typeBoost = 0;
+            if (hasTrialPriorityFilter && doc.source_type === 'clinical_trial') typeBoost += filterTrialBoost;
+            if (definitionIntent && doc.source_type === 'dictionary') typeBoost += definitionBoost;
+            if (exonToolIntent && doc.source_type === 'tool') typeBoost += exonToolBoost;
+            const score = (sem ?? 0) + lexicalBoostAlpha * lexNorm + typeBoost;
             if (score > 0) fused.push({ id, score });
           }
         } else {
@@ -431,6 +443,25 @@ export class SearchEngine {
       };
       if (doc.modified_at || doc.published_at) result.updatedAt = doc.modified_at || doc.published_at;
       if (doc.nct_ids && doc.nct_ids.length > 0) result.nctIds = doc.nct_ids;
+      // Phase 4 app integration fields (only from published, verified source metadata).
+      if (doc.trial) {
+        const trial = {};
+        for (const key of ['studyTitle', 'sponsor', 'status', 'statusUrl']) {
+          if (typeof doc.trial[key] === 'string' && doc.trial[key]) trial[key] = doc.trial[key];
+        }
+        if (Object.keys(trial).length > 0) result.trial = trial;
+      }
+      if (doc.term?.name) result.termName = doc.term.name;
+      if (doc.tool?.relatedLinks?.length) {
+        const links = [];
+        for (const relatedUrl of doc.tool.relatedLinks) {
+          const target = this.docByUrlKey.get(String(relatedUrl).replace(/\/+$/, ''));
+          if (!target) continue;
+          links.push({ title: target.title, url: target.url, type: target.source_type });
+          if (links.length >= (maxRelatedLinks ?? 3)) break;
+        }
+        if (links.length > 0) result.relatedLinks = links;
+      }
       return result;
     });
 

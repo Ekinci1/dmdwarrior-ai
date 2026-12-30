@@ -53,6 +53,12 @@ test('excludes WordPress archives (including translated), admin paths, query URL
   excluded('https://example.com/exon/', 'invalid_or_external_url');
 });
 
+test('dictionary category hub pages are excluded (not dictionary terms)', () => {
+  excluded('https://dmdwarrior.com/duchenne-dictionary/categories/treatment-approaches', 'dictionary_category_page');
+  excluded('https://dmdwarrior.com/duchenne-dictionary/tr/categories/treatment-approaches', 'dictionary_category_page');
+  excluded('https://dmdwarrior.com/duchenne-dictionary/', 'hub_page');
+});
+
 test('classifies clinical trials, dictionary terms and tool pages across locales', () => {
   const ctEn = ok('https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2');
   assert.equal(ctEn.source_type, 'clinical_trial');

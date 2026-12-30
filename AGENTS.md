@@ -28,11 +28,12 @@ These rules apply to every agent/session working in this repository and compleme
 - Keep dependencies minimal and pinned; verify licenses and `npm audit` for new packages.
 - Model files and index snapshots are local only: `model-cache/` and `local-data/` are gitignored. Runtime model loading must stay offline (`env.allowRemoteModels = false`); if the model is missing, fall back to lexical-only and report `mode: "lexical"` + `modelFallback: true`.
 - Deployment: Hostinger build command is `npm run build` (or `npm ci`) and start command is `npm run start`. Never use `npm run index:sample`, `fetch:sample`, `inventory`, `index:job`, or `index:build` as deployment build steps. Runtime data (`model-cache` + `local-data/index`) is uploaded separately via `npm run deploy:package` and referenced with `DATA_DIR`/`MODEL_DIR`; never commit `local-data/`, `model-cache/` or `runtime-package/`. See `docs/deployment/HOSTINGER.md`.
-- Results must come only from the loaded snapshot: `id, type, locale, title, description, url, isLanguageFallback` plus optional `updatedAt` / `nctIds`. Never expose scores, vectors or internal debug data in public responses.
+- Results must come only from the loaded snapshot: `id, type, locale, title, description, url, isLanguageFallback` plus optional `updatedAt` / `nctIds`, and (Phase 4) allowlisted `trial` (studyTitle, sponsor, status, statusUrl), `termName`, and `relatedLinks` (max 3, verified `https://dmdwarrior.com` snapshot links). Never expose scores, vectors, `app_contract`, definitions, mutation analysis or internal debug data in public responses.
+- App source adapters (`src/indexer/sources/adapters/`) are read-only data contracts: Clinical Trials metadata/dates only from published JSON-LD/payload (never invent NCT/eligibility/status), Dictionary term/definition from `DefinedTerm`, Exon Tool only published page metadata + inventory-verified related links (no mutation analysis). A broken/unavailable app page must never break other content types.
 - Exact identifiers are hard guardrails: different NCT numbers, exon numbers or drug aliases must never be substituted for each other.
 - The assistant never generates free-text medical answers; advice-seeking queries carry a `notices: ["medical_advice"]` flag for the UI layer.
 - Snapshot builds stage into a temp directory, write checksummed files, keep the previous snapshot, and swap `ACTIVE.json` only after a complete build.
-- Search thresholds (`semanticMinByLocale`, `lexicalMin`, `relativeGap`, …) are calibrated values documented in the Phase 1 report; re-validate them on a larger held-out set in Phase 3 instead of silently changing them.
+- Search thresholds (`semanticMinByLocale`, `lexicalMin`, `relativeGap`, …) are calibrated values documented in the Phase 1 report and re-validated in Phase 3; Phase 4 type boosts (`definitionBoost`, `exonToolBoost`, `maxRelatedLinks`) are documented in the Phase 4 report. Re-validate them on a larger held-out set instead of silently changing them.
 
 ## End of every session
 
@@ -49,12 +50,14 @@ npm run index:sample
 npm run inventory
 npm run index:job -- --mode incremental --dry-run
 npm run index:job -- --mode incremental
-npm run index:build -- --version phase2-full-v1
+npm run enrich:apps
+npm run index:build -- --version phase4-full-v1 --reuse-from phase3-full-v1
 npm run index:coverage
 npm run index:rollback -- --list
 npm run cron:dry-run
 npm run index:verify
 npm run verify:model
+npm run verify:apps
 npm test
 npm run lint
 npm run start   # local API on 127.0.0.1:3000 (use HOST=0.0.0.0 behind a host proxy)

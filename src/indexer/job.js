@@ -176,6 +176,7 @@ export async function runIndexJob({
     };
   }
 
+  const inventoryUrlSet = new Set(inventory.entries.map((e) => normalizeUrlKey(e.url)));
   const counters = {
     added: 0, updated: 0, unchanged: 0, removed: 0, kept: 0,
     failed: 0, failed_transient: 0, failed_blocked: 0,
@@ -220,6 +221,7 @@ export async function runIndexJob({
           finalUrl: outcome.finalUrl || entry.url,
           previousFirstSeenAt: step.record?.first_seen_at ?? null,
           now: at,
+          inventoryUrlSet,
         });
         await store.write(record);
         if (!step.record || step.record.status !== 'published') counters.added++;

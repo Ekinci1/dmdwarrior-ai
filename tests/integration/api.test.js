@@ -97,6 +97,64 @@ test('POST /api/search returns sanitized results, applies defaults and never lea
   }
 });
 
+test('POST /api/search exposes only allowlisted Phase 4 app metadata and verified links', async () => {
+  const engine = searchCallsEngine(async () => ({
+    status: 'ok',
+    locale: 'en',
+    mode: 'hybrid',
+    results: [
+      {
+        id: 'clinical_trial:en:wve-n531', type: 'clinical_trial', locale: 'en', title: 'Trial', description: 'Desc',
+        url: 'https://dmdwarrior.com/clinical-trials/wve-n531', isLanguageFallback: false,
+        updatedAt: '2026-12-17', nctIds: ['NCT04906460'],
+        trial: {
+          studyTitle: 'An Open-label Phase 1b/2 Study', sponsor: 'Wave Life Sciences', status: 'ActiveNotRecruiting',
+          statusUrl: 'https://schema.org/ActiveNotRecruiting', internalEligibility: 'must not leak', nctIds: ['NCT04906460'],
+        },
+        termName: 'ignored on non-dictionary', relatedLinks: [{ title: 'Bad', url: 'https://evil.example/x', type: 'article' }],
+        internalTrial: { secret: true },
+      },
+      {
+        id: 'dictionary:en:exon-skipping', type: 'dictionary', locale: 'en', title: 'Exon skipping', description: 'Desc',
+        url: 'https://dmdwarrior.com/duchenne-dictionary/exon-skipping', isLanguageFallback: false,
+        term: { name: 'Exon Skipping', definition: 'internal definition' }, termName: 'Exon Skipping',
+      },
+      {
+        id: 'tool:en:exon-44-deletion', type: 'tool', locale: 'en', title: 'Exon 44', description: 'Desc',
+        url: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-44-deletion', isLanguageFallback: false,
+        tool: { mutationAnalysis: 'must not leak' },
+        relatedLinks: [
+          { title: 'Verified article', url: 'https://dmdwarrior.com/verified-article', type: 'article' },
+          { title: 'External', url: 'https://evil.example/x', type: 'article' },
+          { title: 'Bad type', url: 'https://dmdwarrior.com/x', type: 'unknown' },
+          { title: 'Missing url', type: 'article' },
+        ],
+      },
+    ],
+  }));
+  const app = createApp({ engine, limiter: createMemoryRateLimiter({ max: 0 }) });
+  const srv = await listen(app);
+  try {
+    const res = await srv.post('/api/search', { query: 'exon 44 deletion' });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.deepEqual(body.results[0].trial, {
+      studyTitle: 'An Open-label Phase 1b/2 Study', sponsor: 'Wave Life Sciences', status: 'ActiveNotRecruiting',
+      statusUrl: 'https://schema.org/ActiveNotRecruiting',
+    });
+    assert.equal(body.results[0].internalTrial, undefined);
+    assert.equal(body.results[0].relatedLinks, undefined, 'invalid/external links are dropped');
+    assert.equal(body.results[1].termName, 'Exon Skipping');
+    assert.equal('term' in body.results[1], false);
+    assert.deepEqual(body.results[2].relatedLinks, [
+      { title: 'Verified article', url: 'https://dmdwarrior.com/verified-article', type: 'article' },
+    ]);
+    assert.equal('tool' in body.results[2], false);
+  } finally {
+    await srv.close();
+  }
+});
+
 test('POST /api/search maps no_results, notices and lexical fallback fields', async () => {
   const engine = searchCallsEngine(async () => ({ status: 'no_results', locale: 'en', mode: 'lexical', modelFallback: true, notices: ['medical_advice'], results: [] }));
   const app = createApp({ engine, limiter: createMemoryRateLimiter({ max: 0 }) });

@@ -52,6 +52,9 @@ export function prepareIndexInputs({ records, version, embeddingModel = E5_MODEL
       alias_groups: aliasGroups,
       chunk_start: chunkStart,
       chunk_count: chunkList.length,
+      ...(rec.trial ? { trial: rec.trial } : {}),
+      ...(rec.term ? { term: rec.term } : {}),
+      ...(rec.tool ? { tool: rec.tool } : {}),
     });
     for (const c of chunkList) {
       const idx = chunks.length;
