@@ -1,0 +1,39 @@
+{
+  "model": "Xenova/multilingual-e5-small",
+  "dtype": "q8",
+  "offlineRemoteDisabled": true,
+  "firstLoadMs": 991,
+  "embedderLoadMs": 991,
+  "outputDimension": 384,
+  "dimsCorrect": true,
+  "normsOk": true,
+  "norms": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "similarity": {
+    "trQuery_vs_enExonPassage": 0.7807,
+    "trQuery_vs_enExon44Passage": 0.8354,
+    "enQuery_vs_enExonPassage": 0.9217,
+    "unrelatedQuery_vs_cakePassage": 0.7261
+  },
+  "warmSingleQueryLatencyMs": {
+    "samples": 12,
+    "p50": 4,
+    "p95": 4,
+    "min": 3,
+    "max": 4
+  },
+  "memoryMB": {
+    "rss": 367,
+    "heapUsed": 108,
+    "external": 47
+  },
+  "node": "v24.18.0",
+  "platform": "win32-x64",
+  "date": "2026-12-30T09:02:45.269Z"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "dmdwarrior-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DMDWarrior AI — multilingual content assistant (Phase 1 feasibility prototype)",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:retrieval": "node scripts/benchmark/evaluate.mjs --min-queries 100 --write-docs",
+    "test:retrieval:holdout": "node scripts/benchmark/evaluate.mjs --queries tests/retrieval/holdout-queries.jsonl --modes hybrid --out-prefix holdout-",
+    "lint": "eslint .",
+    "index:sample": "node scripts/index/build-sample-index.mjs",
+    "index:verify": "node scripts/index/verify-index.mjs",
+    "benchmark": "node scripts/benchmark/run-benchmark.mjs",
+    "verify:model": "node scripts/verify/verify-model.mjs",
+    "discover:sources": "node scripts/fetch/discover-sources.mjs",
+    "fetch:sample": "node scripts/fetch/fetch-sample-corpus.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
+}

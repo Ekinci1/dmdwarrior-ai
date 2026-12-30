@@ -1,0 +1,53 @@
+# AGENTS.md — DMDWarrior AI working rules
+
+These rules apply to every agent/session working in this repository and complement
+`PROJECT-SPECIFICATION.md`, which is the binding master specification.
+
+## Start of every session
+
+1. Read `PROJECT-SPECIFICATION.md`, `PROJECT-STATUS.md`, and the latest phase report in `docs/phases/`.
+2. Check `git status` and the current directory; do not redo already completed work.
+3. Work only on the current phase. Seven phases only — never add or skip phases.
+
+## Hard boundaries
+
+- **No phase advance** without explicit product-owner approval at the phase gate.
+- **No commit, push, merge, deploy, DNS change, GitHub repo creation, cron installation, or live WordPress/DB change** without explicit user approval. A remote exists (`origin` -> `https://github.com/Ekinci1/dmdwarrior-ai.git`); commit/push still require separate approval.
+- **No paid API, paid service, credit, GPU or plan upgrade.** If a need arises, stop and report free alternatives. Never enable a paid fallback.
+- Never log, write or commit secrets, passwords, tokens, patient data or raw user queries. Secrets live only in local `.env` (gitignored); `.env.example` holds placeholders only.
+- Never modify live DMDWarrior content or existing applications. Source access is read-only, low-volume, allowlisted (`dmdwarrior.com`), HTTPS only.
+- Never run load tests against the live site. Staging load tests need explicit permission.
+- Do not invent URLs, database schemas, sitemap paths, multilingual URL codes or capacity numbers. Ask for safe exports or owner-provided facts instead.
+- Do not ask users to paste credentials into chat.
+- Communicate with the user in **Turkish**. Code identifiers, file names and technical terms may stay English.
+
+## Technical conventions
+
+- Node.js >= 24, ESM (`"type": "module"`), plain JavaScript + JSDoc; no build step.
+- Tests use `node:test` and must be deterministic, offline and fixture-based (`npm test`). Real-model evaluation is `npm run test:retrieval` / `npm run test:retrieval:holdout`; benchmarks are `npm run benchmark`.
+- Keep dependencies minimal and pinned; verify licenses and `npm audit` for new packages.
+- Model files and index snapshots are local only: `model-cache/` and `local-data/` are gitignored. Runtime model loading must stay offline (`env.allowRemoteModels = false`); if the model is missing, fall back to lexical-only and report `mode: "lexical"` + `modelFallback: true`.
+- Results must come only from the loaded snapshot: `id, type, locale, title, description, url, isLanguageFallback` plus optional `updatedAt` / `nctIds`. Never expose scores, vectors or internal debug data in public responses.
+- Exact identifiers are hard guardrails: different NCT numbers, exon numbers or drug aliases must never be substituted for each other.
+- The assistant never generates free-text medical answers; advice-seeking queries carry a `notices: ["medical_advice"]` flag for the UI layer.
+- Snapshot builds stage into a temp directory, write checksummed files, keep the previous snapshot, and swap `ACTIVE.json` only after a complete build.
+- Search thresholds (`semanticMinByLocale`, `lexicalMin`, `relativeGap`, …) are calibrated values documented in the Phase 1 report; re-validate them on a larger held-out set in Phase 3 instead of silently changing them.
+
+## End of every session
+
+Update `PROJECT-STATUS.md` (current phase, checkpoint, approval status, completed work, pending tests, known issues, next safe step) and report in Turkish: changed files, test counts, pass/fail, measurements, risks, cost impact, and an explicit STOP awaiting approval when a gate is reached.
+
+## Useful commands
+
+```bash
+npm test
+npm run lint
+npm run discover:sources
+npm run fetch:sample
+npm run index:sample
+npm run index:verify
+npm run verify:model
+npm run test:retrieval
+npm run test:retrieval:holdout
+npm run benchmark
+```

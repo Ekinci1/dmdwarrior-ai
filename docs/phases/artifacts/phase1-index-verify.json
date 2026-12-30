@@ -1,0 +1,136 @@
+{
+  "verifiedAt": "2026-12-30T09:02:45.685Z",
+  "snapshot": "C:\\Users\\ekinc\\AI\\local-data\\index\\snapshots\\phase1-sample-v1",
+  "index_version": "phase1-sample-v1",
+  "snapshot_files": {
+    "documents.json": {
+      "sha256": "c2b212426219d4409ed492de964a11e5b111f3d821183bfe296cbd9379a8e5d7",
+      "bytes": 92325
+    },
+    "chunks.json": {
+      "sha256": "4fde1cfb8287b7c8c1f625e578f36b2fcd9bfea541a76a0a89894a649de107dd",
+      "bytes": 489445
+    },
+    "vectors.f32": {
+      "sha256": "37a8430c3ada67a1b610e442d952b389c691f50c22552b41c61abea93c6e7156",
+      "bytes": 718848
+    }
+  },
+  "total_checks": 19,
+  "passed": 19,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "active.index_version == manifest.index_version",
+      "ok": true,
+      "detail": "phase1-sample-v1 / phase1-sample-v1"
+    },
+    {
+      "name": "documents == manifest.doc_count",
+      "ok": true,
+      "detail": "100 / 100"
+    },
+    {
+      "name": "chunks == manifest.chunk_count",
+      "ok": true,
+      "detail": "468 / 468"
+    },
+    {
+      "name": "vectors length == chunks * dim",
+      "ok": true,
+      "detail": "179712"
+    },
+    {
+      "name": "embedding_dim == 384",
+      "ok": true,
+      "detail": "384"
+    },
+    {
+      "name": "no duplicate document_id",
+      "ok": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "name": "no duplicate URL",
+      "ok": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "name": "all URLs allowed (https, dmdwarrior.com)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all URLs valid public result URLs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all docs have title/description/status/locale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balanced locale coverage (10 docs x 10 locales)",
+      "ok": true,
+      "detail": "{\"en\":10,\"tr\":10,\"zh\":10,\"hi\":10,\"es\":10,\"fr\":10,\"de\":10,\"pt\":10,\"ru\":10,\"ar\":10}"
+    },
+    {
+      "name": "no duplicate chunk_id",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "chunk vector offsets contiguous",
+      "ok": true,
+      "detail": "0 bad offsets"
+    },
+    {
+      "name": "chunk text hashes match",
+      "ok": true,
+      "detail": "0 mismatches"
+    },
+    {
+      "name": "no orphan chunks",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "chunk embedding_model matches manifest",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "all chunk vectors L2-normalized",
+      "ok": true,
+      "detail": "0 bad norms"
+    },
+    {
+      "name": "document chunk_count matches chunks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every doc has >=1 chunk",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "counts": {
+    "documents": 100,
+    "chunks": 468,
+    "by_locale": {
+      "en": 10,
+      "tr": 10,
+      "zh": 10,
+      "hi": 10,
+      "es": 10,
+      "fr": 10,
+      "de": 10,
+      "pt": 10,
+      "ru": 10,
+      "ar": 10
+    },
+    "vectors_bytes": 718848
+  }
+}

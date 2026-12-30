@@ -1,0 +1,231 @@
+{
+  "generatedAt": "2026-12-30T09:01:32.585Z",
+  "snapshot": {
+    "active": "snapshots/phase1-sample-v1",
+    "index_version": "phase1-sample-v1",
+    "updated_at": "2026-12-30T08:57:06.058Z"
+  },
+  "index_version": "phase1-sample-v1",
+  "queries_file": "tests/retrieval/holdout-queries.jsonl",
+  "query_count": 20,
+  "options": {
+    "rrfK": 60,
+    "wLexical": 1,
+    "wSemantic": 1,
+    "semanticMin": 0.84,
+    "semanticMinByLocale": {
+      "en": 0.83,
+      "tr": 0.84,
+      "zh": 0.87,
+      "hi": 0.81,
+      "es": 0.84,
+      "fr": 0.84,
+      "de": 0.83,
+      "pt": 0.84,
+      "ru": 0.82,
+      "ar": 0.83
+    },
+    "lexicalMin": 1,
+    "lexicalMinTerms": 2,
+    "lexicalStrongMin": 12,
+    "relativeGap": 0.55,
+    "maxResults": 5
+  },
+  "summaries": {
+    "hybrid": {
+      "mode": "hybrid",
+      "queries": 20,
+      "positives": {
+        "total": 10,
+        "hit": 10,
+        "hit_rate": 1,
+        "per_locale_hit_rate": {
+          "en": 1,
+          "tr": 1,
+          "zh": 1,
+          "hi": 1,
+          "es": 1,
+          "fr": 1,
+          "de": 1,
+          "pt": 1,
+          "ru": 1,
+          "ar": 1
+        }
+      },
+      "exact_guardrail": {
+        "total": 0,
+        "pass": 0,
+        "wrong_exact_matches": 0
+      },
+      "irrelevant": {
+        "total": 10,
+        "no_result_pass": 10,
+        "unexpected_results": 0
+      },
+      "absent_nct": {
+        "total": 0,
+        "no_result_pass": 0,
+        "false_exact_matches": 0
+      },
+      "medical_advice": {
+        "total": 0,
+        "notice_present": 0
+      },
+      "invariants": {
+        "locale_violations": 0,
+        "url_violations": 0,
+        "duplicate_id_violations": 0,
+        "limit_violations": 0,
+        "returned_ids_outside_index": 0
+      },
+      "latency_ms": {
+        "p50": 9.93,
+        "p95": 21.08
+      },
+      "by_locale": {
+        "en": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "tr": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "zh": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "hi": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "es": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "fr": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "de": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "pt": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "ru": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "ar": {
+          "positive_hit": 1,
+          "positive_total": 1,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        }
+      },
+      "by_group": {
+        "natural_reading_frame": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "irrelevant": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        }
+      }
+    }
+  }
+}

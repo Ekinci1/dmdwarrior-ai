@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+local-data/
+model-cache/
+*.log
+.DS_Store
+Thumbs.db
