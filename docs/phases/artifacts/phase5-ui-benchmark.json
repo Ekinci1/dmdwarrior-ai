@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-30T12:25:03.573Z",
+  "notes": [
+    "Standalone page: HTML + CSS + page/app/core JS + one locale JSON.",
+    "WordPress embed lazy mode: only loader.js is fetched on page load; launcher styles are inline in loader.js.",
+    "Widget assets (CSS, module JS, shared core/app JS, locale JSON) load only after click/Enter or for data-lazy=\"visible\" when near viewport.",
+    "gzip_bytes are zlib estimates; Hostinger/LiteSpeed may serve gzip or brotli."
+  ],
+  "files": {
+    "ui/index.html": {
+      "path": "/public/ui/index.html",
+      "bytes": 864,
+      "gzip_bytes": 505,
+      "sha256": "80643ef4d6a49d13e62afdbf6f2a6c0c3421d93ebd8ab00adaf55b9012e5de25"
+    },
+    "ui/app.css": {
+      "path": "/public/ui/app.css",
+      "bytes": 17938,
+      "gzip_bytes": 3879,
+      "sha256": "aedc36e5f77054290e6f269e67591d4cde93e2ad56c7ae510b7fb47a0bc31c0c"
+    },
+    "ui/page.js": {
+      "path": "/public/ui/page.js",
+      "bytes": 1206,
+      "gzip_bytes": 599,
+      "sha256": "d0e55e6c70c0700f7ea1459560bbcfceb69ff9ccd5a7d621b23b58e30a76e96f"
+    },
+    "ui/ui-app.js": {
+      "path": "/public/ui/ui-app.js",
+      "bytes": 22626,
+      "gzip_bytes": 5369,
+      "sha256": "e59ac3de9663ce6f8b1b08d8aefa343219d8fd63d01aa4ad3047267270a13e0b"
+    },
+    "ui/ui-core.js": {
+      "path": "/public/ui/ui-core.js",
+      "bytes": 7163,
+      "gzip_bytes": 2403,
+      "sha256": "745c660410f872e2365d8f60c61196bb0f8b8c8017ffe7b40a06ead24dd550c7"
+    },
+    "ui/locales/en.json": {
+      "path": "/public/ui/locales/en.json",
+      "bytes": 3160,
+      "gzip_bytes": 1288,
+      "sha256": "dd8436e0756a12454bc6f0a455a9242b157167b61a13f81815176b3a70eb8ea8"
+    },
+    "embed/loader.js": {
+      "path": "/public/embed/loader.js",
+      "bytes": 9017,
+      "gzip_bytes": 3091,
+      "sha256": "6007b6758de0a5a6f73cee26916414375c3a80a0bcfd90e757104819a484cc11"
+    },
+    "embed/widget.js": {
+      "path": "/public/embed/widget.js",
+      "bytes": 929,
+      "gzip_bytes": 480,
+      "sha256": "194cfa1b67092dc550c222023da351f6de39d772d09b7f6ebbc389c6f574ad92"
+    },
+    "embed/preview-wordpress.html": {
+      "path": "/public/embed/preview-wordpress.html",
+      "bytes": 4527,
+      "gzip_bytes": 1921,
+      "sha256": "7668b39c2f234885f0cff2d449d47b02948768561b4db4bc5f9e7a4a3bfbe7dd"
+    }
+  },
+  "scenarios": {
+    "standalone_initial": {
+      "raw_bytes": 52957,
+      "gzip_bytes": 14043,
+      "files": [
+        "/public/ui/index.html",
+        "/public/ui/app.css",
+        "/public/ui/page.js",
+        "/public/ui/ui-app.js",
+        "/public/ui/ui-core.js",
+        "/public/ui/locales/en.json"
+      ]
+    },
+    "embed_lazy_initial": {
+      "raw_bytes": 9017,
+      "gzip_bytes": 3091,
+      "files": [
+        "/public/embed/loader.js"
+      ]
+    },
+    "embed_after_open": {
+      "raw_bytes": 60833,
+      "gzip_bytes": 16510,
+      "files": [
+        "/public/embed/loader.js",
+        "/public/ui/app.css",
+        "/public/embed/widget.js",
+        "/public/ui/ui-app.js",
+        "/public/ui/ui-core.js",
+        "/public/ui/locales/en.json"
+      ]
+    }
+  },
+  "comparison": {
+    "lazy_initial_vs_full_widget_raw_saving_bytes": 51816,
+    "lazy_initial_vs_full_widget_raw_saving_percent": 85.2,
+    "lazy_initial_vs_standalone_raw_saving_bytes": 43940,
+    "lazy_initial_vs_standalone_raw_saving_percent": 83,
+    "lazy_initial_requests": 1,
+    "full_widget_requests": 5,
+    "standalone_requests": 6
+  }
+}

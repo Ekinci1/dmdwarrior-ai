@@ -107,6 +107,21 @@ Bazı Hostinger panelleri build komutunu otomatik/daha önce kaydedilmiş olarak
 
 Hostinger, entry file'ın 3 saniye içinde `listen()` çağırmasını zorunlu tutar; `if (require.main === module)` benzeri koşullu başlatma desteklenmez. Bu projede `src/server/index.js` doğrudan `startServer()` çağırır ve `startServer()` HTTP portunu **hemen** dinlemeye başlar (`503 {"status":"initializing"}`), snapshot + model + arama motoru hazır olunca istekleri devralır (`/health` 200). Entry file olarak `src/server/index.js` seçili olmalı ve deploy edilen commit `3dc8862` veya sonrası olmalıdır.
 
+## 6.3 Phase 5 UI ve WordPress embed yolları (deploy edildiyse)
+
+Phase 5 kodu deploy edildikten sonra aynı Node servisi şu yolları da sunar:
+
+| Yol | İçerik |
+|---|---|
+| `GET /` | 10 dilli bağımsız arama arayüzü (`noindex`; `?locale=tr` / `?locale=ar` destekli) |
+| `GET /ui/*` | Paylaşılan CSS/JS, `ui-core.js`, `ui-app.js`, `locales/*.json` |
+| `GET /embed/loader.js` | WordPress Custom HTML bloğunun küçük lazy loader'ı |
+| `GET /embed/widget.js` | Loader tarafından tıklama sonrası yüklenen widget modülü |
+| `GET /preview/wordpress` | Mock WordPress staging preview (`?locale=tr`, `?locale=ar`) |
+| `GET /robots.txt` | `User-agent: * / Disallow: /` |
+
+Tüm yanıtlarda `X-Robots-Tag: noindex, nofollow, noarchive` bulunur; statik CSS/JS `max-age=3600`, locale JSON `max-age=600`, HTML/API `no-store`. Gerçek WordPress (`https://dmdwarrior.com`) üzerinden cross-origin API/locale çağrıları için Phase 6'da CORS allowlist gerekir; ayrıntı: `docs/deployment/WORDPRESS-EMBED.md`.
+
 ## 7. Sık yapılan hatalar
 
 - ❌ Build command = `npm run index:sample` → `ENOENT local-data/sample-corpus.jsonl`.

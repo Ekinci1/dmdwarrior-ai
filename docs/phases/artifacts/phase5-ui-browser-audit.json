@@ -1,0 +1,1510 @@
+{
+  "generatedAt": "2026-12-30T12:24:38.173Z",
+  "browser": "chrome.exe",
+  "baseUrl": "http://127.0.0.1:59194",
+  "modelReady": true,
+  "indexVersion": "phase4-full-v1",
+  "locales": {
+    "en": {
+      "dir": "ltr",
+      "lang": "en",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "tr": {
+      "dir": "ltr",
+      "lang": "tr",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "zh": {
+      "dir": "ltr",
+      "lang": "zh",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "hi": {
+      "dir": "ltr",
+      "lang": "hi",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "es": {
+      "dir": "ltr",
+      "lang": "es",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "fr": {
+      "dir": "ltr",
+      "lang": "fr",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "de": {
+      "dir": "ltr",
+      "lang": "de",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "pt": {
+      "dir": "ltr",
+      "lang": "pt",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "ru": {
+      "dir": "ltr",
+      "lang": "ru",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    },
+    "ar": {
+      "dir": "rtl",
+      "lang": "ar",
+      "mismatches": [],
+      "examplesOk": true,
+      "noKeyLeak": true,
+      "widths": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      },
+      "pass": true
+    }
+  },
+  "interactions": {
+    "keyboardFirstTab": {
+      "cls": "ddw-skip-link",
+      "tag": "A",
+      "top": 12,
+      "text": "Skip to main content"
+    },
+    "enNct": {
+      "count": 2,
+      "status": "Results: 2",
+      "heading": "Search results",
+      "focusedHeading": true,
+      "firstType": "clinical_trial",
+      "firstBadge": "Clinical trial",
+      "firstTitle": "WVE-N531 Exon 53 Skipping Trial for DMD | FORWARD-53",
+      "firstHref": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2",
+      "firstMeta": "Sponsor: Wave Life SciencesStatus: Active, not recruiting",
+      "nctChips": [
+        "NCT04906460"
+      ],
+      "updated": "Updated: Dec 17, 2026",
+      "allLinksSafe": true,
+      "adviceVisible": false,
+      "rawInternalInDom": false
+    },
+    "trTool": {
+      "count": 5,
+      "firstType": "tool",
+      "firstBadge": "Ekzon aracı",
+      "firstTitle": "DMD Ekzon 51 Delesyonu | Çerçeve Dışı, Ekzon 50 Atlama",
+      "relatedHeading": "İlgili bilgiler",
+      "relatedLinks": 2,
+      "relatedLabel": "Makale",
+      "resultsTitle": "Arama sonuçları",
+      "status": "Sonuç sayısı: 5"
+    },
+    "arRtl": {
+      "dir": "rtl",
+      "htmlDir": "rtl",
+      "count": 5,
+      "firstType": "tool",
+      "firstBadge": "أداة الإكسونات",
+      "firstTitle": "DMD حذف الإكسونات 44 | Out-Of-Frame, الإكسون 45 Skip",
+      "resultsTitle": "نتائج البحث",
+      "status": "النتائج: 5",
+      "badgeAtInlineStart": true,
+      "rootLooksRtl": true
+    },
+    "advice": {
+      "notice": "İlaç veya tedavi öneremeyiz. Aşağıda yalnızca ilgili yayımlanmış DMDWarrior sayfaları listelenir; tıbbi kararlar için sağlık uzmanınıza danışın.",
+      "role": "alert",
+      "medicalNotice": "Bu araç yalnızca DMDWarrior'da yayımlanmış içerikleri bulur. Tıbbi tanı, tedavi veya tedavi önerisi vermez. Her zaman sağlık uzmanınıza danışın.",
+      "count": 3
+    },
+    "emptyState": {
+      "title": "No matching content found",
+      "body": "Try a different keyword, check the spelling, or use an exon number, NCT number or drug name.",
+      "count": 0,
+      "status": "Results: 0"
+    },
+    "validation": {
+      "error": "Please enter a search term.",
+      "invalid": "true",
+      "inputFocused": true,
+      "resultsHidden": true
+    },
+    "networkError": {
+      "title": "Search could not be completed",
+      "body": "Check your internet connection and try again.",
+      "role": "alert",
+      "retry": "Try again"
+    }
+  },
+  "widget": {
+    "previewInitial": {
+      "launcherText": "Search DMDWarrior with AI",
+      "launcherLang": "en",
+      "launcherDir": "ltr",
+      "state": "lazy",
+      "resources": [
+        "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+        "/embed/loader.js",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BrGGs0L5d6jKMh-oioV3U3b5dsN77NZg-53Vc5rqDDjfDGrSSBG39E9rgDGkzVkeYUaBVGJ5UWDVU7xoov-v0Kw/init",
+        "/favicon.ico"
+      ],
+      "canonical": [
+        {
+          "rel": "canonical",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress"
+        }
+      ],
+      "hreflang": [
+        {
+          "hreflang": "en",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress"
+        },
+        {
+          "hreflang": "tr",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+        },
+        {
+          "hreflang": "ar",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+        }
+      ],
+      "metaRobots": "noindex, nofollow, noarchive",
+      "widgetMounted": false,
+      "timing": {
+        "domContentLoaded": 48,
+        "load": 49
+      }
+    },
+    "afterOpen": {
+      "state": "ready",
+      "resources": [
+        "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+        "/embed/loader.js",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BrGGs0L5d6jKMh-oioV3U3b5dsN77NZg-53Vc5rqDDjfDGrSSBG39E9rgDGkzVkeYUaBVGJ5UWDVU7xoov-v0Kw/init",
+        "/favicon.ico",
+        "/ui/app.css",
+        "/embed/widget.js",
+        "/ui/ui-app.js",
+        "/ui/ui-core.js",
+        "/ui/locales/en.json"
+      ],
+      "canonical": [
+        {
+          "rel": "canonical",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress"
+        }
+      ],
+      "hreflang": [
+        {
+          "hreflang": "en",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress"
+        },
+        {
+          "hreflang": "tr",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+        },
+        {
+          "hreflang": "ar",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+        }
+      ],
+      "inputFocused": true,
+      "url": "http://127.0.0.1:59194/preview/wordpress",
+      "bodyHasWidgetRoot": true,
+      "adviceNotice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional."
+    },
+    "search": {
+      "count": 5,
+      "firstType": "tool",
+      "relatedLinks": 3,
+      "linkSafe": true,
+      "url": "http://127.0.0.1:59194/preview/wordpress"
+    },
+    "widths": {
+      "320": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      },
+      "768": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      },
+      "1280": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    "arabic": {
+      "launcher": {
+        "text": "ابحث في DMDWarrior بالذكاء الاصطناعي",
+        "dir": "rtl",
+        "lang": "ar"
+      },
+      "widget": {
+        "dir": "rtl",
+        "htmlDir": "ltr",
+        "tagline": "ابحث في محتوى DMDWarrior المنشور بـ 10 لغات",
+        "notice": "تبحث هذه الأداة فقط في المحتوى المنشور على DMDWarrior. ولا تقدّم استشارة طبية أو تشخيصًا أو توصيات علاجية. استشر مختص الرعاية الصحية دائمًا.",
+        "dirComputed": "rtl"
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "name": "en-results",
+      "path": "docs/phases/artifacts/phase5-preview-en-results.png",
+      "bytes": 216557
+    },
+    {
+      "name": "tr-mobile-results",
+      "path": "docs/phases/artifacts/phase5-preview-tr-mobile.png",
+      "bytes": 202490
+    },
+    {
+      "name": "ar-rtl-mobile-results",
+      "path": "docs/phases/artifacts/phase5-preview-ar-rtl.png",
+      "bytes": 182596
+    },
+    {
+      "name": "wordpress-widget-results",
+      "path": "docs/phases/artifacts/phase5-preview-wordpress-widget.png",
+      "bytes": 202455
+    }
+  ],
+  "checks": [
+    {
+      "name": "locale:en:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:en:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:en:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:en:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:en:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:en:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:en:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:en:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:en:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:tr:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:tr:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:tr:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:tr:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:tr:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:tr:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:tr:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:tr:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:tr:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:zh:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:zh:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:zh:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:zh:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:zh:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:zh:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:zh:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:zh:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:zh:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:hi:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:hi:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:hi:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:hi:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:hi:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:hi:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:hi:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:hi:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:hi:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:es:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:es:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:es:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:es:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:es:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:es:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:es:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:es:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:es:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:fr:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:fr:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:fr:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:fr:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:fr:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:fr:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:fr:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:fr:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:fr:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:de:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:de:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:de:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:de:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:de:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:de:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:de:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:de:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:de:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:pt:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:pt:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:pt:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:pt:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:pt:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:pt:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:pt:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:pt:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:pt:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ru:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ru:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ru:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ru:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ru:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ru:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ru:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ru:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ru:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ar:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ar:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ar:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ar:lang",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ar:dir",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ar:title",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ar:stringsComplete",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ar:noKeyLeak",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale:ar:localeOptions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "keyboard:first-tab-focuses-visible-skip-link",
+      "ok": true,
+      "detail": {
+        "cls": "ddw-skip-link",
+        "tag": "A",
+        "top": 12,
+        "text": "Skip to main content"
+      }
+    },
+    {
+      "name": "interaction:en:NCT-result-card-metadata-and-focus",
+      "ok": true,
+      "detail": {
+        "count": 2,
+        "status": "Results: 2",
+        "heading": "Search results",
+        "focusedHeading": true,
+        "firstType": "clinical_trial",
+        "firstBadge": "Clinical trial",
+        "firstTitle": "WVE-N531 Exon 53 Skipping Trial for DMD | FORWARD-53",
+        "firstHref": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2",
+        "firstMeta": "Sponsor: Wave Life SciencesStatus: Active, not recruiting",
+        "nctChips": [
+          "NCT04906460"
+        ],
+        "updated": "Updated: Dec 17, 2026",
+        "allLinksSafe": true,
+        "adviceVisible": false,
+        "rawInternalInDom": false
+      }
+    },
+    {
+      "name": "interaction:tr:exon-tool-related-links",
+      "ok": true,
+      "detail": {
+        "count": 5,
+        "firstType": "tool",
+        "firstBadge": "Ekzon aracı",
+        "firstTitle": "DMD Ekzon 51 Delesyonu | Çerçeve Dışı, Ekzon 50 Atlama",
+        "relatedHeading": "İlgili bilgiler",
+        "relatedLinks": 2,
+        "relatedLabel": "Makale",
+        "resultsTitle": "Arama sonuçları",
+        "status": "Sonuç sayısı: 5"
+      }
+    },
+    {
+      "name": "interaction:tr:mobile-320-results-no-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "interaction:ar:rtl-results-localized",
+      "ok": true,
+      "detail": {
+        "dir": "rtl",
+        "htmlDir": "rtl",
+        "count": 5,
+        "firstType": "tool",
+        "firstBadge": "أداة الإكسونات",
+        "firstTitle": "DMD حذف الإكسونات 44 | Out-Of-Frame, الإكسون 45 Skip",
+        "resultsTitle": "نتائج البحث",
+        "status": "النتائج: 5",
+        "badgeAtInlineStart": true,
+        "rootLooksRtl": true
+      }
+    },
+    {
+      "name": "interaction:ar:mobile-320-rtl-no-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "interaction:advice-notice-visible-and-localized",
+      "ok": true,
+      "detail": {
+        "notice": "İlaç veya tedavi öneremeyiz. Aşağıda yalnızca ilgili yayımlanmış DMDWarrior sayfaları listelenir; tıbbi kararlar için sağlık uzmanınıza danışın.",
+        "role": "alert",
+        "medicalNotice": "Bu araç yalnızca DMDWarrior'da yayımlanmış içerikleri bulur. Tıbbi tanı, tedavi veya tedavi önerisi vermez. Her zaman sağlık uzmanınıza danışın.",
+        "count": 3
+      }
+    },
+    {
+      "name": "interaction:no-results-state",
+      "ok": true,
+      "detail": {
+        "title": "No matching content found",
+        "body": "Try a different keyword, check the spelling, or use an exon number, NCT number or drug name.",
+        "count": 0,
+        "status": "Results: 0"
+      }
+    },
+    {
+      "name": "interaction:empty-query-validation",
+      "ok": true,
+      "detail": {
+        "error": "Please enter a search term.",
+        "invalid": "true",
+        "inputFocused": true,
+        "resultsHidden": true
+      }
+    },
+    {
+      "name": "interaction:network-error-state-with-retry",
+      "ok": true,
+      "detail": {
+        "title": "Search could not be completed",
+        "body": "Check your internet connection and try again.",
+        "role": "alert",
+        "retry": "Try again"
+      }
+    },
+    {
+      "name": "wordpress-preview:lazy-loader-only-before-interaction",
+      "ok": true,
+      "detail": {
+        "launcherText": "Search DMDWarrior with AI",
+        "launcherLang": "en",
+        "launcherDir": "ltr",
+        "state": "lazy",
+        "resources": [
+          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "/embed/loader.js",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BrGGs0L5d6jKMh-oioV3U3b5dsN77NZg-53Vc5rqDDjfDGrSSBG39E9rgDGkzVkeYUaBVGJ5UWDVU7xoov-v0Kw/init",
+          "/favicon.ico"
+        ],
+        "canonical": [
+          {
+            "rel": "canonical",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          }
+        ],
+        "hreflang": [
+          {
+            "hreflang": "en",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          },
+          {
+            "hreflang": "tr",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+          },
+          {
+            "hreflang": "ar",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+          }
+        ],
+        "metaRobots": "noindex, nofollow, noarchive",
+        "widgetMounted": false,
+        "timing": {
+          "domContentLoaded": 48,
+          "load": 49
+        }
+      }
+    },
+    {
+      "name": "wordpress-preview:canonical-hreflang-present-before",
+      "ok": true,
+      "detail": {
+        "canonical": [
+          {
+            "rel": "canonical",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          }
+        ],
+        "hreflang": [
+          {
+            "hreflang": "en",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          },
+          {
+            "hreflang": "tr",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+          },
+          {
+            "hreflang": "ar",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wordpress-preview:widget-assets-loaded-after-click-and-focused",
+      "ok": true,
+      "detail": {
+        "state": "ready",
+        "resources": [
+          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "/embed/loader.js",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BrGGs0L5d6jKMh-oioV3U3b5dsN77NZg-53Vc5rqDDjfDGrSSBG39E9rgDGkzVkeYUaBVGJ5UWDVU7xoov-v0Kw/init",
+          "/favicon.ico",
+          "/ui/app.css",
+          "/embed/widget.js",
+          "/ui/ui-app.js",
+          "/ui/ui-core.js",
+          "/ui/locales/en.json"
+        ],
+        "canonical": [
+          {
+            "rel": "canonical",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          }
+        ],
+        "hreflang": [
+          {
+            "hreflang": "en",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          },
+          {
+            "hreflang": "tr",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+          },
+          {
+            "hreflang": "ar",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+          }
+        ],
+        "inputFocused": true,
+        "url": "http://127.0.0.1:59194/preview/wordpress",
+        "bodyHasWidgetRoot": true,
+        "adviceNotice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional."
+      }
+    },
+    {
+      "name": "wordpress-preview:canonical-hreflang-unchanged-after-mount",
+      "ok": true,
+      "detail": {
+        "canonical": [
+          {
+            "rel": "canonical",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          }
+        ],
+        "hreflang": [
+          {
+            "hreflang": "en",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          },
+          {
+            "hreflang": "tr",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+          },
+          {
+            "hreflang": "ar",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wordpress-preview:widget-search-results",
+      "ok": true,
+      "detail": {
+        "count": 5,
+        "firstType": "tool",
+        "relatedLinks": 3,
+        "linkSafe": true,
+        "url": "http://127.0.0.1:59194/preview/wordpress"
+      }
+    },
+    {
+      "name": "wordpress-preview:width:320:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "wordpress-preview:width:768:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "wordpress-preview:width:1280:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "wordpress-preview:arabic-launcher-rtl",
+      "ok": true,
+      "detail": {
+        "text": "ابحث في DMDWarrior بالذكاء الاصطناعي",
+        "dir": "rtl",
+        "lang": "ar"
+      }
+    },
+    {
+      "name": "wordpress-preview:arabic-widget-rtl-localized",
+      "ok": true,
+      "detail": {
+        "dir": "rtl",
+        "htmlDir": "ltr",
+        "tagline": "ابحث في محتوى DMDWarrior المنشور بـ 10 لغات",
+        "notice": "تبحث هذه الأداة فقط في المحتوى المنشور على DMDWarrior. ولا تقدّم استشارة طبية أو تشخيصًا أو توصيات علاجية. استشر مختص الرعاية الصحية دائمًا.",
+        "dirComputed": "rtl"
+      }
+    },
+    {
+      "name": "wordpress-preview:arabic-widget-320-no-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "standalone:loads-all-ui-assets",
+      "ok": true,
+      "detail": [
+        "/ui/app.css",
+        "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+        "/ui/page.js",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BMG1Mf6CjVlxGJflzFSNuDLU8oj1ZMRTmGsWoer65oEA09Vu2kUsN1-vTxjhJy6SP8KA6TqVj_TTXvg2YpCAE-w/init",
+        "/ui/ui-core.js",
+        "/ui/ui-app.js",
+        "/ui/locales/en.json"
+      ]
+    }
+  ],
+  "failures": [],
+  "performance": {
+    "standalone": {
+      "domContentLoaded": 49,
+      "load": 49,
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 60
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 64
+        }
+      ],
+      "resources": [
+        {
+          "path": "/ui/app.css",
+          "transferSize": 18238,
+          "duration": 10
+        },
+        {
+          "path": "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "transferSize": 0,
+          "duration": 3
+        },
+        {
+          "path": "/ui/page.js",
+          "transferSize": 1506,
+          "duration": 10
+        },
+        {
+          "path": "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BMG1Mf6CjVlxGJflzFSNuDLU8oj1ZMRTmGsWoer65oEA09Vu2kUsN1-vTxjhJy6SP8KA6TqVj_TTXvg2YpCAE-w/init",
+          "transferSize": 0,
+          "duration": 2
+        },
+        {
+          "path": "/ui/ui-core.js",
+          "transferSize": 7463,
+          "duration": 7
+        },
+        {
+          "path": "/ui/ui-app.js",
+          "transferSize": 22926,
+          "duration": 7
+        },
+        {
+          "path": "/ui/locales/en.json",
+          "transferSize": 3460,
+          "duration": 6
+        }
+      ],
+      "resourceCount": 7,
+      "transferBytes": 53593
+    }
+  },
+  "summary": {
+    "checks": 112,
+    "passed": 112,
+    "failed": 0,
+    "allPass": true
+  }
+}

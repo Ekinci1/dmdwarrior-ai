@@ -1,16 +1,25 @@
 /**
- * DMDWarrior AI HTTP API (Phase 3).
- *   POST /api/search  -> validated hybrid/lexical search over the active snapshot
- *   GET  /health      -> safe public readiness summary
+ * DMDWarrior AI HTTP API + Phase 5 UI (Phase 3–5).
+ *   POST /api/search      -> validated hybrid/lexical search over the active snapshot
+ *   GET  /health          -> safe public readiness summary
+ *   GET  /                -> standalone search UI (10 locales, noindex)
+ *   GET  /ui/*            -> UI assets + locale files
+ *   GET  /embed/*         -> lightweight WordPress embed loader/widget + staging preview
+ *   GET  /robots.txt      -> disallow all indexing on the AI subdomain
  *
  * Privacy: request bodies/queries are never logged or cached; Cache-Control: no-store
- * on every response. Error responses contain only stable machine codes.
+ * on API/HTML responses. Error responses contain only stable machine codes.
  */
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { SUPPORTED_LOCALES, normalizeQueryInput } from '../search/text.js';
 
 export const SERVICE_NAME = 'dmdwarrior-ai';
 const ALLOWED_BODY_KEYS = new Set(['query', 'locale', 'limit']);
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const DEFAULT_PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const ROBOTS_HEADER = 'noindex, nofollow, noarchive';
 
 /**
  * Validate a POST /api/search JSON body.
@@ -128,8 +137,41 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
     next();
   });
+
+  const publicDir = config.publicDir ? path.resolve(config.publicDir) : DEFAULT_PUBLIC_DIR;
+  function staticHeaders(res, filePath) {
+    res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
+    const ext = path.extname(filePath).toLowerCase();
+    if (ext === '.css' || ext === '.js') res.setHeader('Cache-Control', 'public, max-age=3600');
+    else if (ext === '.json') res.setHeader('Cache-Control', 'public, max-age=600');
+    else res.setHeader('Cache-Control', 'no-store');
+  }
+
+  // ---- Phase 5 UI / WordPress embed / SEO controls ----
+  app.get('/', (req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
+    res.sendFile(path.join(publicDir, 'ui', 'index.html'), (err) => { if (err) next(err); });
+  });
+  app.get('/robots.txt', (req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
+    res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+  });
+  app.get('/preview/wordpress', (req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
+    res.sendFile(path.join(publicDir, 'embed', 'preview-wordpress.html'), (err) => { if (err) next(err); });
+  });
+  app.use('/ui', express.static(path.join(publicDir, 'ui'), {
+    index: false, dotfiles: 'ignore', redirect: false, setHeaders: staticHeaders,
+  }));
+  app.use('/embed', express.static(path.join(publicDir, 'embed'), {
+    index: false, dotfiles: 'ignore', redirect: false, setHeaders: staticHeaders,
+  }));
 
   const jsonBody = express.json({ limit: cfg.maxBodyBytes, strict: true, type: 'application/json' });
 
@@ -202,6 +244,9 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
   // Central error handler: body-parser / unexpected errors -> stable safe codes.
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
+    if (err?.status === 404 || err?.code === 'ENOENT') {
+      return res.status(404).json({ status: 'error', error: 'not_found' });
+    }
     if (err?.type === 'entity.too.large') {
       return res.status(413).json({ status: 'error', error: 'payload_too_large' });
     }

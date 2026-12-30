@@ -29,6 +29,8 @@
     "benchmark": "node scripts/benchmark/run-benchmark.mjs",
     "verify:model": "node scripts/verify/verify-model.mjs",
     "verify:apps": "node scripts/verify/app-smoke.mjs --write-docs",
+    "verify:ui": "node scripts/verify/ui-browser-audit.mjs --write-docs",
+    "benchmark:ui": "node scripts/benchmark/ui-benchmark.mjs --write-docs",
     "discover:sources": "node scripts/fetch/discover-sources.mjs",
     "fetch:sample": "node scripts/fetch/fetch-sample-corpus.mjs"
   },

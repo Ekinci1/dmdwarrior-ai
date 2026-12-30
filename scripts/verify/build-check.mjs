@@ -29,10 +29,19 @@ async function main() {
   const requiredSources = [
     'src/server/index.js',
     'src/server/app.js',
+    'src/server/runtime.js',
     'src/search/engine.js',
     'src/search/lexical-index.js',
     'src/indexer/snapshot.js',
     'src/model/embedder.js',
+    'public/ui/index.html',
+    'public/ui/app.css',
+    'public/ui/page.js',
+    'public/ui/ui-app.js',
+    'public/ui/ui-core.js',
+    'public/embed/loader.js',
+    'public/embed/widget.js',
+    'public/embed/preview-wordpress.html',
     'package-lock.json',
   ];
   for (const rel of requiredSources) {

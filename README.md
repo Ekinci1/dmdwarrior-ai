@@ -8,9 +8,10 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Phase 2 report:** [docs/phases/PHASE-2-INDEXING-REPORT.md](docs/phases/PHASE-2-INDEXING-REPORT.md)
 - **Phase 3 report:** [docs/phases/PHASE-3-SEARCH-REPORT.md](docs/phases/PHASE-3-SEARCH-REPORT.md)
 - **Phase 4 report:** [docs/phases/PHASE-4-INTEGRATION-REPORT.md](docs/phases/PHASE-4-INTEGRATION-REPORT.md)
+- **Phase 5 report:** [docs/phases/PHASE-5-UI-REPORT.md](docs/phases/PHASE-5-UI-REPORT.md)
 
-> Current stage: **Phase 4 — Clinical Trials, Dictionary & Exon Tool Integration (COMPLETED, Gate 4 approved & deployed)**.
-> Phases 1–4 are approved. `https://ai.dmdwarrior.com` is live on `phase4-full-v1` (9,030 docs / 40,736 chunks; commit `df7ff27`). Phases 5–7 have not started (Phase 5 awaits kickoff).
+> Current stage: **Phase 5 — User Interface & WordPress Integration (READY FOR REVIEW, Gate 5 pending)**.
+> Phases 1–4 are approved; `https://ai.dmdwarrior.com` is live on `phase4-full-v1` (9,030 docs / 40,736 chunks; commit `df7ff27`). Phase 5 adds the 10-locale search UI (`/`) and lazy WordPress embed prototype (`/embed/loader.js`, local staging preview `/preview/wordpress`); **not committed/deployed yet**. Phases 6–7 have not started.
 
 ## Architecture
 
@@ -53,7 +54,21 @@ src/server/index.js         Hostinger entry point: calls startServer() unconditi
 src/server/runtime.js       buildRuntime / startServer (binds port first, initializes runtime after), lexical fallback
 ```
 
-**Owner decision (Phase 3):** WordPress `page` records (Home/Contact/Privacy/etc.) are excluded from the AI index (`wp_page_excluded_by_owner`). **Phase 4 scope decision (pending Gate 4 confirmation):** 120 dictionary `categories/*` hub URLs without `DefinedTerm` data are excluded as `dictionary_category_page`. Active local inventory: 9,030 content pages (4,180 articles · 520 clinical trials · 3,940 dictionary terms · 390 tool pages).
+**Owner decision (Phase 3):** WordPress `page` records (Home/Contact/Privacy/etc.) are excluded from the AI index (`wp_page_excluded_by_owner`). **Phase 4 decision (Gate 4 approved):** 120 dictionary `categories/*` hub URLs without `DefinedTerm` data are excluded as `dictionary_category_page`. Active inventory: 9,030 content pages (4,180 articles · 520 clinical trials · 3,940 dictionary terms · 390 tool pages).
+
+**Phase 5 UI + WordPress embed (local, Gate 5 pending):**
+
+```
+public/ui/        index.html, app.css, page.js, ui-app.js, ui-core.js + locales/*.json (10)
+public/embed/     loader.js (lazy classic script), widget.js (module mount), preview-wordpress.html
+src/server/app.js serves / (UI), /ui/*, /embed/*, /robots.txt, /preview/wordpress + existing API
+                  X-Robots-Tag: noindex, nofollow, noarchive on every response
+```
+
+- Standalone page: `GET /?locale=tr` (or `ar` for RTL). All visible strings come from locale JSON (42 keys x 10).
+- WordPress snippet (staging prototype; requires Phase 6 CORS before real cross-origin embedding):
+  `<div data-dmdwarrior-ai data-locale="tr" data-lazy="interaction" data-theme="auto"></div><script src="https://ai.dmdwarrior.com/embed/loader.js" defer></script>`
+- Guide: [docs/deployment/WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md). Local mock WordPress preview: `/preview/wordpress` (`?locale=tr`, `?locale=ar`). No live WordPress/theme/plugin change.
 
 **API (local):** `npm run start` → `POST /api/search` with `{query, locale?, limit?}` (limit 1–5, query ≤250 code points, JSON ≤8 KB); `GET /health`. Env: `PORT` (3000), `HOST` (127.0.0.1; use `0.0.0.0` behind a host proxy), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED`, `SEARCH_MODE`, `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`. No query logging, `Cache-Control: no-store`, model failure → honest `mode:"lexical"` + `modelFallback:true`.
 
@@ -68,6 +83,8 @@ Key source files:
 | `src/search/engine.js` | Hybrid search, hard exact-identifier filters, locale preference + labeled English fallback, relevance gate, lexical fallback, Phase 4 app metadata output |
 | `src/search/intents.js` | Definition / exon-tool query intent cues used for small type-aware ranking boosts |
 | `src/indexer/sources/adapters/` | Read-only data contracts for Clinical Trials, Dictionary and Exon Tool pages (pure, failure-isolated) |
+| `public/ui/` | Standalone search UI: shared widget component, pure helpers, scoped CSS, 10 locale JSON files |
+| `public/embed/` | Lazy WordPress loader, widget entry module, mock WordPress staging preview page |
 | `src/model/embedder.js` | Local-only E5 embedder (`query: ` / `passage: `, mean pooling, L2 normalize) |
 | `src/indexer/snapshot.js` | Checksum-verified snapshot loading + ACTIVE.json resolution |
 | `src/security/url.js` | HTTPS + host allowlist + public-result URL validation |
@@ -100,7 +117,7 @@ Notes:
 | Command | Supported | Description |
 |---|---|---|
 | `npm ci` | yes | Reproducible install from lockfile |
-| `npm test` | yes | 128 deterministic unit/integration/security/retrieval-fixture tests (no network, no model needed) |
+| `npm test` | yes | 154 deterministic unit/integration/security/retrieval-fixture/UI tests (no network, no model needed) |
 | `npm run lint` | yes | ESLint 10 flat config (`eslint.config.js`) |
 | `npm run discover:sources` | yes | Read-only sitemap + WP REST discovery -> `local-data/discovery/` |
 | `npm run fetch:sample` | yes | Low-volume fetch of the 100-doc sample corpus -> `local-data/sample-corpus.jsonl` |
@@ -116,6 +133,8 @@ Notes:
 | `npm run index:verify` | yes | Verify active snapshot checksums, URLs, vectors, duplicates |
 | `npm run verify:model` | yes | Verify local model loading, dimension, normalization and sanity similarities |
 | `npm run verify:apps` | yes | Phase 4 app smoke: 40 real queries across CT/Dictionary/Tool in 10 locales via local API -> `docs/phases/artifacts/phase4-app-smoke.json` |
+| `npm run verify:ui` | yes | Phase 5 browser audit (Chrome/Edge headless via DevTools Protocol): 10 locales, 320/768/1280 overflow, keyboard, states, lazy widget, RTL -> `phase5-ui-browser-audit.json` + screenshots (needs local snapshot/model and Chrome/Edge) |
+| `npm run benchmark:ui` | yes | Phase 5 UI asset/lazy-loading byte comparison -> `phase5-ui-benchmark.json` |
 | `npm run test:retrieval` | yes | Evaluate 180 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase4-eval-summary.json` |
 | `npm run test:retrieval:holdout` | yes | Evaluate the 40 held-out queries (hybrid) |
 | `npm run benchmark` | yes | Cold/warm/concurrency/fallback benchmark -> `docs/phases/artifacts/phase1-benchmark.json` |
@@ -165,6 +184,18 @@ Full numbers, contract and limitations: [Phase 3 search report](docs/phases/PHAS
 
 Full details: [Phase 4 integration report](docs/phases/PHASE-4-INTEGRATION-REPORT.md).
 
+## Phase 5 measured results (summary)
+
+- **UI:** Vanilla HTML/CSS/ES modules, no new dependency; brand red `#a30000`; light/dark theme + `data-theme` override; Arabic RTL via logical CSS; skip link, focus management, aria-live/alert, 44–48 px targets, reduced-motion/contrast support.
+- **Locales:** 10 files x 42 keys, identical key sets + placeholders, no empty visible strings; Arabic `dir: "rtl"`; loader launcher labels match locale files; language selector on standalone page.
+- **Result cards:** title link, short description, localized type badge, optional update date, NCT chips, trial sponsor/status, dictionary term name, verified related links (max 3), language-fallback note; medical notice always visible + advice notice (`role="alert"`).
+- **Tests:** **154/154 PASS** (26 new UI tests), lint 0, `npm run build` OK. Browser audit (`npm run verify:ui`): **112/112 PASS** — 10 locales complete, 320/768/1280 no horizontal overflow, keyboard Tab/Enter, results/empty/error/advice states, WordPress preview lazy-loading + RTL widget + canonical/hreflang preserved.
+- **Lazy loading / performance:** standalone initial 52,957 B raw (14,043 B gzip); embed before click **9,017 B raw (3,091 B gzip) = only `loader.js`**; after open 60,833 B raw (16,510 B gzip). Lazy initial is 85.2% smaller than full widget raw; local browser preview load ~49 ms, standalone FCP ~64 ms (local Chrome, cache cleared).
+- **SEO:** `/robots.txt` `Disallow: /`, `X-Robots-Tag: noindex, nofollow, noarchive` everywhere, meta robots, POST-only search without URL/query state, widget leaves canonical/hreflang/URL untouched.
+- **WordPress:** single Custom HTML block + `/embed/loader.js`; local mock WordPress staging preview `/preview/wordpress`; no live theme/plugin change. Real cross-origin WordPress embedding requires Phase 6 CORS allowlist (`https://dmdwarrior.com`) and a staging WordPress page test.
+
+Full numbers, acceptance criteria and limitations: [Phase 5 UI report](docs/phases/PHASE-5-UI-REPORT.md).
+
 ## Deployment (Hostinger) — quick reference
 
 **Do NOT use `npm run index:sample` as a deployment build command.** It is a Phase 1 dev/demo tool that needs `local-data/sample-corpus.jsonl` and the local ONNX model, both intentionally git-ignored (spec §7). The production API does not use the 100-doc sample.
@@ -173,9 +204,9 @@ Full details: [Phase 4 integration report](docs/phases/PHASE-4-INTEGRATION-REPOR
 - **Hostinger Start command:** `npm run start` (`node src/server/index.js`). Node.js 24. The entry file calls `startServer()` unconditionally and binds the port immediately (`503 initializing` until runtime ready), as required by Hostinger's 3-second `listen()` rule.
 - **Runtime data (not in git):** locally run `npm run deploy:package` → `runtime-package/` (`model-cache/` + `local-data/index/ACTIVE.json` + active snapshot). Upload it to the server's persistent storage (outside the git-cloned app folder) and set `DATA_DIR` and `MODEL_DIR` to it.
 - **Required env:** `HOST=0.0.0.0`, `PORT` (hosting-provided), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`; optional `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`.
-- **Current live state:** `https://ai.dmdwarrior.com` runs `phase4-full-v1` (9,030 docs / 40,736 chunks), deployed 30 Dec 2026 (commit `df7ff27`); the server keeps `phase3-full-v1` for rollback.
+- **Current live state:** `https://ai.dmdwarrior.com` runs `phase4-full-v1` (9,030 docs / 40,736 chunks), deployed 30 Dec 2026 (commit `df7ff27`); the server keeps `phase3-full-v1` for rollback. **Phase 5 UI/embed is not deployed yet** (Gate 5 pending); live `/` still returns 404 until an approved deploy. After a Phase 5 deploy, `/` serves the search UI, `/preview/wordpress` the mock staging preview, and `/embed/loader.js` the WordPress widget loader.
 - **Verify current live:** `GET /health` → `200` with `index_version:"phase4-full-v1"`, `documents:9030`, `chunks:40736`, `mode:"hybrid"`, `modelReady:true`. Live smoke evidence: `docs/phases/artifacts/phase4-live-smoke.json`.
-- Full step-by-step guide (Turkish): [docs/deployment/HOSTINGER.md](docs/deployment/HOSTINGER.md).
+- Full step-by-step guide (Turkish): [docs/deployment/HOSTINGER.md](docs/deployment/HOSTINGER.md); WordPress embed guide: [docs/deployment/WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md).
 
 ## Data, privacy and cost rules
 

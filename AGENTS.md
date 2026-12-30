@@ -30,6 +30,8 @@ These rules apply to every agent/session working in this repository and compleme
 - Deployment: Hostinger build command is `npm run build` (or `npm ci`) and start command is `npm run start`. Never use `npm run index:sample`, `fetch:sample`, `inventory`, `index:job`, or `index:build` as deployment build steps. Runtime data (`model-cache` + `local-data/index`) is uploaded separately via `npm run deploy:package` and referenced with `DATA_DIR`/`MODEL_DIR`; never commit `local-data/`, `model-cache/` or `runtime-package/`. See `docs/deployment/HOSTINGER.md`.
 - Results must come only from the loaded snapshot: `id, type, locale, title, description, url, isLanguageFallback` plus optional `updatedAt` / `nctIds`, and (Phase 4) allowlisted `trial` (studyTitle, sponsor, status, statusUrl), `termName`, and `relatedLinks` (max 3, verified `https://dmdwarrior.com` snapshot links). Never expose scores, vectors, `app_contract`, definitions, mutation analysis or internal debug data in public responses.
 - App source adapters (`src/indexer/sources/adapters/`) are read-only data contracts: Clinical Trials metadata/dates only from published JSON-LD/payload (never invent NCT/eligibility/status), Dictionary term/definition from `DefinedTerm`, Exon Tool only published page metadata + inventory-verified related links (no mutation analysis). A broken/unavailable app page must never break other content types.
+- UI (Phase 5): every visible string must come from `public/ui/locales/*.json` (all 10 locales, identical key sets, no empty strings, Arabic `dir: "rtl"`); dynamic content must be written with `textContent` (no HTML injection); widget CSS must stay `.ddw-*` scoped so it never changes WordPress styles; result URLs must pass `https://dmdwarrior.com` client-side validation. The WordPress embed stays a single Custom HTML block + `/embed/loader.js`; never edit live WordPress theme/plugin/page files. Keep the AI subdomain `noindex` (`X-Robots-Tag`, meta robots, `robots.txt`) and never add query/result URLs; widget must not modify existing canonical/hreflang/head tags except appending its own style/link/script. Cross-origin production WordPress embedding requires explicit Phase 6 CORS allowlist first.
+- Browser-dependent checks (`npm run verify:ui`) are optional local audits (Chrome/Edge DevTools Protocol, no new dependency); `npm test` must stay deterministic and offline.
 - Exact identifiers are hard guardrails: different NCT numbers, exon numbers or drug aliases must never be substituted for each other.
 - The assistant never generates free-text medical answers; advice-seeking queries carry a `notices: ["medical_advice"]` flag for the UI layer.
 - Snapshot builds stage into a temp directory, write checksummed files, keep the previous snapshot, and swap `ACTIVE.json` only after a complete build.
@@ -58,6 +60,8 @@ npm run cron:dry-run
 npm run index:verify
 npm run verify:model
 npm run verify:apps
+npm run verify:ui
+npm run benchmark:ui
 npm test
 npm run lint
 npm run start   # local API on 127.0.0.1:3000 (use HOST=0.0.0.0 behind a host proxy)
