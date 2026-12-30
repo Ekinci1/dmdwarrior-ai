@@ -1206,6 +1206,52 @@ body.ddw-standalone {
   font-size: 0.8rem;
 }
 
+.ddw-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  max-width: 100%;
+}
+
+.ddw-filter {
+  min-height: 32px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--ddw-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ddw-muted);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.ddw-filter:hover {
+  border-color: var(--ddw-primary);
+  color: var(--ddw-brand-accent);
+}
+
+.ddw-filter[aria-pressed="true"] {
+  border-color: var(--ddw-primary);
+  background: var(--ddw-primary);
+  color: var(--ddw-on-primary);
+}
+
+.ddw-followups {
+  margin-top: 12px;
+}
+
+.ddw-followups__label {
+  margin: 0 0 6px;
+  color: var(--ddw-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .ddw-suggestions {
   margin-top: 12px;
 }
@@ -1526,6 +1572,11 @@ body.ddw-standalone {
 
   .ddw-card {
     padding: 10px 11px;
+  }
+
+  .ddw-filter {
+    padding: 4px 8px;
+    font-size: 0.72rem;
   }
 }
 

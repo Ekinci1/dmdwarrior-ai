@@ -125,5 +125,22 @@
     "dictionary": "Dicionário Duchenne",
     "exonTool": "Ferramenta de deleção de éxons",
     "whatsapp": "Canal WhatsApp"
+  },
+  "headerHeadline": "Assistente de informações sobre Duchenne com tecnologia de IA",
+  "filterLabel": "Filtrar por fonte",
+  "filters": {
+    "all": "Todas as fontes",
+    "article": "Notícias e artigos",
+    "clinical_trial": "Ensaios clínicos",
+    "dictionary": "Dicionário Duchenne",
+    "tool": "Ferramenta de deleção de éxons"
+  },
+  "followUpsLabel": "Perguntas de acompanhamento sugeridas",
+  "followUpTemplates": {
+    "exonVariant": "O que é o skipping do éxon {exon}?",
+    "exonTherapies": "Quais terapias de skipping de éxons são aprovadas?",
+    "exonTrials": "Há ensaios clínicos em andamento de skipping de éxons?",
+    "trialRecruiting": "Quais ensaios clínicos de Duchenne estão recrutando?",
+    "dailyCare": "Como as famílias com Duchenne podem lidar com os cuidados diários?"
   }
 }

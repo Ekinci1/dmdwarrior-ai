@@ -1,0 +1,532 @@
+{
+  "generatedAt": "2026-12-30T16:49:47.919Z",
+  "index_version": "phase4-full-v1",
+  "summary": {
+    "checks": 57,
+    "passed": 57,
+    "failed": 0,
+    "allPass": true
+  },
+  "checks": [
+    {
+      "name": "health:ok-hybrid",
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "service": "dmdwarrior-ai",
+        "index_version": "phase4-full-v1",
+        "documents": 9030,
+        "chunks": 40736,
+        "mode": "hybrid",
+        "modelReady": true
+      }
+    },
+    {
+      "name": "runtime:active-snapshot-phase4",
+      "ok": true,
+      "detail": "phase4-full-v1"
+    },
+    {
+      "name": "h1:en:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "AI-Powered Duchenne Information Assistant",
+        "title": "DMDWarrior AI — Duchenne Research, Trials &amp; Care Assistant",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:tr:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
+        "title": "DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:zh:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "AI 驱动的杜氏肌营养不良信息助手",
+        "title": "DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:hi:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
+        "title": "DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:es:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "Asistente de información sobre Duchenne impulsado por IA",
+        "title": "DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:fr:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "Assistant d&#39;information sur Duchenne propulsé par l&#39;IA",
+        "title": "DMDWarrior AI — Assistant de recherche, essais et soins Duchenne",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:de:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "KI-gestützter Duchenne-Informationsassistent",
+        "title": "DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:pt:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
+        "title": "DMDWarrior AI — Assistente de pesquisa, ensaios e cuidados em Duchenne",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:ru:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "ИИ-ассистент по информации о Дюшенне",
+        "title": "DMDWarrior AI — ассистент по исследованиям, лечению и уходу при миодистрофии Дюшенна",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:ar:ssr-localized-single-and-seo-preserved",
+      "ok": true,
+      "detail": {
+        "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
+        "title": "DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني",
+        "langCodes": [
+          "EN",
+          "TR",
+          "ZH",
+          "HI",
+          "ES",
+          "FR",
+          "DE",
+          "PT",
+          "RU",
+          "AR"
+        ]
+      }
+    },
+    {
+      "name": "h1:10-unique-titles-descriptions-unchanged",
+      "ok": true,
+      "detail": {
+        "titles": 10,
+        "descriptions": 10
+      }
+    },
+    {
+      "name": "seo:sitemap-unchanged",
+      "ok": true,
+      "detail": {
+        "bytes": 10111
+      }
+    },
+    {
+      "name": "seo:robots-unchanged",
+      "ok": true,
+      "detail": {
+        "bytes": 70
+      }
+    },
+    {
+      "name": "seo:route-/en",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/"
+      }
+    },
+    {
+      "name": "seo:route-/tr/",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/tr"
+      }
+    },
+    {
+      "name": "seo:route-/?locale=tr",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/tr"
+      }
+    },
+    {
+      "name": "seo:route-/jp",
+      "ok": true,
+      "detail": {
+        "http": 404,
+        "location": null
+      }
+    },
+    {
+      "name": "api:backward-compatible-request",
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "first": "clinical_trial:en:wve-n531-forward-53-phase-1b-2"
+      }
+    },
+    {
+      "name": "api:sourceType-clinical-trial",
+      "ok": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "name": "api:sourceType-dictionary-no-false-trial",
+      "ok": true,
+      "detail": {
+        "status": "no_results",
+        "locale": "en",
+        "mode": "hybrid",
+        "results": []
+      }
+    },
+    {
+      "name": "api:sourceType-dictionary-definition",
+      "ok": true,
+      "detail": {
+        "count": 5
+      }
+    },
+    {
+      "name": "api:sourceType-article-news",
+      "ok": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "api:sourceType-tool-exon",
+      "ok": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "name": "api:invalid-sourceType-400",
+      "ok": true,
+      "detail": {
+        "status": "error",
+        "error": "invalid_source_type"
+      }
+    },
+    {
+      "name": "api:medical-advice-notice-preserved",
+      "ok": true,
+      "detail": [
+        "medical_advice"
+      ]
+    },
+    {
+      "name": "api:irrelevant-no-results-preserved",
+      "ok": true,
+      "detail": "no_results"
+    },
+    {
+      "name": "api:no-internal-fields-or-unsafe-fields",
+      "ok": true,
+      "detail": "clinical_trial:en:wve-n531-forward-53-phase-1b-2"
+    },
+    {
+      "name": "api:result-url-allowlisted",
+      "ok": true,
+      "detail": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2"
+    },
+    {
+      "name": "api:no-internal-fields-or-unsafe-fields",
+      "ok": true,
+      "detail": "article:en:next-generation-exon-skipping-therapies-for-duchenne-muscular-dystrophy"
+    },
+    {
+      "name": "api:result-url-allowlisted",
+      "ok": true,
+      "detail": "https://dmdwarrior.com/next-generation-exon-skipping-therapies-for-duchenne-muscular-dystrophy/"
+    },
+    {
+      "name": "api:no-internal-fields-or-unsafe-fields",
+      "ok": true,
+      "detail": "clinical_trial:en:wve-n531-forward-53-phase-1b-2"
+    },
+    {
+      "name": "api:result-url-allowlisted",
+      "ok": true,
+      "detail": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2"
+    },
+    {
+      "name": "privacy:query-not-echoed",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "security:no-store-and-csp",
+      "ok": true,
+      "detail": {
+        "cache": "no-store"
+      }
+    },
+    {
+      "name": "locales:en:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:en:max3-localized",
+      "ok": true,
+      "detail": [
+        "What is exon 44 skipping?",
+        "Which exon skipping therapies are approved?",
+        "Are there ongoing exon skipping clinical trials?"
+      ]
+    },
+    {
+      "name": "locales:tr:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:tr:max3-localized",
+      "ok": true,
+      "detail": [
+        "Ekzon 44 atlaması nedir?",
+        "Hangi ekzon atlama tedavileri onaylandı?",
+        "Devam eden ekzon atlama klinik araştırmaları var mı?"
+      ]
+    },
+    {
+      "name": "locales:zh:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:zh:max3-localized",
+      "ok": true,
+      "detail": [
+        "外显子 44 跳跃是什么？",
+        "哪些外显子跳跃疗法已获批？",
+        "是否有正在进行的外显子跳跃临床试验？"
+      ]
+    },
+    {
+      "name": "locales:hi:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:hi:max3-localized",
+      "ok": true,
+      "detail": [
+        "एक्सॉन 44 स्किपिंग क्या है?",
+        "कौन-सी एक्सॉन स्किपिंग थेरेपीज़ स्वीकृत हैं?",
+        "क्या एक्सॉन स्किपिंग के चल रहे क्लिनिकल ट्रायल हैं?"
+      ]
+    },
+    {
+      "name": "locales:es:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:es:max3-localized",
+      "ok": true,
+      "detail": [
+        "¿Qué es el skipping del exón 44?",
+        "¿Qué terapias de skipping de exones están aprobadas?",
+        "¿Hay ensayos clínicos en curso de skipping de exones?"
+      ]
+    },
+    {
+      "name": "locales:fr:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:fr:max3-localized",
+      "ok": true,
+      "detail": [
+        "Qu'est-ce que le saut de l'exon 44 ?",
+        "Quelles thérapies de saut d'exon sont approuvées ?",
+        "Existe-t-il des essais cliniques en cours sur le saut d’exon ?"
+      ]
+    },
+    {
+      "name": "locales:de:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:de:max3-localized",
+      "ok": true,
+      "detail": [
+        "Was ist Exon-44-Skipping?",
+        "Welche Exon-Skipping-Therapien sind zugelassen?",
+        "Laufen klinische Studien zum Exon-Skipping?"
+      ]
+    },
+    {
+      "name": "locales:pt:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:pt:max3-localized",
+      "ok": true,
+      "detail": [
+        "O que é o skipping do éxon 44?",
+        "Quais terapias de skipping de éxons são aprovadas?",
+        "Há ensaios clínicos em andamento de skipping de éxons?"
+      ]
+    },
+    {
+      "name": "locales:ru:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:ru:max3-localized",
+      "ok": true,
+      "detail": [
+        "Что такое пропуск экзона 44?",
+        "Какие терапии пропуска экзонов одобрены?",
+        "Проводятся ли клинические исследования пропуска экзонов?"
+      ]
+    },
+    {
+      "name": "locales:ar:filters-and-followups",
+      "ok": true
+    },
+    {
+      "name": "followups:ar:max3-localized",
+      "ok": true,
+      "detail": [
+        "ما هو تخطي الإكسون 44؟",
+        "ما هي علاجات تخطي الإكسونات المعتمدة؟",
+        "هل توجد تجارب سريرية جارية لتخطي الإكسونات؟"
+      ]
+    },
+    {
+      "name": "followups:personal-query-excluded",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "failures": [],
+  "performance": {
+    "requests": 57,
+    "note": "local in-process verification, not a live/load test"
+  }
+}

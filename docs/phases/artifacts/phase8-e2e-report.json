@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T15:31:12.092Z",
+  "generatedAt": "2026-12-30T16:50:09.386Z",
   "indexVersion": "phase4-full-v1",
   "modelReady": true,
   "summary": {
@@ -15,10 +15,10 @@
       "lang": "en",
       "dir": "ltr",
       "http": 200,
-      "bytes": 13911,
+      "bytes": 13939,
       "title": "DMDWarrior AI — Duchenne Research, Trials & Care Assistant",
       "description": "Ask about Duchenne muscular dystrophy and explore published research, treatments, clinical trials and everyday care in 10 languages with DMDWarrior AI.",
-      "h1": "DMDWarrior AI",
+      "h1": "AI-Powered Duchenne Information Assistant",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -28,10 +28,10 @@
       "lang": "tr",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14186,
+      "bytes": 14218,
       "title": "DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı",
       "description": "Duchenne kas distrofisi hakkında sorun; DMDWarrior'da yayımlanmış araştırmaları, tedavileri, klinik çalışmaları ve günlük bakım bilgilerini 10 dilde keşfedin.",
-      "h1": "DMDWarrior AI",
+      "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -41,10 +41,10 @@
       "lang": "zh-Hans",
       "dir": "ltr",
       "http": 200,
-      "bytes": 13850,
+      "bytes": 13882,
       "title": "DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手",
       "description": "用 DMDWarrior AI 询问杜氏肌营养不良症，探索以 10 种语言发布的科研、治疗、临床试验和日常护理内容。",
-      "h1": "DMDWarrior AI",
+      "h1": "AI 驱动的杜氏肌营养不良信息助手",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -54,10 +54,10 @@
       "lang": "hi",
       "dir": "ltr",
       "http": 200,
-      "bytes": 16638,
+      "bytes": 16709,
       "title": "DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक",
       "description": "ड्यूशेन मस्कुलर डिस्ट्रॉफी के बारे में पूछें और DMDWarrior पर 10 भाषाओं में प्रकाशित शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल की जानकारी पाएँ।",
-      "h1": "DMDWarrior AI",
+      "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -67,10 +67,10 @@
       "lang": "es",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14212,
+      "bytes": 14256,
       "title": "DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne",
       "description": "Pregunta sobre la distrofia muscular de Duchenne y explora investigación, tratamientos, ensayos clínicos y cuidado diario publicados en DMDWarrior en 10 idiomas.",
-      "h1": "DMDWarrior AI",
+      "h1": "Asistente de información sobre Duchenne impulsado por IA",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -80,10 +80,10 @@
       "lang": "fr",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14338,
+      "bytes": 14388,
       "title": "DMDWarrior AI — Assistant de recherche, essais et soins Duchenne",
       "description": "Posez vos questions sur la dystrophie musculaire de Duchenne et explorez recherches, traitements, essais cliniques et soins quotidiens publiés sur DMDWarrior en 10 langues.",
-      "h1": "DMDWarrior AI",
+      "h1": "Assistant d'information sur Duchenne propulsé par l'IA",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -93,10 +93,10 @@
       "lang": "de",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14187,
+      "bytes": 14219,
       "title": "DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag",
       "description": "Fragen Sie zu Duchenne-Muskeldystrophie und entdecken Sie veröffentlichte Forschung, Behandlungen, klinische Studien und Alltagshilfen auf DMDWarrior in 10 Sprachen.",
-      "h1": "DMDWarrior AI",
+      "h1": "KI-gestützter Duchenne-Informationsassistent",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -106,10 +106,10 @@
       "lang": "pt-BR",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14194,
+      "bytes": 14244,
       "title": "DMDWarrior AI — Assistente de pesquisa, ensaios e cuidados em Duchenne",
       "description": "Pergunte sobre a distrofia muscular de Duchenne e explore pesquisas, tratamentos, ensaios clínicos e cuidados diários publicados no DMDWarrior em 10 idiomas.",
-      "h1": "DMDWarrior AI",
+      "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -119,10 +119,10 @@
       "lang": "ru",
       "dir": "ltr",
       "http": 200,
-      "bytes": 16061,
+      "bytes": 16115,
       "title": "DMDWarrior AI — ассистент по исследованиям, лечению и уходу при миодистрофии Дюшенна",
       "description": "Задавайте вопросы о мышечной дистрофии Дюшенна и изучайте опубликованные исследования, методы лечения, клинические испытания и повседневный уход на DMDWarrior на 10 языках.",
-      "h1": "DMDWarrior AI",
+      "h1": "ИИ-ассистент по информации о Дюшенне",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     },
@@ -132,10 +132,10 @@
       "lang": "ar",
       "dir": "rtl",
       "http": 200,
-      "bytes": 15066,
+      "bytes": 15138,
       "title": "DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني",
       "description": "اسأل عن ضمور العضلات الدوشيني واستكشف الأبحاث المنشورة والعلاجات والتجارب السريرية والرعاية اليومية على DMDWarrior بعشر لغات.",
-      "h1": "DMDWarrior AI",
+      "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
       "robots": "index, follow",
       "cache": "public, max-age=300"
     }
@@ -148,35 +148,35 @@
   "performance": {
     "landingRequests": {
       "count": 30,
-      "p50Ms": 2,
-      "p95Ms": 5.5,
-      "maxMs": 11.1
+      "p50Ms": 2.4,
+      "p95Ms": 15.8,
+      "maxMs": 16.1
     },
     "apiRequests": {
       "count": 10,
-      "p50Ms": 8.2,
-      "p95Ms": 10.9,
-      "maxMs": 10.9
+      "p50Ms": 15.7,
+      "p95Ms": 27.2,
+      "maxMs": 27.2
     },
     "cpu": {
-      "userMs": 1218,
-      "systemMs": 125,
-      "wallMs": 163
+      "userMs": 1687,
+      "systemMs": 63,
+      "wallMs": 317
     },
     "memory": {
-      "rssMB": 630.8,
-      "heapUsedMB": 131.7,
-      "maxRssMB": 686.3
+      "rssMB": 656.8,
+      "heapUsedMB": 130.8,
+      "maxRssMB": 659.5
     },
     "ssrHtml": {
-      "rawBytes": 13911,
-      "gzipBytes": 3946
+      "rawBytes": 13939,
+      "gzipBytes": 3957
     },
     "assets": [
       {
         "route": "/ui/app.css",
-        "rawBytes": 30557,
-        "gzipBytes": 6093
+        "rawBytes": 31435,
+        "gzipBytes": 6191
       },
       {
         "route": "/ui/page.js",
@@ -185,23 +185,23 @@
       },
       {
         "route": "/ui/ui-app.js",
-        "rawBytes": 34176,
-        "gzipBytes": 8911
+        "rawBytes": 36839,
+        "gzipBytes": 9428
       },
       {
         "route": "/ui/ui-core.js",
-        "rawBytes": 11840,
-        "gzipBytes": 3184
+        "rawBytes": 12140,
+        "gzipBytes": 3276
       },
       {
         "route": "/ui/conversation-core.js",
-        "rawBytes": 23163,
-        "gzipBytes": 7893
+        "rawBytes": 26556,
+        "gzipBytes": 8850
       },
       {
         "route": "/ui/locales/en.json",
-        "rawBytes": 6064,
-        "gzipBytes": 2267
+        "rawBytes": 6771,
+        "gzipBytes": 2451
       },
       {
         "route": "/embed/loader.js",
@@ -1267,20 +1267,20 @@
       "ok": true,
       "detail": {
         "ssr": {
-          "rawBytes": 13911,
-          "gzipBytes": 3946
+          "rawBytes": 13939,
+          "gzipBytes": 3957
         },
         "landing": {
           "count": 30,
-          "p50Ms": 2,
-          "p95Ms": 5.5,
-          "maxMs": 11.1
+          "p50Ms": 2.4,
+          "p95Ms": 15.8,
+          "maxMs": 16.1
         },
         "api": {
           "count": 10,
-          "p50Ms": 8.2,
-          "p95Ms": 10.9,
-          "maxMs": 10.9
+          "p50Ms": 15.7,
+          "p95Ms": 27.2,
+          "maxMs": 27.2
         }
       }
     }

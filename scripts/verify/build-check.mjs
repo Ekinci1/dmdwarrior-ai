@@ -33,7 +33,14 @@ async function main() {
     'src/server/runtime.js',
     'src/search/engine.js',
     'src/search/lexical-index.js',
+    'src/search/excerpts.js',
+    'src/config/paths.js',
     'src/indexer/snapshot.js',
+    'src/indexer/snapshot-build.js',
+    'src/indexer/snapshot-validation.js',
+    'src/indexer/sync.js',
+    'src/indexer/pending.js',
+    'src/indexer/log-rotation.js',
     'src/model/embedder.js',
     'web/ui/index.html',
     'web/ui/app.css',
@@ -65,7 +72,7 @@ async function main() {
   }
   console.log(`[build] OK — Node ${process.version}; runtime sources and dependencies present.`);
   console.log('[build] No index was built during this step (by design).');
-  console.log('[build] Runtime data (model-cache + active index snapshot) is deployed separately via MODEL_DIR / DATA_DIR.');
+  console.log('[build] Persistent runtime data (DATA_DIR: index/content/records/checkpoint/inventory/jobs + MODEL_DIR) is never modified by build or deployment.');
   console.log('[build] Hostinger settings: Build Command = "npm run build" (or "npm ci"), Start Command = "npm run start". Do NOT use "npm run index:sample" for deployment.');
 }
 

@@ -34,6 +34,7 @@ export function normalizeUrlKey(input) {
  * @param {number|null} [params.limit] maximum number of network actions in this run
  * @param {Date} [params.now]
  * @param {number} [params.unknownLastmodRefreshHours]
+ * @param {number} [params.reconcileAfterHours] periodic full reconciliation window (0 disables)
  */
 export function planIndexJob({
   inventory,
@@ -42,8 +43,20 @@ export function planIndexJob({
   limit = null,
   now = new Date(),
   unknownLastmodRefreshHours = 24,
+  reconcileAfterHours = 168,
 }) {
   const actions = [];
+  const reconcileCutoff = reconcileAfterHours > 0 ? now.getTime() - reconcileAfterHours * 3_600_000 : null;
+  let oldestVerifiedMs = null;
+  let reconcileDueTotal = 0;
+  for (const rec of records.values()) {
+    if (rec.status !== 'published') continue;
+    const verifiedMs = new Date(rec.last_verified_at || rec.last_fetched_at || 0).getTime();
+    if (Number.isFinite(verifiedMs)) {
+      if (oldestVerifiedMs === null || verifiedMs < oldestVerifiedMs) oldestVerifiedMs = verifiedMs;
+      if (reconcileCutoff !== null && verifiedMs < reconcileCutoff) reconcileDueTotal++;
+    }
+  }
   for (const entry of inventory.entries) {
     const rec = records.get(entry.document_id);
     if (!rec || rec.status !== 'published') {
@@ -64,7 +77,12 @@ export function planIndexJob({
       continue;
     }
     if (entry.lastmod && rec.source_lastmod === entry.lastmod) {
-      actions.push({ action: 'skip', reason: 'lastmod_unchanged', entry, record: rec });
+      const verifiedMs = new Date(rec.last_verified_at || rec.last_fetched_at || 0).getTime();
+      if (reconcileCutoff !== null && verifiedMs < reconcileCutoff) {
+        actions.push({ action: 'refresh', reason: 'reconcile_due', entry, record: rec });
+      } else {
+        actions.push({ action: 'skip', reason: 'lastmod_unchanged', entry, record: rec });
+      }
       continue;
     }
     if (!entry.lastmod && !rec.source_lastmod) {
@@ -102,15 +120,38 @@ export function planIndexJob({
     summary[a.action]++;
     summary.reasons[`${a.action}:${a.reason}`] = (summary.reasons[`${a.action}:${a.reason}`] || 0) + 1;
   }
+  const reconcile = {
+    window_hours: reconcileAfterHours > 0 ? reconcileAfterHours : null,
+    due_total: reconcileDueTotal,
+    due_in_plan: summary.reasons['refresh:reconcile_due'] || 0,
+    oldest_verified_at: oldestVerifiedMs === null ? null : new Date(oldestVerifiedMs).toISOString(),
+    oldest_verification_age_hours: oldestVerifiedMs === null ? null : Math.round(((now.getTime() - oldestVerifiedMs) / 3_600_000) * 10) / 10,
+  };
 
-  let executed = actions.filter((a) => a.action !== 'skip');
+  // Prioritize new content and real updates before periodic reconciliation and
+  // removal verification so a batch limit never delays fresh content behind
+  // low-cost background checks.
+  const priorityOf = (a) => {
+    if (a.action === 'add') return 0;
+    if (a.action === 'refresh' && ['url_changed', 'lastmod_changed', 'lastmod_missing', 'full_mode'].includes(a.reason)) return 1;
+    if (a.action === 'verify_removed') return 2;
+    if (a.action === 'refresh') return 3;
+    return 4;
+  };
+  const orderedExecuted = actions
+    .map((action, index) => ({ action, index }))
+    .filter(({ action }) => action.action !== 'skip')
+    .sort((a, b) => priorityOf(a.action) - priorityOf(b.action) || a.index - b.index)
+    .map(({ action }) => action);
+
+  let executed = orderedExecuted;
   let deferred = [];
   if (limit !== null && Number.isFinite(limit) && limit >= 0) {
     deferred = executed.slice(limit);
     executed = executed.slice(0, limit);
     summary.deferred = deferred.length;
   }
-  return { actions, executed, deferred, summary };
+  return { actions, executed, deferred, summary, reconcile };
 }
 
 function defaultJobId(now) {
@@ -129,6 +170,7 @@ function defaultJobId(now) {
  * @param {() => Date} [params.now]
  * @param {string|null} [params.checkpointPath]
  * @param {number} [params.unknownLastmodRefreshHours]
+ * @param {number} [params.reconcileAfterHours]
  * @param {{aborted:boolean}} [params.signal]
  * @param {(state:object)=>void} [params.onProgress]
  * @param {number} [params.concurrency]
@@ -143,6 +185,7 @@ export async function runIndexJob({
   now = () => new Date(),
   checkpointPath = null,
   unknownLastmodRefreshHours = 24,
+  reconcileAfterHours = 168,
   signal = null,
   onProgress = null,
   jobId = null,
@@ -151,13 +194,14 @@ export async function runIndexJob({
   const started = now();
   const id = jobId || defaultJobId(started);
   const records = await store.loadMap();
-  const plan = planIndexJob({ inventory, records, mode, limit, now: started, unknownLastmodRefreshHours });
+  const plan = planIndexJob({ inventory, records, mode, limit, now: started, unknownLastmodRefreshHours, reconcileAfterHours });
   const base = {
     job_id: id,
     mode,
     started_at: started.toISOString(),
     dry_run: Boolean(dryRun),
     planned: plan.summary,
+    reconcile: plan.reconcile,
   };
 
   if (dryRun) {
@@ -183,6 +227,12 @@ export async function runIndexJob({
     skipped_unchanged: plan.summary.skip,
   };
   const failures = [];
+  const warnings = [];
+  const isPermanentRedirectToInventory = (outcome, currentUrl) => {
+    if (outcome.outcome !== 'redirected' || outcome.permanent !== true || !outcome.finalUrl) return false;
+    const targetKey = normalizeUrlKey(outcome.finalUrl);
+    return targetKey !== normalizeUrlKey(currentUrl) && inventoryUrlSet.has(targetKey);
+  };
   const state = {
     ...base,
     checkpoint_path: checkpointPath,
@@ -228,8 +278,8 @@ export async function runIndexJob({
         else if (step.record.content_hash !== record.content_hash) counters.updated++;
         else counters.unchanged++;
         state.last_document_id = entry.document_id;
-      } else if (outcome.outcome === 'removed' || outcome.outcome === 'redirected') {
-        const reason = outcome.outcome === 'redirected' ? 'redirected' : `http_${outcome.status}`;
+      } else if (outcome.outcome === 'removed') {
+        const reason = `http_${outcome.status}`;
         if (step.record) {
           await store.write(buildUnavailableRecord({ previous: step.record, reason, httpStatus: outcome.status ?? null, now: at }));
           counters.removed++;
@@ -238,6 +288,38 @@ export async function runIndexJob({
           failures.push({
             document_id: entry.document_id, url: entry.url, action: step.action,
             outcome: outcome.outcome, status: outcome.status ?? null, reason,
+          });
+        }
+      } else if (outcome.outcome === 'redirected') {
+        if (isPermanentRedirectToInventory(outcome, entry.url)) {
+          if (step.record) {
+            await store.write(buildUnavailableRecord({ previous: step.record, reason: 'redirected', httpStatus: outcome.status ?? null, now: at }));
+            counters.removed++;
+          } else {
+            // The redirect target is indexed separately by its own inventory entry.
+            counters.unchanged++;
+            warnings.push({
+              document_id: entry.document_id, url: entry.url, action: step.action,
+              type: 'redirect_to_inventory', final_url: outcome.finalUrl,
+            });
+          }
+        } else {
+          // Temporary redirect or unverified target: never delete/replace valid content.
+          if (step.record) {
+            counters.kept++;
+          } else {
+            counters.failed++;
+            failures.push({
+              document_id: entry.document_id, url: entry.url, action: step.action,
+              outcome: outcome.outcome, status: outcome.status ?? null, final_url: outcome.finalUrl ?? null,
+              reason: outcome.permanent === true ? 'redirect_target_not_in_inventory' : 'temporary_redirect',
+            });
+          }
+          warnings.push({
+            document_id: entry.document_id, url: entry.url, action: step.action,
+            type: 'redirect_not_removed',
+            permanent: outcome.permanent === true,
+            final_url: outcome.finalUrl ?? null,
           });
         }
       } else {
@@ -255,10 +337,26 @@ export async function runIndexJob({
     if (step.action === 'verify_removed') {
       const rec = step.record;
       const outcome = await pageFetcher(rec.url);
-      if (outcome.outcome === 'removed' || outcome.outcome === 'redirected') {
-        const reason = outcome.outcome === 'redirected' ? 'redirected' : `http_${outcome.status}`;
-        await store.write(buildUnavailableRecord({ previous: rec, reason, httpStatus: outcome.status ?? null, now: at }));
+      if (outcome.outcome === 'removed') {
+        await store.write(buildUnavailableRecord({ previous: rec, reason: `http_${outcome.status}`, httpStatus: outcome.status ?? null, now: at }));
         counters.removed++;
+      } else if (outcome.outcome === 'redirected' && isPermanentRedirectToInventory(outcome, rec.url)) {
+        await store.write(buildUnavailableRecord({ previous: rec, reason: 'redirected', httpStatus: outcome.status ?? null, now: at }));
+        counters.removed++;
+      } else if (outcome.outcome === 'redirected') {
+        // Temporary redirect or unverified target: keep the published record.
+        if (outcome.permanent === true) {
+          await store.write({ ...rec, last_verified_at: rec.last_verified_at || at.toISOString() });
+        } else {
+          await store.write({ ...rec, last_verified_at: at.toISOString() });
+        }
+        counters.kept++;
+        warnings.push({
+          document_id: rec.document_id, url: rec.url, action: 'verify_removed',
+          type: 'redirect_not_removed',
+          permanent: outcome.permanent === true,
+          final_url: outcome.finalUrl ?? null,
+        });
       } else if (outcome.outcome === 'ok') {
         // Still published: sitemap omission is not a deletion signal.
         await store.write({ ...rec, last_verified_at: at.toISOString() });
@@ -314,5 +412,5 @@ export async function runIndexJob({
   state.completed = !interrupted;
   state.finished_at = now().toISOString();
   await writeCheckpoint();
-  return { ...state, failures };
+  return { ...state, failures, warnings };
 }

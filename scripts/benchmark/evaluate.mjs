@@ -210,6 +210,10 @@ function aggregate(mode, records) {
       p50: lat.length ? Number(percentile(lat, 50).toFixed(2)) : null,
       p95: lat.length ? Number(percentile(lat, 95).toFixed(2)) : null,
     },
+    excerpts: {
+      results_with_excerpt: records.reduce((n, r) => n + (r.results || []).filter((x) => x.hasExcerpt).length, 0),
+      queries_with_excerpt: records.filter((r) => (r.results || []).some((x) => x.hasExcerpt)).length,
+    },
     by_locale: byLocale,
     by_group: groups,
   };
@@ -272,6 +276,7 @@ async function main() {
         results: response.results.map((r) => ({
           id: r.id, locale: r.locale, type: r.type, url: r.url, title: r.title,
           isLanguageFallback: r.isLanguageFallback, hasUpdatedAt: Boolean(r.updatedAt), nctIds: r.nctIds ?? null,
+          hasExcerpt: Boolean(r.excerpt),
         })),
         debug: {
           semanticTop: response._debug?.semanticTop ?? null,
@@ -302,6 +307,8 @@ async function main() {
       generatedAt: new Date().toISOString(),
       snapshot: active,
       index_version: snapshot.manifest.index_version,
+      has_excerpts: Boolean(snapshot.excerpts),
+      manifest_files: Object.keys(snapshot.manifest.files || {}),
       queries_file: path.relative(ROOT, queriesPath).replaceAll('\\', '/'),
       query_count: queries.length,
       options,

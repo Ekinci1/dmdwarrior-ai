@@ -125,5 +125,22 @@
     "dictionary": "Duchenne Sözlüğü",
     "exonTool": "Ekzon Delesyon Aracı",
     "whatsapp": "WhatsApp Kanalı"
+  },
+  "headerHeadline": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
+  "filterLabel": "Kaynağa göre filtrele",
+  "filters": {
+    "all": "Tüm Kaynaklar",
+    "article": "Haberler ve Makaleler",
+    "clinical_trial": "Klinik Çalışmalar",
+    "dictionary": "Duchenne Sözlüğü",
+    "tool": "Ekzon Delesyon Aracı"
+  },
+  "followUpsLabel": "Önerilen takip soruları",
+  "followUpTemplates": {
+    "exonVariant": "Ekzon {exon} atlaması nedir?",
+    "exonTherapies": "Hangi ekzon atlama tedavileri onaylandı?",
+    "exonTrials": "Devam eden ekzon atlama klinik araştırmaları var mı?",
+    "trialRecruiting": "Hangi Duchenne klinik araştırmaları katılımcı alıyor?",
+    "dailyCare": "Duchenne aileleri günlük bakımı nasıl yönetebilir?"
   }
 }

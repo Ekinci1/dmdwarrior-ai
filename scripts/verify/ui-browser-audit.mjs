@@ -528,6 +528,13 @@ async function main() {
             rel: a.getAttribute('rel'),
           })),
           navAria: q('.ddw-nav')?.getAttribute('aria-label') || '',
+          filters: [...document.querySelectorAll('.ddw-composer--welcome .ddw-filter')].map((b) => ({
+            source: b.getAttribute('data-source'),
+            text: b.textContent.trim(),
+            pressed: b.getAttribute('aria-pressed'),
+          })),
+          filterLabel: q('.ddw-composer--welcome .ddw-filters')?.getAttribute('aria-label') || '',
+          filtersRole: q('.ddw-composer--welcome .ddw-filters')?.getAttribute('role') || '',
           themeSwitch: {
             exists: Boolean(q('.ddw-theme-switch')),
             role: q('.ddw-theme-switch')?.getAttribute('role') || '',
@@ -578,14 +585,19 @@ async function main() {
         && state.themeSwitch.checked === String(state.prefersDark)
         && state.themeSwitch.label === messages.themeDark;
       const headerOrderOk = state.headerChildren.join('|') === 'ddw-brand|ddw-header__title|ddw-header__description|ddw-lang|ddw-nav';
-      const rawKeyLeak = /\b(welcomeTitle|welcomeDescription|composerPlaceholder|sourceStatement|medicalNotice|assistantIntro|assistantNoResults|topicsLabel)\b/.test(state.visibleText);
+      const filterKeys = ['all', 'article', 'clinical_trial', 'dictionary', 'tool'];
+      const filtersOk = state.filters.length === filterKeys.length
+        && state.filters.every((f, i) => f.source === filterKeys[i] && f.text === messages.filters[filterKeys[i]] && f.pressed === String(filterKeys[i] === 'all'))
+        && state.filterLabel === messages.filterLabel
+        && state.filtersRole === 'group';
+      const rawKeyLeak = /\b(welcomeTitle|welcomeDescription|composerPlaceholder|sourceStatement|medicalNotice|assistantIntro|assistantNoResults|topicsLabel|filterLabel|followUpsLabel)\b/.test(state.visibleText);
       const localizedOk = state.htmlLang === messages.htmlLang
         && state.htmlDir === (locale === 'ar' ? 'rtl' : 'ltr')
         && state.rootLang === messages.htmlLang
         && state.rootDir === (locale === 'ar' ? 'rtl' : 'ltr')
         && state.direction === localeDirection(locale)
         && state.h1Count === 1
-        && state.h1 === messages.productName
+        && state.h1 === messages.headerHeadline
         && state.welcomeTag === 'H2'
         && state.welcomeTitle === messages.welcomeTitle
         && state.description === messages.welcomeDescription
@@ -595,8 +607,8 @@ async function main() {
         && state.path === route && state.search === '' && state.hash === ''
         && state.welcomeHidden === false && state.conversationHidden === true
         && state.mounted === '1';
-      check(`locale:${locale}:localized-hydrated`, localizedOk && topicsOk && themeOk && langLinksExact && navLinksExact && headerOrderOk && state.navAria === messages.nav.ariaLabel && !rawKeyLeak, {
-        h1: state.h1, htmlLang: state.htmlLang, dir: state.htmlDir, topicsOk, langLinksExact, navLinksExact, themeOk, headerOrderOk, navAria: state.navAria, rawKeyLeak,
+      check(`locale:${locale}:localized-hydrated`, localizedOk && topicsOk && themeOk && langLinksExact && navLinksExact && headerOrderOk && filtersOk && state.navAria === messages.nav.ariaLabel && !rawKeyLeak, {
+        h1: state.h1, htmlLang: state.htmlLang, dir: state.htmlDir, topicsOk, langLinksExact, navLinksExact, themeOk, headerOrderOk, filtersOk, navAria: state.navAria, rawKeyLeak,
       });
       check(`locale:${locale}:no-csp-or-js-errors`, state.csp.length === 0 && state.errors.length === 0, { csp: state.csp, errors: state.errors });
 
@@ -619,6 +631,7 @@ async function main() {
         topics: state.topics.length,
         languageLinks: state.languageLinks.length,
         overflow,
+        filters: state.filters,
       };
       if (locale === 'zh' || locale === 'ar') {
         await setViewport(cdp, 1280, 900);
@@ -960,6 +973,8 @@ async function main() {
     clearRequests();
     await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', 'my son has exon 44 deletion');
     await waitForReply(cdp, 0);
+    const personalFollowUps = await evaluate(cdp, `document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error) .ddw-followups').length`);
+    check('conversation:personal-query-no-followup-suggestions', personalFollowUps === 0, { personalFollowUps });
     clearRequests();
     const beforePersonalFollowup = await assistantReplyCount(cdp);
     await fillAndSubmit(cdp, '.ddw-composer--followup .ddw-composer__input', 'What about exon 45?');
@@ -968,6 +983,70 @@ async function main() {
     const personalFollowupBody = personalFollowupReq?.postData ? JSON.parse(personalFollowupReq.postData) : null;
     check('conversation:personal-genetic-not-carried', personalFollowupBody?.query === 'exon 45' && !/\b(?:my|son|exon 44|deletion)\b/i.test(personalFollowupBody?.query || ''), { body: personalFollowupBody });
     report.privacy.personalFollowup = personalFollowupBody;
+
+    // ---- Phase 9: source filters + contextual follow-up suggestions (memory only) ----
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    clearRequests();
+    await evaluate(cdp, `document.querySelector('.ddw-composer--welcome .ddw-filter[data-source="dictionary"]').click()`);
+    await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', 'What is exon skipping?');
+    await waitForReply(cdp, 0);
+    const dictReq = apiRequests.at(-1);
+    const dictBody = dictReq?.postData ? JSON.parse(dictReq.postData) : null;
+    const filterResult = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      const cards = [...(assistant?.querySelectorAll('.ddw-card') || [])];
+      const followups = assistant?.querySelector('.ddw-followups');
+      return {
+        url: location.pathname + location.search + location.hash,
+        cards: cards.map((c) => c.getAttribute('data-type')),
+        followUps: [...(followups?.querySelectorAll('.ddw-suggestion') || [])].map((b) => b.textContent.trim()),
+        followUpsLabel: followups?.querySelector('.ddw-followups__label')?.textContent?.trim() || '',
+        pressed: [...document.querySelectorAll('.ddw-filter')].map((b) => ({ source: b.getAttribute('data-source'), pressed: b.getAttribute('aria-pressed') })),
+      };
+    })()`);
+    check('filters:sourceType-sent-and-applied-dictionary', dictReq && dictReq.method === 'POST' && dictReq.url.endsWith('/api/search') && dictBody?.query === 'What is exon skipping?' && dictBody?.sourceType === 'dictionary' && filterResult.url === '/' && filterResult.cards.length >= 1 && filterResult.cards.every((t) => t === 'dictionary'), { body: dictBody, filterResult });
+    check('followups:localized-max3-and-clickable', filterResult.followUps.length >= 1 && filterResult.followUps.length <= 3 && filterResult.followUps.every((s) => s.length > 0) && filterResult.followUpsLabel === en.followUpsLabel, { followUps: filterResult.followUps });
+    const beforeFollowUpClickRequests = apiRequests.length;
+    const beforeFollowUpClickReplies = await assistantReplyCount(cdp);
+    await evaluate(cdp, `document.querySelector('.ddw-followups .ddw-suggestion').click()`);
+    await waitForReply(cdp, beforeFollowUpClickReplies);
+    const followUpClickReq = apiRequests.length > beforeFollowUpClickRequests ? apiRequests.at(-1) : null;
+    const followUpClickBody = followUpClickReq?.postData ? JSON.parse(followUpClickReq.postData) : null;
+    const followUpClickState = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      return {
+        url: location.pathname + location.search + location.hash,
+        suggestions: assistant?.querySelectorAll('.ddw-followups .ddw-suggestion').length || 0,
+      };
+    })()`);
+    check('followups:click-runs-memory-search-no-url', followUpClickReq && followUpClickReq.method === 'POST' && followUpClickReq.url.endsWith('/api/search') && followUpClickBody?.query === filterResult.followUps[0] && followUpClickBody?.sourceType === 'dictionary' && followUpClickState.url === '/' && followUpClickState.suggestions >= 1 && followUpClickState.suggestions <= 3, { body: followUpClickBody, state: followUpClickState });
+
+    await evaluate(cdp, `document.querySelector('.ddw-new-conversation').click()`);
+    await waitFor(cdp, `document.querySelector('.ddw-welcome').hidden === false`);
+    const filterReset = await evaluate(cdp, `({
+      pressed: [...document.querySelectorAll('.ddw-filter')].map((b) => ({ source: b.getAttribute('data-source'), pressed: b.getAttribute('aria-pressed') })),
+      url: location.pathname + location.search + location.hash,
+    })`);
+    check('filters:new-conversation-resets-all-sources', filterReset.pressed.length > 0 && filterReset.pressed.filter((b) => b.pressed === 'true').every((b) => b.source === 'all') && filterReset.pressed.filter((b) => b.source === 'all').every((b) => b.pressed === 'true') && filterReset.url === '/', filterReset);
+
+    clearRequests();
+    await evaluate(cdp, `document.querySelector('.ddw-composer--welcome .ddw-filter[data-source="clinical_trial"]').click()`);
+    await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', 'NCT04906460');
+    await waitForReply(cdp, 0);
+    const trialFilterReq = apiRequests.at(-1);
+    const trialFilterBody = trialFilterReq?.postData ? JSON.parse(trialFilterReq.postData) : null;
+    const trialFilterState = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      return { cards: [...(assistant?.querySelectorAll('.ddw-card') || [])].map((c) => c.getAttribute('data-type')), url: location.pathname + location.search };
+    })()`);
+    check('filters:clinical-trial-filter-exact-nct', trialFilterReq && trialFilterBody?.sourceType === 'clinical_trial' && trialFilterBody?.query === 'NCT04906460' && trialFilterState.cards.length >= 1 && trialFilterState.cards.every((t) => t === 'clinical_trial') && trialFilterState.url === '/', { body: trialFilterBody, state: trialFilterState });
+    report.phase9 = { filterResult, followUpClickBody, followUpClickState, filterReset, trialFilterBody, trialFilterState };
+    await evaluate(cdp, `document.querySelector('.ddw-new-conversation').click()`);
+    await waitFor(cdp, `document.querySelector('.ddw-welcome').hidden === false`);
+    const afterPhase9Store = await storageSnapshot(cdp);
+    const phase9Privacy = storageOnlyThemePolicy(afterPhase9Store);
+    check('privacy:filters-followups-not-stored', phase9Privacy.noChatData, phase9Privacy);
 
     // ---- 4) Language switch via real link clears context ----
     await setViewport(cdp, 1280, 900);
@@ -987,7 +1066,7 @@ async function main() {
       msgCount: document.querySelectorAll('.ddw-msg').length,
       activeHref: document.querySelector('.ddw-lang a[aria-current="page"]')?.getAttribute('href') || '',
     }))()`);
-    check('language-switch:tr-link-full-navigation-clears-context', trSwitch.path === '/tr' && trSwitch.search === '' && trSwitch.htmlLang === 'tr' && trSwitch.h1 === localeData.tr.productName && trSwitch.welcomeTitle === localeData.tr.welcomeTitle && trSwitch.welcomeHidden === false && trSwitch.msgCount === 0 && trSwitch.activeHref === '/tr', trSwitch);
+    check('language-switch:tr-link-full-navigation-clears-context', trSwitch.path === '/tr' && trSwitch.search === '' && trSwitch.htmlLang === 'tr' && trSwitch.h1 === localeData.tr.headerHeadline && trSwitch.welcomeTitle === localeData.tr.welcomeTitle && trSwitch.welcomeHidden === false && trSwitch.msgCount === 0 && trSwitch.activeHref === '/tr', trSwitch);
     report.languageSwitch = { tr: trSwitch };
 
     // Arabic landing: RTL + mobile screenshot.
@@ -1145,7 +1224,7 @@ async function main() {
     const widgetAssetsLoaded = ['/embed/widget.js', '/ui/app.css', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/conversation-core.js', '/ui/locales/en.json'].every((p) => resourcesPreviewAfter.includes(p));
     const tagsUntouched = JSON.stringify(previewInitial.canonical) === JSON.stringify(previewAfter.canonical)
       && JSON.stringify(previewInitial.hreflang) === JSON.stringify(previewAfter.hreflang);
-    check('wordpress:click-loads-widget-assets-and-keeps-tags', previewAfter.state === 'ready' && previewAfter.hasWidgetRoot && widgetAssetsLoaded && previewAfter.h1 === en.productName && previewAfter.welcomeH2 === en.welcomeTitle && previewAfter.url === '/preview/wordpress' && tagsUntouched && previewAfter.csp.length === 0, { previewAfter, widgetAssetsLoaded, tagsUntouched, resourcesPreviewAfter });
+    check('wordpress:click-loads-widget-assets-and-keeps-tags', previewAfter.state === 'ready' && previewAfter.hasWidgetRoot && widgetAssetsLoaded && previewAfter.h1 === en.headerHeadline && previewAfter.welcomeH2 === en.welcomeTitle && previewAfter.url === '/preview/wordpress' && tagsUntouched && previewAfter.csp.length === 0, { previewAfter, widgetAssetsLoaded, tagsUntouched, resourcesPreviewAfter });
 
     await fillAndSubmit(cdp, '[data-dmdwarrior-ai] .ddw-composer--welcome .ddw-composer__input', 'exon 44 deletion');
     await waitForReply(cdp, 0);
@@ -1194,7 +1273,7 @@ async function main() {
         csp: window.__ddwVitals.csp,
       };
     })()`);
-    check('wordpress:arabic-widget-rtl', arWidget.dir === 'rtl' && arWidget.lang === localeData.ar.htmlLang && arWidget.h1 === localeData.ar.productName && arWidget.welcomeH2 === localeData.ar.welcomeTitle && arWidget.csp.length === 0, arWidget);
+    check('wordpress:arabic-widget-rtl', arWidget.dir === 'rtl' && arWidget.lang === localeData.ar.htmlLang && arWidget.h1 === localeData.ar.headerHeadline && arWidget.welcomeH2 === localeData.ar.welcomeTitle && arWidget.csp.length === 0, arWidget);
 
     report.widget = {
       initial: previewInitial,

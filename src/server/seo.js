@@ -214,6 +214,7 @@ export function renderLandingHtml(locale, messages) {
   const ldJson = buildJsonLd(locale, messages);
   const topics = messages.topics || {};
   const productName = messages.productName || 'DMDWarrior AI';
+  const headerHeadline = messages.headerHeadline || productName;
   const topicCards = TOPIC_ORDER.map((key, idx) => {
     const topic = topics[key] || {};
     return `<button type="button" class="ddw-topic ddw-topic--${key}" data-topic-key="${key}" data-topic-query="${escapeHtml(topic.query || '')}" data-topic-index="${idx}">
@@ -266,7 +267,7 @@ export function renderLandingHtml(locale, messages) {
             <img class="ddw-logo ddw-logo--light" src="/ui/brand/dmdwarrior-logo-light.png" alt="" width="300" height="100">
             <img class="ddw-logo ddw-logo--dark" src="/ui/brand/dmdwarrior-logo-dark.png" alt="" width="300" height="100">
           </a>
-          <h1 class="ddw-header__title">${escapeHtml(productName)}</h1>
+          <h1 class="ddw-header__title">${escapeHtml(headerHeadline)}</h1>
           <p class="ddw-header__description">${escapeHtml(messages.welcomeDescription)}</p>
           ${renderLanguageLinks(locale, messages)}
           ${renderHeaderNav(locale, messages)}

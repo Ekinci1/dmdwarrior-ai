@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T13:38:35.935Z",
+  "generatedAt": "2026-12-30T16:50:30.727Z",
   "dependencies": {
     "direct": [
       {
@@ -64,7 +64,7 @@
     }
   },
   "repositoryHygiene": {
-    "trackedFiles": 198,
+    "trackedFiles": 267,
     "forbiddenTrackedFiles": [],
     "gitignoreChecks": {
       "local_data": true,
@@ -73,7 +73,7 @@
       "env": true
     },
     "secretPatternScan": {
-      "filesScanned": 134,
+      "filesScanned": 167,
       "hits": []
     }
   },

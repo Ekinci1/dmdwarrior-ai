@@ -1,15 +1,19 @@
 #!/usr/bin/env node
 /**
- * Snapshot rollback utility (local only).
+ * Snapshot rollback utility (local/server CLI, Phase 9).
  *   node scripts/index/rollback.mjs --list
  *   node scripts/index/rollback.mjs --to <snapshot-name> [--dry-run]
  *
- * Verifies the target snapshot checksums/structure before switching ACTIVE.json.
+ * Verifies checksums/structure and coordinates with sync/hot-reload via the
+ * index ops lock; activation updates ACTIVE.json (running runtime updates LAST_GOOD after verified load).
+ * Uses DATA_DIR / --data-dir.
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { activateSnapshot, listSnapshots } from '../../src/indexer/snapshot-writer.js';
 import { resolveActiveSnapshot } from '../../src/indexer/snapshot.js';
+import { acquireLock } from '../../src/indexer/lock.js';
+import { resolveDataDir, resolveIndexPaths } from '../../src/config/paths.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 function arg(name, fallback) {
@@ -19,7 +23,9 @@ function arg(name, fallback) {
 const flag = (name) => process.argv.includes(`--${name}`);
 
 async function main() {
-  const indexRoot = path.resolve(ROOT, process.env.DATA_DIR || 'local-data', 'index');
+  const dataDir = resolveDataDir({ env: process.env, rootDir: ROOT, override: arg('data-dir', null) });
+  const indexPaths = resolveIndexPaths(dataDir);
+  const indexRoot = indexPaths.indexRoot;
   let current = null;
   try { current = (await resolveActiveSnapshot(indexRoot)).active; } catch { /* none */ }
   const snapshots = await listSnapshots(indexRoot);
@@ -38,8 +44,18 @@ async function main() {
     console.log(JSON.stringify({ status: 'dry_run', would_activate: match.name, current: current?.active ?? null }, null, 2));
     return;
   }
-  const res = await activateSnapshot(indexRoot, match.name);
-  console.log(JSON.stringify({ status: 'rolled_back', active: res.active, previous: current?.active ?? null, doc_count: res.manifest.doc_count, chunk_count: res.manifest.chunk_count }, null, 2));
+  const lock = await acquireLock(indexPaths.opsLockPath, { staleAfterMs: 30 * 60_000 });
+  if (!lock.acquired) {
+    console.error('[rollback] index operations lock is held; retry later.');
+    process.exitCode = 2;
+    return;
+  }
+  try {
+    const res = await activateSnapshot(indexRoot, match.name);
+    console.log(JSON.stringify({ status: 'rolled_back', active: res.active, previous: current?.active ?? null, doc_count: res.manifest.doc_count, chunk_count: res.manifest.chunk_count }, null, 2));
+  } finally {
+    await lock.release();
+  }
 }
 
 main().catch((err) => {

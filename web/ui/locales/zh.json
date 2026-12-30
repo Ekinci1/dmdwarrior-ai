@@ -125,5 +125,22 @@
     "dictionary": "Duchenne 词典",
     "exonTool": "外显子缺失工具",
     "whatsapp": "WhatsApp 频道"
+  },
+  "headerHeadline": "AI 驱动的杜氏肌营养不良信息助手",
+  "filterLabel": "按来源筛选",
+  "filters": {
+    "all": "所有来源",
+    "article": "新闻与文章",
+    "clinical_trial": "临床试验",
+    "dictionary": "Duchenne 词典",
+    "tool": "外显子缺失工具"
+  },
+  "followUpsLabel": "建议的后续问题",
+  "followUpTemplates": {
+    "exonVariant": "外显子 {exon} 跳跃是什么？",
+    "exonTherapies": "哪些外显子跳跃疗法已获批？",
+    "exonTrials": "是否有正在进行的外显子跳跃临床试验？",
+    "trialRecruiting": "哪些杜氏肌营养不良临床试验正在招募？",
+    "dailyCare": "杜氏肌营养不良家庭如何管理日常护理？"
   }
 }

@@ -15,6 +15,7 @@ import { copyFile, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveActiveSnapshot, loadSnapshot, sha256Hex } from '../../src/indexer/snapshot.js';
+import { resolveDataDir, resolveModelDir } from '../../src/config/paths.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 function arg(name, fallback) {
@@ -31,8 +32,8 @@ async function copyChecked(src, dest) {
 
 async function main() {
   const outDir = path.resolve(ROOT, arg('out', 'runtime-package'));
-  const dataDir = path.resolve(ROOT, process.env.DATA_DIR || 'local-data');
-  const modelDir = path.resolve(ROOT, process.env.MODEL_DIR || 'model-cache');
+  const dataDir = resolveDataDir({ env: process.env, rootDir: ROOT, override: arg('data-dir', null) });
+  const modelDir = resolveModelDir({ env: process.env, rootDir: ROOT, override: arg('model-dir', null) });
   const indexRoot = path.join(dataDir, 'index');
 
   // 1) Validate active snapshot (all checksums) before copying.
@@ -83,6 +84,10 @@ async function main() {
     totalBytes += await copyChecked(src, dest);
     fileCount++;
   }
+  try {
+    await copyFile(path.join(indexRoot, 'LAST_GOOD.json'), path.join(pkgIndexDir, 'LAST_GOOD.json'));
+    fileCount++; totalBytes += (await stat(path.join(indexRoot, 'LAST_GOOD.json'))).size;
+  } catch { /* optional; generated on first load/activation */ }
 
   const readme = `DMDWarrior AI — runtime package
 ================================

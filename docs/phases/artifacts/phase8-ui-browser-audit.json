@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T15:30:10.348Z",
+  "generatedAt": "2026-12-30T16:50:07.903Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:55740",
+  "baseUrl": "http://127.0.0.1:61393",
   "modelReady": true,
   "indexVersion": "phase4-full-v1",
   "checks": [
@@ -9,7 +9,7 @@
       "name": "locale:en:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "AI-Powered Duchenne Information Assistant",
         "htmlLang": "en",
         "dir": "ltr",
         "topicsOk": true,
@@ -17,6 +17,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "DMDWarrior navigation",
         "rawKeyLeak": false
       }
@@ -180,7 +181,7 @@
       "name": "locale:tr:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
         "htmlLang": "tr",
         "dir": "ltr",
         "topicsOk": true,
@@ -188,6 +189,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "DMDWarrior navigasyonu",
         "rawKeyLeak": false
       }
@@ -351,7 +353,7 @@
       "name": "locale:zh:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "AI 驱动的杜氏肌营养不良信息助手",
         "htmlLang": "zh-Hans",
         "dir": "ltr",
         "topicsOk": true,
@@ -359,6 +361,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "DMDWarrior 导航",
         "rawKeyLeak": false
       }
@@ -522,7 +525,7 @@
       "name": "locale:hi:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
         "htmlLang": "hi",
         "dir": "ltr",
         "topicsOk": true,
@@ -530,6 +533,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "DMDWarrior नेविगेशन",
         "rawKeyLeak": false
       }
@@ -693,7 +697,7 @@
       "name": "locale:es:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "Asistente de información sobre Duchenne impulsado por IA",
         "htmlLang": "es",
         "dir": "ltr",
         "topicsOk": true,
@@ -701,6 +705,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "Navegación de DMDWarrior",
         "rawKeyLeak": false
       }
@@ -864,7 +869,7 @@
       "name": "locale:fr:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "Assistant d'information sur Duchenne propulsé par l'IA",
         "htmlLang": "fr",
         "dir": "ltr",
         "topicsOk": true,
@@ -872,6 +877,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "Navigation DMDWarrior",
         "rawKeyLeak": false
       }
@@ -1035,7 +1041,7 @@
       "name": "locale:de:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "KI-gestützter Duchenne-Informationsassistent",
         "htmlLang": "de",
         "dir": "ltr",
         "topicsOk": true,
@@ -1043,6 +1049,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "DMDWarrior-Navigation",
         "rawKeyLeak": false
       }
@@ -1206,7 +1213,7 @@
       "name": "locale:pt:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
         "htmlLang": "pt-BR",
         "dir": "ltr",
         "topicsOk": true,
@@ -1214,6 +1221,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "Navegação DMDWarrior",
         "rawKeyLeak": false
       }
@@ -1377,7 +1385,7 @@
       "name": "locale:ru:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "ИИ-ассистент по информации о Дюшенне",
         "htmlLang": "ru",
         "dir": "ltr",
         "topicsOk": true,
@@ -1385,6 +1393,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "Навигация DMDWarrior",
         "rawKeyLeak": false
       }
@@ -1548,7 +1557,7 @@
       "name": "locale:ar:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "DMDWarrior AI",
+        "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
         "htmlLang": "ar",
         "dir": "rtl",
         "topicsOk": true,
@@ -1556,6 +1565,7 @@
         "navLinksExact": true,
         "themeOk": true,
         "headerOrderOk": true,
+        "filtersOk": true,
         "navAria": "تنقل DMDWarrior",
         "rawKeyLeak": false
       }
@@ -1849,7 +1859,7 @@
       "name": "conversation:first-request-is-post-no-query-url",
       "ok": true,
       "detail": {
-        "url": "http://127.0.0.1:55740/api/search",
+        "url": "http://127.0.0.1:61393/api/search",
         "body": {
           "query": "What is exon skipping in Duchenne muscular dystrophy?",
           "locale": "en",
@@ -2082,6 +2092,13 @@
       }
     },
     {
+      "name": "conversation:personal-query-no-followup-suggestions",
+      "ok": true,
+      "detail": {
+        "personalFollowUps": 0
+      }
+    },
+    {
       "name": "conversation:personal-genetic-not-carried",
       "ok": true,
       "detail": {
@@ -2093,13 +2110,190 @@
       }
     },
     {
+      "name": "filters:sourceType-sent-and-applied-dictionary",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "What is exon skipping?",
+          "locale": "en",
+          "limit": 5,
+          "sourceType": "dictionary"
+        },
+        "filterResult": {
+          "url": "/",
+          "cards": [
+            "dictionary",
+            "dictionary",
+            "dictionary",
+            "dictionary",
+            "dictionary"
+          ],
+          "followUps": [
+            "What is exon 45 skipping?",
+            "Which exon skipping therapies are approved?",
+            "Are there ongoing exon skipping clinical trials?"
+          ],
+          "followUpsLabel": "Suggested follow-up questions",
+          "pressed": [
+            {
+              "source": "all",
+              "pressed": "false"
+            },
+            {
+              "source": "article",
+              "pressed": "false"
+            },
+            {
+              "source": "clinical_trial",
+              "pressed": "false"
+            },
+            {
+              "source": "dictionary",
+              "pressed": "true"
+            },
+            {
+              "source": "tool",
+              "pressed": "false"
+            },
+            {
+              "source": "all",
+              "pressed": "false"
+            },
+            {
+              "source": "article",
+              "pressed": "false"
+            },
+            {
+              "source": "clinical_trial",
+              "pressed": "false"
+            },
+            {
+              "source": "dictionary",
+              "pressed": "true"
+            },
+            {
+              "source": "tool",
+              "pressed": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "followups:localized-max3-and-clickable",
+      "ok": true,
+      "detail": {
+        "followUps": [
+          "What is exon 45 skipping?",
+          "Which exon skipping therapies are approved?",
+          "Are there ongoing exon skipping clinical trials?"
+        ]
+      }
+    },
+    {
+      "name": "followups:click-runs-memory-search-no-url",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "What is exon 45 skipping?",
+          "locale": "en",
+          "limit": 5,
+          "sourceType": "dictionary"
+        },
+        "state": {
+          "url": "/",
+          "suggestions": 2
+        }
+      }
+    },
+    {
+      "name": "filters:new-conversation-resets-all-sources",
+      "ok": true,
+      "detail": {
+        "pressed": [
+          {
+            "source": "all",
+            "pressed": "true"
+          },
+          {
+            "source": "article",
+            "pressed": "false"
+          },
+          {
+            "source": "clinical_trial",
+            "pressed": "false"
+          },
+          {
+            "source": "dictionary",
+            "pressed": "false"
+          },
+          {
+            "source": "tool",
+            "pressed": "false"
+          },
+          {
+            "source": "all",
+            "pressed": "true"
+          },
+          {
+            "source": "article",
+            "pressed": "false"
+          },
+          {
+            "source": "clinical_trial",
+            "pressed": "false"
+          },
+          {
+            "source": "dictionary",
+            "pressed": "false"
+          },
+          {
+            "source": "tool",
+            "pressed": "false"
+          }
+        ],
+        "url": "/"
+      }
+    },
+    {
+      "name": "filters:clinical-trial-filter-exact-nct",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "NCT04906460",
+          "locale": "en",
+          "limit": 5,
+          "sourceType": "clinical_trial"
+        },
+        "state": {
+          "cards": [
+            "clinical_trial"
+          ],
+          "url": "/"
+        }
+      }
+    },
+    {
+      "name": "privacy:filters-followups-not-stored",
+      "ok": true,
+      "detail": {
+        "noChatData": true,
+        "localKeys": [
+          "ddw-theme"
+        ],
+        "sessionKeys": [],
+        "cookie": "",
+        "dbs": []
+      }
+    },
+    {
       "name": "language-switch:tr-link-full-navigation-clears-context",
       "ok": true,
       "detail": {
         "path": "/tr",
         "search": "",
         "htmlLang": "tr",
-        "h1": "DMDWarrior AI",
+        "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
         "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
         "welcomeHidden": false,
         "msgCount": 0,
@@ -2162,24 +2356,24 @@
       "ok": true,
       "detail": {
         "welcome": {
-          "fcpMs": 44,
-          "lcpMs": 56,
+          "fcpMs": 32,
+          "lcpMs": 32,
           "cls": 0,
           "inpMs": 0,
           "eventCount": 0,
-          "domContentLoadedMs": 19,
-          "loadMs": 23,
+          "domContentLoadedMs": 12,
+          "loadMs": 14,
           "csp": [],
           "errors": []
         },
         "afterInteraction": {
-          "fcpMs": 44,
-          "lcpMs": 56,
+          "fcpMs": 32,
+          "lcpMs": 32,
           "cls": 0,
-          "inpMs": 24,
-          "eventCount": 24,
-          "domContentLoadedMs": 19,
-          "loadMs": 23,
+          "inpMs": 16,
+          "eventCount": 28,
+          "domContentLoadedMs": 12,
+          "loadMs": 14,
           "csp": [],
           "errors": []
         }
@@ -2189,7 +2383,7 @@
       "name": "performance:ssr-html-under-20kb",
       "ok": true,
       "detail": {
-        "rawBytes": 13911
+        "rawBytes": 13939
       }
     },
     {
@@ -2223,11 +2417,11 @@
           "url": "/preview/wordpress"
         },
         "resourcesPreviewInitial": [
-          "/embed/preview.css",
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "/embed/preview.css",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BohevHTT8Gg4ykWQJjXf_OLfNwYss-zy3v-d4uuDeZ5Qn2Vg0Y_jU_d2P43ABzEavhWWekAfUN0WOe4KY4n6c9Q/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOO-3IbjFIJNIxg-d51SuxvNQcfIl63154jHpCnefgDeYSFGyn5kYvrDQwS2QXGPfCL93ZF4mndX1lnkcJXGnFA/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico"
@@ -2241,7 +2435,7 @@
         "previewAfter": {
           "state": "ready",
           "hasWidgetRoot": true,
-          "h1": "DMDWarrior AI",
+          "h1": "AI-Powered Duchenne Information Assistant",
           "welcomeH2": "How can I help you today?",
           "inputFocused": true,
           "url": "/preview/wordpress",
@@ -2268,11 +2462,11 @@
         "widgetAssetsLoaded": true,
         "tagsUntouched": true,
         "resourcesPreviewAfter": [
-          "/embed/preview.css",
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "/embed/preview.css",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BohevHTT8Gg4ykWQJjXf_OLfNwYss-zy3v-d4uuDeZ5Qn2Vg0Y_jU_d2P43ABzEavhWWekAfUN0WOe4KY4n6c9Q/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOO-3IbjFIJNIxg-d51SuxvNQcfIl63154jHpCnefgDeYSFGyn5kYvrDQwS2QXGPfCL93ZF4mndX1lnkcJXGnFA/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico",
@@ -2343,7 +2537,7 @@
       "detail": {
         "dir": "rtl",
         "lang": "ar",
-        "h1": "DMDWarrior AI",
+        "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
         "welcomeH2": "كيف يمكنني مساعدتك اليوم؟",
         "csp": []
       }
@@ -2358,31 +2552,31 @@
   "screenshots": [
     {
       "path": "docs/phases/artifacts/phase8-preview-conversation-desktop.png",
-      "bytes": 161604
+      "bytes": 173666
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-dark.png",
-      "bytes": 200681
+      "bytes": 212058
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-ar-rtl.png",
-      "bytes": 91968
+      "bytes": 96038
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-ar-conversation.png",
-      "bytes": 92486
+      "bytes": 95330
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-tr-mobile.png",
-      "bytes": 93542
+      "bytes": 93613
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-welcome-desktop.png",
-      "bytes": 160601
+      "bytes": 173767
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-wordpress-widget.png",
-      "bytes": 141182
+      "bytes": 145431
     }
   ],
   "locales": {
@@ -2390,7 +2584,7 @@
       "path": "/",
       "htmlLang": "en",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "AI-Powered Duchenne Information Assistant",
       "welcomeTitle": "How can I help you today?",
       "navLabels": [
         "Home",
@@ -2420,13 +2614,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "All Sources",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "News & Articles",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "Clinical Trials",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "Duchenne Dictionary",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "Exon Deletion Tool",
+          "pressed": "false"
+        }
+      ]
     },
     "tr": {
       "path": "/tr",
       "htmlLang": "tr",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
       "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
       "navLabels": [
         "Ana Sayfa",
@@ -2456,13 +2677,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "Tüm Kaynaklar",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "Haberler ve Makaleler",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "Klinik Çalışmalar",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "Duchenne Sözlüğü",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "Ekzon Delesyon Aracı",
+          "pressed": "false"
+        }
+      ]
     },
     "zh": {
       "path": "/zh",
       "htmlLang": "zh-Hans",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "AI 驱动的杜氏肌营养不良信息助手",
       "welcomeTitle": "今天我能为您提供什么帮助？",
       "navLabels": [
         "首页",
@@ -2492,13 +2740,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "所有来源",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "新闻与文章",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "临床试验",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "Duchenne 词典",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "外显子缺失工具",
+          "pressed": "false"
+        }
+      ]
     },
     "hi": {
       "path": "/hi",
       "htmlLang": "hi",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
       "welcomeTitle": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
       "navLabels": [
         "होम",
@@ -2528,13 +2803,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "सभी स्रोत",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "समाचार और लेख",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "क्लिनिकल ट्रायल",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "ड्यूशेन शब्दकोश",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "एक्सॉन डिलीशन टूल",
+          "pressed": "false"
+        }
+      ]
     },
     "es": {
       "path": "/es",
       "htmlLang": "es",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "Asistente de información sobre Duchenne impulsado por IA",
       "welcomeTitle": "¿Cómo puedo ayudarte hoy?",
       "navLabels": [
         "Inicio",
@@ -2564,13 +2866,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "Todas las fuentes",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "Noticias y artículos",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "Ensayos clínicos",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "Diccionario de Duchenne",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "Herramienta de deleción de exones",
+          "pressed": "false"
+        }
+      ]
     },
     "fr": {
       "path": "/fr",
       "htmlLang": "fr",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "Assistant d'information sur Duchenne propulsé par l'IA",
       "welcomeTitle": "Comment puis-je vous aider aujourd'hui ?",
       "navLabels": [
         "Accueil",
@@ -2600,13 +2929,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "Toutes les sources",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "Actualités et articles",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "Essais cliniques",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "Dictionnaire Duchenne",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "Outil de délétion d'exons",
+          "pressed": "false"
+        }
+      ]
     },
     "de": {
       "path": "/de",
       "htmlLang": "de",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "KI-gestützter Duchenne-Informationsassistent",
       "welcomeTitle": "Wie kann ich Ihnen heute helfen?",
       "navLabels": [
         "Startseite",
@@ -2636,13 +2992,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "Alle Quellen",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "Nachrichten & Artikel",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "Klinische Studien",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "Duchenne-Wörterbuch",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "Exon-Deletions-Tool",
+          "pressed": "false"
+        }
+      ]
     },
     "pt": {
       "path": "/pt",
       "htmlLang": "pt-BR",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
       "welcomeTitle": "Como posso ajudar você hoje?",
       "navLabels": [
         "Início",
@@ -2672,13 +3055,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "Todas as fontes",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "Notícias e artigos",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "Ensaios clínicos",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "Dicionário Duchenne",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "Ferramenta de deleção de éxons",
+          "pressed": "false"
+        }
+      ]
     },
     "ru": {
       "path": "/ru",
       "htmlLang": "ru",
       "dir": "ltr",
-      "h1": "DMDWarrior AI",
+      "h1": "ИИ-ассистент по информации о Дюшенне",
       "welcomeTitle": "Чем я могу помочь вам сегодня?",
       "navLabels": [
         "Главная",
@@ -2708,13 +3118,40 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "Все источники",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "Новости и статьи",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "Клинические исследования",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "Словарь Дюшенна",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "Инструмент делеций экзонов",
+          "pressed": "false"
+        }
+      ]
     },
     "ar": {
       "path": "/ar",
       "htmlLang": "ar",
       "dir": "rtl",
-      "h1": "DMDWarrior AI",
+      "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
       "welcomeTitle": "كيف يمكنني مساعدتك اليوم؟",
       "navLabels": [
         "الرئيسية",
@@ -2744,7 +3181,34 @@
           "docOverflow": false,
           "offenders": []
         }
-      }
+      },
+      "filters": [
+        {
+          "source": "all",
+          "text": "جميع المصادر",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "text": "الأخبار والمقالات",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "text": "التجارب السريرية",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "text": "قاموس دوشين",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "text": "أداة حذف الإكسونات",
+          "pressed": "false"
+        }
+      ]
     }
   },
   "conversation": {
@@ -2965,7 +3429,7 @@
       "path": "/tr",
       "search": "",
       "htmlLang": "tr",
-      "h1": "DMDWarrior AI",
+      "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
       "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
       "welcomeHidden": false,
       "msgCount": 0,
@@ -3022,7 +3486,7 @@
     "afterClick": {
       "state": "ready",
       "hasWidgetRoot": true,
-      "h1": "DMDWarrior AI",
+      "h1": "AI-Powered Duchenne Information Assistant",
       "welcomeH2": "How can I help you today?",
       "inputFocused": true,
       "url": "/preview/wordpress",
@@ -3074,21 +3538,21 @@
       ]
     },
     "resourcesInitial": [
-      "/embed/preview.css",
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/embed/preview.css",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BohevHTT8Gg4ykWQJjXf_OLfNwYss-zy3v-d4uuDeZ5Qn2Vg0Y_jU_d2P43ABzEavhWWekAfUN0WOe4KY4n6c9Q/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOO-3IbjFIJNIxg-d51SuxvNQcfIl63154jHpCnefgDeYSFGyn5kYvrDQwS2QXGPfCL93ZF4mndX1lnkcJXGnFA/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico"
     ],
     "resourcesAfter": [
-      "/embed/preview.css",
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/embed/preview.css",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BohevHTT8Gg4ykWQJjXf_OLfNwYss-zy3v-d4uuDeZ5Qn2Vg0Y_jU_d2P43ABzEavhWWekAfUN0WOe4KY4n6c9Q/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOO-3IbjFIJNIxg-d51SuxvNQcfIl63154jHpCnefgDeYSFGyn5kYvrDQwS2QXGPfCL93ZF4mndX1lnkcJXGnFA/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico",
@@ -3109,31 +3573,31 @@
     "arabicWidget": {
       "dir": "rtl",
       "lang": "ar",
-      "h1": "DMDWarrior AI",
+      "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
       "welcomeH2": "كيف يمكنني مساعدتك اليوم؟",
       "csp": []
     }
   },
   "performance": {
     "welcome": {
-      "fcpMs": 44,
-      "lcpMs": 56,
+      "fcpMs": 32,
+      "lcpMs": 32,
       "cls": 0,
       "inpMs": 0,
       "eventCount": 0,
-      "domContentLoadedMs": 19,
-      "loadMs": 23,
+      "domContentLoadedMs": 12,
+      "loadMs": 14,
       "csp": [],
       "errors": []
     },
     "afterInteraction": {
-      "fcpMs": 44,
-      "lcpMs": 56,
+      "fcpMs": 32,
+      "lcpMs": 32,
       "cls": 0,
-      "inpMs": 24,
-      "eventCount": 24,
-      "domContentLoadedMs": 19,
-      "loadMs": 23,
+      "inpMs": 16,
+      "eventCount": 28,
+      "domContentLoadedMs": 12,
+      "loadMs": 14,
       "csp": [],
       "errors": []
     },
@@ -3167,14 +3631,14 @@
       {
         "asset": "SSR /",
         "type": "text/html",
-        "rawBytes": 13911,
-        "gzipBytes": 3946
+        "rawBytes": 13939,
+        "gzipBytes": 3957
       },
       {
         "asset": "/ui/app.css",
         "type": "text/css",
-        "rawBytes": 30557,
-        "gzipBytes": 6093
+        "rawBytes": 31435,
+        "gzipBytes": 6191
       },
       {
         "asset": "/ui/page.js",
@@ -3185,26 +3649,26 @@
       {
         "asset": "/ui/ui-app.js",
         "type": "text/javascript",
-        "rawBytes": 34176,
-        "gzipBytes": 8911
+        "rawBytes": 36839,
+        "gzipBytes": 9428
       },
       {
         "asset": "/ui/ui-core.js",
         "type": "text/javascript",
-        "rawBytes": 11840,
-        "gzipBytes": 3184
+        "rawBytes": 12140,
+        "gzipBytes": 3276
       },
       {
         "asset": "/ui/conversation-core.js",
         "type": "text/javascript",
-        "rawBytes": 23163,
-        "gzipBytes": 7893
+        "rawBytes": 26556,
+        "gzipBytes": 8850
       },
       {
         "asset": "/ui/locales/en.json",
         "type": "application/json",
-        "rawBytes": 6064,
-        "gzipBytes": 2267
+        "rawBytes": 6771,
+        "gzipBytes": 2451
       },
       {
         "asset": "/ui/brand/dmdwarrior-logo-light.png",
@@ -3255,13 +3719,140 @@
         "gzipBytes": 480
       }
     ],
-    "ssrHtmlRawBytes": 13911,
-    "ssrHtmlGzipBytes": 3946
+    "ssrHtmlRawBytes": 13939,
+    "ssrHtmlGzipBytes": 3957
+  },
+  "phase9": {
+    "filterResult": {
+      "url": "/",
+      "cards": [
+        "dictionary",
+        "dictionary",
+        "dictionary",
+        "dictionary",
+        "dictionary"
+      ],
+      "followUps": [
+        "What is exon 45 skipping?",
+        "Which exon skipping therapies are approved?",
+        "Are there ongoing exon skipping clinical trials?"
+      ],
+      "followUpsLabel": "Suggested follow-up questions",
+      "pressed": [
+        {
+          "source": "all",
+          "pressed": "false"
+        },
+        {
+          "source": "article",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "pressed": "true"
+        },
+        {
+          "source": "tool",
+          "pressed": "false"
+        },
+        {
+          "source": "all",
+          "pressed": "false"
+        },
+        {
+          "source": "article",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "pressed": "true"
+        },
+        {
+          "source": "tool",
+          "pressed": "false"
+        }
+      ]
+    },
+    "followUpClickBody": {
+      "query": "What is exon 45 skipping?",
+      "locale": "en",
+      "limit": 5,
+      "sourceType": "dictionary"
+    },
+    "followUpClickState": {
+      "url": "/",
+      "suggestions": 2
+    },
+    "filterReset": {
+      "pressed": [
+        {
+          "source": "all",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "pressed": "false"
+        },
+        {
+          "source": "all",
+          "pressed": "true"
+        },
+        {
+          "source": "article",
+          "pressed": "false"
+        },
+        {
+          "source": "clinical_trial",
+          "pressed": "false"
+        },
+        {
+          "source": "dictionary",
+          "pressed": "false"
+        },
+        {
+          "source": "tool",
+          "pressed": "false"
+        }
+      ],
+      "url": "/"
+    },
+    "trialFilterBody": {
+      "query": "NCT04906460",
+      "locale": "en",
+      "limit": 5,
+      "sourceType": "clinical_trial"
+    },
+    "trialFilterState": {
+      "cards": [
+        "clinical_trial"
+      ],
+      "url": "/"
+    }
   },
   "pageExceptions": [],
   "summary": {
-    "checks": 118,
-    "passed": 118,
+    "checks": 125,
+    "passed": 125,
     "failed": 0,
     "allPass": true
   }

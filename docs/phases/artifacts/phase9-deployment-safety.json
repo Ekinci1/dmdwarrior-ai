@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-30T16:49:59.350Z",
+  "dataDir": "local-data",
+  "modelDir": "model-cache",
+  "buildCheck": "[build] OK — Node v24.18.0; runtime sources and dependencies present.",
+  "seedPackage": "ok",
+  "trackedDataPaths": [
+    "active",
+    "lastGood",
+    "checkpoint",
+    "inventory",
+    "recordSample",
+    "modelManifest",
+    "jobSample"
+  ],
+  "before": {
+    "active": {
+      "exists": true,
+      "bytes": 124,
+      "sha256": "da283b85c888e5b9efbffd2b718478a66c59dd496e62db4be5677917b42f9597"
+    },
+    "lastGood": {
+      "exists": true,
+      "bytes": 140,
+      "sha256": "714a5ac66bf0d9b3a343366519e9d587aad04cf4fa15ed7b3db6b561ce32d356"
+    },
+    "checkpoint": {
+      "exists": true,
+      "bytes": 854,
+      "sha256": "5552e1c4abcfe6ce32a16053552d6f265df81ae59dd564179fdb6a9b3ba4e990"
+    },
+    "inventory": {
+      "exists": true,
+      "bytes": 3752574,
+      "sha256": "330f34afc911b62e8d64f71d74ba1356506cd64144dfeed9e42cad84cbf1ca56"
+    },
+    "recordSample": {
+      "exists": true,
+      "bytes": 6948,
+      "sha256": "cca5cf1eb2df6c5b71d6b463623dfecd5cc775274fafb440255137f782350f1c"
+    },
+    "modelManifest": {
+      "exists": true,
+      "bytes": 1554,
+      "sha256": "c68739a1a07b1cb258d0cc4534afa0e8fd27e33365bd3308683a6b812f5c09c3"
+    },
+    "jobSample": {
+      "exists": true,
+      "bytes": 29721,
+      "sha256": "3b9194aae1a0127c6eb3cb128fbcaead6408c50e12c17a564ed865e0ac6871e4"
+    }
+  },
+  "after": {
+    "active": {
+      "exists": true,
+      "bytes": 124,
+      "sha256": "da283b85c888e5b9efbffd2b718478a66c59dd496e62db4be5677917b42f9597"
+    },
+    "lastGood": {
+      "exists": true,
+      "bytes": 140,
+      "sha256": "714a5ac66bf0d9b3a343366519e9d587aad04cf4fa15ed7b3db6b561ce32d356"
+    },
+    "checkpoint": {
+      "exists": true,
+      "bytes": 854,
+      "sha256": "5552e1c4abcfe6ce32a16053552d6f265df81ae59dd564179fdb6a9b3ba4e990"
+    },
+    "inventory": {
+      "exists": true,
+      "bytes": 3752574,
+      "sha256": "330f34afc911b62e8d64f71d74ba1356506cd64144dfeed9e42cad84cbf1ca56"
+    },
+    "recordSample": {
+      "exists": true,
+      "bytes": 6948,
+      "sha256": "cca5cf1eb2df6c5b71d6b463623dfecd5cc775274fafb440255137f782350f1c"
+    },
+    "modelManifest": {
+      "exists": true,
+      "bytes": 1554,
+      "sha256": "c68739a1a07b1cb258d0cc4534afa0e8fd27e33365bd3308683a6b812f5c09c3"
+    },
+    "jobSample": {
+      "exists": true,
+      "bytes": 29721,
+      "sha256": "3b9194aae1a0127c6eb3cb128fbcaead6408c50e12c17a564ed865e0ac6871e4"
+    }
+  },
+  "unchanged": true,
+  "ignoredOk": true,
+  "forbiddenTracked": [],
+  "allPass": true
+}

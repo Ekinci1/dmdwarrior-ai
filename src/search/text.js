@@ -4,6 +4,7 @@
  * boundaries (ICU dictionary segmentation for Chinese, Thai, etc.).
  */
 export const SUPPORTED_LOCALES = ['en', 'tr', 'zh', 'hi', 'es', 'fr', 'de', 'pt', 'ru', 'ar'];
+export const ALLOWED_SOURCE_TYPES = ['article', 'clinical_trial', 'dictionary', 'tool'];
 export const MAX_QUERY_CODE_POINTS = 250;
 
 const LATIN_MAP = { ı: 'i', İ: 'i', ł: 'l', đ: 'd', ð: 'd', ø: 'o', ß: 'ss', æ: 'ae', œ: 'oe', þ: 'th' };

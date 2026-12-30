@@ -73,7 +73,7 @@ try {
   check('health:200-ok', health.http === 200 && health.json?.status === 'ok' && health.json?.index_version === 'phase4-full-v1' && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.modelReady === true, health.json);
 
   const root = await req('/');
-  check('ui:root-200-indexable-ssr', root.http === 200 && root.headers.get('x-robots-tag') === 'index, follow' && /default-src 'none'/.test(root.headers.get('content-security-policy') || '') && /'sha256-/.test(root.headers.get('content-security-policy') || '') && root.headers.get('cache-control') === 'public, max-age=300' && /<div id="ddw-app">\s*<div class="ddw-root/.test(root.text) && /<h1[^>]*>DMDWarrior AI<\/h1>/.test(root.text));
+  check('ui:root-200-indexable-ssr', root.http === 200 && root.headers.get('x-robots-tag') === 'index, follow' && /default-src 'none'/.test(root.headers.get('content-security-policy') || '') && /'sha256-/.test(root.headers.get('content-security-policy') || '') && root.headers.get('cache-control') === 'public, max-age=300' && /<div id="ddw-app">\s*<div class="ddw-root/.test(root.text) && /<h1[^>]*>AI-Powered Duchenne Information Assistant<\/h1>/.test(root.text));
   check('ui:root-no-inline-script-style', !/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/i.test(root.text) && !/<style\b/i.test(root.text));
 
   const robots = await req('/robots.txt');

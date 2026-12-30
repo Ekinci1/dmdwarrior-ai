@@ -24,8 +24,12 @@ import {
   docMatchesExonRanges,
 } from './identifiers.js';
 import { detectNotices } from './guardrails.js';
-import { isDefinitionQuery, isExonToolIntent } from './intents.js';
+import { isDefinitionQuery, isExonToolIntent, classifyQueryIntent } from './intents.js';
 import { expandQuery } from './expansions.js';
+import { readExcerptChunk, selectSafeExcerpt } from './excerpts.js';
+import { ALLOWED_SOURCE_TYPES } from './text.js';
+
+export { ALLOWED_SOURCE_TYPES };
 
 /**
  * Calibration note (Phase 1 sample set; re-validated on the full corpus in Phase 3):
@@ -61,6 +65,13 @@ export const DEFAULT_SEARCH_OPTIONS = {
   filterTrialBoost: 0.03, // when a drug alias or NCT filter is active, prefer clinical_trial pages slightly
   definitionBoost: 0.01, // definition-style queries ("what is X", "X nedir", ...) prefer dictionary terms
   exonToolBoost: 0.015, // exon deletion/duplication queries prefer Exon Deletion Tool pages
+  // Phase 9: bounded intent-aware source selection boosts (never hard filters).
+  intentTrialBoost: 0.02,
+  intentArticleBoost: 0.012,
+  intentCareBoost: 0.01,
+  intentDrugTrialBoost: 0.01,
+  intentToolBoost: 0.012,
+  intentDictionaryBoost: 0.008,
   maxRelatedLinks: 3, // optional verified related links attached to tool results
   // Phase 7 calibration: names/rare acronyms can have slightly lower semantic scores
   // while having exact lexical evidence in title/body. These guards let strong lexical
@@ -82,10 +93,11 @@ export class SearchEngine {
    * @param {object} snapshot { manifest, documents, chunks?, vectors, lexical? }
    * @param {{embedder?: object|null, options?: object}} [deps]
    */
-  constructor({ manifest, documents, chunks = null, vectors, lexical = null }, { embedder = null, options = {} } = {}) {
+  constructor({ manifest, documents, chunks = null, vectors, lexical = null, excerpts = null }, { embedder = null, options = {} } = {}) {
     this.manifest = manifest;
     this.documents = documents;
     this.vectors = vectors;
+    this.excerpts = excerpts;
     this.embedder = embedder;
     this.options = { ...DEFAULT_SEARCH_OPTIONS, ...options };
     this.dimension = manifest.embedding_dim;
@@ -187,9 +199,9 @@ export class SearchEngine {
 
   /**
    * @param {string} rawQuery
-   * @param {{locale?: string, limit?: number, mode?: 'hybrid'|'lexical'|'semantic', debug?: boolean}} [params]
+   * @param {{locale?: string, limit?: number, mode?: 'hybrid'|'lexical'|'semantic', sourceType?: 'all'|'article'|'clinical_trial'|'dictionary'|'tool', debug?: boolean}} [params]
    */
-  async search(rawQuery, { locale = 'en', limit = 5, mode = 'hybrid', debug = false } = {}) {
+  async search(rawQuery, { locale = 'en', limit = 5, mode = 'hybrid', sourceType = 'all', debug = false } = {}) {
     const limitNum = Number.isFinite(Number(limit)) ? Math.trunc(Number(limit)) : 5;
     const effectiveLimit = Math.max(1, Math.min(this.options.maxResults, limitNum));
     if (!SUPPORTED_LOCALES.includes(locale)) {
@@ -198,11 +210,15 @@ export class SearchEngine {
     if (!['hybrid', 'lexical', 'semantic'].includes(mode)) {
       return { status: 'invalid_request', error: 'invalid_mode', locale, mode: String(mode), results: [] };
     }
+    if (sourceType !== 'all' && !ALLOWED_SOURCE_TYPES.includes(sourceType)) {
+      return { status: 'invalid_request', error: 'invalid_source_type', locale, mode, results: [] };
+    }
     const normalized = normalizeQueryInput(rawQuery);
     if (!normalized.ok) {
       return { status: 'invalid_request', error: normalized.error, locale, mode, results: [] };
     }
     const query = normalized.query;
+    const intentInfo = classifyQueryIntent(query, locale);
     // Phase 7: lay-phrase expansion for retrieval only (never for answers/guardrails).
     const expandedQuery = expandQuery(query, locale);
     const searchQuery = expandedQuery.query;
@@ -222,6 +238,10 @@ export class SearchEngine {
     const drugGroups = detectDrugGroups(query);
     const filters = [];
     let candidateDocs = this.documents;
+    if (sourceType !== 'all') {
+      filters.push({ type: 'sourceType', values: [sourceType] });
+      candidateDocs = candidateDocs.filter((d) => d.source_type === sourceType);
+    }
     if (nctIds.length > 0) {
       filters.push({ type: 'nct', values: nctIds });
       candidateDocs = candidateDocs.filter((d) => (d.nct_ids || []).some((n) => nctIds.includes(n)));
@@ -251,6 +271,8 @@ export class SearchEngine {
       ? {
           query,
           filters,
+          sourceType,
+          intent: { primary: intentInfo.primary, intents: intentInfo.intents },
           poolSize: pool.length,
           languageFallback,
           thresholds: {
@@ -312,6 +334,7 @@ export class SearchEngine {
 
     // ---- 5) Semantic E5 cosine scores (local embedder; falls back to lexical on failure) ----
     const semDocScores = new Map();
+    const bestChunkByDoc = new Map();
     if (mode !== 'lexical' && embedderAvailable) {
       try {
         const [queryVector] = await this.embedder.embedQueries([searchQuery]);
@@ -325,7 +348,10 @@ export class SearchEngine {
           let score = 0;
           for (let d = 0; d < dim; d++) score += queryVector[d] * vectors[offset + d];
           const prev = semDocScores.get(docId);
-          if (prev === undefined || score > prev) semDocScores.set(docId, score);
+          if (prev === undefined || score > prev) {
+            semDocScores.set(docId, score);
+            bestChunkByDoc.set(docId, idx);
+          }
         }
       } catch {
         modelFallback = true;
@@ -357,6 +383,7 @@ export class SearchEngine {
       filterTrialBoost, definitionBoost, exonToolBoost, maxRelatedLinks, relativeGap,
       semanticLexicalGrace, lexicalRescueMin, lexicalRescueSemanticGrace,
       titleMatchMaxDocs, titleGateSemanticGrace, titleDocSemanticGrace, titleMatchBoost,
+      intentTrialBoost, intentArticleBoost, intentCareBoost, intentDrugTrialBoost, intentToolBoost, intentDictionaryBoost,
     } = this.options;
     const hasIdentifierFilter = filters.length > 0;
     // Type-aware ranking cues (Phase 4): prefer the relevant DMDWarrior app page for
@@ -473,6 +500,15 @@ export class SearchEngine {
             if (hasTrialPriorityFilter && doc.source_type === 'clinical_trial') typeBoost += filterTrialBoost;
             if (definitionIntent && doc.source_type === 'dictionary') typeBoost += definitionBoost;
             if (exonToolIntent && doc.source_type === 'tool') typeBoost += exonToolBoost;
+            // Phase 9: bounded intent-aware source selection (ranking only, never excludes sources).
+            if ((intentInfo.primary === 'country_clinical_research' || intentInfo.primary === 'clinical_trial_search' || intentInfo.intents.includes('clinical_trial_search')) && doc.source_type === 'clinical_trial') {
+              typeBoost += intentTrialBoost;
+            }
+            if (intentInfo.intents.includes('research_news') && doc.source_type === 'article') typeBoost += intentArticleBoost;
+            if (intentInfo.intents.includes('daily_care') && doc.source_type === 'article') typeBoost += intentCareBoost;
+            if (intentInfo.primary === 'drug_treatment_search' && doc.source_type === 'clinical_trial') typeBoost += intentDrugTrialBoost;
+            if (intentInfo.primary === 'exon_variant' && !hasExonFilter && doc.source_type === 'tool') typeBoost += intentToolBoost;
+            if (intentInfo.primary === 'medical_term' && !definitionIntent && doc.source_type === 'dictionary') typeBoost += intentDictionaryBoost;
             const titleBoost = docHasTitleEvidence(doc) ? titleMatchBoost : 0;
             const score = (sem ?? 0) + lexicalBoostAlpha * lexNorm + typeBoost + titleBoost;
             if (score > 0) fused.push({ id, score });
@@ -511,7 +547,7 @@ export class SearchEngine {
       });
     }
 
-    const results = finalRanked.slice(0, effectiveLimit).map((r) => {
+    const results = await Promise.all(finalRanked.slice(0, effectiveLimit).map(async (r) => {
       const doc = this.docById.get(r.id);
       const result = {
         id: doc.document_id,
@@ -524,6 +560,17 @@ export class SearchEngine {
       };
       if (doc.modified_at || doc.published_at) result.updatedAt = doc.modified_at || doc.published_at;
       if (doc.nct_ids && doc.nct_ids.length > 0) result.nctIds = doc.nct_ids;
+      // Phase 9: safe source excerpt from the best-matching verified chunk.
+      if (this.excerpts && semanticUsed) {
+        const bestChunkIdx = bestChunkByDoc.get(doc.document_id);
+        if (Number.isInteger(bestChunkIdx)) {
+          try {
+            const chunkText = await readExcerptChunk(this.excerpts, bestChunkIdx);
+            const excerpt = selectSafeExcerpt(chunkText, queryTokens);
+            if (excerpt) result.excerpt = excerpt;
+          } catch { /* excerpt is optional; fall back to description */ }
+        }
+      }
       // Phase 4 app integration fields (only from published, verified source metadata).
       if (doc.trial) {
         const trial = {};
@@ -544,7 +591,7 @@ export class SearchEngine {
         if (links.length > 0) result.relatedLinks = links;
       }
       return result;
-    });
+    }));
 
     const response = {
       status: 'ok',

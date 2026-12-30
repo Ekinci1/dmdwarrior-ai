@@ -18,6 +18,7 @@ import {
   languageLinkLabel,
   mainSiteNavUrls,
   headerNavItems,
+  ALLOWED_SOURCE_FILTERS,
   validateQuery,
   message,
   errorMessageKey,
@@ -135,6 +136,9 @@ export async function mountSearchWidget(container, options = {}) {
   let locale = normalizeLocale(options.locale);
   let messages = options.messages || null;
   let localeFallback = false;
+  let sourceFilter = 'all';
+  const filterButtons = [];
+  const FILTER_ORDER = ALLOWED_SOURCE_FILTERS;
 
   if (!messages) {
     const loaded = await loadLocaleMessages(locale, { baseUrl, fetchImpl });
@@ -149,6 +153,7 @@ export async function mountSearchWidget(container, options = {}) {
   const welcomeTitleId = `${uid}-welcome-title`;
   const logId = `${uid}-log`;
   const productName = message(messages, 'productName') || 'DMDWarrior AI';
+  const headerHeadline = message(messages, 'headerHeadline') || productName;
   const languageNames = { ...LOCALE_NAMES, ...(messages.languageNames || {}) };
 
   const root = createEl(doc, 'div', `ddw-root ddw-mode-${mode} ddw-welcome-view`);
@@ -182,7 +187,7 @@ export async function mountSearchWidget(container, options = {}) {
   logoDark.height = 100;
   brand.append(logoLight, logoDark);
 
-  const headerTitle = createEl(doc, 'h1', 'ddw-header__title', productName);
+  const headerTitle = createEl(doc, 'h1', 'ddw-header__title', headerHeadline);
   const headerDescription = createEl(doc, 'p', 'ddw-header__description', message(messages, 'welcomeDescription'));
 
   const languageNav = createEl(doc, 'nav', 'ddw-lang');
@@ -260,6 +265,36 @@ export async function mountSearchWidget(container, options = {}) {
   welcomeHero.append(welcomeTitle);
   welcome.appendChild(welcomeHero);
 
+  function updateFilterButtons() {
+    for (const button of filterButtons) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-source') === sourceFilter ? 'true' : 'false');
+    }
+  }
+  function setSourceFilter(value) {
+    if (!ALLOWED_SOURCE_FILTERS.includes(value)) return;
+    sourceFilter = value;
+    updateFilterButtons();
+  }
+  function createFilterBar() {
+    const wrap = createEl(doc, 'div', 'ddw-filters');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', message(messages, 'filterLabel') || 'Filter by source');
+    const labels = messages.filters && typeof messages.filters === 'object' ? messages.filters : {};
+    for (const key of FILTER_ORDER) {
+      const button = createEl(doc, 'button', 'ddw-filter', labels[key] || (key === 'all' ? 'All Sources' : key));
+      button.type = 'button';
+      button.setAttribute('data-source', key);
+      button.setAttribute('aria-pressed', sourceFilter === key ? 'true' : 'false');
+      button.addEventListener('click', () => {
+        if (state === 'loading') return;
+        setSourceFilter(key);
+      });
+      filterButtons.push(button);
+      wrap.appendChild(button);
+    }
+    return wrap;
+  }
+
   const composers = [];
   function createComposer(variant) {
     const form = createEl(doc, 'form', `ddw-composer ddw-composer--${variant}`);
@@ -295,7 +330,7 @@ export async function mountSearchWidget(container, options = {}) {
     error.hidden = true;
     const errorText = createEl(doc, 'span', 'ddw-error__text');
     error.appendChild(errorText);
-    form.append(label, box, hint, error);
+    form.append(label, box, createFilterBar(), hint, error);
     const composer = { variant, form, input, button, hint, error, errorText };
     composers.push(composer);
     input.addEventListener('keydown', (event) => {
@@ -523,6 +558,27 @@ export async function mountSearchWidget(container, options = {}) {
     return wrap;
   }
 
+  function createFollowUpList(suggestions) {
+    const items = Array.isArray(suggestions)
+      ? suggestions.filter((item) => typeof item === 'string' && item.trim()).slice(0, 3)
+      : [];
+    if (items.length === 0) return null;
+    const wrap = createEl(doc, 'div', 'ddw-followups');
+    wrap.appendChild(createEl(doc, 'p', 'ddw-followups__label', message(messages, 'followUpsLabel')));
+    const list = createEl(doc, 'div', 'ddw-suggestions__chips');
+    for (const item of items) {
+      const chip = createEl(doc, 'button', 'ddw-suggestion', item);
+      chip.type = 'button';
+      chip.addEventListener('click', () => {
+        if (state === 'loading') return;
+        handleQuery(item);
+      });
+      list.appendChild(chip);
+    }
+    wrap.appendChild(list);
+    return wrap;
+  }
+
   function appendAssistantText(text, { suggestions = false } = {}) {
     const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant');
     article.appendChild(createAvatar(doc));
@@ -598,8 +654,8 @@ export async function mountSearchWidget(container, options = {}) {
       card.appendChild(nctWrap);
     }
 
-    if (model.description) {
-      card.appendChild(createEl(doc, 'p', 'ddw-card__description', model.description));
+    if (model.description || model.excerpt) {
+      card.appendChild(createEl(doc, 'p', 'ddw-card__description', model.excerpt || model.description));
     }
 
     if (model.relatedLinks.length > 0) {
@@ -641,6 +697,8 @@ export async function mountSearchWidget(container, options = {}) {
       const list = createEl(doc, 'ol', 'ddw-sources');
       for (const model of reply.models) list.appendChild(createCard(model));
       bubble.appendChild(list);
+      const followUpList = createFollowUpList(reply.followUps);
+      if (followUpList) bubble.appendChild(followUpList);
     } else {
       const suggestionsEl = createSuggestionList();
       if (suggestionsEl) bubble.appendChild(suggestionsEl);
@@ -685,6 +743,7 @@ export async function mountSearchWidget(container, options = {}) {
     state = 'idle';
     lastTopic = null;
     lastAttempt = null;
+    setSourceFilter('all');
     setBusy(false);
     setFormError(null);
     log.replaceChildren();
@@ -712,7 +771,12 @@ export async function mountSearchWidget(container, options = {}) {
       const response = await fetchImpl(`${apiBase}/api/search`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ query: attempt.effectiveQuery, locale, limit: 5 }),
+        body: JSON.stringify({
+          query: attempt.effectiveQuery,
+          locale,
+          limit: 5,
+          ...(sourceFilter !== 'all' ? { sourceType: sourceFilter } : {}),
+        }),
         signal: controller.signal,
       });
       let payload = null;
@@ -740,7 +804,9 @@ export async function mountSearchWidget(container, options = {}) {
         return;
       }
       loadingEl.remove();
-      const reply = buildAssistantReply(payload, locale, messages);
+      const reply = buildAssistantReply(payload, locale, messages, {
+        query: attempt.originalQuery || attempt.effectiveQuery,
+      });
       appendAssistantReply(reply);
       lastTopic = buildLastTopic({
         originalQuery: attempt.originalQuery,
@@ -818,6 +884,8 @@ export async function mountSearchWidget(container, options = {}) {
     getTheme: () => theme,
     setTheme,
     getState: () => state,
+    getSourceFilter: () => sourceFilter,
+    setSourceFilter,
     newConversation,
     submit: handleQuery,
   };

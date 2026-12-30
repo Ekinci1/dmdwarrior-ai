@@ -58,7 +58,7 @@ export function truncateSourceSnippet(text, max = SNIPPET_MAX_CODE_POINTS) {
  * Only the best result's published description is quoted; source cards are the
  * sanitized API results (max 5). No synthesis across unrelated sources.
  */
-export function buildAssistantReply(response, locale = 'en', messages = {}) {
+export function buildAssistantReply(response, locale = 'en', messages = {}, options = {}) {
   const normalizedLocale = normalizeLocale(locale);
   const notices = Array.isArray(response?.notices)
     ? response.notices.filter((notice) => typeof notice === 'string')
@@ -76,6 +76,7 @@ export function buildAssistantReply(response, locale = 'en', messages = {}) {
       snippet: '',
       snippetSourceId: null,
       models: [],
+      followUps: [],
       notices,
       medicalAdvice,
       modelFallback,
@@ -83,17 +84,80 @@ export function buildAssistantReply(response, locale = 'en', messages = {}) {
   }
 
   const primary = models[0];
-  const snippet = truncateSourceSnippet(primary.description || '');
+  const excerpt = typeof primary.excerpt === 'string' && primary.excerpt.trim() ? primary.excerpt : '';
+  const snippet = truncateSourceSnippet(excerpt || primary.description || '');
+  const followUps = buildFollowUpSuggestions({
+    response,
+    results: rawResults,
+    locale: normalizedLocale,
+    messages,
+    query: options?.query || '',
+  });
   return {
     kind: 'ok',
     intro: message(messages, 'assistantIntro'),
     snippet,
     snippetSourceId: snippet ? primary.id : null,
+    snippetFromExcerpt: Boolean(excerpt && snippet),
     models,
+    followUps,
     notices,
     medicalAdvice,
     modelFallback,
   };
+}
+
+/**
+ * Deterministic, localized follow-up suggestions (max 3) derived ONLY from
+ * verified result metadata (ids/types/terms) plus non-personal topic cues.
+ * Never uses personal/health details and never generates a medical answer.
+ */
+export function buildFollowUpSuggestions({ response = null, results = null, locale = 'en', messages = {}, query = '' } = {}) {
+  const normalizedLocale = normalizeLocale(locale);
+  const rawResults = Array.isArray(results) ? results : (Array.isArray(response?.results) ? response.results : []);
+  const models = mapResults(rawResults, normalizedLocale, messages);
+  if (models.length === 0) return [];
+  // Personal/health queries never seed suggestions.
+  if (typeof query === 'string' && query.trim() && isPersonalHealthQuery(query)) return [];
+  const templates = messages && typeof messages.followUpTemplates === 'object' && messages.followUpTemplates ? messages.followUpTemplates : null;
+  if (!templates) return [];
+  const out = [];
+  const push = (key, vars = {}) => {
+    const text = message(templates, key, vars).trim();
+    if (text && !out.includes(text) && out.length < 3) out.push(text);
+  };
+
+  const evidence = models.map((m) => `${m.id} ${m.termName} ${m.title} ${m.type}`).join(' ').toLowerCase();
+  const exonSkipping = /exon[-_ ]?skipping|ekzon[-_ ]?atlama|外显子跳跃|एक्सॉन\s+स्किपिंग|пропуск\w*\s+экзон|تخطي\s+الإكسون/.test(evidence);
+  const exonEvidence = /exon|ekzon|ex[oó]n|эксон|إكسون|اكسون|外显子|एक्सॉन/.test(evidence)
+    || models.some((m) => /exon|ekzon|ex[oó]n|эксон|إكسون|اكسون|外显子|एक्सॉन/i.test(`${m.title} ${m.id}`));
+  const careEvidence = /constipation|kabız|kabızlık|estreñimiento|constipation|verstopfung|constipa|запор|إمساك|便秘|कब्ज|daily\s+care|günlük\s+bakım/.test(evidence);
+  const trialEvidence = models.some((m) => m.type === 'clinical_trial');
+
+  let exonNumber = null;
+  const combined = models.map((m) => `${m.title} ${m.id} ${m.termName}`).join(' ');
+  const exonMatch = combined.match(/(?:exon|ekzon|ex[oó]n|эксон|إكسون|اكسون|外显子|एक्सॉन)[\s_-]*(\d{1,2})/i);
+  if (exonMatch) exonNumber = exonMatch[1];
+  if (!exonNumber && typeof query === 'string' && query.trim()) {
+    const queryMatch = query.match(/(?:exon|ekzon|ex[oó]n|эксон|إكسون|اكسون|外显子|एक्सॉन)[\s_-]*(\d{1,2})/i);
+    if (queryMatch) exonNumber = queryMatch[1];
+  }
+  if (!exonNumber && exonSkipping) exonNumber = '44';
+
+  if (exonSkipping) {
+    push('exonVariant', { exon: exonNumber || '44' });
+    push('exonTherapies');
+    push('exonTrials');
+  } else if (exonEvidence) {
+    push('exonVariant', { exon: exonNumber || '44' });
+    push('exonTrials');
+    if (trialEvidence) push('trialRecruiting');
+  } else if (trialEvidence) {
+    push('trialRecruiting');
+  } else if (careEvidence) {
+    push('dailyCare');
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------

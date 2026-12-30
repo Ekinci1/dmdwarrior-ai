@@ -125,5 +125,22 @@
     "dictionary": "Duchenne-Wörterbuch",
     "exonTool": "Exon-Deletions-Tool",
     "whatsapp": "WhatsApp-Kanal"
+  },
+  "headerHeadline": "KI-gestützter Duchenne-Informationsassistent",
+  "filterLabel": "Nach Quelle filtern",
+  "filters": {
+    "all": "Alle Quellen",
+    "article": "Nachrichten & Artikel",
+    "clinical_trial": "Klinische Studien",
+    "dictionary": "Duchenne-Wörterbuch",
+    "tool": "Exon-Deletions-Tool"
+  },
+  "followUpsLabel": "Vorgeschlagene Folgefragen",
+  "followUpTemplates": {
+    "exonVariant": "Was ist Exon-{exon}-Skipping?",
+    "exonTherapies": "Welche Exon-Skipping-Therapien sind zugelassen?",
+    "exonTrials": "Laufen klinische Studien zum Exon-Skipping?",
+    "trialRecruiting": "Welche Duchenne-Studien rekrutieren Teilnehmende?",
+    "dailyCare": "Wie können Duchenne-Familien den Alltag meistern?"
   }
 }

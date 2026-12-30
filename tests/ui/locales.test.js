@@ -107,7 +107,7 @@ test('each locale has localized examples (not all identical to English)', async 
 test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO in all 10 languages', async () => {
   const locales = await loadLocales();
   const requiredStrings = [
-    'productName', 'seoTitle', 'seoDescription', 'htmlLang', 'hreflang', 'ogLocale',
+    'productName', 'headerHeadline', 'seoTitle', 'seoDescription', 'htmlLang', 'hreflang', 'ogLocale',
     'welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'composerLabel',
     'sourceStatement', 'assistantIntro', 'assistantClarify', 'assistantNoResults',
     'assistantLoading', 'sendLabel', 'newConversation', 'themeLabel', 'themeLight',
@@ -115,6 +115,8 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
     'assistantMessageLabel', 'topicsLabel', 'noscriptNotice', 'medicalNotice', 'adviceNotice',
   ];
   const en = locales.en;
+  assert.equal(en.productName, 'DMDWarrior AI');
+  assert.equal(en.headerHeadline, 'AI-Powered Duchenne Information Assistant');
   assert.equal(en.welcomeTitle, 'How can I help you today?');
   assert.equal(en.welcomeDescription, 'Explore Duchenne research, treatments, clinical trials and everyday care with DMDWarrior AI.');
   assert.equal(en.composerPlaceholder, 'Ask me anything about Duchenne...');
@@ -135,6 +137,12 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
   const enTopicsKeys = Object.keys(en.topics).sort();
   const enLanguageKeys = Object.keys(en.languageNames).sort();
   const enNavKeys = Object.keys(en.nav).sort();
+  const enFilterKeys = Object.keys(en.filters).sort();
+  const enFollowUpKeys = Object.keys(en.followUpTemplates).sort();
+  assert.deepEqual(enFilterKeys, ['all', 'article', 'clinical_trial', 'dictionary', 'tool']);
+  assert.deepEqual(enFollowUpKeys, ['dailyCare', 'exonTherapies', 'exonTrials', 'exonVariant', 'trialRecruiting']);
+  assert.equal(en.filters.all, 'All Sources');
+  assert.equal(en.followUpTemplates.exonVariant, 'What is exon {exon} skipping?');
   assert.deepEqual(enNavKeys, ['ariaLabel', 'clinicalTrials', 'dictionary', 'exonTool', 'home', 'whatsapp']);
   assert.equal(en.nav.home, 'Home');
   assert.equal(en.nav.clinicalTrials, 'Clinical Trials');
@@ -150,6 +158,20 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
     assert.deepEqual(Object.keys(data.topics).sort(), enTopicsKeys, `${locale} topic keys`);
     assert.deepEqual(Object.keys(data.languageNames).sort(), enLanguageKeys, `${locale} language names`);
     assert.deepEqual(Object.keys(data.nav).sort(), enNavKeys, `${locale} nav keys`);
+    assert.deepEqual(Object.keys(data.filters).sort(), enFilterKeys, `${locale} filter keys`);
+    assert.deepEqual(Object.keys(data.followUpTemplates).sort(), enFollowUpKeys, `${locale} follow-up template keys`);
+    assert.ok(data.filterLabel.trim().length > 0 && data.followUpsLabel.trim().length > 0);
+    for (const key of enFilterKeys) {
+      assert.equal(typeof data.filters[key], 'string', `${locale}.filters.${key}`);
+      assert.ok(data.filters[key].trim().length > 0, `${locale}.filters.${key} non-empty`);
+      if (locale !== 'en') assert.notEqual(data.filters[key], en.filters[key], `${locale}.filters.${key} localized`);
+    }
+    for (const key of enFollowUpKeys) {
+      assert.equal(typeof data.followUpTemplates[key], 'string', `${locale}.followUpTemplates.${key}`);
+      assert.ok(data.followUpTemplates[key].trim().length > 0, `${locale}.followUpTemplates.${key} non-empty`);
+      assert.deepEqual(placeholdersIn(data.followUpTemplates[key]), placeholdersIn(en.followUpTemplates[key]), `${locale}.followUpTemplates.${key} placeholders`);
+      if (locale !== 'en') assert.notEqual(data.followUpTemplates[key], en.followUpTemplates[key], `${locale}.followUpTemplates.${key} localized`);
+    }
     for (const key of enNavKeys) {
       assert.equal(typeof data.nav[key], 'string', `${locale}.nav.${key}`);
       assert.ok(data.nav[key].trim().length > 0, `${locale}.nav.${key} non-empty`);
@@ -166,7 +188,7 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
       assert.ok(data.languageNames[key].trim().length > 0);
     }
     if (locale !== 'en') {
-      for (const key of ['welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'sourceStatement', 'newConversation', 'assistantIntro', 'assistantNoResults']) {
+      for (const key of ['headerHeadline', 'welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'sourceStatement', 'newConversation', 'assistantIntro', 'assistantNoResults']) {
         assert.notEqual(data[key], en[key], `${locale}.${key} should be localized`);
       }
       assert.notDeepEqual(data.typeLabels, en.typeLabels, `${locale} source type labels localized`);

@@ -1,0 +1,177 @@
+{
+  "generatedAt": "2026-12-30T16:45:04.642Z",
+  "scope": "local only — no live/staging load test; real local dataset + local E5 q8 model",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "cpuCount": 16,
+    "totalMemoryMb": 16125
+  },
+  "dataset": {
+    "active_snapshot": "phase4-full-v1",
+    "documents": 9030,
+    "chunks": 40736,
+    "simulated_change": {
+      "type": "updated_existing_document",
+      "document_id": "article:ar:3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns",
+      "changed_chunks": 1
+    },
+    "temp_copy_ms": 9977.1
+  },
+  "stages": {
+    "build": {
+      "mode": "build",
+      "version": "bench-live-v1",
+      "documents": 9030,
+      "chunks": 40736,
+      "embedded_chunks": 1,
+      "reused_chunks": 40735,
+      "build_ms": 25376.6,
+      "validation_ms": 1257.2,
+      "promote_ms": 2.3,
+      "total_ms": 26636.1,
+      "build_metrics": {
+        "model_load_ms": 1404,
+        "embedding_ms": 26,
+        "lexical_build_ms": 9881,
+        "total_build_ms": 25376,
+        "phase_timings_ms": {
+          "records_load_ms": 10232,
+          "prepare_inputs_ms": 1252,
+          "reuse_load_map_copy_ms": 1103,
+          "lexical_build_ms": 9881,
+          "stage_write_verify_ms": 1355
+        },
+        "phase_rss_mb": {
+          "records_load_ms": 234,
+          "prepare_inputs_ms": 282,
+          "reuse_load_map_copy_ms": 519,
+          "after_lexical": 679,
+          "after_stage": 798
+        }
+      },
+      "validation": {
+        "ok": true,
+        "checks": 26,
+        "passed": 26,
+        "failed": []
+      },
+      "disk": {
+        "snapshot_bytes": 165908431,
+        "snapshot_mb": 158.2,
+        "excerpts_bytes": 29623936,
+        "excerpts_mb": 28.3
+      },
+      "resources": {
+        "rss_start_mb": 72.5,
+        "rss_peak_mb": 846.2,
+        "rss_end_mb": 536.2,
+        "heap_start_mb": 15.9,
+        "heap_peak_mb": 272.1,
+        "heap_end_mb": 148.8
+      },
+      "cpu_user_ms": 23515,
+      "cpu_system_ms": 3625,
+      "cpu_total_ms": 27140
+    },
+    "hotreload": {
+      "mode": "hotreload",
+      "startup_ms": 2263.2,
+      "reload_ms": 759.8,
+      "total_ms": 3081.2,
+      "reload": {
+        "reloaded": true
+      },
+      "health_before": {
+        "ready": true,
+        "index_version": "phase4-full-v1",
+        "documents": 9030,
+        "chunks": 40736,
+        "modelReady": true
+      },
+      "health_after": {
+        "ready": true,
+        "index_version": "bench-live-v1",
+        "documents": 9030,
+        "chunks": 40736,
+        "modelReady": true
+      },
+      "last_good_version": "bench-live-v1",
+      "rss_after_start_mb": 611.5,
+      "search_before": {
+        "status": "ok",
+        "count": 2,
+        "first_type": "clinical_trial"
+      },
+      "search_after": {
+        "status": "ok",
+        "count": 2,
+        "first_type": "clinical_trial"
+      },
+      "resources": {
+        "rss_start_mb": 72.5,
+        "rss_peak_mb": 745.8,
+        "rss_end_mb": 648.9,
+        "heap_start_mb": 15.8,
+        "heap_peak_mb": 164,
+        "heap_end_mb": 164
+      },
+      "cpu_user_ms": 4750,
+      "cpu_system_ms": 781,
+      "cpu_total_ms": 5531,
+      "reload_cpu_user_ms": 1828,
+      "reload_cpu_system_ms": 313,
+      "reload_cpu_total_ms": 2141
+    },
+    "startup": {
+      "mode": "startup",
+      "startup_ms": 2326.7,
+      "health": {
+        "ready": true,
+        "index_version": "bench-live-v1",
+        "documents": 9030,
+        "chunks": 40736,
+        "modelReady": true
+      },
+      "search": {
+        "status": "ok",
+        "count": 2,
+        "first_type": "clinical_trial"
+      },
+      "resources": {
+        "rss_start_mb": 72.6,
+        "rss_peak_mb": 613.1,
+        "rss_end_mb": 609,
+        "heap_start_mb": 15.8,
+        "heap_peak_mb": 136.4,
+        "heap_end_mb": 136.4
+      },
+      "cpu_user_ms": 2813,
+      "cpu_system_ms": 641,
+      "cpu_total_ms": 3454
+    }
+  },
+  "disk": {
+    "copied_base_snapshot_mb": 129.4,
+    "copied_records_mb": 55.8,
+    "new_snapshot_mb": 158.2,
+    "new_snapshot_excerpts_mb": 28.3,
+    "new_snapshot_bytes": 165908431,
+    "temp_total_mb": 343.4,
+    "local_active_snapshot_mb": 129.4,
+    "local_model_cache_mb": 134,
+    "local_records_mb": 55.8,
+    "note": "Disk figures are raw bytes of files written/read in this local benchmark; production retention keeps base snapshot + last 5 live snapshots."
+  },
+  "notes": [
+    "Build stage is a separate child process: model load + 1-chunk embedding + vector reuse + lexical index + excerpts sidecar + staged checksum verification + candidate validation + promotion (not activation).",
+    "Hot reload stage starts a fresh runtime on the previous snapshot, swaps ACTIVE.json to the new snapshot and measures runtime.indexHolder.checkNow() including full snapshot checksum verification and SearchEngine swap; LAST_GOOD is updated only after successful takeover.",
+    "Startup stage measures a fresh application process loading the new-format snapshot.",
+    "All temporary copies/stages are removed after the benchmark."
+  ],
+  "artifacts": {
+    "output": "docs/phases/artifacts/phase9-resource-benchmark.json"
+  }
+}

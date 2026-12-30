@@ -1,6 +1,6 @@
-# Deployment Guide — DMDWarrior AI (Phase 7/8)
+# Deployment Guide — DMDWarrior AI (Phase 7/8/9)
 
-> Bu kılavuz üretim yayını ve sonrası için resmi adım listesidir. **Herhangi bir commit/push/deploy/cron/WordPress değişikliği yalnızca ürün sahibinin açık onayıyla yapılır.** Canlı DMDWarrior siteleri, WordPress tema/plugin/DB ve üç araç bu servisten bağımsızdır; bu kılavuz yalnızca `https://ai.dmdwarrior.com` Node.js servisini kapsar. **Phase 8 (konuşma UI + 10 dilli SSR/SEO) yerel olarak tamamlandı; Gate 8 onayı ve ayrı deploy onayı bekliyor.**
+> Bu kılavuz üretim yayını ve sonrası için resmi adım listesidir. **Herhangi bir commit/push/deploy/cron/WordPress değişikliği yalnızca ürün sahibinin açık onayıyla yapılır.** Canlı DMDWarrior siteleri, WordPress tema/plugin/DB ve üç araç bu servisten bağımsızdır; bu kılavuz yalnızca `https://ai.dmdwarrior.com` Node.js servisini kapsar. **Canlı:** Phase 8 son commit `f733a0f` + snapshot `phase4-full-v1` (30 Aralık 2026). **Phase 9** yerel olarak uygulandı ve test edildi; commit/push/deploy, canlı seed yükleme ve 4 saatlik Hostinger cron kurulumu ayrı onay bekliyor (`AUTOMATED-INDEXING.md`).
 
 ## 1. Mevcut üretim durumu (30 Aralık 2026)
 
@@ -16,6 +16,7 @@
 | API / rotalar | `GET /health`, `POST /api/search`; Phase 7 UI `/`, `/ui/*`, `/embed/*`, `/preview/wordpress`, `/robots.txt`; Phase 8 (deploy sonrası) 10 landing (`/`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar`), `/sitemap.xml`, `/en`→301 |
 | Phase 7 durum | Gate 7 onaylandı; commit `27d5b79` push + deploy edildi; canlı smoke **35/35 PASS** (`phase7-live-smoke.json`) |
 | Phase 8 durum | **LIVE — Gate 8 koşullu onayı + Header & Brand Consistency Refinement sonrası son commit `f733a0f` push + Hostinger otomatik deploy edildi (30 Aralık 2026; header canlı geçişi ~15:39 UTC).** Canlı smoke **67/67 PASS**; 10 dil canlı SEO **10/10 PASS**; canlı header **10/10 PASS**; yanıt medyanı 82,7 ms. Kalan operasyonel işler: Search Console, hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV, ayrı staging yük testi. Ayrıntı: `docs/phases/PHASE-8-UI-SEO-REPORT.md` |
+| Phase 9 durum | **Yerel uygulama/test tamamlandı; canlıya alınmadı.** H1 düzeltmesi, `sync-live`/pending/reconciliation/validation/hot reload/LAST_GOOD/seed/retention, `excerpt`, `sourceType` filtreleri, takip önerileri; `npm test` 222/222, `verify:phase9` 57/57, `verify:ui` 125/125, `verify:deploy-safety` PASS; full-scale benchmark and 180+40+25 retrieval re-run recorded in the report §17. Ayrı onay bekleyen canlı adımlar: deploy, `runtime-seed` yükleme + `import-seed`, Hostinger cron doğrulama + 4 saatlik kurulum, gerçek içerik + canlı excerpt doğrulaması (`AUTOMATED-INDEXING.md`). |
 
 ## 2. Yayın öncesi zorunlu kontroller (yerel)
 

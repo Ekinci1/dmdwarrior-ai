@@ -100,6 +100,7 @@ export async function fetchText(inputUrl, {
 
   const doFetch = async () => {
     let current = url;
+    const redirects = [];
     for (let hop = 0; hop <= maxRedirects; hop++) {
       const res = await fetch(current, {
         method: 'GET',
@@ -112,6 +113,7 @@ export async function fetchText(inputUrl, {
         if (!location) throw new Error(`Redirect without Location from ${current}`);
         const next = new URL(location, current).href;
         parseAllowedUrl(next, allowedHosts); // validates https + allowlist
+        redirects.push({ status: res.status, from: current, to: next });
         current = next;
         continue;
       }
@@ -130,6 +132,7 @@ export async function fetchText(inputUrl, {
         text,
         bytes: Buffer.byteLength(text, 'utf8'),
         fromCache: false,
+        redirects,
       };
       if (saveCache && cacheDir && res.status === 200) await writeCache(cacheDir, url, result);
       return result;

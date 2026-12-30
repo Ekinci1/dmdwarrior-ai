@@ -49,14 +49,16 @@ export class RecordStore {
 
   /**
    * Load all records. Corrupt JSON files are skipped and reported.
-   * @param {{source_type?: string, locale?: string}} [filter]
+   * @param {{source_type?: string, locale?: string, concurrency?: number}} [filter]
    * @returns {Promise<Map<string, object>>}
    */
   async loadMap(filter = {}) {
+    const concurrency = Number.isInteger(filter.concurrency) && filter.concurrency > 0 ? Math.min(32, filter.concurrency) : 8;
     const map = new Map();
     const typeDirs = filter.source_type
       ? [filter.source_type]
       : await listDirectories(this.rootDir);
+    const filePaths = [];
     for (const type of typeDirs) {
       const typeDir = path.join(this.rootDir, type);
       const localeDirs = filter.locale
@@ -66,14 +68,27 @@ export class RecordStore {
         const dir = path.join(typeDir, locale);
         const dirFiles = await readdir(dir).catch(() => []);
         for (const file of dirFiles.filter((f) => f.endsWith('.json'))) {
-          try {
-            const rec = JSON.parse(await readFile(path.join(dir, file), 'utf8'));
-            if (rec && typeof rec.document_id === 'string') map.set(rec.document_id, rec);
-          } catch {
-            // Corrupt/partial record is ignored; it will be treated as missing and rebuilt on the next job.
-          }
+          filePaths.push(path.join(dir, file));
         }
       }
+    }
+    const results = new Array(filePaths.length);
+    let next = 0;
+    const worker = async () => {
+      for (;;) {
+        const i = next++;
+        if (i >= filePaths.length) return;
+        try {
+          const rec = JSON.parse(await readFile(filePaths[i], 'utf8'));
+          if (rec && typeof rec.document_id === 'string') results[i] = rec;
+        } catch {
+          // Corrupt/partial record is ignored; it will be treated as missing and rebuilt on the next job.
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(concurrency, Math.max(1, filePaths.length)) }, () => worker()));
+    for (const rec of results) {
+      if (rec) map.set(rec.document_id, rec);
     }
     return map;
   }

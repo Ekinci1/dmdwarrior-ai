@@ -125,5 +125,22 @@
     "dictionary": "Dictionnaire Duchenne",
     "exonTool": "Outil de délétion d'exons",
     "whatsapp": "Chaîne WhatsApp"
+  },
+  "headerHeadline": "Assistant d'information sur Duchenne propulsé par l'IA",
+  "filterLabel": "Filtrer par source",
+  "filters": {
+    "all": "Toutes les sources",
+    "article": "Actualités et articles",
+    "clinical_trial": "Essais cliniques",
+    "dictionary": "Dictionnaire Duchenne",
+    "tool": "Outil de délétion d'exons"
+  },
+  "followUpsLabel": "Questions de suivi suggérées",
+  "followUpTemplates": {
+    "exonVariant": "Qu'est-ce que le saut de l'exon {exon} ?",
+    "exonTherapies": "Quelles thérapies de saut d'exon sont approuvées ?",
+    "exonTrials": "Existe-t-il des essais cliniques en cours sur le saut d’exon ?",
+    "trialRecruiting": "Quels essais cliniques Duchenne recrutent ?",
+    "dailyCare": "Comment les familles concernées par Duchenne peuvent-elles gérer les soins quotidiens ?"
   }
 }

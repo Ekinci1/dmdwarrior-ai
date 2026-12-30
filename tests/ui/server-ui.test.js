@@ -91,7 +91,7 @@ test('GET / is an indexable SSR landing page with metadata, hreflang, JSON-LD an
     assert.equal(hreflangMap['x-default'], `${SITE_ORIGIN}/`);
 
     assert.equal((html.match(/<h1\b/g) || []).length, 1, 'single H1');
-    assert.ok(html.includes('<h1 class="ddw-header__title">DMDWarrior AI</h1>'));
+    assert.ok(html.includes(`<h1 class="ddw-header__title">${escapeHtml(messages.headerHeadline)}</h1>`));
     assert.ok(html.includes(`<h2 class="ddw-welcome__title" id="ddw-welcome-title">${escapeHtml(messages.welcomeTitle)}</h2>`));
     assert.ok(html.includes(escapeHtml(messages.welcomeDescription)));
     assert.ok(html.includes(escapeHtml(messages.composerPlaceholder)));
@@ -106,7 +106,7 @@ test('GET / is an indexable SSR landing page with metadata, hreflang, JSON-LD an
     const header = html.slice(html.indexOf('<header class="ddw-header">'), html.indexOf('</header>') + '</header>'.length);
     const headerOrder = [
       '<a class="ddw-brand"',
-      '<h1 class="ddw-header__title">DMDWarrior AI</h1>',
+      '<h1 class="ddw-header__title">AI-Powered Duchenne Information Assistant</h1>',
       '<p class="ddw-header__description">',
       '<nav class="ddw-lang"',
       '<nav class="ddw-nav"',
@@ -187,7 +187,7 @@ test('all 10 canonical locale URLs return unique indexable localized SSR pages',
       assert.ok(html.includes(`<meta property="og:url" content="${canonicalUrl(locale)}">`), `${locale} og:url`);
       assert.ok(html.includes(`<meta property="og:locale" content="${messages.ogLocale}">`), `${locale} og:locale`);
       assert.equal((html.match(/<h1\b/g) || []).length, 1, `${locale} single H1`);
-      assert.ok(html.includes(`<h1 class="ddw-header__title">${escapeHtml(messages.productName)}</h1>`), `${locale} H1 text`);
+      assert.ok(html.includes(`<h1 class="ddw-header__title">${escapeHtml(messages.headerHeadline)}</h1>`), `${locale} H1 text`);
       assert.ok(html.includes(`<h2 class="ddw-welcome__title" id="ddw-welcome-title">${escapeHtml(messages.welcomeTitle)}</h2>`), `${locale} welcome heading`);
       assert.ok(html.includes(escapeHtml(messages.welcomeDescription)), `${locale} description`);
       assert.ok(html.includes(escapeHtml(messages.sourceStatement)), `${locale} source statement`);

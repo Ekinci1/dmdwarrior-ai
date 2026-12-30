@@ -53,6 +53,8 @@ export const LOCALE_NAMES = {
   ar: 'العربية',
 };
 export const ALLOWED_RESULT_TYPES = ['article', 'clinical_trial', 'dictionary', 'tool'];
+export const ALLOWED_SOURCE_FILTERS = ['all', ...ALLOWED_RESULT_TYPES];
+export const EXCERPT_MAX_CODE_POINTS = 240;
 export const MAX_QUERY_CODE_POINTS = 250;
 export const RESULT_LIMIT = 5;
 
@@ -260,6 +262,9 @@ export function mapResults(rawResults, locale, messages) {
       typeLabel: typeLabel(messages, type),
       title: raw.title.trim(),
       description: typeof raw.description === 'string' ? raw.description.trim() : '',
+      excerpt: typeof raw.excerpt === 'string'
+        ? Array.from(raw.excerpt.trim()).slice(0, EXCERPT_MAX_CODE_POINTS).join('')
+        : '',
       url: raw.url,
       locale: typeof raw.locale === 'string' ? raw.locale : localeCode,
       isLanguageFallback: raw.isLanguageFallback === true,
@@ -296,7 +301,7 @@ export function mapResults(rawResults, locale, messages) {
 }
 
 export function classifyHttpError(httpStatus, errorCode = null) {
-  if (errorCode === 'empty_query' || errorCode === 'invalid_query' || errorCode === 'invalid_body' || errorCode === 'invalid_json' || errorCode === 'invalid_content_type') return 'invalid_query';
+  if (errorCode === 'empty_query' || errorCode === 'invalid_query' || errorCode === 'invalid_body' || errorCode === 'invalid_json' || errorCode === 'invalid_content_type' || errorCode === 'invalid_source_type') return 'invalid_query';
   if (errorCode === 'too_long' || errorCode === 'query_too_long') return 'too_long';
   if (httpStatus === 429) return 'rate_limited';
   if (httpStatus === 400) return 'invalid_query';

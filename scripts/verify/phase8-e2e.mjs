@@ -121,7 +121,7 @@ try {
     const metadataOk = html.includes(`<html lang="${expectedLang}" dir="${expectedDir}"`)
       && titleMatch.length > 0
       && descMatch.length > 0
-      && h1Match === messages.productName
+      && h1Match === escapeHtml(messages.headerHeadline)
       && html.includes(escapeHtml(messages.welcomeTitle))
       && html.includes(escapeHtml(messages.welcomeDescription))
       && html.includes(escapeHtml(messages.sourceStatement))
@@ -154,7 +154,7 @@ try {
     descriptions.add(descMatch);
     localeReport[locale] = {
       route, url: canonical, lang: expectedLang, dir: expectedDir, http: r.http, bytes: Buffer.byteLength(html, 'utf8'),
-      title: messages.seoTitle, description: messages.seoDescription, h1: messages.productName,
+      title: messages.seoTitle, description: messages.seoDescription, h1: messages.headerHeadline,
       robots: r.headers.get('x-robots-tag'), cache: r.headers.get('cache-control'),
     };
   }

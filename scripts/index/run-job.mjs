@@ -21,6 +21,7 @@ import { createRateLimiter } from '../../src/indexer/sources/http.js';
 import { RecordStore, sha256Hex } from '../../src/indexer/records.js';
 import { runIndexJob } from '../../src/indexer/job.js';
 import { acquireLock } from '../../src/indexer/lock.js';
+import { resolveDataDir, resolveContentPaths } from '../../src/config/paths.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 function arg(name, fallback) {
@@ -48,15 +49,19 @@ async function main() {
   const timeoutMs = num('timeout-ms', 25_000);
   const retries = Math.trunc(num('retries', 2));
   const baseDelayMs = num('base-delay-ms', 1000);
+  const reconcileAfterHours = num('reconcile-after-hours', 168);
   const usePageCache = flag('use-page-cache');
   const cachedSitemaps = flag('cached-sitemaps');
-  const checkpointPath = path.resolve(ROOT, arg('checkpoint', 'local-data/content/checkpoint.json'));
-  const recordsDir = path.resolve(ROOT, arg('records-dir', 'local-data/content/records'));
-  const inventoryDir = path.resolve(ROOT, arg('inventory-dir', 'local-data/inventory'));
-  const jobsDir = path.join(ROOT, 'local-data', 'jobs');
-  const cacheDir = path.join(ROOT, 'local-data', 'raw', 'pages');
-  const sitemapCacheDir = path.join(ROOT, 'local-data', 'raw', 'sitemaps');
-  const lockPath = path.resolve(ROOT, arg('lock-file', 'local-data/content/job.lock'));
+  const dataDir = resolveDataDir({ env: process.env, rootDir: ROOT, override: arg('data-dir', null) });
+  const contentPaths = resolveContentPaths(dataDir);
+  const resolveLegacyOrData = (explicit, dataPath) => (explicit !== null ? path.resolve(ROOT, explicit) : dataPath);
+  const checkpointPath = resolveLegacyOrData(arg('checkpoint', null), contentPaths.checkpointPath);
+  const recordsDir = resolveLegacyOrData(arg('records-dir', null), contentPaths.recordsDir);
+  const inventoryDir = resolveLegacyOrData(arg('inventory-dir', null), contentPaths.inventoryDir);
+  const jobsDir = contentPaths.jobsDir;
+  const cacheDir = path.join(contentPaths.rawDir, 'pages');
+  const sitemapCacheDir = path.join(contentPaths.rawDir, 'sitemaps');
+  const lockPath = resolveLegacyOrData(arg('lock-file', null), contentPaths.syncLockPath);
 
   // Prevent overlapping jobs (cron overlap protection). Dry-runs never take the lock.
   let lock = { acquired: true, release: async () => {} };
@@ -131,6 +136,7 @@ async function main() {
     checkpointPath: dryRun ? null : checkpointPath,
     concurrency,
     signal: controller.signal,
+    reconcileAfterHours,
     onProgress: (p) => console.log(`[job] progress ${p.processed}/${p.total} | ${JSON.stringify(p.counters)}`),
   });
   if (result.interrupted) process.exitCode = 130;

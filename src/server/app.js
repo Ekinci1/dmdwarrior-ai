@@ -16,7 +16,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { SUPPORTED_LOCALES, normalizeQueryInput } from '../search/text.js';
+import { SUPPORTED_LOCALES, ALLOWED_SOURCE_TYPES, normalizeQueryInput } from '../search/text.js';
+import { EXCERPT_MAX_CODE_POINTS } from '../search/excerpts.js';
 import {
   LOCALE_ROUTES,
   ROUTE_LOCALES,
@@ -32,7 +33,7 @@ import {
 } from './seo.js';
 
 export const SERVICE_NAME = 'dmdwarrior-ai';
-const ALLOWED_BODY_KEYS = new Set(['query', 'locale', 'limit']);
+const ALLOWED_BODY_KEYS = new Set(['query', 'locale', 'limit', 'sourceType']);
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEFAULT_WEB_DIR = path.join(ROOT_DIR, 'web');
 const ROBOTS_HEADER = 'noindex, nofollow, noarchive';
@@ -93,7 +94,14 @@ export function validateSearchBody(body) {
     }
     limit = body.limit;
   }
-  return { ok: true, value: { query: normalized.query, locale, limit } };
+  let sourceType = 'all';
+  if (body.sourceType !== undefined) {
+    if (typeof body.sourceType !== 'string' || (body.sourceType !== 'all' && !ALLOWED_SOURCE_TYPES.includes(body.sourceType))) {
+      return { ok: false, error: 'invalid_source_type' };
+    }
+    sourceType = body.sourceType;
+  }
+  return { ok: true, value: { query: normalized.query, locale, limit, sourceType } };
 }
 
 /**
@@ -198,6 +206,9 @@ function sanitizeResult(r) {
     if (Object.keys(trial).length > 0) out.trial = trial;
   }
   if (typeof r.termName === 'string' && r.termName) out.termName = r.termName;
+  if (typeof r.excerpt === 'string' && r.excerpt.trim()) {
+    out.excerpt = Array.from(r.excerpt.trim()).slice(0, EXCERPT_MAX_CODE_POINTS).join('');
+  }
   if (Array.isArray(r.relatedLinks)) {
     const links = [];
     for (const link of r.relatedLinks) {
@@ -403,6 +414,7 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
         locale: parsed.value.locale,
         limit: parsed.value.limit,
         mode: cfg.mode,
+        sourceType: parsed.value.sourceType,
       });
       if (response.status === 'invalid_request') {
         return res.status(400).json({ status: 'error', error: response.error || 'invalid_request' });

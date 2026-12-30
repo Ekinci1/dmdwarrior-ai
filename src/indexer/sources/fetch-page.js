@@ -41,7 +41,10 @@ export async function fetchPageOutcome(url, {
       lastStatus = res.status;
       if (res.status === 200) {
         if (normalizeUrlForCompare(res.url) !== normalizeUrlForCompare(url)) {
-          return { outcome: 'redirected', status: 200, finalUrl: res.url };
+          const lastRedirect = Array.isArray(res.redirects) && res.redirects.length > 0 ? res.redirects[res.redirects.length - 1] : null;
+          const redirectStatus = lastRedirect?.status ?? res.redirectStatus ?? null;
+          const permanent = (redirectStatus === 301 || redirectStatus === 308) || res.permanent === true;
+          return { outcome: 'redirected', status: 200, finalUrl: res.url, redirectStatus, permanent };
         }
         return { outcome: 'ok', status: 200, finalUrl: res.url, html: res.text };
       }

@@ -7,12 +7,18 @@ import { loadSnapshot, resolveActiveSnapshot, sha256Hex } from '../../src/indexe
 import { isAllowedUrl, validateResultUrl } from '../../src/security/url.js';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
 import { l2Norm } from '../../src/model/embedder.js';
+import { resolveDataDir } from '../../src/config/paths.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ALLOWED_HOSTS = ['dmdwarrior.com'];
+function arg(name, fallback) {
+  const i = process.argv.indexOf(`--${name}`);
+  return i >= 0 && process.argv[i + 1] !== undefined ? process.argv[i + 1] : fallback;
+}
 
 async function main() {
-  const indexRoot = path.resolve(ROOT, process.env.DATA_DIR || 'local-data', 'index');
+  const dataDir = resolveDataDir({ env: process.env, rootDir: ROOT, override: arg('data-dir', null) });
+  const indexRoot = path.join(dataDir, 'index');
   const write = process.argv.includes('--write');
   const { dir, active } = await resolveActiveSnapshot(indexRoot);
   const { manifest, documents, chunks, vectors, lexical, files } = await loadSnapshot(dir);
@@ -117,7 +123,7 @@ async function main() {
   };
   console.log(JSON.stringify({ snapshot: summary.snapshot, index_version: summary.index_version, total_checks: summary.total_checks, passed: summary.passed, failed: summary.failed, failed_checks: failed }, null, 2));
   if (write) {
-    const outDir = path.join(ROOT, 'local-data', 'verify');
+    const outDir = path.join(dataDir, 'verify');
     await mkdir(outDir, { recursive: true });
     await writeFile(path.join(outDir, 'index-verify.json'), JSON.stringify(summary, null, 2) + '\n');
   }

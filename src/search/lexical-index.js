@@ -22,7 +22,7 @@ function sectionBuffer(typedArray) {
  * @param {object[]} params.documents snapshot documents (sorted, with chunk_start/chunk_count)
  * @param {object[]} params.chunks snapshot chunks aligned to document ranges
  */
-export function buildLexicalIndex({ documents, chunks }) {
+export function buildLexicalIndex({ documents, chunks, onLocaleComplete = null }) {
   const localesMeta = {};
   const binParts = [];
   let binOffset = 0;
@@ -130,6 +130,7 @@ export function buildLexicalIndex({ documents, chunks }) {
     };
     totalPostings += P;
     totalVocab += V;
+    if (typeof onLocaleComplete === 'function') onLocaleComplete();
   }
 
   const bin = Buffer.concat(binParts);

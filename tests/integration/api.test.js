@@ -37,8 +37,9 @@ function searchCallsEngine(impl) {
 }
 
 test('validateSearchBody accepts valid payloads and rejects invalid ones with stable codes', () => {
-  assert.deepEqual(validateSearchBody({ query: '  exon  skipping ', locale: 'tr', limit: 3 }), { ok: true, value: { query: 'exon skipping', locale: 'tr', limit: 3 } });
-  assert.deepEqual(validateSearchBody({ query: 'exon' }), { ok: true, value: { query: 'exon', locale: 'en', limit: 5 } });
+  assert.deepEqual(validateSearchBody({ query: '  exon  skipping ', locale: 'tr', limit: 3 }), { ok: true, value: { query: 'exon skipping', locale: 'tr', limit: 3, sourceType: 'all' } });
+  assert.deepEqual(validateSearchBody({ query: 'exon' }), { ok: true, value: { query: 'exon', locale: 'en', limit: 5, sourceType: 'all' } });
+  assert.deepEqual(validateSearchBody({ query: 'exon', sourceType: 'clinical_trial' }), { ok: true, value: { query: 'exon', locale: 'en', limit: 5, sourceType: 'clinical_trial' } });
   const bad = [
     [{}, 'invalid_query'],
     [{ query: '   ' }, 'empty_query'],
@@ -51,6 +52,8 @@ test('validateSearchBody accepts valid payloads and rejects invalid ones with st
     [{ query: 'exon', limit: 1.5 }, 'invalid_limit'],
     [{ query: 'exon', limit: '5' }, 'invalid_limit'],
     [{ query: 'exon', extra: true }, 'invalid_body'],
+    [{ query: 'exon', sourceType: 'news' }, 'invalid_source_type'],
+    [{ query: 'exon', sourceType: 7 }, 'invalid_source_type'],
     [null, 'invalid_body'],
     [[], 'invalid_body'],
   ];
@@ -88,10 +91,13 @@ test('POST /api/search returns sanitized results, applies defaults and never lea
       updatedAt: '2026-12-29T21:56:40.000Z', nctIds: ['NCT04906460'],
     });
     assert.ok(!('score' in body.results[0]) && !('vector' in body.results[0]) && !('_debug' in body.results[0]));
-    assert.deepEqual(engine.calls[0], { query: 'gizli sağlık sorusu', opts: { locale: 'tr', limit: 4, mode: 'hybrid' } });
+    assert.deepEqual(engine.calls[0], { query: 'gizli sağlık sorusu', opts: { locale: 'tr', limit: 4, mode: 'hybrid', sourceType: 'all' } });
 
     await srv.post('/api/search', { query: 'x' });
-    assert.deepEqual(engine.calls[1].opts, { locale: 'en', limit: 5, mode: 'hybrid' });
+    assert.deepEqual(engine.calls[1].opts, { locale: 'en', limit: 5, mode: 'hybrid', sourceType: 'all' });
+    const filtered = await srv.post('/api/search', { query: 'x', sourceType: 'dictionary' });
+    assert.equal(filtered.status, 200);
+    assert.deepEqual(engine.calls[2].opts, { locale: 'en', limit: 5, mode: 'hybrid', sourceType: 'dictionary' });
   } finally {
     await srv.close();
   }
@@ -155,6 +161,30 @@ test('POST /api/search exposes only allowlisted Phase 4 app metadata and verifie
   }
 });
 
+test('POST /api/search exposes sanitized optional excerpt and caps its length', async () => {
+  const longExcerpt = `Exon skipping restores the reading frame. ${'More published context. '.repeat(30)}`;
+  const engine = searchCallsEngine(async () => ({
+    status: 'ok', locale: 'en', mode: 'hybrid',
+    results: [{
+      id: 'dictionary:en:exon-skipping', type: 'dictionary', locale: 'en', title: 'Exon skipping', description: 'Short description.',
+      excerpt: longExcerpt, url: 'https://dmdwarrior.com/duchenne-dictionary/exon-skipping', isLanguageFallback: false,
+      excerptInternal: 'do not leak',
+    }],
+  }));
+  const app = createApp({ engine, limiter: createMemoryRateLimiter({ max: 0 }) });
+  const srv = await listen(app);
+  try {
+    const res = await srv.post('/api/search', { query: 'exon skipping' });
+    const body = await res.json();
+    assert.ok(body.results[0].excerpt.startsWith('Exon skipping restores the reading frame.'));
+    assert.ok(Array.from(body.results[0].excerpt).length <= 240);
+    assert.equal(body.results[0].description, 'Short description.');
+    assert.equal('excerptInternal' in body.results[0], false);
+  } finally {
+    await srv.close();
+  }
+});
+
 test('POST /api/search maps no_results, notices and lexical fallback fields', async () => {
   const engine = searchCallsEngine(async () => ({ status: 'no_results', locale: 'en', mode: 'lexical', modelFallback: true, notices: ['medical_advice'], results: [] }));
   const app = createApp({ engine, limiter: createMemoryRateLimiter({ max: 0 }) });
@@ -191,6 +221,7 @@ test('POST /api/search validates HTTP input: content type, JSON, size, schema', 
       [{ query: 'a'.repeat(251) }, 'query_too_long'],
       [{ query: 'exon', locale: 'xx' }, 'unsupported_locale'],
       [{ query: 'exon', limit: 9 }, 'invalid_limit'],
+      [{ query: 'exon', sourceType: 'unknown' }, 'invalid_source_type'],
       [{ query: 'exon', unknown: 1 }, 'invalid_body'],
     ]) {
       const res = await srv.post('/api/search', body);

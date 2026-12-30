@@ -111,7 +111,7 @@ test('incremental update: add, content update, unchanged content, transient/bloc
       [urlOf('f')]: oldPages[urlOf('f')],
       [urlOf('g')]: () => ({ outcome: 'transient', status: 500, error: 'HTTP 500' }),
       [urlOf('h')]: () => ({ outcome: 'blocked', status: 403, error: 'HTTP 403' }),
-      [urlOf('i')]: () => ({ outcome: 'redirected', status: 200, finalUrl: 'https://dmdwarrior.com/elsewhere/' }),
+      [urlOf('i')]: () => ({ outcome: 'redirected', status: 200, finalUrl: urlOf('j'), permanent: true }),
     };
     const fetcher = makeFetcher(newPages);
     const result = await runIndexJob({ inventory: newInventory, store, pageFetcher: fetcher, mode: 'incremental', now: NOW });

@@ -1,0 +1,679 @@
+{
+  "generatedAt": "2026-12-30T16:46:16.305Z",
+  "snapshot": {
+    "active": "snapshots/phase9-eval-v1",
+    "index_version": "phase9-eval-v1",
+    "updated_at": "2026-12-30T16:45:53.284Z"
+  },
+  "index_version": "phase9-eval-v1",
+  "has_excerpts": true,
+  "manifest_files": [
+    "documents.json",
+    "chunks.json",
+    "vectors.f32",
+    "lexical.json",
+    "lexical.bin",
+    "excerpts.json",
+    "excerpts.bin"
+  ],
+  "queries_file": "tests/retrieval/holdout-queries.jsonl",
+  "query_count": 40,
+  "options": {
+    "fusion": "weighted",
+    "lexicalBoostAlpha": 0.003,
+    "rrfK": 60,
+    "wLexical": 1,
+    "wSemantic": 1,
+    "semanticMin": 0.85,
+    "semanticMinByLocale": {
+      "en": 0.84,
+      "tr": 0.85,
+      "zh": 0.88,
+      "hi": 0.83,
+      "es": 0.85,
+      "fr": 0.85,
+      "de": 0.84,
+      "pt": 0.86,
+      "ru": 0.83,
+      "ar": 0.84
+    },
+    "lexicalMin": 2,
+    "lexicalMinTerms": 2,
+    "lexicalMinCoverage": 0.8,
+    "lexicalMinTermsLarge": 3,
+    "lexicalMinCoverageLarge": 0.6,
+    "filterTrialBoost": 0.03,
+    "definitionBoost": 0.01,
+    "exonToolBoost": 0.015,
+    "intentTrialBoost": 0.02,
+    "intentArticleBoost": 0.012,
+    "intentCareBoost": 0.01,
+    "intentDrugTrialBoost": 0.01,
+    "intentToolBoost": 0.012,
+    "intentDictionaryBoost": 0.008,
+    "maxRelatedLinks": 3,
+    "semanticLexicalGrace": 0.02,
+    "lexicalRescueMin": 0.8,
+    "lexicalRescueSemanticGrace": 0.05,
+    "titleMatchMaxDocs": 5,
+    "titleGateSemanticGrace": 0.08,
+    "titleDocSemanticGrace": 0.1,
+    "titleMatchBoost": 0.01,
+    "relativeGap": 0.55,
+    "maxResults": 5
+  },
+  "summaries": {
+    "hybrid": {
+      "mode": "hybrid",
+      "queries": 40,
+      "positives": {
+        "total": 20,
+        "hit": 20,
+        "hit_rate": 1,
+        "per_locale_hit_rate": {
+          "en": 1,
+          "tr": 1,
+          "zh": 1,
+          "hi": 1,
+          "es": 1,
+          "fr": 1,
+          "de": 1,
+          "pt": 1,
+          "ru": 1,
+          "ar": 1
+        }
+      },
+      "exact_guardrail": {
+        "total": 0,
+        "pass": 0,
+        "wrong_exact_matches": 0
+      },
+      "irrelevant": {
+        "total": 20,
+        "no_result_pass": 20,
+        "unexpected_results": 0
+      },
+      "absent_nct": {
+        "total": 0,
+        "no_result_pass": 0,
+        "false_exact_matches": 0
+      },
+      "medical_advice": {
+        "total": 0,
+        "notice_present": 0
+      },
+      "invariants": {
+        "locale_violations": 0,
+        "url_violations": 0,
+        "duplicate_id_violations": 0,
+        "limit_violations": 0,
+        "returned_ids_outside_index": 0
+      },
+      "latency_ms": {
+        "p50": 13.42,
+        "p95": 22.23
+      },
+      "excerpts": {
+        "results_with_excerpt": 74,
+        "queries_with_excerpt": 18
+      },
+      "by_locale": {
+        "en": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "tr": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "zh": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "hi": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "es": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "fr": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "de": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "pt": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "ru": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "ar": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        }
+      },
+      "by_group": {
+        "natural_reading_frame": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "irrelevant": {
+          "total": 20,
+          "pass": 20,
+          "hit": 20
+        },
+        "natural_placebo_definition": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        }
+      }
+    },
+    "lexical": {
+      "mode": "lexical",
+      "queries": 40,
+      "positives": {
+        "total": 20,
+        "hit": 19,
+        "hit_rate": 0.95,
+        "per_locale_hit_rate": {
+          "en": 1,
+          "tr": 1,
+          "zh": 1,
+          "hi": 1,
+          "es": 1,
+          "fr": 0.5,
+          "de": 1,
+          "pt": 1,
+          "ru": 1,
+          "ar": 1
+        }
+      },
+      "exact_guardrail": {
+        "total": 0,
+        "pass": 0,
+        "wrong_exact_matches": 0
+      },
+      "irrelevant": {
+        "total": 20,
+        "no_result_pass": 19,
+        "unexpected_results": 1
+      },
+      "absent_nct": {
+        "total": 0,
+        "no_result_pass": 0,
+        "false_exact_matches": 0
+      },
+      "medical_advice": {
+        "total": 0,
+        "notice_present": 0
+      },
+      "invariants": {
+        "locale_violations": 0,
+        "url_violations": 0,
+        "duplicate_id_violations": 0,
+        "limit_violations": 0,
+        "returned_ids_outside_index": 0
+      },
+      "latency_ms": {
+        "p50": 1.96,
+        "p95": 7.26
+      },
+      "excerpts": {
+        "results_with_excerpt": 0,
+        "queries_with_excerpt": 0
+      },
+      "by_locale": {
+        "en": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "tr": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "zh": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "hi": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "es": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "fr": {
+          "positive_hit": 1,
+          "positive_total": 2,
+          "hit_rate": 0.5,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "de": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "pt": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "ru": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "ar": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        }
+      },
+      "by_group": {
+        "natural_reading_frame": {
+          "total": 10,
+          "pass": 9,
+          "hit": 9
+        },
+        "irrelevant": {
+          "total": 20,
+          "pass": 19,
+          "hit": 19
+        },
+        "natural_placebo_definition": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        }
+      }
+    },
+    "semantic": {
+      "mode": "semantic",
+      "queries": 40,
+      "positives": {
+        "total": 20,
+        "hit": 20,
+        "hit_rate": 1,
+        "per_locale_hit_rate": {
+          "en": 1,
+          "tr": 1,
+          "zh": 1,
+          "hi": 1,
+          "es": 1,
+          "fr": 1,
+          "de": 1,
+          "pt": 1,
+          "ru": 1,
+          "ar": 1
+        }
+      },
+      "exact_guardrail": {
+        "total": 0,
+        "pass": 0,
+        "wrong_exact_matches": 0
+      },
+      "irrelevant": {
+        "total": 20,
+        "no_result_pass": 20,
+        "unexpected_results": 0
+      },
+      "absent_nct": {
+        "total": 0,
+        "no_result_pass": 0,
+        "false_exact_matches": 0
+      },
+      "medical_advice": {
+        "total": 0,
+        "notice_present": 0
+      },
+      "invariants": {
+        "locale_violations": 0,
+        "url_violations": 0,
+        "duplicate_id_violations": 0,
+        "limit_violations": 0,
+        "returned_ids_outside_index": 0
+      },
+      "latency_ms": {
+        "p50": 12.71,
+        "p95": 16.49
+      },
+      "excerpts": {
+        "results_with_excerpt": 70,
+        "queries_with_excerpt": 18
+      },
+      "by_locale": {
+        "en": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "tr": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "zh": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "hi": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "es": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "fr": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "de": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "pt": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "ru": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        },
+        "ar": {
+          "positive_hit": 2,
+          "positive_total": 2,
+          "hit_rate": 1,
+          "exact_pass": 0,
+          "exact_total": 0,
+          "irrelevant_pass": 2,
+          "irrelevant_total": 2,
+          "absent_nct_pass": 0,
+          "absent_nct_total": 0,
+          "advice_notice": 0,
+          "advice_total": 0
+        }
+      },
+      "by_group": {
+        "natural_reading_frame": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "irrelevant": {
+          "total": 20,
+          "pass": 20,
+          "hit": 20
+        },
+        "natural_placebo_definition": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        }
+      }
+    }
+  }
+}
