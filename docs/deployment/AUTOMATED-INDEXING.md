@@ -1,6 +1,6 @@
 # Automated Content Indexing & Live Snapshot Activation (Phase 9)
 
-> **Durum:** Phase 9 kodu canlıya deploy edildi (`f6e36c9`, 30 Aralık 2026 ~17:03 UTC); canlı smoke `verify:live:phase8` 67/67 ve `verify:live:phase9` 29/29 PASS. **Canlı seed yükleme, Hostinger 4 saatlik Cron Job kurulumu ve gerçek içerikle canlı kabul, hPanel kaynak doğrulaması sonrası ayrı ürün sahibi onayı bekliyor.** Bu belge kurulum/operasyon runbook'udur; tek başına canlı değişiklik yetkisi vermez.
+> **Durum:** Phase 9 kodu canlıya deploy edildi (`f6e36c9`, 30 Aralık 2026 ~17:03 UTC); canlı smoke `verify:live:phase8` 67/67 ve `verify:live:phase9` 29/29 PASS. Hostinger kaynakları ürün sahibi hPanel verisiyle doğrulandı ve yeterli (bkz. `docs/deployment/PHASE-9-LIVE-ROLLOUT.md` §1 ve `PHASE-9-AUTOMATION-SEARCH-REPORT.md` §19). Seed paketi yerel hazır; **canlı seed yükleme, Hostinger 4 saatlik Cron Job kurulumu (`17 */4 * * *`) ve gerçek içerikle canlı kabul, son ürün sahibi onayı bekliyor.** Bu belge kurulum/operasyon runbook'udur; canlı rollout adımları `PHASE-9-LIVE-ROLLOUT.md`'dedir.
 
 ## 1. Mimari özet
 
@@ -140,18 +140,20 @@ node scripts/index/sync-live.mjs --max-pages 300 --max-duration-ms 300000 --conc
 
 ## 5. Hostinger Cron kurulumu (ayrı onay gerekir)
 
-**Öneri:** başlangıç 4 saatte bir (`0 */4 * * *`), düşük trafikli saat; içerik temposu ve hPanel limitleri doğrulandıktan sonra 2 saatlik aralık değerlendirilir.
+**Doğrulanan Hostinger değerleri (ürün sahibi hPanel, 30 Aralık 2026):** Node 24 binary `/opt/alt/alt-nodejs24/root/bin/node`; Cron Job maksimum süresi **30 dakika**; RAM limiti 6.144 MB; disk 211 GB boş; I/O 40.960 KB/s; mevcut cron'lar `Clinical Trials Sync` (30 dk) ve `PublishPilot Keepalive` (5 dk) **değiştirilmez**. Yeni DMDWarrior AI cron zamanlaması: **`17 */4 * * *`** (4 saatte bir, saat 17. dakika). Ayrıntılı preflight, seed import, ilk senkronizasyon, rollback ve 24–72 saat izleme adımları `docs/deployment/PHASE-9-LIVE-ROLLOUT.md`'dedir.
 
-- Hostinger hPanel'den doğrulanması gerekenler: minimum cron aralığı, maksimum çalışma süresi, environment variable desteği, gerçek mutlak uygulama yolu ve Node 24 binary yolu. **Bu değerler tahmin edilmez.**
-- Şablon (gerçek değerler hPanel'de doldurulur; parola/token chat'e yazılmaz):
+- hPanel → Advanced → Cron Jobs → Add New Cron Job ekranına girilecek komut (preflight `DATA_DIR`/`MODEL_DIR`/app root doğrulamasından sonra; parola/token gerekmez):
 
 ```bash
-cd <APP_DIR> && DATA_DIR=<DATA_DIR> MODEL_DIR=<MODEL_DIR> <NODE24_BIN> scripts/index/sync-live.mjs --max-pages 300 --max-duration-ms 300000 --concurrency 2 --rate-ms 350 --cron-interval-hours 4 --trigger cron >> <DATA_DIR>/jobs/cron.log 2>&1
+cd /home/u574320886/domains/ai.dmdwarrior.com/hbuilds/current && DATA_DIR=/home/u574320886/dmdwarrior-ai-runtime/local-data MODEL_DIR=/home/u574320886/dmdwarrior-ai-runtime/model-cache /opt/alt/alt-nodejs24/root/bin/node scripts/index/sync-live.mjs --max-pages 300 --max-duration-ms 300000 --concurrency 2 --rate-ms 350 --cron-interval-hours 4 --trigger cron >> /home/u574320886/dmdwarrior-ai-runtime/local-data/jobs/cron.log 2>&1
 ```
 
+- hPanel Cron Jobs ekranında **Özel / Custom** komut seçeneği kullanılır; Node.js seçeneğiyle ikinci bir hazır komut eklenmediği doğrulanır (yalnızca bir DMDWarrior AI job'u olmalı).
+- Ön koşul: `DATA_DIR/jobs` dizini mevcut ve yazılabilir olmalı; `sync-live.mjs` uygulama kökünde bulunmalı (`PHASE-9-LIVE-ROLLOUT.md` §2/§4). hPanel'in gösterdiği `hbuilds/current/` ile `hbuilds/current/nodejs/` yolları preflight'ta karşılaştırılır; gerçek `APP_DIR`, içinde `package.json` + `src/` + `scripts/index/sync-live.mjs` bulunan dizindir. Yollar farklıysa tahmin etmeyin, preflight çıktısındaki mutlak yolları kullanın.
+- Hostinger Cron Job'ın environment variable'ları miras almasına güvenilmez; `DATA_DIR`/`MODEL_DIR` komut içinde açıkça verilir; kullanıcı shell'i gerekmez.
 - Cron job'un bitişik aralıkta ikinci kez tetiklenmesi `sync.lock` ile engellenir.
 - `jobs/` altında `last-success.json` / `last-failure.json` / `latest.json` oluşur; ham kullanıcı sorgusu yazılmaz.
-- Kurulum ve canlı seed yükleme ayrı açık onay gerektirir.
+- Kurulum ve canlı seed yükleme ayrı açık onay gerektirir; bu oturumda yapılmadı.
 
 ## 6. İzleme, log rotasyonu ve saklama
 
@@ -189,9 +191,9 @@ Offline fixture testleri (`tests/integration/phase9-sync.test.js`, `phase9-ops.t
 
 ## 8. Gate 9 canlı kabul prosedürü (ayrı onaylarla)
 
-1. **Deploy onayı:** commit/push/deploy; `/health` 200.
-2. **Seed yükleme onayı:** `runtime-seed` sunucuya yüklenir, `import-seed --dry-run` sonra gerçek import; `pending`/record sayısı doğrulanır.
-3. **Cron kurulum onayı:** hPanel'de job oluşturulur; en az bir zamanlanmış çalışma `DATA_DIR/jobs/last-success.json` ve `cron.log` ile kanıtlanır (yalnız manuel çalıştırma veya 0 değişiklik yeterli değildir).
+1. **Deploy onayı:** commit/push/deploy; `/health` 200. — **Tamamlandı (30 Aralık 2026): `f6e36c9`, `verify:live:phase8` 67/67 + `verify:live:phase9` 29/29 PASS.**
+2. **Seed yükleme onayı:** `runtime-seed` sunucuya yüklenir, `import-seed --dry-run` sonra gerçek import; `pending`/record sayısı doğrulanır. — **Bekliyor (paket hazır; `PHASE-9-LIVE-ROLLOUT.md` §3).**
+3. **Cron kurulum onayı:** hPanel'de job oluşturulur; en az bir zamanlanmış çalışma `DATA_DIR/jobs/last-success.json` ve `cron.log` ile kanıtlanır (yalnız manuel çalıştırma veya 0 değişiklik yeterli değildir). — **Bekliyor (`PHASE-9-LIVE-ROLLOUT.md` §4).**
 4. **Gerçek içerik testi:** yeni yayımlanmış veya güncellenmiş gerçek DMDWarrior içeriği (canlı WP içeriği test amaçlı oluşturulmaz/değiştirilmez) cron ile keşfedilir; job raporunda added/updated > 0; yeni `live-*` snapshot aktive olur; restart/deploy olmadan `/health` yeni versiyonu gösterir; canlı `POST /api/search` bu içeriği bulur.
 5. **Excerpt doğrulaması:** yeni snapshot `excerpts` sidecar'ı içerdiğinden canlı `POST /api/search` sonuçlarında `excerpt` güvenli tam cümle olarak döner (veya güvenli cümle yoksa yoktur); UI snippet'i kaynak metninden gelir. Mevcut `phase4-full-v1` sidecar içermediği için ilk `--force-rebuild` veya ilk gerçek içerik değişimiyle yeni snapshot gerekir.
 6. **Rollback:** önceki snapshot + `rollback --to <önceki>` veya `ACTIVE.json`/LAST_GOOD ile doğrulanır.
