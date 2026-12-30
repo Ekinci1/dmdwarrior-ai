@@ -4,17 +4,17 @@
 |---|---|
 | Phase | Phase 7 — Testing, Deployment & Monitoring (final phase) |
 | Date | 30 Aralık 2026 |
-| Status | **READY FOR REVIEW** |
-| Product owner approval | **PENDING (Gate 7)** |
+| Status | **COMPLETED — APPROVED & DEPLOYED** |
+| Product owner approval | **APPROVED (Gate 7 final, 30 Aralık 2026)** |
 | Scope | Final uçtan uca regression, kullanıcı bildirimli arama düzeltmeleri, 10 dil/4 kaynak testleri, API/UI/SEO/CORS/CSP smoke, cron dry-run, rollback listesi, deployment/maintenance/rollback runbook'ları, 24–72 saat izleme planı |
-| User-reported regressions | **3/3 fixed locally & tested** — "ali taghizadeh", "ENDEAVOR" (trial page in all 10 locales), `oğlum kabız oldu` / `kabızlığın çözümü` (tr constipation page) |
+| User-reported regressions | **3/3 fixed & verified live** — "ali taghizadeh", "ENDEAVOR" (trial page in all 10 locales), `oğlum kabız oldu` / `kabızlığın çözümü` (tr constipation page) |
 | Tests | `npm test` **176/176 PASS** (169 + 7 new Phase 7 tests), lint 0, build OK, `security:audit` all pass |
 | E2E (`npm run verify:e2e`) | **93/93 PASS**; user regression suite **25/25 PASS** (`phase7-e2e-report.json`) |
 | Retrieval | Main 180: hybrid **100/100** pos · **50/50** exact (0 wrong) · **10/10** irrelevant empty · **10/10** absent NCT · **10/10** advice; holdout 40: **20/20 + 20/20**; regressions 25: **25/25** |
 | Other audits | App smoke **40/40**, browser audit **116/116**, model verify OK, snapshot verify **23/23**, incremental dry-run 9.030 skip / 0 action |
 | Cost | **0 USD** (no new deps/services; all direct deps pinned open source; no paid monitoring) |
-| Git / deploy | Phase 7 changes **NOT committed / NOT pushed / NOT deployed**; live remains Phase 6 (`c0c17e8` / docs `75f4d89`, Hostinger `01a2c708-9b5f-7743-a9a7-7342e2705602`) |
-| Gate 7 | **STOP — await explicit product owner approval** |
+| Git / deploy | Phase 7 commit `27d5b79` pushed to `origin/main`; Hostinger deploy `01a2c72a-4837-75ca-98b1-65512e192c60` successful; live smoke **35/35 PASS** (`phase7-live-smoke.json`) |
+| Gate 7 | **APPROVED — yedi faz tamamlandı** (canlı operasyonel takip: MAINTENANCE.md) |
 
 ---
 
@@ -22,9 +22,9 @@
 
 - **Faz:** Phase 7 — Testing, Deployment & Monitoring (yedi fazlı planın son fazı).
 - **Tarih:** 30 Aralık 2026.
-- **Durum:** READY FOR REVIEW. Uçtan uca regression, kullanıcının bildirdiği üç arama örneği için kök neden analizi + düzeltme, 10 dil / 4 kaynak / API / UI / SEO / CORS / CSP / cron dry-run / rollback doğrulamaları, deployment + maintenance + rollback runbook'ları ve 24–72 saat izleme planı tamamlandı; Gate 7 final onayı ve deploy onayı bekleniyor.
+- **Durum:** COMPLETED — Gate 7 ürün sahibi tarafından onaylandı (30 Aralık 2026); commit/push/deploy onaylandı. Phase 7 commit `27d5b79` push edildi, Hostinger deploy `01a2c72a-4837-75ca-98b1-65512e192c60` başarılı; canlı smoke **35/35 PASS** (25 kullanıcı regresyonu + sağlık/CORS/CSP/SEO/validation/advice). Uçtan uca regression, üç arama örneği düzeltmesi, runbook'lar ve 24–72 saat izleme planı tamamlandı; yedi faz kapandı.
 - **Ön koşul:** Gate 6 onaylandı; Phase 6 canlıya deploy edildi (`1b39006`, `c0c17e8`; docs `75f4d89`). Phase 7 ürün sahibi talebiyle başladı (`Phase 7 aşağıdaki testleri de yap` + üç örnek sorgu).
-- **Canlıya dokunulmadı:** Phase 7 değişiklikleri yalnızca yerelde; canlı `https://ai.dmdwarrior.com` Phase 6 kodunu (`c0c17e8`) çalıştırıyor. Kullanıcı örnekleri yerelde düzeltildi; canlıya yansıması için commit/push/deploy onayı gerekiyor.
+- **Canlı doğrulama:** `https://ai.dmdwarrior.com` artık Phase 7 kodunu (`27d5b79`) çalıştırıyor; `ali taghizadeh` (en/tr) ilgili WordPress postunu top-1 döndürüyor, `ENDEAVOR` ilgili trial sayfasını 10 dilde sonuçlara dahil ediyor (zh/ar'da top-1), `oğlum kabız oldu` ve `kabızlığın çözümü` tr'de constipation sayfasını top-1 döndürüyor. Canlı smoke 35/35 PASS; console `runtime ready | index=phase4-full-v1 docs=9030 chunks=40736 model=ready`.
 
 ---
 
@@ -58,7 +58,8 @@ Kullanıcı üç örnek bildirdi; tümü yerel snapshot (`phase4-full-v1`, 9.030
 | Rollback listesi / snapshot | Tamam | Aktif `phase4-full-v1`; `phase3-full-v1`, `phase2-full-v1`, `phase1-sample-v1` mevcut; `index:verify` 23/23; `ROLLBACK.md` güncel |
 | Deployment / maintenance / rollback runbook'ları | Tamam | `docs/deployment/DEPLOYMENT.md`, `MAINTENANCE.md`, `ROLLBACK.md`, `RISK-REGISTER.md` güncel |
 | 24–72 saat izleme planı | Tamam | MAINTENANCE.md: sağlık, hata oranı, p95, RSS/CPU, no-result (toplam), cron durumu, alarm/geri dönüş eşikleri; ham sorgu yok, 0 USD |
-| Canlı deploy + WordPress staging + gerçek staging yük testi | **PENDING** | Phase 7 değişiklikleri deploy edilmedi; gerçek WordPress staging sayfası/CWV ve ayrı staging yük testi hedefi yok; canlıya yük testi yapılmadı |
+| Canlı deploy + live smoke | **Tamam** | Commit `27d5b79` deploy edildi (`01a2c72a-4837-75ca-98b1-65512e192c60`); `phase7-live-smoke.json` **35/35 PASS** (25 regresyon + sağlık/SEO/CORS/CSP/preview/validation/advice/no-results); kullanıcı örnekleri canlıda doğrulandı |
+| Gerçek WordPress staging + CWV + ayrı staging yük testi + cron kurulumu | **PENDING (ayrı onay/hedef)** | CORS canlıda aktif ve doğrulandı; gerçek WordPress staging sayfasında embed/CWV, ayrı staging ortamında yük testi ve Hostinger cron kurulumu ayrı ürün sahibi onayı/ortamı gerektiriyor; canlıya yük testi yapılmadı |
 
 ---
 
@@ -115,10 +116,10 @@ Kullanıcı üç örnek bildirdi; tümü yerel snapshot (`phase4-full-v1`, 9.030
 
 | Kriter | Durum | Gerekçe |
 |---|---|---|
-| Kullanıcı tarafından onaylanmış canlı URL çalışıyor, 10 dilde end-to-end smoke test geçiyor | **PENDING (Phase 7 deploy)** | Canlı URL (Phase 6 kodu) çalışıyor ve Phase 6 canlı smoke 43/43 idi; Phase 7 arama düzeltmeleri henüz deploy edilmedi. Yerel E2E 93/93 + 25 regresyon 25/25; deploy onayı sonrası `phase7-live-smoke.mjs` ile canlıda 10 dil doğrulanacak. |
+| Kullanıcı tarafından onaylanmış canlı URL çalışıyor, 10 dilde end-to-end smoke test geçiyor | **PASS** | Phase 7 commit `27d5b79` canlıya deploy edildi (`01a2c72a-4837-75ca-98b1-65512e192c60`); `phase7-live-smoke.json` **35/35 PASS** — 25 regresyon 10 dilde (Ali Taghizadeh, ENDEAVOR 10 dil, constipation lay phrase 10 dil) + `/health` 200 phase4/9030/modelReady + CORS preflight/statik başlıklar/CSP/SEO + validation/advice/no_results. Yerel `verify:e2e` 93/93. |
 | Kaynak linkleri gerçek ve ulaşılabilir, güncel indeks kullanılabiliyor | **PASS (yerel/mevcut canlı)** | Tüm sonuç URL'leri `https://dmdwarrior.com` allowlist + `validateResultUrl` testli; snapshot `phase4-full-v1` verify 23/23; canlı `/health` ve Phase 6 smoke gerçek URL'leri doğruladı. |
 | Ana site ve üç araç etkilenmiyor; performans bütçesi korunuyor | **PASS (canlı AI) / PENDING (gerçek WordPress staging)** | Canlı WordPress tema/plugin/DB değişmedi; AI servisi ayrı subdomain; Phase 6 bütçesi içinde (warm p95 15 ms, RSS 539 MB); lazy embed 9.324 B / 3.214 B gzip; gerçek WordPress staging CWV ölçümü staging erişimiyle yapılacak. |
-| Cron başarı/failure, canlı fallback, rollback ve kill switch doğrulandı | **PASS (yerel test/dry-run) / PENDING (canlı tatbikat + cron kurulumu)** | Incremental dry-run 9.030 skip/0 hata; rollback listesi ve snapshot verify OK; lexical fallback + kill switch yerel testli; canlı cron kurulmadı (ayrı onay) ve canlı kill switch/rollback tatbikatı yapılmadı. |
+| Cron başarı/failure, canlı fallback, rollback ve kill switch doğrulandı | **PASS (test/dry-run) / PENDING (canlı cron kurulumu + canlı tatbikat)** | Incremental dry-run 9.030 skip/0 hata; rollback listesi ve snapshot verify OK; lexical fallback + kill switch yerel testli; canlı cron ayrı onayla kurulacak, canlı kill switch/rollback tatbikatı onaylı bakım penceresinde yapılacak. |
 | Lansman sonrası izleme planı, değişen dosyalar, sürüm/commit, bağımlılıklar ve bilinen sınırlamalar kayıtlı | **PASS (plan) / PENDING (commit)** | MAINTENANCE.md 24–72 saat planı, alarm ve rollback eşikleri; değişen dosyalar bu raporda; bağımlılıklar pinli/audit 0; commit/push Gate 7 onayına bağlı. |
 | Ek ücretli servis kullanılmadı | **PASS** | 0 USD; yeni bağımlılık/servis yok; ücretsiz Hostinger/GitHub mevcut plan; ücretsiz manuel/HTTP sağlık kontrolü. |
 
@@ -126,7 +127,7 @@ Kullanıcı üç örnek bildirdi; tümü yerel snapshot (`phase4-full-v1`, 9.030
 
 ## 7. Risks and limitations
 
-- **Phase 7 düzeltmeleri canlıda değil:** Kullanıcı örnekleri canlıda ancak onaylı deploy sonrası düzelecek; mevcut canlı Phase 6 davranışı `ali taghizadeh` için boş, `ENDEAVOR` için eksik trial, `oğlum kabız oldu` için boş dönebilir. Bu risk R-22'de kayıtlı.
+- **Phase 7 düzeltmeleri canlıda doğrulandı:** Commit `27d5b79` deploy edildi; canlı smoke 35/35 PASS, kullanıcı örnekleri canlıda düzeldi (R-22 kapandı). Gelecekteki sıralama/expansion değişikliklerinde 180 + 40 + 25 sorgu seti ve `verify:e2e` yeniden çalıştırılmalı (R-21 izleniyor).
 - **Staging yük testi:** Ürün sahibi Phase 6'da izin verdi, ancak canlı dışında ayrı staging URL/ortamı yok; canlıya yük testi yapılmadı (AGENTS). Gerçek staging yük testi için hedef ortam bilgisi gerekli.
 - **Gerçek WordPress staging / Core Web Vitals:** CORS canlıda aktif ve doğrulandı; gerçek WordPress sayfasına embed ve CWV ölçümü yapılmadı (staging sayfası/erişimi gerekli).
 - **Cron kurulumu:** Öneri ve komut MAINTENANCE.md'de; Hostinger cron kurulumu canlı değişiklik olduğu için onay bekliyor. Kurulmadan önce dry-run/lock davranışı doğrulandı.
@@ -156,16 +157,10 @@ Kullanıcı üç örnek bildirdi; tümü yerel snapshot (`phase4-full-v1`, 9.030
 
 ## 10. Deployment / Git state and next action
 
-- **Git:** Phase 7 değişiklikleri çalışma ağacında; **commit/push edilmedi.** Son commit `75f4d89` (Phase 6 docs), canlı kod `c0c17e8` (Phase 6).
-- **Deploy:** Phase 7 deploy edilmedi. Canlı `https://ai.dmdwarrior.com` Phase 6 koduyla çalışıyor; kullanıcı örnekleri canlıda henüz eski davranışta.
-- **Gate 7 için onay sırası (öneri):**
-  1. **Phase 7 commit + push + deploy onayı:** değişiklikler commit/push edilir, Hostinger deploy sonrası `scripts/verify/phase7-live-smoke.mjs` çalıştırılır (`phase7-live-smoke.json`: 25 regresyon + sağlık/CORS/CSP/SEO kontrolü); kullanıcı örnekleri canlıda doğrulanır.
-  2. **Staging yük testi hedefi:** ayrı staging URL/ortamı sağlanırsa kısa normal/peak testi (abort sınırlarıyla) çalıştırılır; canlıya yük testi yapılmaz.
-  3. **Gerçek WordPress staging + cron kurulumu:** staging WordPress sayfasında embed + CWV ölçümü ve Hostinger cron kurulumu için ayrı onaylar; canlı tema/plugin dosyalarına dokunulmaz.
-  4. **Gate 7 / final kabul:** canlı smoke + izleme planı onayıyla 7 faz tamamlanır; yeni faz otomatik açılmaz.
+- **Git:** Phase 7 commit `27d5b79` (`feat(phase7): improve natural-language retrieval and add final regression suite`) `origin/main`'e push edildi; onay/canlı smoke kaydı ayrı doküman commit'indedir.
+- **Deploy:** Hostinger deploy `01a2c72a-4837-75ca-98b1-65512e192c60`: build/publish/restart OK; console `runtime ready | index=phase4-full-v1 docs=9030 chunks=40736 model=ready`; canlı `https://ai.dmdwarrior.com` Phase 7 kodunu çalıştırıyor. Live smoke `docs/phases/artifacts/phase7-live-smoke.json`: **35/35 PASS** — `ali taghizadeh` (en/tr) → ilgili post top-1; `ENDEAVOR` → trial sayfası 10 dilde top-5 (zh/ar top-1); `ENDEAVOR klinik çalışması` tr → trial sonuçlarda; `oğlum kabız oldu` / `kabızlığın çözümü` tr → constipation sayfası top-1; diğer 9 dil lay phrase → ilgili yerel constipation sayfası top-5.
+- **Operasyonel takip (ayrı onaylarla):** ilk 24–72 saat MAINTENANCE.md izleme planı uygulanır; staging yük testi için ayrı staging hedefi, gerçek WordPress staging + CWV ölçümü ve Hostinger cron kurulumu ayrı ürün sahibi onayıyla yapılır. Yeni faz otomatik açılmaz; yedi faz tamamlanmıştır.
 
----
+## Gate 7 outcome
 
-## STOP — Await explicit product owner approval before advancing
-
-Gate 7 final onayı ve commit/push/deploy onayı olmadan Phase 7 değişiklikleri canlıya alınmayacak; yedi fazın final kabulü yapılmayacak.
+Gate 7 ürün sahibi tarafından onaylandı (30 Aralık 2026); commit/push/deploy tamamlandı ve canlı smoke 35/35 PASS ile doğrulandı. Yedi fazın tamamı tamamlanmıştır; bundan sonraki işler ayrı onaylı operasyonel bakım/yenileme faaliyetleridir.

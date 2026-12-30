@@ -55,7 +55,7 @@ node scripts/index/verify-index.mjs
 
 ## 5. App code rollback
 
-- Commit geçmişi (canlı): Phase 6 `1b39006` + `c0c17e8` + docs `75f4d89`; önceki: Phase 5 `4668e16` + `2469197`; Phase 4 `df7ff27` + `c57b503`; Phase 3 `3dc8862`. Phase 7 arama düzeltmeleri onaylı deploy sonrası eklenecek (yeni commit SHA'sı yayın kaydına yazılır).
+- Commit geçmişi (canlı): Phase 7 `27d5b79`; Phase 6 `1b39006` + `c0c17e8` + docs `75f4d89`; önceki: Phase 5 `4668e16` + `2469197`; Phase 4 `df7ff27` + `c57b503`; Phase 3 `3dc8862`. Phase 7 yayını Hostinger deploy `01a2c72a-4837-75ca-98b1-65512e192c60` ile yapıldı; rollback hedefi olarak önceki commit/deploy kullanılabilir.
 - Tercih edilen yöntem: yeni bir `git revert <commit>` commit'i oluşturup `origin/main`'e push etmek (geçmişi bozmaz, Hostinger otomatik deploy eder).
 - Acil durumda Hostinger panelindeki önceki başarılı deployment/version'a dönülebilir; her deploy `current -> versions/<id>` symlink'i ile izlenir.
 - Kod rollback sonrası runtime verisi (`phase4-full-v1`) uyumludur; Phase 4 API'si Phase 5 UI olmadan da çalışır. UI/embed kapatmak için Phase 5 routes kaldırılmış önceki commit'e dönmek yeterlidir.
@@ -76,6 +76,6 @@ node scripts/index/verify-index.mjs
 
 ## 8. Bilinen sınırlamalar
 
-- Canlıda Phase 6 kodu (CORS/CSP/kill switch/backpressure/`web/` statik sunumu) aktiftir; Phase 7 arama düzeltmeleri yalnızca onaylı deploy sonrası canlıda etkin olur.
+- Canlıda Phase 7 kodu (`27d5b79`; CORS/CSP/kill switch/backpressure/`web/` statik sunumu + Phase 7 arama düzeltmeleri) aktiftir ve canlı smoke 35/35 PASS ile doğrulanmıştır.
 - Snapshot rollback sırasında UI/API kısa süre `503 initializing` döndürebilir (Hostinger restart + model/snapshot yükleme ~1,3 sn).
 - Hostinger platform cache nedeniyle eski statik asset'ler kısa süre önbellekten gelebilir; Phase 7'de deploy sonrası başlık/asset doğrulaması yapılır (statikler artık Express'ten `max-age=3600/600` ile sunulur).

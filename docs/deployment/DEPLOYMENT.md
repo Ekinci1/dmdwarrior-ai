@@ -7,14 +7,14 @@
 | Öğe | Değer |
 |---|---|
 | Canlı URL | `https://ai.dmdwarrior.com` |
-| Canlı kod commit'leri | `c0c17e8` (Phase 6 CSP launcher fix) + docs `75f4d89` |
-| Son Hostinger deploy | `01a2c708-9b5f-7743-a9a7-7342e2705602` |
+| Canlı kod commit'leri | `27d5b79` (Phase 7 arama düzeltmeleri + regresyon testleri); önceki: `c0c17e8` (Phase 6 CSP fix), `1b39006` |
+| Son Hostinger deploy | `01a2c72a-4837-75ca-98b1-65512e192c60` |
 | Node.js | v24.24.0 (Hostinger), `npm run start` → `node src/server/index.js` |
 | Hostinger app_type / entry | `express` / `src/server/index.js` |
 | Aktif snapshot | `phase4-full-v1` — 9.030 doc / 40.736 chunk (`phase3-full-v1` rollback yedeği) |
 | Runtime verisi | `/home/u574320886/dmdwarrior-ai-runtime/{model-cache,local-data}` (git dışı) |
 | API | `GET /health`, `POST /api/search`; UI `/`, `/ui/*`, `/embed/*`, `/preview/wordpress`, `/robots.txt` |
-| Phase 7 yerel durum | Arama iyileştirmeleri + testler yerelde hazır; **henüz commit/push/deploy edilmedi** (onay bekliyor) |
+| Phase 7 durum | Gate 7 onaylandı; commit `27d5b79` push + deploy edildi; canlı smoke **35/35 PASS** (`phase7-live-smoke.json`) |
 
 ## 2. Yayın öncesi zorunlu kontroller (yerel)
 
