@@ -10,8 +10,8 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Phase 4 report:** [docs/phases/PHASE-4-INTEGRATION-REPORT.md](docs/phases/PHASE-4-INTEGRATION-REPORT.md)
 - **Phase 5 report:** [docs/phases/PHASE-5-UI-REPORT.md](docs/phases/PHASE-5-UI-REPORT.md)
 
-> Current stage: **Phase 5 — User Interface & WordPress Integration (READY FOR REVIEW, Gate 5 pending)**.
-> Phases 1–4 are approved; `https://ai.dmdwarrior.com` is live on `phase4-full-v1` (9,030 docs / 40,736 chunks; commit `df7ff27`). Phase 5 adds the 10-locale search UI (`/`) and lazy WordPress embed prototype (`/embed/loader.js`, local staging preview `/preview/wordpress`); **not committed/deployed yet**. Phases 6–7 have not started.
+> Current stage: **Phase 5 — User Interface & WordPress Integration (COMPLETED, Gate 5 approved & deployed)**.
+> Phases 1–5 are approved. `https://ai.dmdwarrior.com` is live: `/` serves the 10-locale search UI, `/embed/loader.js` + `/embed/widget.js` the lazy WordPress embed, `/preview/wordpress` the mock WordPress staging preview, and `/api/search` + `/health` run on `phase4-full-v1` (9,030 docs / 40,736 chunks). Phase 5 commit `4668e16`. Phase 6 has not started (awaiting kickoff); live WordPress embedding still needs Phase 6 CORS allowlist (`https://dmdwarrior.com`).
 
 ## Architecture
 
@@ -56,7 +56,7 @@ src/server/runtime.js       buildRuntime / startServer (binds port first, initia
 
 **Owner decision (Phase 3):** WordPress `page` records (Home/Contact/Privacy/etc.) are excluded from the AI index (`wp_page_excluded_by_owner`). **Phase 4 decision (Gate 4 approved):** 120 dictionary `categories/*` hub URLs without `DefinedTerm` data are excluded as `dictionary_category_page`. Active inventory: 9,030 content pages (4,180 articles · 520 clinical trials · 3,940 dictionary terms · 390 tool pages).
 
-**Phase 5 UI + WordPress embed (local, Gate 5 pending):**
+**Phase 5 UI + WordPress embed (live, approved):**
 
 ```
 public/ui/        index.html, app.css, page.js, ui-app.js, ui-core.js + locales/*.json (10)
@@ -193,6 +193,7 @@ Full details: [Phase 4 integration report](docs/phases/PHASE-4-INTEGRATION-REPOR
 - **Lazy loading / performance:** standalone initial 52,957 B raw (14,043 B gzip); embed before click **9,017 B raw (3,091 B gzip) = only `loader.js`**; after open 60,833 B raw (16,510 B gzip). Lazy initial is 85.2% smaller than full widget raw; local browser preview load ~49 ms, standalone FCP ~64 ms (local Chrome, cache cleared).
 - **SEO:** `/robots.txt` `Disallow: /`, `X-Robots-Tag: noindex, nofollow, noarchive` everywhere, meta robots, POST-only search without URL/query state, widget leaves canonical/hreflang/URL untouched.
 - **WordPress:** single Custom HTML block + `/embed/loader.js`; local mock WordPress staging preview `/preview/wordpress`; no live theme/plugin change. Real cross-origin WordPress embedding requires Phase 6 CORS allowlist (`https://dmdwarrior.com`) and a staging WordPress page test.
+- **Deployment:** commit `4668e16` pushed; Hostinger deploy `01a2c6f0-ccf4-7581-bd90-82d407b7b165` successful. Live `https://ai.dmdwarrior.com/` 200 (noindex), `/preview/wordpress` 200, `/robots.txt` `Disallow: /`, 10 locale files and lazy embed assets reachable; live smoke **34/34 PASS** (`phase5-live-smoke.json`), process RSS ~461 MB. Note: Hostinger Passenger serves `public/` static assets directly (platform 7-day cache; app `X-Robots-Tag` not applied on those static responses—`robots.txt` + HTML/API noindex cover SEO; cache-busting/purge is a Phase 6/7 item).
 
 Full numbers, acceptance criteria and limitations: [Phase 5 UI report](docs/phases/PHASE-5-UI-REPORT.md).
 
@@ -204,8 +205,8 @@ Full numbers, acceptance criteria and limitations: [Phase 5 UI report](docs/phas
 - **Hostinger Start command:** `npm run start` (`node src/server/index.js`). Node.js 24. The entry file calls `startServer()` unconditionally and binds the port immediately (`503 initializing` until runtime ready), as required by Hostinger's 3-second `listen()` rule.
 - **Runtime data (not in git):** locally run `npm run deploy:package` → `runtime-package/` (`model-cache/` + `local-data/index/ACTIVE.json` + active snapshot). Upload it to the server's persistent storage (outside the git-cloned app folder) and set `DATA_DIR` and `MODEL_DIR` to it.
 - **Required env:** `HOST=0.0.0.0`, `PORT` (hosting-provided), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`; optional `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`.
-- **Current live state:** `https://ai.dmdwarrior.com` runs `phase4-full-v1` (9,030 docs / 40,736 chunks), deployed 30 Dec 2026 (commit `df7ff27`); the server keeps `phase3-full-v1` for rollback. **Phase 5 UI/embed is not deployed yet** (Gate 5 pending); live `/` still returns 404 until an approved deploy. After a Phase 5 deploy, `/` serves the search UI, `/preview/wordpress` the mock staging preview, and `/embed/loader.js` the WordPress widget loader.
-- **Verify current live:** `GET /health` → `200` with `index_version:"phase4-full-v1"`, `documents:9030`, `chunks:40736`, `mode:"hybrid"`, `modelReady:true`. Live smoke evidence: `docs/phases/artifacts/phase4-live-smoke.json`.
+- **Current live state:** `https://ai.dmdwarrior.com` runs `phase4-full-v1` (9,030 docs / 40,736 chunks) behind the Phase 5 UI/embed (commit `4668e16`); `/` serves the search UI (`?locale=tr`, `?locale=ar`), `/preview/wordpress` the mock staging preview, `/embed/loader.js` the lazy WordPress loader; `/robots.txt` disallows all. Server keeps `phase3-full-v1` for rollback. Live WordPress embedding still awaits Phase 6 CORS allowlist.
+- **Verify current live:** `GET /health` → `200` with `index_version:"phase4-full-v1"`, `documents:9030`, `chunks:40736`, `mode:"hybrid"`, `modelReady:true`. Live smoke evidence: `docs/phases/artifacts/phase5-live-smoke.json` (UI/embed) and `phase4-live-smoke.json` (API).
 - Full step-by-step guide (Turkish): [docs/deployment/HOSTINGER.md](docs/deployment/HOSTINGER.md); WordPress embed guide: [docs/deployment/WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md).
 
 ## Data, privacy and cost rules

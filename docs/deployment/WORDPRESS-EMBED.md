@@ -1,6 +1,6 @@
 # WordPress Embed — DMDWarrior AI Widget (Phase 5)
 
-> Bu kılavuz **staging / prototip** içindir. Canlı WordPress tema, plugin veya sayfalarına izinsiz dokunulmaz. Gerçek WordPress yerleşimi için önce Gate 5 onayı, ardından Phase 6 güvenlik/CORS ve Phase 7 kontrollü yayın gerekir.
+> **Durum:** Phase 5 Gate 5 onayıyla canlıya alındı (`https://ai.dmdwarrior.com/`, `/embed/loader.js`, `/preview/wordpress`). Bu kılavuz **staging / prototip** yerleşimi içindir; canlı WordPress tema, plugin veya sayfalarına izinsiz dokunulmaz. Gerçek WordPress sayfasına ekleme için Phase 6 güvenlik/CORS allowlist (`https://dmdwarrior.com`) ve Phase 7 kontrollü yayın gerekir.
 
 ## 1. Yöntem: tek Custom HTML bloğu (tema/plugin değişikliği yok)
 

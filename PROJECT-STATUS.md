@@ -3,17 +3,17 @@
 - **Son güncelleme:** 30 Aralık 2026
 - **Belge sürümü:** PROJECT-SPECIFICATION.md v1.0
 - **Son faz:** Phase 5 — User Interface & WordPress Integration
-- **Güncel durum:** **READY FOR REVIEW** (10 dilli arayüz, locale dosyaları, RTL, tema, durumlar, lazy WordPress widget/loader, yerel WordPress staging preview, tarayıcı denetimi ve benchmark tamamlandı; Gate 5 onayı bekleniyor)
-- **Onay durumu:** Gate 1, Gate 2, Gate 3 ve Gate 4 onaylandı. **Gate 5 onayı bekleniyor.** Phase 5 değişiklikleri commit/push/deploy edilmedi.
-- **Sonraki faz (Phase 6):** BAŞLAMADI — Gate 5 onayı ve ayrı commit/push onayı olmadan geçilmez
+- **Güncel durum:** **COMPLETED / APPROVED (Gate 5)** — 10 dilli arayüz, locale dosyaları, RTL, tema, durumlar, lazy WordPress widget/loader, WordPress staging preview, tarayıcı denetimi, benchmark, commit/push ve canlı deploy tamamlandı.
+- **Onay durumu:** Gate 1, Gate 2, Gate 3, Gate 4 ve **Gate 5 onaylandı** (tasarım sonra geliştirilebilir notuyla). Phase 5 commit `4668e16` `origin/main`'e push edildi ve canlıya deploy edildi.
+- **Sonraki faz (Phase 6):** BAŞLAMADI — ürün sahibinin Phase 6 başlatma talimatı bekleniyor
 - **Maliyet:** 0 USD (yeni npm bağımlılığı yok; harici font/analitik/ücretli servis yok; Chrome denetimi kurulu Chrome/Edge ile ek paketsiz)
-- **Git / deploy:** Phase 1 `8a0f590`, Phase 2 `b4bee8b`, Phase 3 + deploy düzeltmeleri `9689e41`, `b258753`, `1ce9dd3`, `0cfcf17`, `3dc8862`, `cc2b2f6`, Phase 4 `df7ff27` ve canlı doğrulama kaydı `c57b503` → `origin/main` push edildi. **Canlı:** `https://ai.dmdwarrior.com` `phase4-full-v1` (9.030 doc / 40.736 chunk) sunuyor; Phase 4 API'si canlı. **Phase 5 UI/embed kodu canlıda yok** (`/` hâlâ 404); deploy edilmedi. Cron/DNS/WordPress/DB değişikliği yok.
+- **Git / deploy:** Phase 1 `8a0f590`, Phase 2 `b4bee8b`, Phase 3 + deploy düzeltmeleri `9689e41`, `b258753`, `1ce9dd3`, `0cfcf17`, `3dc8862`, `cc2b2f6`, Phase 4 `df7ff27` + `c57b503`, **Phase 5 `4668e16`** → `origin/main` push edildi. **Canlı:** `https://ai.dmdwarrior.com` Phase 5 UI/embed + `phase4-full-v1` (9.030 doc / 40.736 chunk) sunuyor; `/` 200 (10 dilli arayüz, noindex), `/preview/wordpress` 200, `/embed/loader.js` + `/ui/*` erişilebilir, `/robots.txt` `Disallow: /`. Hostinger deploy `01a2c6f0-ccf4-7581-bd90-82d407b7b165` başarılı; canlı smoke **34/34 PASS** (`phase5-live-smoke.json`); süreç RSS ~461 MB. Cron/DNS/WordPress/DB değişikliği yok.
 
 ---
 
 ## Güncel checkpoint (Phase 5)
 
-Phase 5 tamamlandı: 10 dilde marka uyumlu, erişilebilir bağımsız arama sayfası (`GET /`), 10 locale dosyası (42 anahtar × 10; Arapça RTL), açık/koyu tema, loading/no-results/error/advice durumları, erişilebilir sonuç kartları (tür, başlık, kısa açıklama, bağlantı, tarih, NCT, sponsor/status, sözlük terimi, doğrulanmış ilgili bağlantılar) hazırlandı. WordPress için tek Custom HTML bloğu + küçük lazy loader (`/embed/loader.js`, 9.017 B raw / 3.091 B gzip) ve tıklama sonrası yüklenen widget modülü (`/embed/widget.js`) yapıldı; yerel mock WordPress staging preview'ı (`/preview/wordpress`) canonical/hreflang etiketlerini koruyarak çalışıyor. `npm test` 154/154, lint 0, Chrome headless denetimi **112/112 PASS** (10 dil × 320/768/1280 taşma yok, klavye, durumlar, lazy yükleme, RTL). Gate 5 (tasarım + WordPress yerleşimi) onayı bekleniyor.
+Phase 5 tamamlandı ve Gate 5 onayıyla canlıya alındı: 10 dilde marka uyumlu, erişilebilir bağımsız arama sayfası (`GET /`), 10 locale dosyası (42 anahtar × 10; Arapça RTL), açık/koyu tema, loading/no-results/error/advice durumları, erişilebilir sonuç kartları (tür, başlık, kısa açıklama, bağlantı, tarih, NCT, sponsor/status, sözlük terimi, doğrulanmış ilgili bağlantılar) yayında. WordPress için tek Custom HTML bloğu + küçük lazy loader (`/embed/loader.js`, 9.017 B raw / 3.091 B gzip) ve tıklama sonrası yüklenen widget modülü (`/embed/widget.js`) yayında; mock WordPress staging preview'ı (`/preview/wordpress`) canonical/hreflang etiketlerini koruyarak çalışıyor. `npm test` 154/154, lint 0, Chrome headless denetimi **112/112 PASS**, canlı smoke **34/34 PASS** (20 rota + 14 tarayıcı kontrolü). Phase 5 commit `4668e16` push edildi, Hostinger deploy başarılı; Phase 6 bekleniyor.
 
 ## Tamamlanan işler (Phase 5)
 
@@ -28,6 +28,8 @@ Phase 5 tamamlandı: 10 dilde marka uyumlu, erişilebilir bağımsız arama sayf
 - **Testler:** `npm test` **154/154 PASS** (önceki 128 + yeni 26 UI testi; unit 75, integration 42, security 4, retrieval 7, UI 26); `npm run lint` 0; `npm run build` OK (UI dosyaları build-check'e eklendi). Yeni testler: `tests/ui/locales.test.js` (6), `tests/ui/ui-core.test.js` (8), `tests/ui/server-ui.test.js` (5), `tests/ui/embed-loader.test.js` (7).
 - **Chrome headless denetimi (`npm run verify:ui`):** `docs/phases/artifacts/phase5-ui-browser-audit.json` — **112/112 PASS**: 10 dil × (içerik/yön/anahtar sızıntısı yok + 320/768/1280 taşma yok = 30 genişlik ölçümü); klavye ilk Tab skip link görünür + Enter ile arama; en NCT kartı (CT, sponsor/status/NCT/tarih, odak başlık); tr tool kartı (2 ilgili bağlantı, 320 px taşma yok); ar RTL tool kartı (Arapça etiketler, 320 px taşma yok); tıbbi uyarı, no_results, boş sorgu doğrulama, engellenen ağ hatası + tekrar dene; WordPress preview: ilk yüklemede yalnız `/embed/loader.js`, tıklama sonrası CSS/widget/core/locale yükleniyor + input odak + URL değişmiyor, canonical (1) ve hreflang (3) öncesi/sonrası aynı, widget araması tool + 3 ilgili bağlantı, 320/768/1280 taşma yok; ar preview launcher/widget RTL, sayfa LTR, 320 px taşma yok. Yerel: standalone 7 kaynak, 53.593 B transfer, FCP 64 ms; preview load 49 ms. Ekran görüntüleri: `phase5-preview-en-results.png`, `phase5-preview-tr-mobile.png`, `phase5-preview-ar-rtl.png`, `phase5-preview-wordpress-widget.png`.
 - **Asset benchmark (`npm run benchmark:ui`):** `docs/phases/artifacts/phase5-ui-benchmark.json` — standalone ilk yükleme 52.957 B raw / 14.043 B gzip (6 istek); lazy embed ilk yükleme **9.017 B raw / 3.091 B gzip (1 istek, yalnız loader)**; tam widget açıldıktan sonra 60.833 B raw / 16.510 B gzip (5 istek). Lazy başlangıç tam widget'a göre raw %85,2, standalone'a göre raw %83,0 daha küçük.
+- **Canlı deploy doğrulaması (30 Aralık 2026):** Phase 5 commit `4668e16` push edildi; Hostinger deploy `01a2c6f0-ccf4-7581-bd90-82d407b7b165` build/publish/restart OK; console `runtime ready | index=phase4-full-v1 docs=9030 chunks=40736 model=ready`. Canlı smoke `docs/phases/artifacts/phase5-live-smoke.json` **34/34 PASS**: `/health` 200 (phase4), `/` 200 (`no-store`, `X-Robots-Tag`, meta robots), `/robots.txt` `Disallow: /`, 10 locale JSON 200 (ar rtl), `/ui/*` + `/embed/*` 200, `/preview/wordpress` 200 noindex, `/api/search` CT metadata doğru; canlı Chrome headless: en/tr/ar render + arama + 320 px taşma yok + ar RTL; `/preview/wordpress` lazy (yalnız loader) → tıklama sonrası widget + canonical/hreflang korunumu + widget araması + 320 px taşma yok. Canlı süreç RSS ~461 MB.
+- **Hostinger/Passenger statik davranışı (canlıda gözlendi):** `public/` altındaki `/ui/*` ve `/embed/*` statik dosyaları Passenger/LiteSpeed tarafından doğrudan sunuluyor; platform CSS/JS'e `Cache-Control: public, max-age=604800` (7 gün) uyguluyor ve bu statik yanıtlarda uygulamanın `X-Robots-Tag` başlığı görünmüyor (bazı locale JSON yanıtlarında cache-control yok). SEO koruması `/robots.txt` `Disallow: /` + HTML/API noindex ile sürüyor; statik varlık güncellemelerinde 7 günlük cache için cache-busting/purge Phase 6/7'de değerlendirilmeli. Dinamik rotalar (`/`, `/preview/wordpress`, `/robots.txt`, `/health`, `/api/search`) uygulama başlıklarını koruyor.
 - **Doküman:** `docs/phases/PHASE-5-UI-REPORT.md`, `docs/deployment/WORDPRESS-EMBED.md`, `README.md`, `AGENTS.md`, `docs/deployment/HOSTINGER.md` (6.3 UI/embed yolları).
 
 ## Phase 1–4 özeti (tamamlandı, Gate 1–4 onaylı)
@@ -39,18 +41,17 @@ Phase 5 tamamlandı: 10 dilde marka uyumlu, erişilebilir bağımsız arama sayf
 
 ## Bekleyen işler / açık noktalar
 
-- **Gate 5 onayı (PENDING):** tasarım + WordPress yerleşim yöntemi (`docs/phases/PHASE-5-UI-REPORT.md`, `phase5-preview-*.png`, `/preview/wordpress`).
-- **Phase 5 commit + push onayı (PENDING):** değişiklikler çalışma ağacında, commit/push edilmedi.
-- **Phase 5 deploy (PENDING, ayrı onay):** deploy edilirse `https://ai.dmdwarrior.com/` arayüzü yayına girer; şu an canlı Phase 4 (`/` → 404). Ayrı deploy onayına kadar yapılmayacak.
+- **Phase 6 (başlamadı):** ürün sahibinin başlatma talimatı bekleniyor. Öncelikler: `https://dmdwarrior.com` için CORS allowlist + OPTIONS preflight (gerçek WordPress embed için zorunlu), CSP, güvenlik/DoS/gizlilik testleri, staging yük testi, Hostinger statik cache/cache-busting, gerçek WordPress staging sayfasında Core Web Vitals ölçümü, Model/indeks pinning, kill switch, rollback runbook.
 - **Gerçek WordPress staging + CORS (PENDING, Phase 6/7):** `dmdwarrior.com` → `ai.dmdwarrior.com` cross-origin API + locale istekleri için Phase 6'da tam eşleşmeli `ALLOWED_ORIGINS=https://dmdwarrior.com` CORS allowlist + OPTIONS preflight gerekir (wildcard yok). Gerçek staging WordPress sayfasında 10 dil, Core Web Vitals/performans ve tema uyumu testi yapılmalı.
 - **Çeviri hakemliği (PENDING öneri):** 10 dilde metinler hazır; ana dil konuşuru incelemesi yayın öncesi önerilir.
 - **Hostinger limitleri (PENDING):** RAM/CPU/process/cron/disk değerleri hPanel'den yazılı doğrulanmadı; staging yük testi Phase 6'da izinle yapılacak.
-- **İsteğe bağlı karar:** lexical-only fallback'te daha az sonuç/uyarı mi yoksa "service unavailable" mi tercih edilir (şu an dürüst mod bildirimiyle çalışıyor).
+- **İsteğe bağlı karar:** lexical-only fallback'te daha az sonuç/uyarı mı yoksa "service unavailable" mı tercih edilir (şu an dürüst mod bildirimiyle çalışıyor).
 
 ## Bilinen limitasyonlar / riskler
 
-- **Phase 5 canlıda değil:** `/` canlıda hâlâ 404; UI/embed kodu ancak onaylı deploy sonrası `ai.dmdwarrior.com`'da görünür.
+- **Phase 5 canlıda:** `https://ai.dmdwarrior.com/` arayüzü ve `/preview/wordpress` yayında; API snapshot `phase4-full-v1`.
 - **Cross-origin WordPress şu an desteklenmiyor:** CORS başlıkları yok (Phase 6); yalnızca aynı origin / yerel staging preview çalışır. Canlı WordPress'e embed için Phase 6 CORS şart.
+- **Hostinger statik varlık cache'i:** `public/` altındaki CSS/JS Passenger tarafından doğrudan sunuluyor (7 gün cache, uygulama `X-Robots-Tag` başlığı yok); statik güncellemelerde cache-busting/purge gerekebilir. SEO `/robots.txt` + HTML/API noindex ile korunuyor.
 - **Tarayıcı denetimi kapsamı:** Chrome headless (Windows) ile 320/768/1280 px; Safari/Firefox, gerçek mobil cihaz ve ekran okuyucu testi yapılmadı; otomatik axe/Lighthouse denetimi Phase 6'da eklenebilir.
 - **Çeviri kalitesi:** Anahtar tamlığı ve tutarlılık testli; 8 dil için ana dil hakemliği yok.
 - **Gerçek WP sayfa etkisi:** Yerel mock preview'da doğrulandı; gerçek WordPress tema/plugin etkileşimi ve Core Web Vitals etkisi staging sayfasında ölçülmedi.
@@ -60,14 +61,14 @@ Phase 5 tamamlandı: 10 dilde marka uyumlu, erişilebilir bağımsız arama sayf
 
 ## Sonraki güvenli adım
 
-Ürün sahibi Gate 5 onayını (tasarım + WordPress yerleşimi) verir ve Phase 5 commit/push (ayrı onay) için izin verirse değişiklikler commit edilip `origin/main`'e push edilir; istenirse Phase 5 UI ayrı deploy onayıyla canlıya alınır. Sonrasında Phase 6 — Security, Privacy & Performance Optimization (CORS allowlist, CSP, güvenlik/yük testleri, gerçek WordPress staging entegrasyonu) başlatılır. Onay olmadan commit/push/deploy/Phase 6 yok.
+Phase 5 Gate 5 onayıyla tamamlandı, commit `4668e16` push edildi ve canlıya deploy edildi. Ürün sahibi Phase 6 — Security, Privacy & Performance Optimization fazını başlatma talimatı verene kadar yeni kod/commit/deploy yapılmaz. Phase 6'da öncelik: `https://dmdwarrior.com` için CORS allowlist + OPTIONS preflight, CSP, güvenlik/gizlilik/yük testleri, Hostinger limit doğrulaması, statik cache/cache-busting ve gerçek WordPress staging entegrasyonu.
 
 ## Önemli dosyalar
 
 - `PROJECT-SPECIFICATION.md`, `PROJECT-STATUS.md`, `README.md`, `AGENTS.md`
 - `docs/phases/PHASE-1-FEASIBILITY-REPORT.md`, `PHASE-2-INDEXING-REPORT.md`, `PHASE-3-SEARCH-REPORT.md`, `PHASE-4-INTEGRATION-REPORT.md`, **`PHASE-5-UI-REPORT.md`**
 - `docs/deployment/HOSTINGER.md`, **`WORDPRESS-EMBED.md`**
-- `docs/phases/artifacts/phase5-ui-browser-audit.json`, `phase5-ui-benchmark.json`, `phase5-preview-*.png`
+- `docs/phases/artifacts/phase5-ui-browser-audit.json`, `phase5-ui-benchmark.json`, `phase5-live-smoke.json`, `phase5-preview-*.png`
 - `public/ui/*`, `public/embed/*`, `src/server/app.js`, `src/server/runtime.js`, `src/server/index.js`
 - `tests/ui/*`, `tests/unit/*`, `tests/integration/*`, `tests/security/*`, `tests/retrieval/*`
 - `scripts/verify/ui-browser-audit.mjs`, `scripts/benchmark/ui-benchmark.mjs`, `scripts/index/enrich-apps.mjs`, `scripts/index/coverage.mjs`, `scripts/verify/app-smoke.mjs`
