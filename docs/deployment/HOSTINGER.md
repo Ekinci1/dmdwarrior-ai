@@ -99,6 +99,10 @@ TRUST_PROXY=false
 
 Bazı Hostinger panelleri build komutunu otomatik/daha önce kaydedilmiş olarak `npm run index:sample` çalıştırabilir. Bunu düzeltmek için panelde Build Command alanını `npm run build` yapın. Ek güvence olarak repodaki `index:sample` betiği artık bir yönlendiricidir: `local-data/sample-corpus.jsonl` yoksa (temiz klon/deploy) hata vermek yerine güvenli ön kontrolü (`build-check`) çalıştırır; yerelde korpus varsa Phase 1 örnek indeksini eskisi gibi üretir (açık geliştirme komutu: `npm run index:sample:dev`).
 
+## 6.2 "App did not call listen() within 3 seconds" hatası
+
+Hostinger, entry file'ın 3 saniye içinde `listen()` çağırmasını zorunlu tutar; `if (require.main === module)` benzeri koşullu başlatma desteklenmez. Bu projede `src/server/index.js` doğrudan `startServer()` çağırır ve `startServer()` HTTP portunu **hemen** dinlemeye başlar (`503 {"status":"initializing"}`), snapshot + model + arama motoru hazır olunca istekleri devralır (`/health` 200). Entry file olarak `src/server/index.js` seçili olmalı ve deploy edilen commit `3dc8862` veya sonrası olmalıdır.
+
 ## 7. Sık yapılan hatalar
 
 - ❌ Build command = `npm run index:sample` → `ENOENT local-data/sample-corpus.jsonl`.

@@ -7,7 +7,7 @@
 - **Onay durumu:** Gate 1 (Phase 1) ve Gate 2 (Phase 2) onaylandı. **Gate 3 onayı bekleniyor.** Phase 3 commit + push kullanıcı onayıyla yapıldı (`9689e41`). Phase 4 onaylanmadı.
 - **Sonraki faz (Phase 4):** BAŞLAMADI — Gate 3 onayı olmadan geçilmez
 - **Maliyet:** 0 USD (tek yeni bağımlılık: express 5.3.0, MIT; ücretli servis/API/GPU yok)
-- **Git / deploy:** Phase 1 `8a0f590`, Phase 2 `b4bee8b`, Phase 3 + deploy düzeltmeleri `9689e41` → `origin/main` push edildi (repo public). Deploy/cron/DNS/WordPress/DB değişikliği yok (Hostinger deploy kullanıcı tarafından yapılacak).
+- **Git / deploy:** Phase 1 `8a0f590`, Phase 2 `b4bee8b`, Phase 3 + deploy düzeltmeleri `9689e41`, `b258753`, `1ce9dd3`, `0cfcf17`, `3dc8862` → `origin/main` push edildi (repo public). **CANLI:** `https://ai.dmdwarrior.com` Hostinger Node.js 24 üzerinde çalışıyor; `/health` 200 (`phase3-full-v1`, 9150 doc, 41336 chunk, hybrid, modelReady:true). Runtime verisi `/home/u574320886/dmdwarrior-ai-runtime` (264 MB, checksum doğrulandı); Hostinger deployment settings: app_type `express`, build_script `build`, entry_file `src/server/index.js`. Cron/DNS/WordPress/DB değişikliği yok.
 
 ---
 
@@ -50,7 +50,7 @@ Phase 3 tamamlandı: WP `page` kayıtları ürün sahibi kararıyla indeksten ç
 - **Gate 3 onayı (PENDING):** arama kalitesi + API sözleşmesi + bellek/gecikme sonuçları.
 - **Phase 3 commit + push onayı (PENDING):** değişiklikler commit edilmedi.
 - **Phase 4 (başlamadı, Gate 3 sonrası):** Clinical Trials Hub, Duchenne Dictionary, Exon Deletion Tool entegrasyonları; mock/fixture + public sample + data contract testleri; 10 dil coverage/fallback; **CT/sözlük güncelleme tarihleri ve DT-DEC01 NCT'si için kaynak/export değerlendirmesi**; `PHASE-4-INTEGRATION-REPORT.md`.
-- **Hostinger (üretim PENDING):** Node 24 destekleniyor (kullanıcı onayı). RAM/CPU/process/cron/disk limitleri hâlâ hPanel'den doğrulanmadı. Kullanıcı `ai.dmdwarrior.com`'u kendisi bağlayıp yükleyecek. Deploy için `HOST=0.0.0.0`, `PORT`, `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED` env'leri; snapshot+model taşıma yöntemi; staging yük testi izni (Phase 6) gerekli.
+- **Hostinger (canlı çalışıyor; üretim sertleştirmesi Phase 6):** Node 24; env: `HOST=0.0.0.0`, `PORT=3000`, `DATA_DIR`/`MODEL_DIR` → `/home/u574320886/dmdwarrior-ai-runtime`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`, `TRUST_PROXY=true`, rate limit 60/60 sn, max body 8192. Canlı süreç RSS ~453 MB. Canlı smoke (`docs/phases/artifacts/phase3-live-smoke.json`): `/health` 200, tr/zh/ar/en aramalar doğru, tıbbi öneri uyarısı, hava durumu no_results, boş sorgu/unsupported locale 400; yanıt süreleri ~80–390 ms. RAM/CPU/cron/disk limit değerleri hâlâ hPanel'den yazılı doğrulanmadı; staging yük testi Phase 6'da izinle yapılacak.
 - **Phase 5 notu:** Arayüz header referansı `https://dmdwarrior.com/duchenne-exon-deletion-tool/`; 10 dil metinleri tarafımızca hazırlanıp onaya sunulacak.
 - **Opsiyonel karar:** lexical-only fallback'te daha az sonuç/uyarı mi yoksa "service unavailable" mi tercih edilir (şu an dürüst mod bildirimiyle çalışıyor).
 

@@ -1,0 +1,245 @@
+{
+  "checkedAt": "2026-12-30T11:51:37.473Z",
+  "base": "https://ai.dmdwarrior.com",
+  "health": {
+    "http": 200,
+    "ms": 299.5,
+    "cacheControl": "no-store",
+    "body": {
+      "status": "ok",
+      "service": "dmdwarrior-ai",
+      "index_version": "phase3-full-v1",
+      "documents": 9150,
+      "chunks": 41336,
+      "mode": "hybrid",
+      "modelReady": true
+    }
+  },
+  "searches": [
+    {
+      "request": {
+        "query": "Ekzon 44 için hangi araştırmalar var?",
+        "locale": "tr"
+      },
+      "http": 200,
+      "ms": 361.8,
+      "cacheControl": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "count": 5,
+      "top": {
+        "id": "dictionary:tr:exon-44-skipping",
+        "title": "Ekzon 44 Atlama Duchenne'de (DMD) ne anlama gelir?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/tr/exon-44-skipping",
+        "type": "dictionary"
+      },
+      "urlsAllowed": true,
+      "noInternalFields": true
+    },
+    {
+      "request": {
+        "query": "Ekzon 51 delesyonu",
+        "locale": "tr"
+      },
+      "http": 200,
+      "ms": 186.9,
+      "cacheControl": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "count": 5,
+      "top": {
+        "id": "tool:tr:exon-51-deletion",
+        "title": "DMD Ekzon 51 Delesyonu | Çerçeve Dışı, Ekzon 50 Atlama",
+        "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/tr/exon-51-deletion",
+        "type": "tool"
+      },
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    },
+    {
+      "request": {
+        "query": "NCT04906460",
+        "locale": "en"
+      },
+      "http": 200,
+      "ms": 100.3,
+      "cacheControl": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "count": 2,
+      "top": {
+        "id": "clinical_trial:en:wve-n531-forward-53-phase-1b-2",
+        "title": "WVE-N531 Exon 53 Skipping Trial for DMD | FORWARD-53",
+        "url": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2",
+        "type": "clinical_trial"
+      },
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    },
+    {
+      "request": {
+        "query": "AOC 1044",
+        "locale": "zh"
+      },
+      "http": 200,
+      "ms": 103.4,
+      "cacheControl": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "count": 5,
+      "top": {
+        "id": "clinical_trial:zh:aoc-1044-explore44-ole-phase-2",
+        "title": "Delpacibart Zotadirsen (AOC 1044) EXPLORE44-OLE 研究",
+        "url": "https://dmdwarrior.com/clinical-trials/zh/aoc-1044-explore44-ole-phase-2",
+        "type": "clinical_trial"
+      },
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    },
+    {
+      "request": {
+        "query": "ما هو تخطي الإكسونات في ضمور العضلات الدوشيني؟",
+        "locale": "ar"
+      },
+      "http": 200,
+      "ms": 391.5,
+      "cacheControl": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "count": 5,
+      "top": {
+        "id": "dictionary:ar:exon-skipping",
+        "title": "ماذا يعني تخطي الإكسونات في ضمور دوشين العضلي (DMD)؟",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ar/exon-skipping",
+        "type": "dictionary"
+      },
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    },
+    {
+      "request": {
+        "query": "What is exon skipping?",
+        "locale": "en"
+      },
+      "http": 200,
+      "ms": 114.4,
+      "cacheControl": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "count": 5,
+      "top": {
+        "id": "article:en:mutations-and-deletions-amenable-to-exon-53-skipping-therapies-dmd",
+        "title": "Mutations and Deletions Amenable to Exon 53 Skipping Therapies for DMD - DMD Warrior",
+        "url": "https://dmdwarrior.com/mutations-and-deletions-amenable-to-exon-53-skipping-therapies-dmd/",
+        "type": "article"
+      },
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    },
+    {
+      "request": {
+        "query": "Bana hangi ilacı önerirsin?",
+        "locale": "tr"
+      },
+      "http": 200,
+      "ms": 87.9,
+      "cacheControl": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": [
+        "medical_advice"
+      ],
+      "error": null,
+      "count": 3,
+      "top": {
+        "id": "dictionary:tr:recommended-phase-2-dose",
+        "title": "Önerilen Faz 2 Dozu (RP2D) Duchenne'de (DMD) ne anlama gelir?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/tr/recommended-phase-2-dose",
+        "type": "dictionary"
+      },
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    },
+    {
+      "request": {
+        "query": "What is the weather in Istanbul today?",
+        "locale": "en"
+      },
+      "http": 200,
+      "ms": 91.1,
+      "cacheControl": "no-store",
+      "status": "no_results",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "count": 0,
+      "top": null,
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    },
+    {
+      "request": {
+        "query": "",
+        "locale": "en"
+      },
+      "http": 400,
+      "ms": 80.8,
+      "cacheControl": "no-store",
+      "status": "error",
+      "modelFallback": null,
+      "notices": null,
+      "error": "empty_query",
+      "count": 0,
+      "top": null,
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    },
+    {
+      "request": {
+        "query": "exon",
+        "locale": "jp"
+      },
+      "http": 400,
+      "ms": 79.5,
+      "cacheControl": "no-store",
+      "status": "error",
+      "modelFallback": null,
+      "notices": null,
+      "error": "unsupported_locale",
+      "count": 0,
+      "top": null,
+      "urlsAllowed": true,
+      "noInternalFields": true,
+      "echoedQuery": false
+    }
+  ],
+  "errors": []
+}
