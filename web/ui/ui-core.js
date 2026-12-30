@@ -56,8 +56,94 @@ export const ALLOWED_RESULT_TYPES = ['article', 'clinical_trial', 'dictionary', 
 export const MAX_QUERY_CODE_POINTS = 250;
 export const RESULT_LIMIT = 5;
 
+export const MAIN_SITE_ORIGIN = 'https://dmdwarrior.com';
+export const MAIN_SITE_NAV_URLS = {
+  en: {
+    home: 'https://dmdwarrior.com/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/',
+  },
+  tr: {
+    home: 'https://dmdwarrior.com/tr/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/tr',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/tr',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/tr',
+  },
+  zh: {
+    home: 'https://dmdwarrior.com/zh/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/zh',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/zh',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/zh',
+  },
+  hi: {
+    home: 'https://dmdwarrior.com/hi/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/hi',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/hi',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/hi',
+  },
+  es: {
+    home: 'https://dmdwarrior.com/es/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/es',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/es',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/es',
+  },
+  fr: {
+    home: 'https://dmdwarrior.com/fr/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/fr',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/fr',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/fr',
+  },
+  de: {
+    home: 'https://dmdwarrior.com/de/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/de',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/de',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/de',
+  },
+  pt: {
+    home: 'https://dmdwarrior.com/pt/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/pt',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/pt',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/pt',
+  },
+  ru: {
+    home: 'https://dmdwarrior.com/ru/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/ru',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/ru',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/ru',
+  },
+  ar: {
+    home: 'https://dmdwarrior.com/ar/',
+    clinicalTrials: 'https://dmdwarrior.com/clinical-trials/ar',
+    dictionary: 'https://dmdwarrior.com/duchenne-dictionary/ar',
+    exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/ar',
+  },
+};
+export const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029VawlBUg5q08b6BIgRP0m';
+
 export function localeRoute(locale) {
   return LOCALE_ROUTES[normalizeLocale(locale)] || '/';
+}
+
+export function mainSiteNavUrls(locale) {
+  return MAIN_SITE_NAV_URLS[normalizeLocale(locale)] || MAIN_SITE_NAV_URLS.en;
+}
+
+export function languageLinkLabel(locale) {
+  return normalizeLocale(locale).toUpperCase();
+}
+
+export function headerNavItems(locale, messages = {}) {
+  const normalized = normalizeLocale(locale);
+  const urls = mainSiteNavUrls(normalized);
+  const labels = messages && typeof messages.nav === 'object' && messages.nav ? messages.nav : {};
+  return [
+    { key: 'home', label: labels.home || 'Home', href: localeRoute(normalized), external: false, icon: null },
+    { key: 'clinicalTrials', label: labels.clinicalTrials || 'Clinical Trials', href: urls.clinicalTrials, external: true, icon: 'external' },
+    { key: 'dictionary', label: labels.dictionary || 'Duchenne Dictionary', href: urls.dictionary, external: true, icon: 'external' },
+    { key: 'exonTool', label: labels.exonTool || 'Exon Deletion Tool', href: urls.exonTool, external: true, icon: 'external' },
+    { key: 'whatsapp', label: labels.whatsapp || 'WhatsApp Channel', href: WHATSAPP_CHANNEL_URL, external: true, icon: 'external-whatsapp' },
+  ];
 }
 
 export function htmlLangForLocale(locale) {

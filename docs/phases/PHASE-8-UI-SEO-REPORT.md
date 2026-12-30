@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Tarih | 30 Aralık 2026 |
-| Durum | **LIVE — Gate 8 koşullu onayı sonrası canlıya deploy edildi ve doğrulandı** (Commit `b0b73db`; `verify:live:phase8` **67/67 PASS**) |
+| Durum | **LIVE — Gate 8 koşullu onayı sonrası canlıya deploy edildi ve doğrulandı** (Commit `b0b73db`; `verify:live:phase8` **67/67 PASS**). **Yerel iyileştirme:** Header & Brand Consistency Refinement uygulandı, onay bekliyor (commit/push/deploy yapılmadı; canlıdaki sürüm değişmedi). |
 | Ortam | Node v24.18.0, Windows 11 x64; yerel runtime + canlı `https://ai.dmdwarrior.com`; snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk), local E5 q8 model |
 | Git / deploy | **Commit `b0b73db` `origin/main`'e push edildi; Hostinger otomatik deploy ile canlıya alındı** (canlı geçiş 30 Aralık 2026 ~15:04 UTC'de doğrulandı). Önceki Phase 7 canlı sürümü `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60` rollback hedefi olarak korunuyor. |
 | Ek maliyet | **0 USD / ay** — yeni bağımlılık, ücretli API/LLM, font, ikon, CDN, analytics yok |
@@ -308,6 +308,62 @@ Not: Aynı makinede ardışık ölçümlerde GC/OS yükü nedeniyle sapma görü
 
 - **0 USD / ay.** Yeni ücretli API, LLM, model, GPU, font, ikon, CDN, analytics veya plan yükseltmesi yoktur.
 - Mevcut Hostinger Node.js hosting, mevcut local E5 ONNX modeli, mevcut snapshot ve mevcut bağımlılıklar (Express 5.3.0, @huggingface/transformers 4.4.0, dev ESLint) kullanılır. `npm audit` 0; doğrudan bağımlılıklar exact pinli.
+
+---
+
+## 12. Header & Brand Consistency Refinement (Phase 8 görsel iyileştirmesi — yerel, onay bekliyor)
+
+> **Durum:** Uygulandı ve yerel testler tamamlandı; **commit/push/deploy yapılmadı** (ürün sahibi onayı bekleniyor). Canlı `https://ai.dmdwarrior.com` hâlâ önceki Phase 8 sürümünü (`b0b73db` / docs `5ff4f15`) sunuyor.
+
+### 12.1 Referans ve uygulanan değişiklikler
+
+Referans: `https://dmdwarrior.com/duchenne-exon-deletion-tool/` (incelenen header/tool-hero, tipografi, logo boyutu, renk değişkenleri, dil seçici, nav ve tema switch tasarımı).
+
+- **Header sırası:** Logo (`300px` genişlik, `max-width: 100%`, orijinal açık/koyu logo dosyaları) → `<h1>DMDWarrior AI</h1>` → localized kısa açıklama (`welcomeDescription`) → yuvarlatılmış 10 dilli dil seçici → navigasyon menüleri + Light/Dark tema toggle. Tüm bileşenler masaüstü/tablet/mobilde yatay olarak ortalanır.
+- **Tek H1:** Sayfadaki tek `<h1>` header'daki `DMDWarrior AI` başlığıdır; eski karşılama başlığı `How can I help you today?` artık `<h2>` olarak korunur. Sohbet deneyimi, composer, konu kartları ve kaynak temelli yanıtlar değişmeden korunur.
+- **Dil seçici:** Gerçek `<a href>` linkleri, sabit sıra `EN — TR — ZH — HI — ES — FR — DE — PT — RU — AR`; aktif dil `#c10000` arka plan + beyaz metin; pasifler muted, hover accent; yuvarlak pill, referans `bg-card`/border/shadow-soft görünümü. `hreflang`, `lang`, `title`, `aria-label`, `aria-current="page"` korunur; RTL'de dahi kod sırası sabit kalır.
+- **Navigasyon menüleri:** `Home`, `Clinical Trials`, `Duchenne Dictionary`, `Exon Deletion Tool`, `WhatsApp Channel` — 10 dile lokalize edildi (locale `nav` objesi). Linkler gerçek ve doğrulanmış URL'lerdir (40/40 URL canlıda 200 + self canonical doğrulandı):
+  - Home → AI localized home (`/`, `/tr`, ...); logo → localized DMDWarrior.com home (`https://dmdwarrior.com/`, `/tr/`, ...).
+  - Clinical Trials → `https://dmdwarrior.com/clinical-trials/` (EN) / `.../{locale}` (TR, ZH, HI, ES, FR, DE, PT, RU, AR).
+  - Duchenne Dictionary → `https://dmdwarrior.com/duchenne-dictionary/` / `.../{locale}`.
+  - Exon Deletion Tool → `https://dmdwarrior.com/duchenne-exon-deletion-tool/` / `.../{locale}`.
+  - WhatsApp Channel → `https://whatsapp.com/channel/0029VawlBUg5q08b6BIgRP0m` (tüm diller).
+  - Harici linkler `target="_blank" rel="noopener noreferrer"` ve referans external-link/WhatsApp ikonlarıyla gösterilir; mobilde ayırıcı `|` gizlenir, satırlar ortalanır.
+- **Tema toggle:** Referans `theme-switch` tasarımı — `64×40`, `border-radius: 24px`, `#c10000` thumb, sun/moon ikonları, `role="switch"`, `aria-checked`; navigasyon menülerinin sonunda. `ddw-theme` localStorage anahtarı (`light|dark`) korunur; başlangıçta sistem temasına saygılıdır, tıklamayla Light/Dark'a geçer. Eski `<select>` kaldırıldı; New Conversation başlıktan çıkarılıp konuşma ekranının üst araç çubuğuna taşındı (header sırası bozulmaz).
+- **Renk/tipografi:** Referans değişkenleri: light `--background #fafafa`, `--card #fff`, `--foreground #1a1a1a`, `--muted-foreground #595959`, `--border #e5e5e5`, `--accent #fef2f2`; dark `--background #0f172a`, `--card #1e293b`, `--foreground #f1f5f9`, `--muted-foreground #cbd5e1`, `--border #475569`, `--accent #352335`; `#c10000` marka rengi; system font stack; header `linear-gradient(160deg, transparent 40%, accent)` + alt border; H1 30→36→44px bold tight; açıklama 16→18px muted leading-relaxed; nav linkleri 14px medium `--primary`.
+- **Korunanlar:** Orijinal logo dosyaları/renkleri/oranı değiştirilmedi; Arapça RTL; tek H1; sohbet/composer; Hybrid Search Engine/model/snapshot; `sitemap.xml`; canonical/hreflang/SSR/robots/metadata; WordPress widget lazy yükleme; yeni bağımlılık yok (0 USD). Widget header'ı da aynı bileşenleri kompakt ölçekle gösterir.
+
+### 12.2 Önce / sonra ekran görüntüleri (yerel Chrome headless)
+
+- **Önce (canlıdaki önceki Phase 8 header):**
+  - [phase8-header-before-desktop.png](artifacts/phase8-header-before-desktop.png)
+  - [phase8-header-before-dark.png](artifacts/phase8-header-before-dark.png)
+  - [phase8-header-before-tr-mobile.png](artifacts/phase8-header-before-tr-mobile.png)
+  - [phase8-header-before-ar-rtl.png](artifacts/phase8-header-before-ar-rtl.png)
+  - [phase8-header-before-widget.png](artifacts/phase8-header-before-widget.png)
+- **Sonra (yeni referans uyumlu header — yerel, deploy edilmedi):**
+  - [phase8-header-after-desktop.png](artifacts/phase8-header-after-desktop.png)
+  - [phase8-header-after-dark.png](artifacts/phase8-header-after-dark.png)
+  - [phase8-header-after-tr-mobile.png](artifacts/phase8-header-after-tr-mobile.png)
+  - [phase8-header-after-ar-rtl.png](artifacts/phase8-header-after-ar-rtl.png)
+  - [phase8-header-after-widget.png](artifacts/phase8-header-after-widget.png)
+
+Güncel tam audit ekran görüntüleri ayrıca `phase8-preview-*.png` olarak güncellendi (`phase8-ui-browser-audit.json`).
+
+### 12.3 Yerel doğrulama sonuçları
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm test` | **195/195 PASS** (yeni header/nav/RTL/link testi dahil) |
+| `npm run lint` | 0 hata |
+| `npm run build` | OK |
+| `npm run verify:phase8` | **119/119 PASS** + 40/40 topic query (SSR header sırası, H1, localized nav/linkler, canonical/hreflang/sitemap/robots korundu) |
+| `npm run verify:ui` | **118/118 PASS** (10 dil header sırası/ortalanma, dil kodu sırası, localized nav linkleri, tema switch + reload, 320/768/1280 taşma yok, RTL, widget, sohbet/follow-up/New Conversation, CSP/JS hata 0) |
+| `npm run verify:e2e` | **96/96 PASS** + 25/25 regresyon |
+| `npm run security:audit` | PASS (0 açık, secret yok, offline model, dış ağ yok) |
+| Yerel browser metriği (son çalışma) | LCP 56 ms, CLS 0, INP 24 ms; SSR HTML 13.911 B raw / 3.946 B gzip (< 20 KB); CSP/JS hatası 0 |
+
+**STOP — Header & Brand Consistency Refinement onayı bekleniyor.** Bu değişiklikler yerel çalışma ağacındadır; onayınız olmadan commit, push veya deploy yapılmayacaktır. Phase 9 oluşturulmadı.
 
 ---
 

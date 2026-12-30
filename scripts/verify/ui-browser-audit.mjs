@@ -23,7 +23,7 @@ import { gzipSync } from 'node:zlib';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { buildRuntime } from '../../src/server/runtime.js';
-import { SUPPORTED_LOCALES, LOCALE_ROUTES, HREFLANG_BY_LOCALE, localeDirection } from '../../web/ui/ui-core.js';
+import { SUPPORTED_LOCALES, LOCALE_ROUTES, HREFLANG_BY_LOCALE, localeDirection, headerNavItems, languageLinkLabel } from '../../web/ui/ui-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ARTIFACTS = path.join(ROOT, 'docs', 'phases', 'artifacts');
@@ -178,6 +178,29 @@ async function overflowReport(cdp) {
       }
     }
     return { viewport: vw, scrollWidth: document.documentElement.scrollWidth, docOverflow, offenders };
+  })()`);
+}
+
+async function centeredReport(cdp) {
+  return evaluate(cdp, `(() => {
+    const inner = document.querySelector('.ddw-header__inner');
+    if (!inner) return { ok: false, items: [] };
+    const innerRect = inner.getBoundingClientRect();
+    const center = innerRect.left + innerRect.width / 2;
+    const selectors = ['.ddw-brand', '.ddw-header__title', '.ddw-header__description', '.ddw-lang', '.ddw-nav'];
+    const items = selectors.map((selector) => {
+      const el = inner.querySelector(selector);
+      if (!el) return { selector, found: false };
+      const r = el.getBoundingClientRect();
+      return { selector, found: true, centerDiff: Math.round(Math.abs((r.left + r.width / 2) - center) * 10) / 10, display: getComputedStyle(el).display };
+    });
+    const innerStyle = getComputedStyle(inner);
+    return {
+      ok: items.every((x) => x.found && x.centerDiff <= 2)
+        && innerStyle.alignItems === 'center'
+        && innerStyle.textAlign === 'center',
+      items,
+    };
   })()`);
 }
 
@@ -375,6 +398,7 @@ async function main() {
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Network.enable');
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
     cdp.on('Network.requestWillBeSent', (params) => {
       const url = params.request?.url || '';
       if (/\/api\/search(?:$|\?)/.test(url)) {
@@ -457,6 +481,8 @@ async function main() {
     for (const locale of SUPPORTED_LOCALES) {
       const messages = localeData[locale];
       const route = LOCALE_ROUTES[locale];
+      const expectedNav = headerNavItems(locale, messages);
+      const expectedLanguageCodes = SUPPORTED_LOCALES.map((code) => languageLinkLabel(code));
       await setViewport(cdp, 1280, 900);
       await navigate(cdp, `${baseUrl}${route}`);
       await waitHydrated(cdp);
@@ -472,9 +498,11 @@ async function main() {
           rootLang: root?.getAttribute('lang'),
           rootDir: root?.getAttribute('dir'),
           h1Count: document.querySelectorAll('h1').length,
-          h1: q('.ddw-welcome__title')?.textContent?.trim() || '',
-          description: q('.ddw-welcome__description')?.textContent?.trim() || '',
-          product: q('.ddw-welcome__product')?.textContent?.trim() || '',
+          h1: q('.ddw-header__title')?.textContent?.trim() || '',
+          welcomeTitle: q('.ddw-welcome__title')?.textContent?.trim() || '',
+          welcomeTag: q('.ddw-welcome__title')?.tagName || '',
+          description: q('.ddw-header__description')?.textContent?.trim() || '',
+          headerChildren: [...(q('.ddw-header__inner')?.children || [])].map((el) => el.className),
           placeholder: q('.ddw-composer--welcome .ddw-composer__input')?.getAttribute('placeholder') || '',
           sourceStatement: q('.ddw-source-statement')?.textContent?.trim() || '',
           notice: q('.ddw-notice__text')?.textContent?.trim() || '',
@@ -488,12 +516,27 @@ async function main() {
             href: a.getAttribute('href'),
             hreflang: a.getAttribute('hreflang'),
             lang: a.getAttribute('lang'),
+            title: a.getAttribute('title'),
+            ariaLabel: a.getAttribute('aria-label'),
             current: a.getAttribute('aria-current'),
             text: a.textContent.trim(),
           })),
+          navLinks: [...document.querySelectorAll('.ddw-nav__link')].map((a) => ({
+            href: a.getAttribute('href'),
+            text: [...a.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim(),
+            target: a.getAttribute('target'),
+            rel: a.getAttribute('rel'),
+          })),
+          navAria: q('.ddw-nav')?.getAttribute('aria-label') || '',
+          themeSwitch: {
+            exists: Boolean(q('.ddw-theme-switch')),
+            role: q('.ddw-theme-switch')?.getAttribute('role') || '',
+            checked: q('.ddw-theme-switch')?.getAttribute('aria-checked') || '',
+            label: q('.ddw-theme-switch')?.getAttribute('aria-label') || '',
+            lastInNav: Boolean(q('.ddw-nav')?.lastElementChild?.classList.contains('ddw-theme-switch')),
+          },
           theme: root?.getAttribute('data-theme') || '',
-          themeOptions: [...document.querySelectorAll('.ddw-theme-select option')].map((o) => ({ value: o.value, text: o.textContent.trim() })),
-          themeValue: q('.ddw-theme-select')?.value || '',
+          prefersDark: Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches),
           welcomeHidden: q('.ddw-welcome')?.hidden ?? null,
           conversationHidden: q('.ddw-conversation')?.hidden ?? null,
           direction: getComputedStyle(root).direction,
@@ -509,21 +552,32 @@ async function main() {
         const expected = messages.topics[key];
         return actual.key === key && actual.title === expected.title && actual.desc === expected.description && actual.query === expected.query && actual.query.length > 0;
       });
-      const langLinksExact = state.languageLinks.length === 10 && state.languageLinks.every((link) => {
-        const code = SUPPORTED_LOCALES.find((l) => LOCALE_ROUTES[l] === link.href);
-        if (!code) return false;
-        const target = localeData[code];
-        return link.hreflang === HREFLANG_BY_LOCALE[code]
-          && link.lang === target.htmlLang
-          && link.text === target.languageName
-          && (code === locale ? link.current === 'page' : link.current === null);
-      });
+      const langLinksExact = state.languageLinks.length === 10
+        && state.languageLinks.map((link) => link.text).join(',') === expectedLanguageCodes.join(',')
+        && state.languageLinks.every((link, index) => {
+          const code = SUPPORTED_LOCALES[index];
+          const target = localeData[code];
+          return LOCALE_ROUTES[code] === link.href
+            && link.hreflang === HREFLANG_BY_LOCALE[code]
+            && link.lang === target.htmlLang
+            && link.title === target.languageName
+            && link.ariaLabel === `${messages.languageSelectorLabel}: ${target.languageName}`
+            && (code === locale ? link.current === 'page' : link.current === null);
+        });
+      const navLinksExact = state.navLinks.length === expectedNav.length
+        && state.navLinks.every((link, index) => {
+          const expected = expectedNav[index];
+          return link.text === expected.label
+            && link.href === expected.href
+            && (expected.external ? link.target === '_blank' && link.rel === 'noopener noreferrer' : link.target === null);
+        });
       const themeOk = state.theme === 'system'
-        && state.themeValue === 'system'
-        && state.themeOptions.length === 3
-        && state.themeOptions[0].text === messages.themeLight
-        && state.themeOptions[1].text === messages.themeDark
-        && state.themeOptions[2].text === messages.themeSystem;
+        && state.themeSwitch.exists
+        && state.themeSwitch.role === 'switch'
+        && state.themeSwitch.lastInNav
+        && state.themeSwitch.checked === String(state.prefersDark)
+        && state.themeSwitch.label === messages.themeDark;
+      const headerOrderOk = state.headerChildren.join('|') === 'ddw-brand|ddw-header__title|ddw-header__description|ddw-lang|ddw-nav';
       const rawKeyLeak = /\b(welcomeTitle|welcomeDescription|composerPlaceholder|sourceStatement|medicalNotice|assistantIntro|assistantNoResults|topicsLabel)\b/.test(state.visibleText);
       const localizedOk = state.htmlLang === messages.htmlLang
         && state.htmlDir === (locale === 'ar' ? 'rtl' : 'ltr')
@@ -531,17 +585,18 @@ async function main() {
         && state.rootDir === (locale === 'ar' ? 'rtl' : 'ltr')
         && state.direction === localeDirection(locale)
         && state.h1Count === 1
-        && state.h1 === messages.welcomeTitle
+        && state.h1 === messages.productName
+        && state.welcomeTag === 'H2'
+        && state.welcomeTitle === messages.welcomeTitle
         && state.description === messages.welcomeDescription
-        && state.product === messages.productName
         && state.placeholder === messages.composerPlaceholder
         && state.sourceStatement === messages.sourceStatement
         && state.notice === messages.medicalNotice
         && state.path === route && state.search === '' && state.hash === ''
         && state.welcomeHidden === false && state.conversationHidden === true
         && state.mounted === '1';
-      check(`locale:${locale}:localized-hydrated`, localizedOk && topicsOk && themeOk && langLinksExact && !rawKeyLeak, {
-        h1: state.h1, htmlLang: state.htmlLang, dir: state.htmlDir, topicsOk, langLinksExact, themeOk, rawKeyLeak,
+      check(`locale:${locale}:localized-hydrated`, localizedOk && topicsOk && themeOk && langLinksExact && navLinksExact && headerOrderOk && state.navAria === messages.nav.ariaLabel && !rawKeyLeak, {
+        h1: state.h1, htmlLang: state.htmlLang, dir: state.htmlDir, topicsOk, langLinksExact, navLinksExact, themeOk, headerOrderOk, navAria: state.navAria, rawKeyLeak,
       });
       check(`locale:${locale}:no-csp-or-js-errors`, state.csp.length === 0 && state.errors.length === 0, { csp: state.csp, errors: state.errors });
 
@@ -551,12 +606,16 @@ async function main() {
         const o = await overflowReport(cdp);
         overflow[width] = o;
         check(`locale:${locale}:no-overflow-${width}`, o.docOverflow === false && o.offenders.length === 0, o);
+        const centered = await centeredReport(cdp);
+        check(`locale:${locale}:header-centered-${width}`, centered.ok, centered);
       }
       report.locales[locale] = {
         path: route,
         htmlLang: state.htmlLang,
         dir: state.htmlDir,
         h1: state.h1,
+        welcomeTitle: state.welcomeTitle,
+        navLabels: state.navLinks.map((link) => link.text),
         topics: state.topics.length,
         languageLinks: state.languageLinks.length,
         overflow,
@@ -566,49 +625,44 @@ async function main() {
       }
     }
 
-    // ---- 2) Theme selector, localStorage theme exception, logo switching ----
+    // ---- 2) Light/Dark theme switch, localStorage theme exception, logo switching ----
     await setViewport(cdp, 1280, 900);
     await navigate(cdp, `${baseUrl}/`);
     await waitHydrated(cdp);
     const initialStorage = await storageSnapshot(cdp);
     check('theme:initial-storage-clean', Object.keys(initialStorage.local).length === 0 && Object.keys(initialStorage.session).length === 0 && initialStorage.cookie === '' && initialStorage.dbs.length === 0, initialStorage);
     const themeChange = await evaluate(cdp, `(() => {
-      const sel = document.querySelector('.ddw-theme-select');
-      sel.value = 'dark';
-      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      const sw = document.querySelector('.ddw-theme-switch');
+      const before = sw.getAttribute('aria-checked');
+      sw.click();
       const root = document.querySelector('.ddw-root');
       const light = getComputedStyle(document.querySelector('.ddw-logo--light')).display;
       const dark = getComputedStyle(document.querySelector('.ddw-logo--dark')).display;
-      return { theme: root.getAttribute('data-theme'), stored: localStorage.getItem('ddw-theme'), keys: Object.keys(localStorage), light, dark };
+      return { before, theme: root.getAttribute('data-theme'), stored: localStorage.getItem('ddw-theme'), keys: Object.keys(localStorage), checked: sw.getAttribute('aria-checked'), light, dark };
     })()`);
     const themeDarkStore = await storageSnapshot(cdp);
-    check('theme:dark-switches-logo-and-saves-only-theme', themeChange.theme === 'dark' && themeChange.stored === 'dark' && themeChange.keys.length === 1 && themeChange.light === 'none' && themeChange.dark !== 'none' && storageOnlyThemePolicy(themeDarkStore).noChatData, { themeChange, themeDarkStore });
+    check('theme:dark-switches-logo-and-saves-only-theme', themeChange.before === 'false' && themeChange.theme === 'dark' && themeChange.stored === 'dark' && themeChange.checked === 'true' && themeChange.keys.length === 1 && themeChange.light === 'none' && themeChange.dark !== 'none' && storageOnlyThemePolicy(themeDarkStore).noChatData, { themeChange, themeDarkStore });
     await navigate(cdp, `${baseUrl}/`);
     await waitHydrated(cdp);
-    const persisted = await evaluate(cdp, `({ theme: document.querySelector('.ddw-root').getAttribute('data-theme'), select: document.querySelector('.ddw-theme-select').value, stored: localStorage.getItem('ddw-theme') })`);
-    check('theme:persists-across-reload', persisted.theme === 'dark' && persisted.select === 'dark' && persisted.stored === 'dark', persisted);
+    const persisted = await evaluate(cdp, `({ theme: document.querySelector('.ddw-root').getAttribute('data-theme'), checked: document.querySelector('.ddw-theme-switch').getAttribute('aria-checked'), stored: localStorage.getItem('ddw-theme') })`);
+    check('theme:persists-across-reload', persisted.theme === 'dark' && persisted.checked === 'true' && persisted.stored === 'dark', persisted);
     const themeLight = await evaluate(cdp, `(() => {
-      const sel = document.querySelector('.ddw-theme-select');
-      sel.value = 'light';
-      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      const sw = document.querySelector('.ddw-theme-switch');
+      sw.click();
       return {
         theme: document.querySelector('.ddw-root').getAttribute('data-theme'),
         stored: localStorage.getItem('ddw-theme'),
+        checked: sw.getAttribute('aria-checked'),
         light: getComputedStyle(document.querySelector('.ddw-logo--light')).display,
         dark: getComputedStyle(document.querySelector('.ddw-logo--dark')).display,
         keys: Object.keys(localStorage),
       };
     })()`);
-    check('theme:light-switches-logo', themeLight.theme === 'light' && themeLight.stored === 'light' && themeLight.light !== 'none' && themeLight.dark === 'none' && themeLight.keys.length === 1, themeLight);
+    check('theme:light-switches-logo', themeLight.theme === 'light' && themeLight.stored === 'light' && themeLight.checked === 'false' && themeLight.light !== 'none' && themeLight.dark === 'none' && themeLight.keys.length === 1, themeLight);
     await navigate(cdp, `${baseUrl}/`);
     await waitHydrated(cdp);
-    const themeSystem = await evaluate(cdp, `(() => {
-      const sel = document.querySelector('.ddw-theme-select');
-      sel.value = 'system';
-      sel.dispatchEvent(new Event('change', { bubbles: true }));
-      return { theme: document.querySelector('.ddw-root').getAttribute('data-theme'), stored: localStorage.getItem('ddw-theme'), keys: Object.keys(localStorage) };
-    })()`);
-    check('theme:system-restored', themeSystem.theme === 'system' && themeSystem.stored === 'system' && themeSystem.keys.length === 1, themeSystem);
+    const lightPersisted = await evaluate(cdp, `({ theme: document.querySelector('.ddw-root').getAttribute('data-theme'), checked: document.querySelector('.ddw-theme-switch').getAttribute('aria-checked'), stored: localStorage.getItem('ddw-theme') })`);
+    check('theme:light-persists-across-reload', lightPersisted.theme === 'light' && lightPersisted.checked === 'false' && lightPersisted.stored === 'light', lightPersisted);
 
     // ---- 3) Conversation: keyboard Enter/Shift+Enter, loading, grounded reply, sources ----
     await navigate(cdp, `${baseUrl}/`);
@@ -818,10 +872,10 @@ async function main() {
     await setViewport(cdp, 1280, 900);
     await sleep(450);
     screenshots.push(await captureScreenshot(cdp, 'phase8-preview-conversation-desktop.png', { fullPage: false }));
-    await evaluate(cdp, `(() => { const sel = document.querySelector('.ddw-theme-select'); sel.value = 'dark'; sel.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await evaluate(cdp, `document.querySelector('.ddw-theme-switch').click()`);
     await sleep(220);
     screenshots.push(await captureScreenshot(cdp, 'phase8-preview-dark.png', { fullPage: false }));
-    await evaluate(cdp, `(() => { const sel = document.querySelector('.ddw-theme-select'); sel.value = 'system'; sel.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await evaluate(cdp, `document.querySelector('.ddw-theme-switch').click()`);
 
     // New Conversation clears messages/context and returns focus to welcome input.
     await evaluate(cdp, `document.querySelector('.ddw-new-conversation').click()`);
@@ -927,12 +981,13 @@ async function main() {
       path: location.pathname,
       search: location.search,
       htmlLang: document.documentElement.lang,
-      h1: document.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
+      h1: document.querySelector('.ddw-header__title')?.textContent?.trim() || '',
+      welcomeTitle: document.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
       welcomeHidden: document.querySelector('.ddw-welcome').hidden,
       msgCount: document.querySelectorAll('.ddw-msg').length,
       activeHref: document.querySelector('.ddw-lang a[aria-current="page"]')?.getAttribute('href') || '',
     }))()`);
-    check('language-switch:tr-link-full-navigation-clears-context', trSwitch.path === '/tr' && trSwitch.search === '' && trSwitch.htmlLang === 'tr' && trSwitch.h1 === localeData.tr.welcomeTitle && trSwitch.welcomeHidden === false && trSwitch.msgCount === 0 && trSwitch.activeHref === '/tr', trSwitch);
+    check('language-switch:tr-link-full-navigation-clears-context', trSwitch.path === '/tr' && trSwitch.search === '' && trSwitch.htmlLang === 'tr' && trSwitch.h1 === localeData.tr.productName && trSwitch.welcomeTitle === localeData.tr.welcomeTitle && trSwitch.welcomeHidden === false && trSwitch.msgCount === 0 && trSwitch.activeHref === '/tr', trSwitch);
     report.languageSwitch = { tr: trSwitch };
 
     // Arabic landing: RTL + mobile screenshot.
@@ -1077,7 +1132,8 @@ async function main() {
       return {
         state: slot?.getAttribute('data-ddw-state') || '',
         hasWidgetRoot: !!slot?.querySelector('.ddw-mode-widget'),
-        h1: slot?.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
+        h1: slot?.querySelector('.ddw-header__title')?.textContent?.trim() || '',
+        welcomeH2: slot?.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
         inputFocused: document.activeElement?.classList.contains('ddw-composer__input') && document.activeElement.closest('[data-dmdwarrior-ai]') !== null,
         url: location.pathname + location.search,
         canonical,
@@ -1089,7 +1145,7 @@ async function main() {
     const widgetAssetsLoaded = ['/embed/widget.js', '/ui/app.css', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/conversation-core.js', '/ui/locales/en.json'].every((p) => resourcesPreviewAfter.includes(p));
     const tagsUntouched = JSON.stringify(previewInitial.canonical) === JSON.stringify(previewAfter.canonical)
       && JSON.stringify(previewInitial.hreflang) === JSON.stringify(previewAfter.hreflang);
-    check('wordpress:click-loads-widget-assets-and-keeps-tags', previewAfter.state === 'ready' && previewAfter.hasWidgetRoot && widgetAssetsLoaded && previewAfter.h1 === en.welcomeTitle && previewAfter.url === '/preview/wordpress' && tagsUntouched && previewAfter.csp.length === 0, { previewAfter, widgetAssetsLoaded, tagsUntouched, resourcesPreviewAfter });
+    check('wordpress:click-loads-widget-assets-and-keeps-tags', previewAfter.state === 'ready' && previewAfter.hasWidgetRoot && widgetAssetsLoaded && previewAfter.h1 === en.productName && previewAfter.welcomeH2 === en.welcomeTitle && previewAfter.url === '/preview/wordpress' && tagsUntouched && previewAfter.csp.length === 0, { previewAfter, widgetAssetsLoaded, tagsUntouched, resourcesPreviewAfter });
 
     await fillAndSubmit(cdp, '[data-dmdwarrior-ai] .ddw-composer--welcome .ddw-composer__input', 'exon 44 deletion');
     await waitForReply(cdp, 0);
@@ -1133,11 +1189,12 @@ async function main() {
       return {
         dir: slot?.querySelector('.ddw-root')?.getAttribute('dir') || '',
         lang: slot?.querySelector('.ddw-root')?.getAttribute('lang') || '',
-        h1: slot?.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
+        h1: slot?.querySelector('.ddw-header__title')?.textContent?.trim() || '',
+        welcomeH2: slot?.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
         csp: window.__ddwVitals.csp,
       };
     })()`);
-    check('wordpress:arabic-widget-rtl', arWidget.dir === 'rtl' && arWidget.lang === localeData.ar.htmlLang && arWidget.h1 === localeData.ar.welcomeTitle && arWidget.csp.length === 0, arWidget);
+    check('wordpress:arabic-widget-rtl', arWidget.dir === 'rtl' && arWidget.lang === localeData.ar.htmlLang && arWidget.h1 === localeData.ar.productName && arWidget.welcomeH2 === localeData.ar.welcomeTitle && arWidget.csp.length === 0, arWidget);
 
     report.widget = {
       initial: previewInitial,

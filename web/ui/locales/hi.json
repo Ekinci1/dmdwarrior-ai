@@ -117,5 +117,13 @@
     "pt": "Português",
     "ru": "Русский",
     "ar": "العربية"
+  },
+  "nav": {
+    "ariaLabel": "DMDWarrior नेविगेशन",
+    "home": "होम",
+    "clinicalTrials": "क्लिनिकल ट्रायल",
+    "dictionary": "ड्यूशेन शब्दकोश",
+    "exonTool": "एक्सॉन डिलीशन टूल",
+    "whatsapp": "WhatsApp चैनल"
   }
 }

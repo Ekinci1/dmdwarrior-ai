@@ -134,6 +134,13 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
 
   const enTopicsKeys = Object.keys(en.topics).sort();
   const enLanguageKeys = Object.keys(en.languageNames).sort();
+  const enNavKeys = Object.keys(en.nav).sort();
+  assert.deepEqual(enNavKeys, ['ariaLabel', 'clinicalTrials', 'dictionary', 'exonTool', 'home', 'whatsapp']);
+  assert.equal(en.nav.home, 'Home');
+  assert.equal(en.nav.clinicalTrials, 'Clinical Trials');
+  assert.equal(en.nav.dictionary, 'Duchenne Dictionary');
+  assert.equal(en.nav.exonTool, 'Exon Deletion Tool');
+  assert.equal(en.nav.whatsapp, 'WhatsApp Channel');
   for (const locale of SUPPORTED_LOCALES) {
     const data = locales[locale];
     for (const key of requiredStrings) {
@@ -142,6 +149,11 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
     }
     assert.deepEqual(Object.keys(data.topics).sort(), enTopicsKeys, `${locale} topic keys`);
     assert.deepEqual(Object.keys(data.languageNames).sort(), enLanguageKeys, `${locale} language names`);
+    assert.deepEqual(Object.keys(data.nav).sort(), enNavKeys, `${locale} nav keys`);
+    for (const key of enNavKeys) {
+      assert.equal(typeof data.nav[key], 'string', `${locale}.nav.${key}`);
+      assert.ok(data.nav[key].trim().length > 0, `${locale}.nav.${key} non-empty`);
+    }
     for (const key of enTopicsKeys) {
       assert.deepEqual(Object.keys(data.topics[key]).sort(), ['description', 'query', 'title'], `${locale}.topics.${key}`);
       for (const field of ['title', 'description', 'query']) {
@@ -160,6 +172,9 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
       assert.notDeepEqual(data.typeLabels, en.typeLabels, `${locale} source type labels localized`);
       for (const key of enTopicsKeys) {
         assert.notDeepEqual(data.topics[key], en.topics[key], `${locale}.topics.${key} localized`);
+      }
+      for (const key of ['home', 'clinicalTrials', 'dictionary', 'exonTool', 'whatsapp']) {
+        assert.notEqual(data.nav[key], en.nav[key], `${locale}.nav.${key} should be localized`);
       }
     }
   }

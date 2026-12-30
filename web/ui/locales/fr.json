@@ -117,5 +117,13 @@
     "pt": "Português",
     "ru": "Русский",
     "ar": "العربية"
+  },
+  "nav": {
+    "ariaLabel": "Navigation DMDWarrior",
+    "home": "Accueil",
+    "clinicalTrials": "Essais cliniques",
+    "dictionary": "Dictionnaire Duchenne",
+    "exonTool": "Outil de délétion d'exons",
+    "whatsapp": "Chaîne WhatsApp"
   }
 }

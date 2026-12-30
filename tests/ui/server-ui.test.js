@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp, createMemoryRateLimiter } from '../../src/server/app.js';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
+import { headerNavItems } from '../../web/ui/ui-core.js';
 import {
   HREFLANG_BY_LOCALE,
   LOCALE_ROUTES,
@@ -90,7 +91,8 @@ test('GET / is an indexable SSR landing page with metadata, hreflang, JSON-LD an
     assert.equal(hreflangMap['x-default'], `${SITE_ORIGIN}/`);
 
     assert.equal((html.match(/<h1\b/g) || []).length, 1, 'single H1');
-    assert.match(html, new RegExp(`<h1[^>]*>${messages.welcomeTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`));
+    assert.ok(html.includes('<h1 class="ddw-header__title">DMDWarrior AI</h1>'));
+    assert.ok(html.includes(`<h2 class="ddw-welcome__title" id="ddw-welcome-title">${escapeHtml(messages.welcomeTitle)}</h2>`));
     assert.ok(html.includes(escapeHtml(messages.welcomeDescription)));
     assert.ok(html.includes(escapeHtml(messages.composerPlaceholder)));
     assert.ok(html.includes(escapeHtml(messages.sourceStatement)));
@@ -101,8 +103,33 @@ test('GET / is an indexable SSR landing page with metadata, hreflang, JSON-LD an
       assert.ok(html.includes(escapeHtml(messages.topics[key].title)), key);
       assert.ok(html.includes(escapeHtml(messages.topics[key].description)), key);
     }
+    const header = html.slice(html.indexOf('<header class="ddw-header">'), html.indexOf('</header>') + '</header>'.length);
+    const headerOrder = [
+      '<a class="ddw-brand"',
+      '<h1 class="ddw-header__title">DMDWarrior AI</h1>',
+      '<p class="ddw-header__description">',
+      '<nav class="ddw-lang"',
+      '<nav class="ddw-nav"',
+    ];
+    let headerCursor = -1;
+    for (const part of headerOrder) {
+      const index = header.indexOf(part);
+      assert.ok(index > headerCursor, `header order: ${part}`);
+      headerCursor = index;
+    }
     assert.equal((html.match(/class="ddw-lang"/g) || []).length, 1);
-    assert.equal((html.match(/<a href="\/[^"]*"[^>]*hreflang=/g) || []).length >= 10, true);
+    const languageInner = header.match(/<nav class="ddw-lang"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+    const languageLinks = [...languageInner.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => ({ href: m[1], text: m[2] }));
+    assert.deepEqual(languageLinks.map((l) => l.text), ['EN', 'TR', 'ZH', 'HI', 'ES', 'FR', 'DE', 'PT', 'RU', 'AR']);
+    assert.deepEqual(languageLinks.map((l) => l.href), Object.values(LOCALE_ROUTES));
+    assert.match(languageInner, /href="\/"[^>]*aria-current="page">EN<\/a>/);
+    const navInner = header.match(/<nav class="ddw-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+    const navLinks = [...navInner.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)/g)].map((m) => ({ href: m[1], text: m[2] }));
+    const expectedNav = headerNavItems('en', messages);
+    assert.deepEqual(navLinks.map((l) => l.text), expectedNav.map((i) => i.label));
+    assert.deepEqual(navLinks.map((l) => l.href), expectedNav.map((i) => i.href));
+    assert.ok(navInner.includes('class="ddw-theme-switch"'));
+    assert.ok(navInner.indexOf('WhatsApp Channel') < navInner.indexOf('class="ddw-theme-switch"'), 'theme switch is last in navigation');
     assert.match(html, /src="\/ui\/brand\/dmdwarrior-logo-light\.png"/);
     assert.match(html, /src="\/ui\/brand\/dmdwarrior-logo-dark\.png"/);
     assert.match(html, /href="\/ui\/brand\/favicon-32\.png"/);
@@ -160,8 +187,9 @@ test('all 10 canonical locale URLs return unique indexable localized SSR pages',
       assert.ok(html.includes(`<meta property="og:url" content="${canonicalUrl(locale)}">`), `${locale} og:url`);
       assert.ok(html.includes(`<meta property="og:locale" content="${messages.ogLocale}">`), `${locale} og:locale`);
       assert.equal((html.match(/<h1\b/g) || []).length, 1, `${locale} single H1`);
-      assert.ok(html.includes(escapeHtml(messages.welcomeTitle)), `${locale} H1 text`);
-      assert.ok(html.includes(escapeHtml(messages.welcomeDescription)), `${locale} welcome description`);
+      assert.ok(html.includes(`<h1 class="ddw-header__title">${escapeHtml(messages.productName)}</h1>`), `${locale} H1 text`);
+      assert.ok(html.includes(`<h2 class="ddw-welcome__title" id="ddw-welcome-title">${escapeHtml(messages.welcomeTitle)}</h2>`), `${locale} welcome heading`);
+      assert.ok(html.includes(escapeHtml(messages.welcomeDescription)), `${locale} description`);
       assert.ok(html.includes(escapeHtml(messages.sourceStatement)), `${locale} source statement`);
       assert.ok(html.includes(escapeHtml(messages.medicalNotice)), `${locale} medical notice`);
       assert.equal((html.match(/data-topic-key=/g) || []).length, 4, `${locale} topics`);
@@ -169,6 +197,12 @@ test('all 10 canonical locale URLs return unique indexable localized SSR pages',
       assert.equal((html.match(/aria-current="page"/g) || []).length, 1, `${locale} active language`);
       const currentLink = html.match(/<a href="([^"]+)"[^>]*aria-current="page"/);
       assert.ok(currentLink && currentLink[1] === route, `${locale} active language link`);
+      const navLinks = headerNavItems(locale, messages);
+      for (const item of navLinks) {
+        assert.ok(html.includes(escapeHtml(item.label)), `${locale} nav label ${item.key}`);
+        assert.ok(html.includes(`href="${escapeHtml(item.href)}"`), `${locale} nav href ${item.key}`);
+      }
+      assert.ok(html.includes(`<nav class="ddw-nav" aria-label="${escapeHtml(messages.nav.ariaLabel)}"`), `${locale} nav aria label`);
       assert.doesNotMatch(html, /noindex/i, `${locale} should not be noindex`);
       const { data } = extractJsonLd(html);
       const webapp = data['@graph'].find((n) => n['@type'] === 'WebApplication');

@@ -51,7 +51,10 @@ for (const locale of SUPPORTED_LOCALES) {
     && page.text.includes(`<link rel="canonical" href="${canonicalUrl(locale)}">`)
     && page.text.includes(`hreflang="${HREFLANG_BY_LOCALE[locale]}" href="${canonicalUrl(locale)}"`)
     && page.text.includes('hreflang="x-default" href="https://ai.dmdwarrior.com/"')
-    && page.text.includes('<h1')
+    && page.text.includes('<h1 class="ddw-header__title">DMDWarrior AI</h1>')
+    && page.text.includes('<nav class="ddw-lang"')
+    && page.text.includes('<nav class="ddw-nav"')
+    && page.text.includes('class="ddw-theme-switch"')
     && (page.text.match(/data-topic-key=/g) || []).length === 4
     && !/noindex/i.test(page.text);
   check(`landing:${locale}`, ok, { http: page.http, robots: page.headers.get('x-robots-tag'), cache: page.headers.get('cache-control') });

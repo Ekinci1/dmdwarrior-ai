@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import {
   normalizeLocale, detectBrowserLocale, localeDirection, validateQuery, interpolate, message,
   typeLabel, trialStatusLabel, isSafeResultUrl, formatDate, mapResults, classifyHttpError,
-  errorMessageKey, SUPPORTED_LOCALES,
+  errorMessageKey, SUPPORTED_LOCALES, LOCALE_ROUTES, mainSiteNavUrls, headerNavItems,
+  WHATSAPP_CHANNEL_URL, languageLinkLabel,
 } from '../../web/ui/ui-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -132,6 +133,35 @@ test('Arabic result labels use RTL locale strings', async () => {
   }], 'ar', ar);
   assert.equal(models[0].typeLabel, ar.typeLabels.dictionary);
   assert.equal(models[0].termName, 'تخطي الإكسونات');
+});
+
+test('header navigation uses verified localized DMDWarrior links in fixed order', () => {
+  for (const locale of SUPPORTED_LOCALES) {
+    const urls = mainSiteNavUrls(locale);
+    for (const key of ['home', 'clinicalTrials', 'dictionary', 'exonTool']) {
+      assert.ok(urls[key].startsWith('https://dmdwarrior.com/'), `${locale}.${key}`);
+    }
+    if (locale === 'en') {
+      assert.equal(urls.clinicalTrials, 'https://dmdwarrior.com/clinical-trials/');
+      assert.equal(urls.dictionary, 'https://dmdwarrior.com/duchenne-dictionary/');
+      assert.equal(urls.exonTool, 'https://dmdwarrior.com/duchenne-exon-deletion-tool/');
+    } else {
+      assert.ok(urls.clinicalTrials.endsWith(`/clinical-trials/${locale}`), locale);
+      assert.ok(urls.dictionary.endsWith(`/duchenne-dictionary/${locale}`), locale);
+      assert.ok(urls.exonTool.endsWith(`/duchenne-exon-deletion-tool/${locale}`), locale);
+    }
+  }
+  const items = headerNavItems('tr', en);
+  assert.deepEqual(items.map((item) => item.key), ['home', 'clinicalTrials', 'dictionary', 'exonTool', 'whatsapp']);
+  assert.deepEqual(items.map((item) => item.label), ['Home', 'Clinical Trials', 'Duchenne Dictionary', 'Exon Deletion Tool', 'WhatsApp Channel']);
+  assert.equal(items[0].href, '/tr');
+  assert.equal(items[0].external, false);
+  assert.equal(items[4].href, WHATSAPP_CHANNEL_URL);
+  assert.equal(items[4].external, true);
+  assert.equal(languageLinkLabel('en'), 'EN');
+  assert.equal(languageLinkLabel('zh'), 'ZH');
+  assert.equal(languageLinkLabel('ar'), 'AR');
+  assert.deepEqual(Object.keys(LOCALE_ROUTES), SUPPORTED_LOCALES);
 });
 
 test('HTTP error classification maps validation, rate limit and server errors', () => {

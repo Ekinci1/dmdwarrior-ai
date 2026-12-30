@@ -117,5 +117,13 @@
     "pt": "Português",
     "ru": "Русский",
     "ar": "العربية"
+  },
+  "nav": {
+    "ariaLabel": "Navegação DMDWarrior",
+    "home": "Início",
+    "clinicalTrials": "Ensaios clínicos",
+    "dictionary": "Dicionário Duchenne",
+    "exonTool": "Ferramenta de deleção de éxons",
+    "whatsapp": "Canal WhatsApp"
   }
 }

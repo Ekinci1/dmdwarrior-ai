@@ -24,6 +24,7 @@ import {
   renderSitemapXml,
 } from '../../src/server/seo.js';
 import { buildLastTopic, resolveFollowUp } from '../../web/ui/conversation-core.js';
+import { headerNavItems, languageLinkLabel } from '../../web/ui/ui-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ARTIFACTS = path.join(ROOT, 'docs', 'phases', 'artifacts');
@@ -101,6 +102,18 @@ try {
     let ld = null; try { ld = JSON.parse(ldRaw); } catch { ld = null; }
     const topicCount = (html.match(/data-topic-key=/g) || []).length;
     const langLinkCount = (html.match(/<a href="\/[^"]*"[^>]*hreflang=/g) || []).length;
+    const languageCodes = [...html.matchAll(/<nav class="ddw-lang"[^>]*>([\s\S]*?)<\/nav>/g)][0]?.[1] || '';
+    const langCodes = [...languageCodes.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+    const expectedNav = headerNavItems(locale, messages);
+    const navLinks = expectedNav.every((item) => html.includes(escapeHtml(item.label)) && html.includes(`href="${escapeHtml(item.href)}"`));
+    const headerOrder = ['<a class="ddw-brand"', '<h1 class="ddw-header__title">', '<p class="ddw-header__description">', '<nav class="ddw-lang"', '<nav class="ddw-nav"'];
+    let orderCursor = -1;
+    let headerOrderOk = true;
+    for (const part of headerOrder) {
+      const idx = html.indexOf(part);
+      if (idx <= orderCursor) headerOrderOk = false;
+      orderCursor = idx;
+    }
     const canonicalOk = html.includes(`<link rel="canonical" href="${canonical}">`);
     const hreflangOk = Object.keys(hreflangs).length === 11
       && SUPPORTED_LOCALES.every((l) => hreflangs[HREFLANG_BY_LOCALE[l]] === canonicalUrl(l))
@@ -108,11 +121,15 @@ try {
     const metadataOk = html.includes(`<html lang="${expectedLang}" dir="${expectedDir}"`)
       && titleMatch.length > 0
       && descMatch.length > 0
-      && h1Match.length > 0
+      && h1Match === messages.productName
       && html.includes(escapeHtml(messages.welcomeTitle))
+      && html.includes(escapeHtml(messages.welcomeDescription))
       && html.includes(escapeHtml(messages.sourceStatement))
       && topicCount === 4
       && langLinkCount === 10
+      && langCodes.join(',') === SUPPORTED_LOCALES.map((l) => languageLinkLabel(l)).join(',')
+      && navLinks
+      && headerOrderOk
       && (html.match(/<h1\b/g) || []).length === 1
       && html.includes('property="og:title"')
       && html.includes('property="og:description"')
@@ -137,7 +154,7 @@ try {
     descriptions.add(descMatch);
     localeReport[locale] = {
       route, url: canonical, lang: expectedLang, dir: expectedDir, http: r.http, bytes: Buffer.byteLength(html, 'utf8'),
-      title: messages.seoTitle, description: messages.seoDescription, h1: messages.welcomeTitle,
+      title: messages.seoTitle, description: messages.seoDescription, h1: messages.productName,
       robots: r.headers.get('x-robots-tag'), cache: r.headers.get('cache-control'),
     };
   }

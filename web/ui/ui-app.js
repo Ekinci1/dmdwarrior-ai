@@ -15,6 +15,9 @@ import {
   htmlLangForLocale,
   hreflangForLocale,
   localeRoute,
+  languageLinkLabel,
+  mainSiteNavUrls,
+  headerNavItems,
   validateQuery,
   message,
   errorMessageKey,
@@ -51,14 +54,30 @@ function createSvg(doc, className, paths = []) {
   return svg;
 }
 
+function createThemeSwitchIcon(doc, kind) {
+  const icon = createSvg(doc, 'ddw-theme-switch__icon', kind === 'sun' ? SUN_ICON_PATHS : MOON_ICON_PATHS);
+  if (kind === 'sun') {
+    const circle = doc.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', '12');
+    circle.setAttribute('cy', '12');
+    circle.setAttribute('r', '4');
+    icon.insertBefore(circle, icon.firstChild);
+  }
+  return icon;
+}
+
 const TOPIC_ICON_PATHS = {
   clinicalTrials: ['M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3'],
   treatments: ['M4 7h16M7 4v6M17 4v6M7 14h10M7 18h6'],
   understand: ['M4 5a3 3 0 0 1 3-1h5v16H7a3 3 0 0 0-3 1V5zm16 0a3 3 0 0 0-3-1h-5v16h5a3 3 0 0 1 3 1V5z'],
   dailyCare: ['M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1z'],
 };
+const SUN_ICON_PATHS = ['M12 2v2', 'M12 20v2', 'm4.93 4.93 1.41 1.41', 'm17.66 17.66 1.41 1.41', 'M2 12h2', 'M20 12h2', 'm6.34 17.66-1.41 1.41', 'm19.07 4.93-1.41 1.41'];
+const MOON_ICON_PATHS = ['M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'];
 const TOPIC_ORDER = ['clinicalTrials', 'treatments', 'understand', 'dailyCare'];
 const SEND_ICON_PATHS = ['M5 12h14M13 6l6 6-6 6'];
+const EXTERNAL_ICON_PATHS = ['M15 3h6v6', 'M10 14 21 3', 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'];
+const WHATSAPP_ICON_PATHS = ['M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413z'];
 
 export function normalizeTheme(value) {
   return value === 'light' || value === 'dark' ? value : 'system';
@@ -106,7 +125,6 @@ export async function mountSearchWidget(container, options = {}) {
   const doc = container.ownerDocument || document;
   const win = doc.defaultView || (typeof window !== 'undefined' ? window : null);
   const mode = options.mode === 'widget' ? 'widget' : 'page';
-  const showLanguageLinks = mode === 'page' || options.showLanguageSelect === true;
   const baseUrl = String(options.baseUrl || '').replace(/\/+$/, '');
   const apiBase = options.apiBase === undefined ? baseUrl : String(options.apiBase || '').replace(/\/+$/, '');
   const fetchImpl = options.fetchImpl || ((...args) => fetch(...args));
@@ -145,59 +163,80 @@ export async function mountSearchWidget(container, options = {}) {
     root.appendChild(skipLink);
   }
 
-  // ---- Header ----
+  // ---- Header (reference-aligned: logo → H1 → description → language selector → nav + theme switch) ----
   const header = createEl(doc, 'header', 'ddw-header');
-  const brand = createEl(doc, 'div', 'ddw-brand');
-  const brandLogo = createEl(doc, 'span', 'ddw-brand__logo');
-  brandLogo.setAttribute('aria-hidden', 'true');
+  const headerInner = createEl(doc, 'div', 'ddw-header__inner');
+  const brand = createEl(doc, 'a', 'ddw-brand');
+  brand.href = mainSiteNavUrls(locale).home;
+  brand.title = productName;
+  brand.setAttribute('aria-label', productName);
   const logoLight = createEl(doc, 'img', 'ddw-logo ddw-logo--light');
   logoLight.src = asset('/ui/brand/dmdwarrior-logo-light.png');
   logoLight.alt = '';
-  logoLight.width = 600;
-  logoLight.height = 200;
+  logoLight.width = 300;
+  logoLight.height = 100;
   const logoDark = createEl(doc, 'img', 'ddw-logo ddw-logo--dark');
   logoDark.src = asset('/ui/brand/dmdwarrior-logo-dark.png');
   logoDark.alt = '';
-  logoDark.width = 600;
-  logoDark.height = 200;
-  brandLogo.append(logoLight, logoDark);
-  const brandName = createEl(doc, 'span', 'ddw-brand__name', productName);
-  brand.append(brandLogo, brandName);
+  logoDark.width = 300;
+  logoDark.height = 100;
+  brand.append(logoLight, logoDark);
 
-  const headerActions = createEl(doc, 'div', 'ddw-header__actions');
-  const themeControl = createEl(doc, 'div', 'ddw-theme-control');
-  const themeSelect = createEl(doc, 'select', 'ddw-theme-select');
-  themeSelect.id = `${uid}-theme`;
-  themeSelect.setAttribute('aria-label', message(messages, 'themeLabel'));
-  for (const [value, labelKey] of [['light', 'themeLight'], ['dark', 'themeDark'], ['system', 'themeSystem']]) {
-    const option = createEl(doc, 'option', '', message(messages, labelKey));
-    option.value = value;
-    themeSelect.appendChild(option);
+  const headerTitle = createEl(doc, 'h1', 'ddw-header__title', productName);
+  const headerDescription = createEl(doc, 'p', 'ddw-header__description', message(messages, 'welcomeDescription'));
+
+  const languageNav = createEl(doc, 'nav', 'ddw-lang');
+  const languageSelectorLabel = message(messages, 'languageSelectorLabel') || 'Language';
+  languageNav.setAttribute('aria-label', languageSelectorLabel);
+  for (const code of SUPPORTED_LOCALES) {
+    const nativeName = languageNames[code] || code;
+    const link = createEl(doc, 'a', '', languageLinkLabel(code));
+    link.href = localeRoute(code);
+    link.setAttribute('hreflang', hreflangForLocale(code));
+    link.setAttribute('lang', htmlLangForLocale(code));
+    link.setAttribute('title', nativeName);
+    link.setAttribute('aria-label', `${languageSelectorLabel}: ${nativeName}`);
+    if (code === locale) link.setAttribute('aria-current', 'page');
+    languageNav.appendChild(link);
   }
-  themeSelect.value = theme;
-  themeControl.appendChild(themeSelect);
 
-  const newConversationBtn = createEl(doc, 'button', 'ddw-new-conversation', message(messages, 'newConversation'));
-  newConversationBtn.type = 'button';
-  newConversationBtn.hidden = true;
-  newConversationBtn.addEventListener('click', () => newConversation());
-
-  let languageNav = null;
-  if (showLanguageLinks) {
-    languageNav = createEl(doc, 'nav', 'ddw-lang');
-    languageNav.setAttribute('aria-label', message(messages, 'languageSelectorLabel'));
-    for (const code of SUPPORTED_LOCALES) {
-      const link = createEl(doc, 'a', '', languageNames[code] || code);
-      link.href = localeRoute(code);
-      link.setAttribute('hreflang', hreflangForLocale(code));
-      link.setAttribute('lang', htmlLangForLocale(code));
-      if (code === locale) link.setAttribute('aria-current', 'page');
-      languageNav.appendChild(link);
+  const nav = createEl(doc, 'nav', 'ddw-nav');
+  nav.setAttribute('aria-label', (messages.nav && messages.nav.ariaLabel) || productName);
+  const navItems = headerNavItems(locale, messages);
+  navItems.forEach((item, index) => {
+    const itemWrap = createEl(doc, 'span', 'ddw-nav__item');
+    if (index > 0) {
+      const separator = createEl(doc, 'span', 'ddw-nav__sep', '|');
+      separator.setAttribute('aria-hidden', 'true');
+      itemWrap.appendChild(separator);
     }
-  }
-  headerActions.append(themeControl, newConversationBtn);
-  if (languageNav) headerActions.appendChild(languageNav);
-  header.append(brand, headerActions);
+    const link = createEl(doc, 'a', 'ddw-nav__link', item.label);
+    link.href = item.href;
+    if (item.external) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    if (item.key === 'whatsapp') {
+      link.appendChild(createSvg(doc, 'ddw-nav__icon ddw-nav__icon--whatsapp', WHATSAPP_ICON_PATHS));
+      link.appendChild(createSvg(doc, 'ddw-nav__icon', EXTERNAL_ICON_PATHS));
+    } else if (item.icon === 'external') {
+      link.appendChild(createSvg(doc, 'ddw-nav__icon', EXTERNAL_ICON_PATHS));
+    }
+    itemWrap.appendChild(link);
+    nav.appendChild(itemWrap);
+  });
+
+  const themeSwitch = createEl(doc, 'button', 'ddw-theme-switch');
+  themeSwitch.type = 'button';
+  themeSwitch.setAttribute('role', 'switch');
+  themeSwitch.setAttribute('aria-label', message(messages, 'themeDark') || message(messages, 'themeLabel') || 'Dark');
+  themeSwitch.setAttribute('title', message(messages, 'themeLabel') || 'Theme');
+  themeSwitch.setAttribute('aria-checked', 'false');
+  themeSwitch.append(createThemeSwitchIcon(doc, 'sun'), createThemeSwitchIcon(doc, 'moon'));
+  nav.appendChild(themeSwitch);
+
+  headerInner.append(brand, headerTitle, headerDescription, languageNav, nav);
+  header.appendChild(headerInner);
   root.appendChild(header);
 
   // ---- Main ----
@@ -216,16 +255,9 @@ export async function mountSearchWidget(container, options = {}) {
   const welcome = createEl(doc, 'section', 'ddw-welcome');
   welcome.setAttribute('aria-labelledby', welcomeTitleId);
   const welcomeHero = createEl(doc, 'div', 'ddw-welcome__hero');
-  const assistantAvatar = createEl(doc, 'img', 'ddw-welcome__assistant');
-  assistantAvatar.src = asset('/ui/brand/assistant-64.png');
-  assistantAvatar.alt = '';
-  assistantAvatar.width = 64;
-  assistantAvatar.height = 64;
-  const welcomeProduct = createEl(doc, 'p', 'ddw-welcome__product', productName);
-  const welcomeTitle = createEl(doc, 'h1', 'ddw-welcome__title', message(messages, 'welcomeTitle'));
+  const welcomeTitle = createEl(doc, 'h2', 'ddw-welcome__title', message(messages, 'welcomeTitle'));
   welcomeTitle.id = welcomeTitleId;
-  const welcomeDescription = createEl(doc, 'p', 'ddw-welcome__description', message(messages, 'welcomeDescription'));
-  welcomeHero.append(assistantAvatar, welcomeProduct, welcomeTitle, welcomeDescription);
+  welcomeHero.append(welcomeTitle);
   welcome.appendChild(welcomeHero);
 
   const composers = [];
@@ -330,10 +362,16 @@ export async function mountSearchWidget(container, options = {}) {
   log.setAttribute('aria-live', 'polite');
   log.setAttribute('aria-relevant', 'additions text');
   log.setAttribute('aria-label', message(messages, 'conversationLabel'));
+  const newConversationBtn = createEl(doc, 'button', 'ddw-new-conversation', message(messages, 'newConversation'));
+  newConversationBtn.type = 'button';
+  newConversationBtn.hidden = true;
+  newConversationBtn.addEventListener('click', () => newConversation());
+  const conversationToolbar = createEl(doc, 'div', 'ddw-conversation__toolbar');
+  conversationToolbar.appendChild(newConversationBtn);
   const composerDock = createEl(doc, 'div', 'ddw-conversation__composer');
   const followUpComposer = createComposer('followup');
   composerDock.appendChild(followUpComposer.form);
-  conversation.append(log, composerDock);
+  conversation.append(conversationToolbar, log, composerDock);
   main.appendChild(conversation);
 
   const footer = createEl(doc, 'footer', 'ddw-footer');
@@ -353,13 +391,30 @@ export async function mountSearchWidget(container, options = {}) {
   let requestSeq = 0;
   let activeController = null;
 
+  const darkMedia = win && typeof win.matchMedia === 'function' ? win.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDarkEffective() {
+    return theme === 'dark' || (theme === 'system' && Boolean(darkMedia && darkMedia.matches));
+  }
+  function updateThemeSwitch() {
+    themeSwitch.setAttribute('aria-checked', isDarkEffective() ? 'true' : 'false');
+  }
   function setTheme(nextTheme, { persist = false } = {}) {
     theme = normalizeTheme(nextTheme);
     root.setAttribute('data-theme', theme);
-    themeSelect.value = theme;
+    updateThemeSwitch();
     if (persist && persistTheme) storeTheme(theme);
   }
-  themeSelect.addEventListener('change', () => setTheme(themeSelect.value, { persist: true }));
+  updateThemeSwitch();
+  themeSwitch.addEventListener('click', () => {
+    setTheme(isDarkEffective() ? 'light' : 'dark', { persist: true });
+  });
+  if (darkMedia) {
+    const handleSchemeChange = () => {
+      if (theme === 'system') updateThemeSwitch();
+    };
+    if (typeof darkMedia.addEventListener === 'function') darkMedia.addEventListener('change', handleSchemeChange);
+    else if (typeof darkMedia.addListener === 'function') darkMedia.addListener(handleSchemeChange);
+  }
 
   function setBusy(busy) {
     if (busy) root.setAttribute('aria-busy', 'true');

@@ -117,5 +117,13 @@
     "pt": "Português",
     "ru": "Русский",
     "ar": "العربية"
+  },
+  "nav": {
+    "ariaLabel": "Навигация DMDWarrior",
+    "home": "Главная",
+    "clinicalTrials": "Клинические исследования",
+    "dictionary": "Словарь Дюшенна",
+    "exonTool": "Инструмент делеций экзонов",
+    "whatsapp": "Канал WhatsApp"
   }
 }

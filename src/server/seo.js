@@ -11,6 +11,11 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED_LOCALES } from '../search/text.js';
+import {
+  headerNavItems,
+  localeRoute,
+  mainSiteNavUrls,
+} from '../../web/ui/ui-core.js';
 
 export const SITE_ORIGIN = 'https://ai.dmdwarrior.com';
 export const LOCALE_ROUTES = {
@@ -150,9 +155,39 @@ export function renderLanguageLinks(locale, messages, { className = 'ddw-lang' }
   const names = { ...LANGUAGE_NAMES_FALLBACK, ...(messages.languageNames || {}) };
   const links = SUPPORTED_LOCALES.map((code) => {
     const active = code === locale;
-    return `<a href="${LOCALE_ROUTES[code]}" hreflang="${HREFLANG_BY_LOCALE[code]}" lang="${HREFLANG_BY_LOCALE[code]}"${active ? ' aria-current="page"' : ''}>${escapeHtml(names[code] || code)}</a>`;
+    const nativeName = names[code] || code;
+    const ariaLabel = `${messages.languageSelectorLabel || 'Language'}: ${nativeName}`;
+    return `<a href="${localeRoute(code)}" hreflang="${HREFLANG_BY_LOCALE[code]}" lang="${HREFLANG_BY_LOCALE[code]}" title="${escapeHtml(nativeName)}" aria-label="${escapeHtml(ariaLabel)}"${active ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`;
   }).join('');
   return `<nav class="${className}" aria-label="${escapeHtml(messages.languageSelectorLabel || 'Language')}">${links}</nav>`;
+}
+
+function externalLinkIconSvg(className = 'ddw-nav__icon') {
+  return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`;
+}
+
+function whatsappIconSvg(className = 'ddw-nav__icon ddw-nav__icon--whatsapp') {
+  return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413z"/></svg>`;
+}
+
+function themeSwitchSvg(kind) {
+  if (kind === 'sun') {
+    return '<svg class="ddw-theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+  }
+  return '<svg class="ddw-theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+}
+
+export function renderHeaderNav(locale, messages) {
+  const items = headerNavItems(locale, messages);
+  const navItems = items.map((item, index) => {
+    const separator = index === 0 ? '' : '<span class="ddw-nav__sep" aria-hidden="true">|</span>';
+    const external = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    let icon = '';
+    if (item.key === 'whatsapp') icon = `${whatsappIconSvg()}${externalLinkIconSvg()}`;
+    else if (item.icon === 'external') icon = externalLinkIconSvg();
+    return `<span class="ddw-nav__item">${separator}<a href="${escapeHtml(item.href)}" class="ddw-nav__link"${external}>${escapeHtml(item.label)}${icon}</a></span>`;
+  }).join('');
+  return `<nav class="ddw-nav" aria-label="${escapeHtml(messages.nav?.ariaLabel || 'DMDWarrior navigation')}">${navItems}<button type="button" role="switch" class="ddw-theme-switch" aria-label="${escapeHtml(messages.themeDark || messages.themeLabel || 'Dark')}" aria-checked="false" title="${escapeHtml(messages.themeLabel || 'Theme')}">${themeSwitchSvg('sun')}${themeSwitchSvg('moon')}</button></nav>`;
 }
 
 function topicIconSvg(key) {
@@ -226,23 +261,15 @@ export function renderLandingHtml(locale, messages) {
     <div class="ddw-root ddw-mode-page" lang="${escapeHtml(lang)}" dir="${dir}" data-theme="system" data-locale="${locale}">
       <a class="ddw-skip-link" href="#ddw-main">${escapeHtml(messages.skipToContent)}</a>
       <header class="ddw-header">
-        <div class="ddw-brand">
-          <span class="ddw-brand__logo" aria-hidden="true">
-            <img class="ddw-logo ddw-logo--light" src="/ui/brand/dmdwarrior-logo-light.png" alt="" width="600" height="200">
-            <img class="ddw-logo ddw-logo--dark" src="/ui/brand/dmdwarrior-logo-dark.png" alt="" width="600" height="200">
-          </span>
-          <span class="ddw-brand__name">${escapeHtml(productName)}</span>
-        </div>
-        <div class="ddw-header__actions">
-          <div class="ddw-theme-control">
-            <label class="ddw-sr-only" for="ddw-theme-select">${escapeHtml(messages.themeLabel)}</label>
-            <select class="ddw-theme-select" id="ddw-theme-select" aria-label="${escapeHtml(messages.themeLabel)}" data-ddw-theme-select>
-              <option value="light">${escapeHtml(messages.themeLight)}</option>
-              <option value="dark">${escapeHtml(messages.themeDark)}</option>
-              <option value="system" selected>${escapeHtml(messages.themeSystem)}</option>
-            </select>
-          </div>
+        <div class="ddw-header__inner">
+          <a class="ddw-brand" href="${escapeHtml(mainSiteNavUrls(locale).home)}" title="${escapeHtml(productName)}" aria-label="${escapeHtml(productName)}">
+            <img class="ddw-logo ddw-logo--light" src="/ui/brand/dmdwarrior-logo-light.png" alt="" width="300" height="100">
+            <img class="ddw-logo ddw-logo--dark" src="/ui/brand/dmdwarrior-logo-dark.png" alt="" width="300" height="100">
+          </a>
+          <h1 class="ddw-header__title">${escapeHtml(productName)}</h1>
+          <p class="ddw-header__description">${escapeHtml(messages.welcomeDescription)}</p>
           ${renderLanguageLinks(locale, messages)}
+          ${renderHeaderNav(locale, messages)}
         </div>
       </header>
       <main class="ddw-main" id="ddw-main">
@@ -253,10 +280,7 @@ export function renderLandingHtml(locale, messages) {
         <noscript><p class="ddw-noscript">${escapeHtml(messages.noscriptNotice)}</p></noscript>
         <section class="ddw-welcome" aria-labelledby="ddw-welcome-title">
           <div class="ddw-welcome__hero">
-            <img class="ddw-welcome__assistant" src="/ui/brand/assistant-64.png" alt="" width="64" height="64">
-            <p class="ddw-welcome__product">${escapeHtml(productName)}</p>
-            <h1 class="ddw-welcome__title" id="ddw-welcome-title">${escapeHtml(messages.welcomeTitle)}</h1>
-            <p class="ddw-welcome__description">${escapeHtml(messages.welcomeDescription)}</p>
+            <h2 class="ddw-welcome__title" id="ddw-welcome-title">${escapeHtml(messages.welcomeTitle)}</h2>
           </div>
           <form class="ddw-composer ddw-composer--welcome" role="search" novalidate>
             <label class="ddw-sr-only" for="ddw-welcome-input">${escapeHtml(messages.composerLabel)}</label>

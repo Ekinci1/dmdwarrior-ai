@@ -117,5 +117,13 @@
     "pt": "Português",
     "ru": "Русский",
     "ar": "العربية"
+  },
+  "nav": {
+    "ariaLabel": "DMDWarrior 导航",
+    "home": "首页",
+    "clinicalTrials": "临床试验",
+    "dictionary": "Duchenne 词典",
+    "exonTool": "外显子缺失工具",
+    "whatsapp": "WhatsApp 频道"
   }
 }

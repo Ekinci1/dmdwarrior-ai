@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T15:01:50.738Z",
+  "generatedAt": "2026-12-30T15:30:10.348Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:63911",
+  "baseUrl": "http://127.0.0.1:55740",
   "modelReady": true,
   "indexVersion": "phase4-full-v1",
   "checks": [
@@ -9,12 +9,15 @@
       "name": "locale:en:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "How can I help you today?",
+        "h1": "DMDWarrior AI",
         "htmlLang": "en",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "DMDWarrior navigation",
         "rawKeyLeak": false
       }
     },
@@ -37,6 +40,45 @@
       }
     },
     {
+      "name": "locale:en:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:en:no-overflow-768",
       "ok": true,
       "detail": {
@@ -44,6 +86,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:en:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -57,15 +138,57 @@
       }
     },
     {
+      "name": "locale:en:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:tr:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "Bugün size nasıl yardımcı olabilirim?",
+        "h1": "DMDWarrior AI",
         "htmlLang": "tr",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "DMDWarrior navigasyonu",
         "rawKeyLeak": false
       }
     },
@@ -88,6 +211,45 @@
       }
     },
     {
+      "name": "locale:tr:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:tr:no-overflow-768",
       "ok": true,
       "detail": {
@@ -95,6 +257,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:tr:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -108,15 +309,57 @@
       }
     },
     {
+      "name": "locale:tr:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:zh:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "今天我能为您提供什么帮助？",
+        "h1": "DMDWarrior AI",
         "htmlLang": "zh-Hans",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "DMDWarrior 导航",
         "rawKeyLeak": false
       }
     },
@@ -139,6 +382,45 @@
       }
     },
     {
+      "name": "locale:zh:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:zh:no-overflow-768",
       "ok": true,
       "detail": {
@@ -146,6 +428,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:zh:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -159,15 +480,57 @@
       }
     },
     {
+      "name": "locale:zh:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:hi:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+        "h1": "DMDWarrior AI",
         "htmlLang": "hi",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "DMDWarrior नेविगेशन",
         "rawKeyLeak": false
       }
     },
@@ -190,6 +553,45 @@
       }
     },
     {
+      "name": "locale:hi:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:hi:no-overflow-768",
       "ok": true,
       "detail": {
@@ -197,6 +599,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:hi:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -210,15 +651,57 @@
       }
     },
     {
+      "name": "locale:hi:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:es:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "¿Cómo puedo ayudarte hoy?",
+        "h1": "DMDWarrior AI",
         "htmlLang": "es",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "Navegación de DMDWarrior",
         "rawKeyLeak": false
       }
     },
@@ -241,6 +724,45 @@
       }
     },
     {
+      "name": "locale:es:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:es:no-overflow-768",
       "ok": true,
       "detail": {
@@ -248,6 +770,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:es:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -261,15 +822,57 @@
       }
     },
     {
+      "name": "locale:es:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:fr:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "Comment puis-je vous aider aujourd'hui ?",
+        "h1": "DMDWarrior AI",
         "htmlLang": "fr",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "Navigation DMDWarrior",
         "rawKeyLeak": false
       }
     },
@@ -292,6 +895,45 @@
       }
     },
     {
+      "name": "locale:fr:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:fr:no-overflow-768",
       "ok": true,
       "detail": {
@@ -299,6 +941,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:fr:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -312,15 +993,57 @@
       }
     },
     {
+      "name": "locale:fr:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:de:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "Wie kann ich Ihnen heute helfen?",
+        "h1": "DMDWarrior AI",
         "htmlLang": "de",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "DMDWarrior-Navigation",
         "rawKeyLeak": false
       }
     },
@@ -343,6 +1066,45 @@
       }
     },
     {
+      "name": "locale:de:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:de:no-overflow-768",
       "ok": true,
       "detail": {
@@ -350,6 +1112,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:de:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -363,15 +1164,57 @@
       }
     },
     {
+      "name": "locale:de:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:pt:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "Como posso ajudar você hoje?",
+        "h1": "DMDWarrior AI",
         "htmlLang": "pt-BR",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "Navegação DMDWarrior",
         "rawKeyLeak": false
       }
     },
@@ -394,6 +1237,45 @@
       }
     },
     {
+      "name": "locale:pt:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:pt:no-overflow-768",
       "ok": true,
       "detail": {
@@ -401,6 +1283,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:pt:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -414,15 +1335,57 @@
       }
     },
     {
+      "name": "locale:pt:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:ru:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "Чем я могу помочь вам сегодня?",
+        "h1": "DMDWarrior AI",
         "htmlLang": "ru",
         "dir": "ltr",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "Навигация DMDWarrior",
         "rawKeyLeak": false
       }
     },
@@ -445,6 +1408,45 @@
       }
     },
     {
+      "name": "locale:ru:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:ru:no-overflow-768",
       "ok": true,
       "detail": {
@@ -452,6 +1454,45 @@
         "scrollWidth": 768,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:ru:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -465,15 +1506,57 @@
       }
     },
     {
+      "name": "locale:ru:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:ar:localized-hydrated",
       "ok": true,
       "detail": {
-        "h1": "كيف يمكنني مساعدتك اليوم؟",
+        "h1": "DMDWarrior AI",
         "htmlLang": "ar",
         "dir": "rtl",
         "topicsOk": true,
         "langLinksExact": true,
+        "navLinksExact": true,
         "themeOk": true,
+        "headerOrderOk": true,
+        "navAria": "تنقل DMDWarrior",
         "rawKeyLeak": false
       }
     },
@@ -496,6 +1579,45 @@
       }
     },
     {
+      "name": "locale:ar:header-centered-1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:ar:no-overflow-768",
       "ok": true,
       "detail": {
@@ -506,6 +1628,45 @@
       }
     },
     {
+      "name": "locale:ar:header-centered-768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
       "name": "locale:ar:no-overflow-320",
       "ok": true,
       "detail": {
@@ -513,6 +1674,45 @@
         "scrollWidth": 320,
         "docOverflow": false,
         "offenders": []
+      }
+    },
+    {
+      "name": "locale:ar:header-centered-320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "items": [
+          {
+            "selector": ".ddw-brand",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-header__title",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-header__description",
+            "found": true,
+            "centerDiff": 0,
+            "display": "block"
+          },
+          {
+            "selector": ".ddw-lang",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          },
+          {
+            "selector": ".ddw-nav",
+            "found": true,
+            "centerDiff": 0,
+            "display": "flex"
+          }
+        ]
       }
     },
     {
@@ -530,11 +1730,13 @@
       "ok": true,
       "detail": {
         "themeChange": {
+          "before": "false",
           "theme": "dark",
           "stored": "dark",
           "keys": [
             "ddw-theme"
           ],
+          "checked": "true",
           "light": "none",
           "dark": "block"
         },
@@ -553,7 +1755,7 @@
       "ok": true,
       "detail": {
         "theme": "dark",
-        "select": "dark",
+        "checked": "true",
         "stored": "dark"
       }
     },
@@ -563,6 +1765,7 @@
       "detail": {
         "theme": "light",
         "stored": "light",
+        "checked": "false",
         "light": "block",
         "dark": "none",
         "keys": [
@@ -571,14 +1774,12 @@
       }
     },
     {
-      "name": "theme:system-restored",
+      "name": "theme:light-persists-across-reload",
       "ok": true,
       "detail": {
-        "theme": "system",
-        "stored": "system",
-        "keys": [
-          "ddw-theme"
-        ]
+        "theme": "light",
+        "checked": "false",
+        "stored": "light"
       }
     },
     {
@@ -641,14 +1842,14 @@
         "firstType": "dictionary",
         "snippetMatchesSource": true,
         "roleCount": "DMDWarrior AI",
-        "theme": "system"
+        "theme": "light"
       }
     },
     {
       "name": "conversation:first-request-is-post-no-query-url",
       "ok": true,
       "detail": {
-        "url": "http://127.0.0.1:63911/api/search",
+        "url": "http://127.0.0.1:55740/api/search",
         "body": {
           "query": "What is exon skipping in Duchenne muscular dystrophy?",
           "locale": "en",
@@ -898,7 +2099,8 @@
         "path": "/tr",
         "search": "",
         "htmlLang": "tr",
-        "h1": "Bugün size nasıl yardımcı olabilirim?",
+        "h1": "DMDWarrior AI",
+        "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
         "welcomeHidden": false,
         "msgCount": 0,
         "activeHref": "/tr"
@@ -960,24 +2162,24 @@
       "ok": true,
       "detail": {
         "welcome": {
-          "fcpMs": 56,
-          "lcpMs": 76,
+          "fcpMs": 44,
+          "lcpMs": 56,
           "cls": 0,
           "inpMs": 0,
           "eventCount": 0,
-          "domContentLoadedMs": 14,
-          "loadMs": 19,
+          "domContentLoadedMs": 19,
+          "loadMs": 23,
           "csp": [],
           "errors": []
         },
         "afterInteraction": {
-          "fcpMs": 56,
-          "lcpMs": 76,
+          "fcpMs": 44,
+          "lcpMs": 56,
           "cls": 0,
-          "inpMs": 32,
-          "eventCount": 36,
-          "domContentLoadedMs": 14,
-          "loadMs": 19,
+          "inpMs": 24,
+          "eventCount": 24,
+          "domContentLoadedMs": 19,
+          "loadMs": 23,
           "csp": [],
           "errors": []
         }
@@ -987,7 +2189,7 @@
       "name": "performance:ssr-html-under-20kb",
       "ok": true,
       "detail": {
-        "rawBytes": 10344
+        "rawBytes": 13911
       }
     },
     {
@@ -1025,7 +2227,7 @@
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B0KyEbbHaEcqI-fQqKjQP9FeixBc7TLLtw1mH9Nr6y_JxwZ7F4tj046NGzKoIjeNbD2eyJtTmFdrGWIFNc6aXuA/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BohevHTT8Gg4ykWQJjXf_OLfNwYss-zy3v-d4uuDeZ5Qn2Vg0Y_jU_d2P43ABzEavhWWekAfUN0WOe4KY4n6c9Q/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico"
@@ -1039,7 +2241,8 @@
         "previewAfter": {
           "state": "ready",
           "hasWidgetRoot": true,
-          "h1": "How can I help you today?",
+          "h1": "DMDWarrior AI",
+          "welcomeH2": "How can I help you today?",
           "inputFocused": true,
           "url": "/preview/wordpress",
           "canonical": [
@@ -1069,7 +2272,7 @@
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B0KyEbbHaEcqI-fQqKjQP9FeixBc7TLLtw1mH9Nr6y_JxwZ7F4tj046NGzKoIjeNbD2eyJtTmFdrGWIFNc6aXuA/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BohevHTT8Gg4ykWQJjXf_OLfNwYss-zy3v-d4uuDeZ5Qn2Vg0Y_jU_d2P43ABzEavhWWekAfUN0WOe4KY4n6c9Q/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico",
@@ -1080,8 +2283,7 @@
           "/ui/conversation-core.js",
           "/ui/locales/en.json",
           "/ui/brand/dmdwarrior-logo-light.png",
-          "/ui/brand/dmdwarrior-logo-dark.png",
-          "/ui/brand/assistant-64.png"
+          "/ui/brand/dmdwarrior-logo-dark.png"
         ]
       }
     },
@@ -1141,7 +2343,8 @@
       "detail": {
         "dir": "rtl",
         "lang": "ar",
-        "h1": "كيف يمكنني مساعدتك اليوم؟",
+        "h1": "DMDWarrior AI",
+        "welcomeH2": "كيف يمكنني مساعدتك اليوم؟",
         "csp": []
       }
     },
@@ -1155,31 +2358,31 @@
   "screenshots": [
     {
       "path": "docs/phases/artifacts/phase8-preview-conversation-desktop.png",
-      "bytes": 125586
+      "bytes": 161604
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-dark.png",
-      "bytes": 113782
+      "bytes": 200681
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-ar-rtl.png",
-      "bytes": 133621
+      "bytes": 91968
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-ar-conversation.png",
-      "bytes": 84324
+      "bytes": 92486
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-tr-mobile.png",
-      "bytes": 141429
+      "bytes": 93542
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-welcome-desktop.png",
-      "bytes": 199208
+      "bytes": 160601
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-wordpress-widget.png",
-      "bytes": 95924
+      "bytes": 141182
     }
   ],
   "locales": {
@@ -1187,7 +2390,15 @@
       "path": "/",
       "htmlLang": "en",
       "dir": "ltr",
-      "h1": "How can I help you today?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "How can I help you today?",
+      "navLabels": [
+        "Home",
+        "Clinical Trials",
+        "Duchenne Dictionary",
+        "Exon Deletion Tool",
+        "WhatsApp Channel"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1215,7 +2426,15 @@
       "path": "/tr",
       "htmlLang": "tr",
       "dir": "ltr",
-      "h1": "Bugün size nasıl yardımcı olabilirim?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
+      "navLabels": [
+        "Ana Sayfa",
+        "Klinik Çalışmalar",
+        "Duchenne Sözlüğü",
+        "Ekzon Delesyon Aracı",
+        "WhatsApp Kanalı"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1243,7 +2462,15 @@
       "path": "/zh",
       "htmlLang": "zh-Hans",
       "dir": "ltr",
-      "h1": "今天我能为您提供什么帮助？",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "今天我能为您提供什么帮助？",
+      "navLabels": [
+        "首页",
+        "临床试验",
+        "Duchenne 词典",
+        "外显子缺失工具",
+        "WhatsApp 频道"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1271,7 +2498,15 @@
       "path": "/hi",
       "htmlLang": "hi",
       "dir": "ltr",
-      "h1": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+      "navLabels": [
+        "होम",
+        "क्लिनिकल ट्रायल",
+        "ड्यूशेन शब्दकोश",
+        "एक्सॉन डिलीशन टूल",
+        "WhatsApp चैनल"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1299,7 +2534,15 @@
       "path": "/es",
       "htmlLang": "es",
       "dir": "ltr",
-      "h1": "¿Cómo puedo ayudarte hoy?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "¿Cómo puedo ayudarte hoy?",
+      "navLabels": [
+        "Inicio",
+        "Ensayos clínicos",
+        "Diccionario de Duchenne",
+        "Herramienta de deleción de exones",
+        "Canal de WhatsApp"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1327,7 +2570,15 @@
       "path": "/fr",
       "htmlLang": "fr",
       "dir": "ltr",
-      "h1": "Comment puis-je vous aider aujourd'hui ?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "Comment puis-je vous aider aujourd'hui ?",
+      "navLabels": [
+        "Accueil",
+        "Essais cliniques",
+        "Dictionnaire Duchenne",
+        "Outil de délétion d'exons",
+        "Chaîne WhatsApp"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1355,7 +2606,15 @@
       "path": "/de",
       "htmlLang": "de",
       "dir": "ltr",
-      "h1": "Wie kann ich Ihnen heute helfen?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "Wie kann ich Ihnen heute helfen?",
+      "navLabels": [
+        "Startseite",
+        "Klinische Studien",
+        "Duchenne-Wörterbuch",
+        "Exon-Deletions-Tool",
+        "WhatsApp-Kanal"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1383,7 +2642,15 @@
       "path": "/pt",
       "htmlLang": "pt-BR",
       "dir": "ltr",
-      "h1": "Como posso ajudar você hoje?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "Como posso ajudar você hoje?",
+      "navLabels": [
+        "Início",
+        "Ensaios clínicos",
+        "Dicionário Duchenne",
+        "Ferramenta de deleção de éxons",
+        "Canal WhatsApp"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1411,7 +2678,15 @@
       "path": "/ru",
       "htmlLang": "ru",
       "dir": "ltr",
-      "h1": "Чем я могу помочь вам сегодня?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "Чем я могу помочь вам сегодня?",
+      "navLabels": [
+        "Главная",
+        "Клинические исследования",
+        "Словарь Дюшенна",
+        "Инструмент делеций экзонов",
+        "Канал WhatsApp"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1439,7 +2714,15 @@
       "path": "/ar",
       "htmlLang": "ar",
       "dir": "rtl",
-      "h1": "كيف يمكنني مساعدتك اليوم؟",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "كيف يمكنني مساعدتك اليوم؟",
+      "navLabels": [
+        "الرئيسية",
+        "التجارب السريرية",
+        "قاموس دوشين",
+        "أداة حذف الإكسونات",
+        "قناة واتساب"
+      ],
       "topics": 4,
       "languageLinks": 10,
       "overflow": {
@@ -1509,7 +2792,7 @@
       "firstType": "dictionary",
       "snippetMatchesSource": true,
       "roleCount": "DMDWarrior AI",
-      "theme": "system"
+      "theme": "light"
     },
     "clarify": {
       "userText": "What about it?",
@@ -1682,7 +2965,8 @@
       "path": "/tr",
       "search": "",
       "htmlLang": "tr",
-      "h1": "Bugün size nasıl yardımcı olabilirim?",
+      "h1": "DMDWarrior AI",
+      "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
       "welcomeHidden": false,
       "msgCount": 0,
       "activeHref": "/tr"
@@ -1738,7 +3022,8 @@
     "afterClick": {
       "state": "ready",
       "hasWidgetRoot": true,
-      "h1": "How can I help you today?",
+      "h1": "DMDWarrior AI",
+      "welcomeH2": "How can I help you today?",
       "inputFocused": true,
       "url": "/preview/wordpress",
       "canonical": [
@@ -1793,7 +3078,7 @@
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B0KyEbbHaEcqI-fQqKjQP9FeixBc7TLLtw1mH9Nr6y_JxwZ7F4tj046NGzKoIjeNbD2eyJtTmFdrGWIFNc6aXuA/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BohevHTT8Gg4ykWQJjXf_OLfNwYss-zy3v-d4uuDeZ5Qn2Vg0Y_jU_d2P43ABzEavhWWekAfUN0WOe4KY4n6c9Q/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico"
@@ -1803,7 +3088,7 @@
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B0KyEbbHaEcqI-fQqKjQP9FeixBc7TLLtw1mH9Nr6y_JxwZ7F4tj046NGzKoIjeNbD2eyJtTmFdrGWIFNc6aXuA/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BohevHTT8Gg4ykWQJjXf_OLfNwYss-zy3v-d4uuDeZ5Qn2Vg0Y_jU_d2P43ABzEavhWWekAfUN0WOe4KY4n6c9Q/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico",
@@ -1814,8 +3099,7 @@
       "/ui/conversation-core.js",
       "/ui/locales/en.json",
       "/ui/brand/dmdwarrior-logo-light.png",
-      "/ui/brand/dmdwarrior-logo-dark.png",
-      "/ui/brand/assistant-64.png"
+      "/ui/brand/dmdwarrior-logo-dark.png"
     ],
     "arabic": {
       "label": "ابحث في DMDWarrior بالذكاء الاصطناعي",
@@ -1825,30 +3109,31 @@
     "arabicWidget": {
       "dir": "rtl",
       "lang": "ar",
-      "h1": "كيف يمكنني مساعدتك اليوم؟",
+      "h1": "DMDWarrior AI",
+      "welcomeH2": "كيف يمكنني مساعدتك اليوم؟",
       "csp": []
     }
   },
   "performance": {
     "welcome": {
-      "fcpMs": 56,
-      "lcpMs": 76,
+      "fcpMs": 44,
+      "lcpMs": 56,
       "cls": 0,
       "inpMs": 0,
       "eventCount": 0,
-      "domContentLoadedMs": 14,
-      "loadMs": 19,
+      "domContentLoadedMs": 19,
+      "loadMs": 23,
       "csp": [],
       "errors": []
     },
     "afterInteraction": {
-      "fcpMs": 56,
-      "lcpMs": 76,
+      "fcpMs": 44,
+      "lcpMs": 56,
       "cls": 0,
-      "inpMs": 32,
-      "eventCount": 36,
-      "domContentLoadedMs": 14,
-      "loadMs": 19,
+      "inpMs": 24,
+      "eventCount": 24,
+      "domContentLoadedMs": 19,
+      "loadMs": 23,
       "csp": [],
       "errors": []
     },
@@ -1858,7 +3143,6 @@
       "/ui/page.js",
       "/ui/brand/dmdwarrior-logo-light.png",
       "/ui/brand/dmdwarrior-logo-dark.png",
-      "/ui/brand/assistant-64.png",
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/ui/ui-core.js",
       "/ui/ui-app.js",
@@ -1871,11 +3155,11 @@
       "/ui/page.js",
       "/ui/brand/dmdwarrior-logo-light.png",
       "/ui/brand/dmdwarrior-logo-dark.png",
-      "/ui/brand/assistant-64.png",
       "/ui/ui-core.js",
       "/ui/ui-app.js",
       "/ui/conversation-core.js",
       "/ui/locales/en.json",
+      "/ui/brand/assistant-64.png",
       "/api/search"
     ],
     "initialTransferBytes": 0,
@@ -1883,14 +3167,14 @@
       {
         "asset": "SSR /",
         "type": "text/html",
-        "rawBytes": 10344,
-        "gzipBytes": 2897
+        "rawBytes": 13911,
+        "gzipBytes": 3946
       },
       {
         "asset": "/ui/app.css",
         "type": "text/css",
-        "rawBytes": 27218,
-        "gzipBytes": 5467
+        "rawBytes": 30557,
+        "gzipBytes": 6093
       },
       {
         "asset": "/ui/page.js",
@@ -1901,14 +3185,14 @@
       {
         "asset": "/ui/ui-app.js",
         "type": "text/javascript",
-        "rawBytes": 30499,
-        "gzipBytes": 7492
+        "rawBytes": 34176,
+        "gzipBytes": 8911
       },
       {
         "asset": "/ui/ui-core.js",
         "type": "text/javascript",
-        "rawBytes": 7976,
-        "gzipBytes": 2560
+        "rawBytes": 11840,
+        "gzipBytes": 3184
       },
       {
         "asset": "/ui/conversation-core.js",
@@ -1919,8 +3203,8 @@
       {
         "asset": "/ui/locales/en.json",
         "type": "application/json",
-        "rawBytes": 5831,
-        "gzipBytes": 2213
+        "rawBytes": 6064,
+        "gzipBytes": 2267
       },
       {
         "asset": "/ui/brand/dmdwarrior-logo-light.png",
@@ -1971,13 +3255,13 @@
         "gzipBytes": 480
       }
     ],
-    "ssrHtmlRawBytes": 10344,
-    "ssrHtmlGzipBytes": 2897
+    "ssrHtmlRawBytes": 13911,
+    "ssrHtmlGzipBytes": 3946
   },
   "pageExceptions": [],
   "summary": {
-    "checks": 88,
-    "passed": 88,
+    "checks": 118,
+    "passed": 118,
     "failed": 0,
     "allPass": true
   }
