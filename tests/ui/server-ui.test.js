@@ -71,8 +71,8 @@ test('GET / is an indexable SSR landing page with metadata, hreflang, JSON-LD an
 
     const messages = await getLocaleMessages('en');
     assert.match(html, /<html lang="en" dir="ltr" data-locale="en" data-theme="system">/);
-    assert.match(html, /<title>DMDWarrior AI — Duchenne Research, Trials &amp; Care Assistant<\/title>/);
-    assert.match(html, /<meta name="description" content="Ask about Duchenne/);
+    assert.match(html, /<title>Duchenne Muscular Dystrophy AI Assistant \| DMDWarrior<\/title>/);
+    assert.match(html, /<meta name="description" content="Free AI assistant for Duchenne/);
     assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large">/);
     assert.match(html, /<link rel="canonical" href="https:\/\/ai\.dmdwarrior\.com\/">/);
     assert.match(html, /<meta property="og:locale" content="en_US">/);

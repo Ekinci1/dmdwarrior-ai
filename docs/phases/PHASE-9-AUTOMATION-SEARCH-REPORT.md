@@ -310,3 +310,73 @@ Canlıda `https://ai.dmdwarrior.com/` açılışında zaman zaman `{"status":"er
 - **İlk kontrolün bulgusu:** `raw/sitemaps/*.meta.json` dosyalarından 19'u değişti. Neden: `collectSitemapEntries` `useCache:false` olsa da `saveCache`'i `Boolean(cacheDir)` ile true geçiriyordu ve `fetchText` cache yazıyordu; `sync.js` dry-run'da da aynı cache dizinini veriyordu. Dry-run gerçek runtime verisi altındaki `DATA_DIR/raw` dizinini değiştiriyordu (küçük metadata olsa da değişmezlik ihlali).
 - **Düzeltme (`ba1a958`):** `collectSitemapEntries` opsiyonel `saveCache` parametresi (varsayılan `Boolean(cacheDir)`, geriye uyumlu); `runLiveSync` sitemap çağrısında `saveCache: !dryRun`. Regresyon testleri: `tests/unit/sitemaps.test.js` (`saveCache:false` hiç dosya yazmaz; default cache yazar) + `tests/integration/phase9-sync.test.js` (dry-run `saveCache:false` iletir; `DATA_DIR/raw` ve `jobs` oluşmaz).
 - **Yeniden doğrulama sonucu:** `status:"dry_run"`, plan `add:0, skip:9030, refresh:0, deferred:0`, `pending_before:0`, `reconcile_capacity_fits:true`; 27.737 dosya hash öncesi/sonrası aynı; `added:0, removed:0, changed:0`, `unchanged:true`, `allPass:true` (~8,7 sn).
+
+## 21. Multilingual SEO Metadata Optimization (30 Aralık 2026)
+
+**Kapsam:** Ürün sahibi tarafından onaylanmış 10 dildeki SEO Title ve Meta Description metinleri birebir uygulandı. H1, logo/header/menü/tema, canonical/hreflang/sitemap/robots, OG görselleri, Schema Markup yapısı, API sözleşmeleri, arama motoru/snapshot/record store/model/DATA_DIR/MODEL_DIR/cron ve availability çözümü değiştirilmedi. Snapshot rebuild veya yeniden indeksleme yapılmadı (metadata değişikliği veri indeksini etkilemez).
+
+**Değişen kaynak dosyalar:**
+- `web/ui/locales/{en,tr,zh,hi,es,fr,de,pt,ru,ar}.json` — her dilde `seoTitle`, `seoDescription` ve aynı kaynakla senkron tutulan `pageTitle`/`metaDescription` alanları yeni onaylı metinlere güncellendi (başka hiçbir locale anahtarı/metni değişmedi).
+- `src/server/seo.js` değişmedi: SSR `title`, meta description, OG Title/Description, Twitter Title/Description ve JSON-LD `WebApplication.description` alanlarını zaten `messages.seoTitle`/`messages.seoDescription` üzerinden aynı kaynaktan türetiyor; metadata ilk istekten itibaren engine/model hazırlığından bağımsız SSR HTML'de sunuluyor (availability fix sonrası cold start/initializing/failed durumlarda da aynı HTML).
+- Testler: yeni `tests/helpers/seo-metadata.js` (onaylı metadata fixture), yeni `tests/ui/seo-metadata.test.js` (10 dil dosya doğrulama + SSR HTML/OG/Twitter/canonical/hreflang/RTL/Unicode/schema doğrulama), `tests/integration/phase9-availability.test.js` (cold start initializing + ready + failed durumlarda 10 dil metadata tutarlılığı), `tests/ui/server-ui.test.js` (eski sabit İngilizce başlık beklentisi yeni onaylı başlıkla güncellendi).
+
+### 21.1 Eski ve yeni metadata değerleri (karakter sayıları kod noktası)
+
+#### en
+- **SEO Title** (58 → 53 karakter): `DMDWarrior AI — Duchenne Research, Trials & Care Assistant` → `Duchenne Muscular Dystrophy AI Assistant | DMDWarrior`
+- **Meta Description** (151 → 148 karakter): `Ask about Duchenne muscular dystrophy and explore published research, treatments, clinical trials and everyday care in 10 languages with DMDWarrior AI.` → `Free AI assistant for Duchenne muscular dystrophy (DMD). Explore articles, clinical trials, a dictionary and the exon deletion tool in 10 languages.`
+
+#### tr
+- **SEO Title** (75 → 60 karakter): `DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı` → `Duchenne Musküler Distrofi: Yapay Zekâ Asistanı | DMDWarrior`
+- **Meta Description** (158 → 154 karakter): `Duchenne kas distrofisi hakkında sorun; DMDWarrior'da yayımlanmış araştırmaları, tedavileri, klinik çalışmaları ve günlük bakım bilgilerini 10 dilde keşfedin.` → `Duchenne musküler distrofi (DMD) için ücretsiz yapay zekâ asistanı. 10 dilde makaleleri, klinik araştırmaları, sözlüğü ve ekzon delesyon aracını keşfedin.`
+
+#### zh
+- **SEO Title** (35 → 29 karakter): `DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手` → `杜氏肌营养不良（DMD）AI助手 | DMDWarrior`
+- **Meta Description** (58 → 57 karakter): `用 DMDWarrior AI 询问杜氏肌营养不良症，探索以 10 种语言发布的科研、治疗、临床试验和日常护理内容。` → `免费的杜氏肌营养不良（DMD）AI信息助手。支持10种语言，查找相关文章、临床试验、医学术语及外显子缺失分析工具。`
+
+#### hi
+- **SEO Title** (63 → 48 karakter): `DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक` → `ड्यूशेन मस्कुलर डिस्ट्रॉफी AI सहायक | DMDWarrior`
+- **Meta Description** (145 → 128 karakter): `ड्यूशेन मस्कुलर डिस्ट्रॉफी के बारे में पूछें और DMDWarrior पर 10 भाषाओं में प्रकाशित शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल की जानकारी पाएँ।` → `ड्यूशेन मस्कुलर डिस्ट्रॉफी (DMD) के लिए मुफ़्त AI सहायक। 10 भाषाओं में लेख, क्लिनिकल ट्रायल, शब्दकोश और एक्सॉन डिलीशन टूल खोजें।`
+
+#### es
+- **SEO Title** (73 → 60 karakter): `DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne` → `Asistente de IA: distrofia muscular de Duchenne | DMDWarrior`
+- **Meta Description** (161 → 149 karakter): `Pregunta sobre la distrofia muscular de Duchenne y explora investigación, tratamientos, ensayos clínicos y cuidado diario publicados en DMDWarrior en 10 idiomas.` → `IA gratuita para la distrofia muscular de Duchenne (DMD). Artículos, ensayos clínicos, diccionario y herramienta de deleción de exones en 10 idiomas.`
+
+#### fr
+- **SEO Title** (64 → 61 karakter): `DMDWarrior AI — Assistant de recherche, essais et soins Duchenne` → `Assistant IA – Dystrophie musculaire de Duchenne | DMDWarrior`
+- **Meta Description** (172 → 154 karakter): `Posez vos questions sur la dystrophie musculaire de Duchenne et explorez recherches, traitements, essais cliniques et soins quotidiens publiés sur DMDWarrior en 10 langues.` → `Assistant IA gratuit pour la dystrophie musculaire de Duchenne (DMD). Articles, essais cliniques, dictionnaire et outil de délétion d’exons en 10 langues.`
+
+#### de
+- **SEO Title** (68 → 55 karakter): `DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag` → `KI-Assistent für Duchenne-Muskeldystrophie | DMDWarrior`
+- **Meta Description** (165 → 140 karakter): `Fragen Sie zu Duchenne-Muskeldystrophie und entdecken Sie veröffentlichte Forschung, Behandlungen, klinische Studien und Alltagshilfen auf DMDWarrior in 10 Sprachen.` → `Kostenloser KI-Assistent für Duchenne-Muskeldystrophie (DMD). Artikel, klinische Studien, Wörterbuch und Exon-Deletions-Tool in 10 Sprachen.`
+
+#### pt
+- **SEO Title** (70 → 61 karakter): `DMDWarrior AI — Assistente de pesquisa, ensaios e cuidados em Duchenne` → `Assistente de IA: distrofia muscular de Duchenne | DMDWarrior`
+- **Meta Description** (157 → 148 karakter): `Pergunte sobre a distrofia muscular de Duchenne e explore pesquisas, tratamentos, ensaios clínicos e cuidados diários publicados no DMDWarrior em 10 idiomas.` → `IA gratuita para distrofia muscular de Duchenne (DMD). Explore artigos, ensaios clínicos, dicionário e ferramenta de deleção de éxons em 10 idiomas.`
+
+#### ru
+- **SEO Title** (84 → 49 karakter): `DMDWarrior AI — ассистент по исследованиям, лечению и уходу при миодистрофии Дюшенна` → `ИИ-ассистент по миодистрофии Дюшенна | DMDWarrior`
+- **Meta Description** (172 → 147 karakter): `Задавайте вопросы о мышечной дистрофии Дюшенна и изучайте опубликованные исследования, методы лечения, клинические испытания и повседневный уход на DMDWarrior на 10 языках.` → `Бесплатный ИИ-ассистент по миодистрофии Дюшенна (ДМД). Статьи, клинические исследования, словарь и инструмент анализа делеций экзонов на 10 языках.`
+
+#### ar
+- **SEO Title** (67 → 57 karakter): `DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني` → `مساعد الذكاء الاصطناعي للحثل العضلي الدوشيني | DMDWarrior`
+- **Meta Description** (125 → 133 karakter): `اسأل عن ضمور العضلات الدوشيني واستكشف الأبحاث المنشورة والعلاجات والتجارب السريرية والرعاية اليومية على DMDWarrior بعشر لغات.` → `مساعد ذكاء اصطناعي مجاني للحثل العضلي الدوشيني (DMD). استكشف المقالات والتجارب السريرية والقاموس وأداة تحليل حذف الإكسونات بـ10 لغات.`
+
+### 21.2 Doğrulama sonuçları
+
+| Locale | Yeni title kod noktası | Yeni description kod noktası (≤160) | Title'da `DMDWarrior` sayısı |
+|---|---:|---:|---:|
+| en | 53 | 148 | 1 |
+| tr | 60 | 154 | 1 |
+| zh | 29 | 57 | 1 |
+| hi | 48 | 128 | 1 |
+| es | 60 | 149 | 1 |
+| fr | 61 | 154 | 1 |
+| de | 55 | 140 | 1 |
+| pt | 61 | 148 | 1 |
+| ru | 49 | 147 | 1 |
+| ar | 57 | 133 | 1 |
+
+- **Yerel testler:** `npm test` **233/233 PASS** (önceki 231 + 2 yeni SEO metadata testi; availability testleri cold start/initializing/ready/failed metadata tutarlılığı ile genişletildi), `npm run lint` 0, `npm run build` OK; `npm run verify:phase9` **57/57**, `npm run verify:phase8` **119/119**, `npm run verify:e2e` **96/96 (+25 regresyon)**, `npm run verify:ui` **125/125**, `npm run security:audit` PASS, `npm run verify:deploy-safety` PASS (tek başına).
+- **Doğrulanan kontroller:** 10 dilde title/description birebir onaylı metin; `<=160` kod noktası; title'da marka bir kez; SSR HTML'de sayfa başına tam 1 `<title>` ve 1 meta description; OG/Twitter title+description aynı kaynaktan tutarlı; `meta keywords` yok; canonical ve 11 hreflang (zh-Hans, pt-BR, x-default dahil) değişmedi; sitemap.xml/robots.txt değişmedi; OG görselleri ve Schema Markup yapısı (WebApplication + Organization) değişmedi; Unicode/Arabic RTL bozulmadı; H1/header/UI metinleri ve availability davranışı korundu.
+- **Durum:** Yerel uygulama ve testler tamamlandı; **commit/push/deploy ürün sahibi onayı bekliyor.** Snapshot/veri/cron değişmedi; ek maliyet 0 USD; Phase 10 başlatılmadı.

@@ -8,9 +8,18 @@ import { writeSnapshot } from '../../src/indexer/snapshot-writer.js';
 import { buildLexicalIndex } from '../../src/search/lexical-index.js';
 import { loadRuntimeSnapshot, loadRuntimeSnapshotWithFallback } from '../../src/indexer/snapshot.js';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
-import { LOCALE_ROUTES, escapeHtml, getLocaleMessages } from '../../src/server/seo.js';
+import { LOCALE_ROUTES, canonicalUrl, escapeHtml, getLocaleMessages } from '../../src/server/seo.js';
+import { APPROVED_SEO_METADATA } from '../helpers/seo-metadata.js';
 
 const logger = { log() {}, warn() {}, error() {} };
+
+function extractSeoMeta(html) {
+  return {
+    titles: [...html.matchAll(/<title>([\s\S]*?)<\/title>/g)].map((m) => m[1]),
+    descriptions: [...html.matchAll(/<meta name="description" content="([^"]*)">/g)].map((m) => m[1]),
+    canonical: html.match(/<link rel="canonical" href="([^"]+)">/)?.[1] || null,
+  };
+}
 
 async function tmpDir() {
   return mkdtemp(path.join(os.tmpdir(), 'dmdw-availability-'));
@@ -143,6 +152,7 @@ test('cold start: SSR landings, assets, SEO routes and 503 contracts are availab
     assert.equal(preflight.headers.get('access-control-allow-methods'), 'POST, OPTIONS');
 
     // All 10 localized SSR landings, logo/H1/nav/language/theme and security/SEO headers work while loading.
+    const initMeta = {};
     for (const locale of SUPPORTED_LOCALES) {
       const messages = await getLocaleMessages(locale);
       const page = await request(srv, LOCALE_ROUTES[locale]);
@@ -157,6 +167,11 @@ test('cold start: SSR landings, assets, SEO routes and 503 contracts are availab
       assert.ok(page.text.includes('class="ddw-nav"'), `${locale} nav`);
       assert.ok(page.text.includes('class="ddw-theme-switch"'), `${locale} theme switch`);
       assert.ok(!page.text.includes('service_unavailable'), `${locale} raw JSON error absent`);
+      const meta = extractSeoMeta(page.text);
+      assert.deepEqual(meta.titles, [escapeHtml(APPROVED_SEO_METADATA[locale].title)], `${locale} title during initialization`);
+      assert.deepEqual(meta.descriptions, [escapeHtml(APPROVED_SEO_METADATA[locale].description)], `${locale} description during initialization`);
+      assert.equal(meta.canonical, canonicalUrl(locale), `${locale} canonical during initialization`);
+      initMeta[locale] = meta;
     }
 
     for (const asset of ['/ui/app.css', '/ui/page.js', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/locales/en.json', '/ui/locales/tr.json', '/ui/brand/favicon-32.png', '/embed/loader.js', '/embed/launcher.css', '/embed/widget.js', '/robots.txt', '/sitemap.xml', '/preview/wordpress']) {
@@ -176,6 +191,11 @@ test('cold start: SSR landings, assets, SEO routes and 503 contracts are availab
     assert.equal(okSearch.status, 200);
     assert.equal(okSearch.json.status, 'ok');
     assert.equal(okSearch.json.results[0].id, 'dictionary:en:v1');
+    for (const locale of SUPPORTED_LOCALES) {
+      const page = await request(srv, LOCALE_ROUTES[locale]);
+      assert.equal(page.status, 200, `${locale} ready SSR`);
+      assert.deepEqual(extractSeoMeta(page.text), initMeta[locale], `${locale} metadata identical initializing vs ready`);
+    }
   } finally {
     release?.();
     if (srv) {
@@ -298,12 +318,15 @@ test('failed initialization is distinguished from transient readiness and never 
     assert.equal(searchRes.headers.get('retry-after'), '30');
     assert.deepEqual(searchRes.json, { status: 'error', error: 'service_unavailable' });
 
-    for (const locale of ['en', 'tr', 'ar']) {
+    for (const locale of SUPPORTED_LOCALES) {
       const page = await request(srv, LOCALE_ROUTES[locale]);
       assert.equal(page.status, 200, locale);
       assert.match(page.headers.get('content-type') || '', /text\/html/, locale);
       assert.ok(page.text.includes('class="ddw-theme-switch"'), locale);
       assert.ok(!page.text.includes('service_unavailable'), locale);
+      const meta = extractSeoMeta(page.text);
+      assert.deepEqual(meta.titles, [escapeHtml(APPROVED_SEO_METADATA[locale].title)], `${locale} failed-state title`);
+      assert.deepEqual(meta.descriptions, [escapeHtml(APPROVED_SEO_METADATA[locale].description)], `${locale} failed-state description`);
     }
     for (const asset of ['/ui/app.css', '/ui/page.js', '/ui/locales/en.json', '/robots.txt', '/sitemap.xml', '/preview/wordpress']) {
       assert.equal((await request(srv, asset)).status, 200, asset);
