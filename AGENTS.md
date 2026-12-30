@@ -86,6 +86,7 @@ npm run verify:phase9
 npm run verify:deploy-safety
 npm run benchmark:phase9
 npm run verify:live:phase8   # only after approved deploy; read-only smoke
+npm run verify:live:phase9   # only after approved Phase 9 deploy; read-only smoke
 node scripts/verify/phase7-live-smoke.mjs   # historical Phase 7 live smoke; only after approved rollback/deploy
 npm run benchmark
 ```

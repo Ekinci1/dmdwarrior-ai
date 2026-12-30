@@ -1,6 +1,6 @@
 # Automated Content Indexing & Live Snapshot Activation (Phase 9)
 
-> **Durum:** Yerel uygulama ve testler tamamlandı; **canlı seed yükleme, Hostinger Cron Job kurulumu, commit/push/deploy ve canlı yapılandırma değişiklikleri ayrı ürün sahibi onayı bekliyor.** Bu belge kurulum/operasyon runbook'udur; tek başına canlı değişiklik yetkisi vermez.
+> **Durum:** Phase 9 kodu canlıya deploy edildi (`f6e36c9`, 30 Aralık 2026 ~17:03 UTC); canlı smoke `verify:live:phase8` 67/67 ve `verify:live:phase9` 29/29 PASS. **Canlı seed yükleme, Hostinger 4 saatlik Cron Job kurulumu ve gerçek içerikle canlı kabul, hPanel kaynak doğrulaması sonrası ayrı ürün sahibi onayı bekliyor.** Bu belge kurulum/operasyon runbook'udur; tek başına canlı değişiklik yetkisi vermez.
 
 ## 1. Mimari özet
 

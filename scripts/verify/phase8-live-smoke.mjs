@@ -10,7 +10,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
-import { HREFLANG_BY_LOCALE, LOCALE_ROUTES, canonicalUrl, getLocaleMessages } from '../../src/server/seo.js';
+import { HREFLANG_BY_LOCALE, LOCALE_ROUTES, canonicalUrl, escapeHtml, getLocaleMessages } from '../../src/server/seo.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BASE = process.env.AI_BASE_URL || 'https://ai.dmdwarrior.com';
@@ -52,7 +52,7 @@ for (const locale of SUPPORTED_LOCALES) {
     && page.text.includes(`<link rel="canonical" href="${canonicalUrl(locale)}">`)
     && page.text.includes(`hreflang="${HREFLANG_BY_LOCALE[locale]}" href="${canonicalUrl(locale)}"`)
     && page.text.includes('hreflang="x-default" href="https://ai.dmdwarrior.com/"')
-    && page.text.includes(`<h1 class="ddw-header__title">${messages.headerHeadline.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')}</h1>`)
+    && page.text.includes(`<h1 class="ddw-header__title">${escapeHtml(messages.headerHeadline)}</h1>`)
     && page.text.includes('<nav class="ddw-lang"')
     && page.text.includes('<nav class="ddw-nav"')
     && page.text.includes('class="ddw-theme-switch"')
