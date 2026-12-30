@@ -107,9 +107,9 @@ Bazı Hostinger panelleri build komutunu otomatik/daha önce kaydedilmiş olarak
 
 Hostinger, entry file'ın 3 saniye içinde `listen()` çağırmasını zorunlu tutar; `if (require.main === module)` benzeri koşullu başlatma desteklenmez. Bu projede `src/server/index.js` doğrudan `startServer()` çağırır ve `startServer()` HTTP portunu **hemen** dinlemeye başlar (`503 {"status":"initializing"}`), snapshot + model + arama motoru hazır olunca istekleri devralır (`/health` 200). Entry file olarak `src/server/index.js` seçili olmalı ve deploy edilen commit `3dc8862` veya sonrası olmalıdır.
 
-## 6.3 Phase 5 UI ve WordPress embed yolları (canlıda)
+## 6.3 Phase 5 UI ve WordPress embed yolları (canlıda / Phase 6 sonrası)
 
-Phase 5 kodu deploy edildikten sonra aynı Node servisi şu yolları da sunar:
+Phase 5 kodu canlıda; Phase 6 kodu (Gate 6 onayı sonrası deploy edilince) aynı yolları güvenlik başlıkları/CORS ile sunar:
 
 | Yol | İçerik |
 |---|---|
@@ -120,7 +120,11 @@ Phase 5 kodu deploy edildikten sonra aynı Node servisi şu yolları da sunar:
 | `GET /preview/wordpress` | Mock WordPress staging preview (`?locale=tr`, `?locale=ar`) |
 | `GET /robots.txt` | `User-agent: * / Disallow: /` |
 
-Dinamik yanıtlarda (`/`, `/preview/wordpress`, `/robots.txt`, API) `X-Robots-Tag: noindex, nofollow, noarchive` ve HTML/API'de `no-store` bulunur. **Hostinger/Passenger notu (canlıda gözlendi):** `public/` altındaki statik dosyalar (`/ui/*`, `/embed/*`) Passenger/LiteSpeed tarafından doğrudan sunulur; platform CSS/JS'e `Cache-Control: public, max-age=604800` uygular ve bu statik yanıtlarda uygulama `X-Robots-Tag` başlığı görünmeyebilir. SEO koruması `/robots.txt` `Disallow: /` + HTML/API noindex ile sürer; statik varlık güncellemelerinde 7 günlük platform cache için cache-busting/purge Phase 6/7'de değerlendirilmelidir. Gerçek WordPress (`https://dmdwarrior.com`) üzerinden cross-origin API/locale çağrıları için Phase 6'da CORS allowlist gerekir; ayrıntı: `docs/deployment/WORDPRESS-EMBED.md`.
+Dinamik yanıtlarda (`/`, `/preview/wordpress`, `/robots.txt`, API) `X-Robots-Tag: noindex, nofollow, noarchive` ve HTML/API'de `no-store` bulunur.
+
+**Phase 5 canlıda gözlenen durum (deploy edilmiş kod):** `public/` altındaki statik dosyalar (`/ui/*`, `/embed/*`) Passenger/LiteSpeed tarafından doğrudan sunuldu; platform CSS/JS'e `Cache-Control: public, max-age=604800` uyguladı ve bu statik yanıtlarda uygulamanın `X-Robots-Tag` başlığı görünmedi. SEO `/robots.txt` `Disallow: /` + HTML/API noindex ile korunuyor.
+
+**Phase 6 kodu (deploy sonrası):** statikler `web/` altına taşındı ve Express'ten sunulur; böylece tüm `/ui/*` ve `/embed/*` yanıtlarında CSP/security/X-Robots başlıkları ile `Cache-Control` (CSS/JS `max-age=3600`, locale `max-age=600`) uygulanır; `ALLOWED_ORIGINS` tam eşleşmeli CORS allowlist'i (preflight + statik/locale/API ACAO) devreye girer. Ek Phase 6 env'leri: `KILL_SWITCH=false`, `MAX_CONCURRENT_SEARCHES=4`, `MAX_QUEUE_SIZE=16`, `QUEUE_TIMEOUT_MS=10000`, `REQUEST_TIMEOUT_MS=15000`, `HEADERS_TIMEOUT_MS=10000`, `KEEP_ALIVE_TIMEOUT_MS=5000`; `TRUST_PROXY` yalnızca `true`/`false`. Ayrıntı: `docs/deployment/WORDPRESS-EMBED.md` ve `docs/deployment/ROLLBACK.md`.
 
 ## 7. Sık yapılan hatalar
 

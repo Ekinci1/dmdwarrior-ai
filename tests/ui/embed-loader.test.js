@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const LOADER_SOURCE = await readFile(path.join(ROOT, 'public', 'embed', 'loader.js'), 'utf8');
+const LOADER_SOURCE = await readFile(path.join(ROOT, 'web', 'embed', 'loader.js'), 'utf8');
 
 class FakeElement {
   constructor(tagName, doc) {

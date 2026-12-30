@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T12:24:38.173Z",
+  "generatedAt": "2026-12-30T12:48:07.229Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:59194",
+  "baseUrl": "http://127.0.0.1:53562",
   "modelReady": true,
   "indexVersion": "phase4-full-v1",
   "locales": {
@@ -367,8 +367,10 @@
       "state": "lazy",
       "resources": [
         "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+        "/embed/preview.css",
+        "/embed/preview.js",
         "/embed/loader.js",
-        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BrGGs0L5d6jKMh-oioV3U3b5dsN77NZg-53Vc5rqDDjfDGrSSBG39E9rgDGkzVkeYUaBVGJ5UWDVU7xoov-v0Kw/init",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BL0ICzBuuiPTjxMQ6tSlA2R8xCoTci6IKuhs976ISVDf0Xg3uDmQ39ZJ0qeVVszu7ICxJ7S-JKhGAA4usBGIKtQ/init",
         "/favicon.ico"
       ],
       "canonical": [
@@ -394,16 +396,18 @@
       "metaRobots": "noindex, nofollow, noarchive",
       "widgetMounted": false,
       "timing": {
-        "domContentLoaded": 48,
-        "load": 49
+        "domContentLoaded": 47,
+        "load": 48
       }
     },
     "afterOpen": {
       "state": "ready",
       "resources": [
         "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+        "/embed/preview.css",
+        "/embed/preview.js",
         "/embed/loader.js",
-        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BrGGs0L5d6jKMh-oioV3U3b5dsN77NZg-53Vc5rqDDjfDGrSSBG39E9rgDGkzVkeYUaBVGJ5UWDVU7xoov-v0Kw/init",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BL0ICzBuuiPTjxMQ6tSlA2R8xCoTci6IKuhs976ISVDf0Xg3uDmQ39ZJ0qeVVszu7ICxJ7S-JKhGAA4usBGIKtQ/init",
         "/favicon.ico",
         "/ui/app.css",
         "/embed/widget.js",
@@ -432,7 +436,7 @@
         }
       ],
       "inputFocused": true,
-      "url": "http://127.0.0.1:59194/preview/wordpress",
+      "url": "http://127.0.0.1:53562/preview/wordpress",
       "bodyHasWidgetRoot": true,
       "adviceNotice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional."
     },
@@ -441,7 +445,7 @@
       "firstType": "tool",
       "relatedLinks": 3,
       "linkSafe": true,
-      "url": "http://127.0.0.1:59194/preview/wordpress"
+      "url": "http://127.0.0.1:53562/preview/wordpress"
     },
     "widths": {
       "320": {
@@ -1134,6 +1138,17 @@
       }
     },
     {
+      "name": "web-vitals:en-desktop-fcp-lcp-cls",
+      "ok": true,
+      "detail": {
+        "fcpMs": 44,
+        "lcpMs": 44,
+        "cls": 0,
+        "domContentLoadedMs": 31,
+        "loadMs": 32
+      }
+    },
+    {
       "name": "interaction:tr:exon-tool-related-links",
       "ok": true,
       "detail": {
@@ -1234,8 +1249,10 @@
         "state": "lazy",
         "resources": [
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "/embed/preview.css",
+          "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BrGGs0L5d6jKMh-oioV3U3b5dsN77NZg-53Vc5rqDDjfDGrSSBG39E9rgDGkzVkeYUaBVGJ5UWDVU7xoov-v0Kw/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BL0ICzBuuiPTjxMQ6tSlA2R8xCoTci6IKuhs976ISVDf0Xg3uDmQ39ZJ0qeVVszu7ICxJ7S-JKhGAA4usBGIKtQ/init",
           "/favicon.ico"
         ],
         "canonical": [
@@ -1261,8 +1278,8 @@
         "metaRobots": "noindex, nofollow, noarchive",
         "widgetMounted": false,
         "timing": {
-          "domContentLoaded": 48,
-          "load": 49
+          "domContentLoaded": 47,
+          "load": 48
         }
       }
     },
@@ -1293,14 +1310,27 @@
       }
     },
     {
+      "name": "web-vitals:preview-initial-lazy-fcp-lcp-cls",
+      "ok": true,
+      "detail": {
+        "fcpMs": 56,
+        "lcpMs": 56,
+        "cls": 0.0107,
+        "domContentLoadedMs": 47,
+        "loadMs": 48
+      }
+    },
+    {
       "name": "wordpress-preview:widget-assets-loaded-after-click-and-focused",
       "ok": true,
       "detail": {
         "state": "ready",
         "resources": [
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "/embed/preview.css",
+          "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BrGGs0L5d6jKMh-oioV3U3b5dsN77NZg-53Vc5rqDDjfDGrSSBG39E9rgDGkzVkeYUaBVGJ5UWDVU7xoov-v0Kw/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BL0ICzBuuiPTjxMQ6tSlA2R8xCoTci6IKuhs976ISVDf0Xg3uDmQ39ZJ0qeVVszu7ICxJ7S-JKhGAA4usBGIKtQ/init",
           "/favicon.ico",
           "/ui/app.css",
           "/embed/widget.js",
@@ -1329,7 +1359,7 @@
           }
         ],
         "inputFocused": true,
-        "url": "http://127.0.0.1:59194/preview/wordpress",
+        "url": "http://127.0.0.1:53562/preview/wordpress",
         "bodyHasWidgetRoot": true,
         "adviceNotice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional."
       }
@@ -1368,7 +1398,7 @@
         "firstType": "tool",
         "relatedLinks": 3,
         "linkSafe": true,
-        "url": "http://127.0.0.1:59194/preview/wordpress"
+        "url": "http://127.0.0.1:53562/preview/wordpress"
       }
     },
     {
@@ -1438,7 +1468,7 @@
         "/ui/app.css",
         "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
         "/ui/page.js",
-        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BMG1Mf6CjVlxGJflzFSNuDLU8oj1ZMRTmGsWoer65oEA09Vu2kUsN1-vTxjhJy6SP8KA6TqVj_TTXvg2YpCAE-w/init",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BGrJy1IGWwNufZsU6KAinKp0UPvqbVw59GLvYU5hkZF7v39Z7tXz4GVxz1BhftGuSDbrrSNKBMARjrj-rGGofoA/init",
         "/ui/ui-core.js",
         "/ui/ui-app.js",
         "/ui/locales/en.json"
@@ -1446,45 +1476,75 @@
     }
   ],
   "failures": [],
+  "webVitals": {
+    "enDesktop": {
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "cls": 0,
+      "domContentLoadedMs": 31,
+      "loadMs": 32
+    },
+    "trMobileResults": {
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "cls": 0.0247,
+      "domContentLoadedMs": 28,
+      "loadMs": 29
+    },
+    "previewLazyInitial": {
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "cls": 0.0107,
+      "domContentLoadedMs": 47,
+      "loadMs": 48
+    },
+    "previewAfterWidgetResults": {
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "cls": 0.0892,
+      "domContentLoadedMs": 47,
+      "loadMs": 48
+    }
+  },
   "performance": {
     "standalone": {
-      "domContentLoaded": 49,
-      "load": 49,
+      "domContentLoaded": 40,
+      "load": 40,
       "paint": [
         {
           "name": "first-paint",
-          "startTime": 60
+          "startTime": 52
         },
         {
           "name": "first-contentful-paint",
-          "startTime": 64
+          "startTime": 56
         }
       ],
       "resources": [
         {
           "path": "/ui/app.css",
           "transferSize": 18238,
-          "duration": 10
+          "duration": 8
         },
         {
           "path": "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "transferSize": 0,
-          "duration": 3
+          "duration": 2
         },
         {
           "path": "/ui/page.js",
           "transferSize": 1506,
-          "duration": 10
+          "duration": 7
         },
         {
-          "path": "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BMG1Mf6CjVlxGJflzFSNuDLU8oj1ZMRTmGsWoer65oEA09Vu2kUsN1-vTxjhJy6SP8KA6TqVj_TTXvg2YpCAE-w/init",
+          "path": "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BGrJy1IGWwNufZsU6KAinKp0UPvqbVw59GLvYU5hkZF7v39Z7tXz4GVxz1BhftGuSDbrrSNKBMARjrj-rGGofoA/init",
           "transferSize": 0,
-          "duration": 2
+          "duration": 3
         },
         {
           "path": "/ui/ui-core.js",
           "transferSize": 7463,
-          "duration": 7
+          "duration": 6
         },
         {
           "path": "/ui/ui-app.js",
@@ -1494,7 +1554,7 @@
         {
           "path": "/ui/locales/en.json",
           "transferSize": 3460,
-          "duration": 6
+          "duration": 7
         }
       ],
       "resourceCount": 7,
@@ -1502,8 +1562,8 @@
     }
   },
   "summary": {
-    "checks": 112,
-    "passed": 112,
+    "checks": 114,
+    "passed": 114,
     "failed": 0,
     "allPass": true
   }

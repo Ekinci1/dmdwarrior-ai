@@ -1,14 +1,15 @@
 /**
- * DMDWarrior AI HTTP API + Phase 5 UI (Phase 3–5).
+ * DMDWarrior AI HTTP API + UI (Phase 3–6).
  *   POST /api/search      -> validated hybrid/lexical search over the active snapshot
  *   GET  /health          -> safe public readiness summary
  *   GET  /                -> standalone search UI (10 locales, noindex)
- *   GET  /ui/*            -> UI assets + locale files
+ *   GET  /ui/*            -> UI assets + locale files (served by Express; CORS for allowed origins)
  *   GET  /embed/*         -> lightweight WordPress embed loader/widget + staging preview
  *   GET  /robots.txt      -> disallow all indexing on the AI subdomain
  *
- * Privacy: request bodies/queries are never logged or cached; Cache-Control: no-store
- * on API/HTML responses. Error responses contain only stable machine codes.
+ * Phase 6 security: exact-origin CORS allowlist (no wildcard), strict CSP/security
+ * headers, kill switch, bounded search concurrency/queue backpressure, trusted-proxy
+ * opt-in and no-store privacy behavior. Request bodies/queries are never logged.
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,8 +19,36 @@ import { SUPPORTED_LOCALES, normalizeQueryInput } from '../search/text.js';
 export const SERVICE_NAME = 'dmdwarrior-ai';
 const ALLOWED_BODY_KEYS = new Set(['query', 'locale', 'limit']);
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const DEFAULT_PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const DEFAULT_WEB_DIR = path.join(ROOT_DIR, 'web');
 const ROBOTS_HEADER = 'noindex, nofollow, noarchive';
+export const CSP_HEADER = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+export const PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()';
+
+/**
+ * Parse an exact-origin allowlist from a comma-separated env string or array.
+ * Only https origins are accepted; wildcards, paths, credentials and trailing
+ * slashes are rejected. Invalid entries are ignored (fail closed = no CORS).
+ */
+export function parseAllowedOrigins(input) {
+  const rawList = Array.isArray(input) ? input : String(input ?? '').split(',');
+  const origins = [];
+  for (const raw of rawList) {
+    const value = String(raw ?? '').trim();
+    if (!value) continue;
+    if (value === '*' || value.includes('*')) continue;
+    try {
+      const url = new URL(value);
+      if (url.protocol !== 'https:') continue;
+      if (url.username || url.password || url.search || url.hash) continue;
+      if (url.pathname !== '/' && url.pathname !== '') continue;
+      if (url.port) continue;
+      if (!origins.includes(url.origin)) origins.push(url.origin);
+    } catch {
+      // ignore malformed entry; do not enable wildcard fallback
+    }
+  }
+  return origins;
+}
 
 /**
  * Validate a POST /api/search JSON body.
@@ -56,7 +85,7 @@ export function validateSearchBody(body) {
  * Small in-memory fixed-window rate limiter keyed by client IP.
  * IPs are kept only in memory (never logged/persisted); expired entries are evicted.
  */
-export function createMemoryRateLimiter({ windowMs = 60_000, max = 60, now = () => Date.now() } = {}) {
+export function createMemoryRateLimiter({ windowMs = 60_000, max = 60, maxKeys = 10_000, now = () => Date.now() } = {}) {
   const hits = new Map();
   return function rateLimit(req, res, next) {
     if (!max || max <= 0) return next();
@@ -68,14 +97,68 @@ export function createMemoryRateLimiter({ windowMs = 60_000, max = 60, now = () 
       hits.set(key, entry);
     }
     entry.count++;
-    if (hits.size > 5000) {
+    if (hits.size > maxKeys) {
       for (const [k, v] of hits) if (v.resetAt <= t) hits.delete(k);
+      while (hits.size > maxKeys) hits.delete(hits.keys().next().value);
     }
     if (entry.count > max) {
       res.setHeader('Retry-After', String(Math.max(1, Math.ceil((entry.resetAt - t) / 1000))));
       return res.status(429).json({ status: 'error', error: 'rate_limited' });
     }
     return next();
+  };
+}
+
+/**
+ * Bounded async concurrency gate with a waiting queue.
+ * Requests beyond maxConcurrent wait up to queueTimeoutMs; if the queue is full
+ * the caller rejects with code "busy"; if queued too long, "queue_timeout".
+ */
+export function createConcurrencyGate({ maxConcurrent = 4, maxQueue = 16, queueTimeoutMs = 10_000 } = {}) {
+  const limit = Number.isInteger(maxConcurrent) && maxConcurrent > 0 ? maxConcurrent : 0;
+  const maxWaiting = Number.isInteger(maxQueue) && maxQueue >= 0 ? maxQueue : 0;
+  const timeoutMs = Number.isFinite(queueTimeoutMs) && queueTimeoutMs > 0 ? queueTimeoutMs : 10_000;
+  let active = 0;
+  const queue = [];
+
+  function release() {
+    active = Math.max(0, active - 1);
+    while (queue.length > 0 && active < limit) {
+      const job = queue.shift();
+      clearTimeout(job.timer);
+      active++;
+      job.resolve(release);
+    }
+  }
+
+  function acquire() {
+    if (limit === 0) return Promise.resolve(() => {});
+    if (active < limit) {
+      active++;
+      return Promise.resolve(release);
+    }
+    if (queue.length >= maxWaiting) {
+      const err = new Error('server_busy');
+      err.code = 'busy';
+      return Promise.reject(err);
+    }
+    return new Promise((resolve, reject) => {
+      const job = { resolve, reject, timer: null };
+      job.timer = setTimeout(() => {
+        const idx = queue.indexOf(job);
+        if (idx >= 0) queue.splice(idx, 1);
+        const err = new Error('service_timeout');
+        err.code = 'queue_timeout';
+        reject(err);
+      }, timeoutMs);
+      if (typeof job.timer.unref === 'function') job.timer.unref();
+      queue.push(job);
+    });
+  }
+
+  return {
+    acquire,
+    stats: () => ({ active, waiting: queue.length, maxConcurrent: limit, maxQueue: maxWaiting }),
   };
 }
 
@@ -126,22 +209,76 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
     mode: config.mode ?? 'hybrid',
     maxBodyBytes: config.maxBodyBytes ?? 8192,
     rateLimit: config.rateLimit ?? {},
+    allowedOrigins: parseAllowedOrigins(config.allowedOrigins),
+    killSwitch: config.killSwitch === true,
+    maxConcurrentSearches: Number.isInteger(config.maxConcurrentSearches) ? config.maxConcurrentSearches : 4,
+    maxQueueSize: Number.isInteger(config.maxQueueSize) ? config.maxQueueSize : 16,
+    queueTimeoutMs: Number.isFinite(config.queueTimeoutMs) ? config.queueTimeoutMs : 10_000,
+    trustProxy: config.trustProxy ?? false,
   };
   const rateLimit = limiter ?? createMemoryRateLimiter(cfg.rateLimit);
+  const gate = createConcurrencyGate({
+    maxConcurrent: cfg.maxConcurrentSearches,
+    maxQueue: cfg.maxQueueSize,
+    queueTimeoutMs: cfg.queueTimeoutMs,
+  });
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', config.trustProxy ?? false);
+  app.set('trust proxy', cfg.trustProxy);
 
+  // ---- Security headers + CORS allowlist + kill switch ----
   app.use((req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Content-Security-Policy', CSP_HEADER);
+    res.setHeader('Permissions-Policy', PERMISSIONS_POLICY);
     res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
+    if (req.secure) res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');
     next();
   });
 
-  const publicDir = config.publicDir ? path.resolve(config.publicDir) : DEFAULT_PUBLIC_DIR;
+  app.use((req, res, next) => {
+    const origin = typeof req.headers.origin === 'string' ? req.headers.origin : null;
+    const host = req.get ? req.get('host') : req.headers.host;
+    const selfOrigin = host ? `${req.protocol}://${host}` : null;
+    const originAllowed = Boolean(origin) && (cfg.allowedOrigins.includes(origin) || (selfOrigin !== null && origin === selfOrigin));
+    if (origin) {
+      res.vary('Origin');
+      if (originAllowed) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Access-Control-Expose-Headers', 'Retry-After');
+      }
+    }
+    if (cfg.killSwitch && req.path === '/api/search' && req.method !== 'OPTIONS') {
+      res.setHeader('Retry-After', '60');
+      return res.status(503).json({ status: 'error', error: 'service_disabled' });
+    }
+    if (req.method === 'OPTIONS' && req.path === '/api/search') {
+      if (!origin) {
+        res.setHeader('Allow', 'POST');
+        return res.status(405).json({ status: 'error', error: 'method_not_allowed' });
+      }
+      if (!originAllowed) {
+        return res.status(403).json({ status: 'error', error: 'origin_not_allowed' });
+      }
+      const requestedMethod = req.headers['access-control-request-method'];
+      if (requestedMethod && String(requestedMethod).toUpperCase() !== 'POST') {
+        return res.status(403).json({ status: 'error', error: 'cors_method_not_allowed' });
+      }
+      res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+      res.setHeader('Access-Control-Max-Age', '600');
+      return res.status(204).end();
+    }
+    if (req.path === '/api/search' && origin && !originAllowed) {
+      return res.status(403).json({ status: 'error', error: 'origin_not_allowed' });
+    }
+    return next();
+  });
+
+  const webDir = config.webDir ? path.resolve(config.webDir) : (config.publicDir ? path.resolve(config.publicDir) : DEFAULT_WEB_DIR);
   function staticHeaders(res, filePath) {
     res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
     const ext = path.extname(filePath).toLowerCase();
@@ -154,7 +291,7 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
   app.get('/', (req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
-    res.sendFile(path.join(publicDir, 'ui', 'index.html'), (err) => { if (err) next(err); });
+    res.sendFile(path.join(webDir, 'ui', 'index.html'), (err) => { if (err) next(err); });
   });
   app.get('/robots.txt', (req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=3600');
@@ -164,12 +301,12 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
   app.get('/preview/wordpress', (req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
-    res.sendFile(path.join(publicDir, 'embed', 'preview-wordpress.html'), (err) => { if (err) next(err); });
+    res.sendFile(path.join(webDir, 'embed', 'preview-wordpress.html'), (err) => { if (err) next(err); });
   });
-  app.use('/ui', express.static(path.join(publicDir, 'ui'), {
+  app.use('/ui', express.static(path.join(webDir, 'ui'), {
     index: false, dotfiles: 'ignore', redirect: false, setHeaders: staticHeaders,
   }));
-  app.use('/embed', express.static(path.join(publicDir, 'embed'), {
+  app.use('/embed', express.static(path.join(webDir, 'embed'), {
     index: false, dotfiles: 'ignore', redirect: false, setHeaders: staticHeaders,
   }));
 
@@ -186,9 +323,17 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
   });
 
   async function handleSearch(req, res) {
+    let release = null;
     try {
       const parsed = validateSearchBody(req.body);
       if (!parsed.ok) return res.status(400).json({ status: 'error', error: parsed.error });
+      try {
+        release = await gate.acquire();
+      } catch (gateErr) {
+        res.setHeader('Retry-After', '1');
+        const error = gateErr?.code === 'queue_timeout' ? 'service_timeout' : 'server_busy';
+        return res.status(503).json({ status: 'error', error });
+      }
       const response = await engine.search(parsed.value.query, {
         locale: parsed.value.locale,
         limit: parsed.value.limit,
@@ -211,6 +356,8 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
       console.error(`[api] search failed (${err?.name || 'Error'})`);
       res.setHeader('Retry-After', '5');
       return res.status(503).json({ status: 'error', error: 'service_unavailable' });
+    } finally {
+      if (release) release();
     }
   }
 
@@ -222,6 +369,17 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
   app.get('/health', (req, res) => {
     let h = { ready: true };
     try { if (healthInfo) h = healthInfo() || { ready: false }; } catch { h = { ready: false }; }
+    if (cfg.killSwitch) {
+      return res.status(200).json({
+        status: 'disabled',
+        service: SERVICE_NAME,
+        index_version: h.index_version ?? null,
+        documents: h.documents ?? null,
+        chunks: h.chunks ?? null,
+        mode: 'disabled',
+        modelReady: false,
+      });
+    }
     if (!h.ready) return res.status(503).json({ status: 'unavailable' });
     return res.status(200).json({
       status: 'ok',

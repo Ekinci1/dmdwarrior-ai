@@ -11,7 +11,7 @@ import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const PUBLIC = path.join(ROOT, 'public');
+const PUBLIC = path.join(ROOT, 'web');
 const flag = (name) => process.argv.includes(`--${name}`);
 const FILES = {
   'ui/index.html': 'ui/index.html',
@@ -31,7 +31,7 @@ async function measure(relativePath) {
   const info = await stat(full);
   const gzip = gzipSync(buffer);
   return {
-    path: `/public/${relativePath}`,
+    path: `/${relativePath}`,
     bytes: info.size,
     gzip_bytes: gzip.length,
     sha256: (await import('node:crypto')).createHash('sha256').update(buffer).digest('hex'),

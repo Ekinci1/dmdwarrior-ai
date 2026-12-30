@@ -1,0 +1,81 @@
+# Rollback Runbook — DMDWarrior AI (Phase 6)
+
+> Bu belge **yayın öncesi hazırlık** runbook'udur; Phase 6'da hiçbir canlı değişiklik/rollback uygulanmadı. Komutlar yalnızca ürün sahibi onayıyla çalıştırılır.
+
+## 1. Hızlı karar matrisi
+
+| Sorun | İlk aksiyon | Süre etkisi |
+|---|---|---|
+| Arama servisi hatalı/yanıt vermiyor | `KILL_SWITCH=true` + restart (Phase 6 kodu canlıysa) | Anında API kapalı (`503 service_disabled`, `/health` `status:"disabled"`), ana site/tools etkilenmez |
+| Model/GPU bellek kaynaklı sorun | `MODEL_ENABLED=false` + restart | Lexical-only fallback (`mode:"lexical"`, `modelFallback:true`), kalite düşer (bilinen 81/100) |
+| Yeni snapshot kalite/hata sorunu | `ACTIVE.json`'u önceki snapshot'a çevir + restart | `phase3-full-v1` (9.150 doc) veya `phase2-full-v1` (9.230 doc) |
+| Yeni app sürümü hatalı | Önceki commit'e `git revert` (yeni commit) veya Hostinger panelinden önceki deploy'a dön; push otomatik deploy tetikler | Deploy ~20–35 sn + restart |
+| WordPress widget sorunlu | WordPress Custom HTML bloğunu kaldır | Tema/plugin dosyası değişmediği için ek işlem yok |
+| UI asset cache eski kaldı | Deploy sonrası Hostinger cache purge / query-string cache-busting (Phase 7) | Asset'ler 1 saat (Express) / platform cache'te 7 gün olabilir |
+
+## 2. Kill switch (Phase 6 kodu deploy edildikten sonra)
+
+1. Hostinger Node.js ortam değişkenlerine `KILL_SWITCH=true` ekle (secret değildir).
+2. Uygulamayı yeniden başlat (Hostinger panel restart veya yeni deploy).
+3. Doğrula:
+   - `GET /health` → `200`, `{"status":"disabled",...,"mode":"disabled","modelReady":false}`
+   - `POST /api/search` → `503`, `Retry-After: 60`, `{"status":"error","error":"service_disabled"}`
+   - `GET /` ve statik UI yüklenmeye devam eder; arama denemeleri UI'da yerelleştirilmiş "hizmet geçici olarak kullanılamıyor" hatası gösterir.
+4. Geri açmak için `KILL_SWITCH=false` + restart; `/health` `status:"ok"`, `/api/search` normale döner.
+
+Not: Phase 6 deploy edilmeden önce canlıdaki Phase 5 kodu `KILL_SWITCH` değişkenini tanımaz; bu durumda model fallback için `MODEL_ENABLED=false` kullanılabilir veya kod rollback yapılır.
+
+## 3. Snapshot rollback (veri)
+
+Sunucuda runtime klasörü: `/home/u574320886/dmdwarrior-ai-runtime/local-data/index`
+
+- Mevcut snapshot'lar: `phase4-full-v1` (aktif, 9.030 doc / 40.736 chunk), `phase3-full-v1` (9.150 / 41.336), `phase2-full-v1` (9.230 / 41.731), `phase1-sample-v1` (100 / 468).
+- Yerelde doğrulama/planlama:
+
+```bash
+npm run index:rollback -- --list
+npm run index:rollback -- --to phase3-full-v1   # yalnız yerel ACTIVE.json'u değiştirir; önce onay
+node scripts/index/verify-index.mjs
+```
+
+- Sunucuda güvenli geri dönüş:
+  1. Yeni snapshot'ı silmeden `ACTIVE.json`'u geçici dosyaya yaz (`{"active":"snapshots/phase3-full-v1","index_version":"phase3-full-v1",...}`) ve atomik `mv` ile değiştir.
+  2. Uygulamayı yeniden başlat (yeni deploy veya panel restart).
+  3. `/health` yanıtında `index_version:"phase3-full-v1"`, `documents:9150`, `chunks:41336` doğrula; `POST /api/search` ile NCT04906460 ve bir Türkçe sorgu dene.
+  4. Sorun çözülünce `ACTIVE.json`'u tekrar `phase4-full-v1`'e çevir; snapshot dosyaları checksum doğrulamasından geçmiş olmalı (`phase4-index-verify.json` 23/23).
+- Rollback sırasında `phase4-full-v1` klasörünü silmeyin; yeni snapshot'lar `--reuse-from` ile vektörleri yeniden kullanabildiği için korunmaları gerekir.
+- Model dosyaları snapshot'tan bağımsızdır; `model-cache/model-manifest.json` SHA-256'ları `npm run verify:model` ile doğrulanır.
+
+## 4. Model fallback (lexical-only)
+
+1. Hostinger env: `MODEL_ENABLED=false`.
+2. Restart sonrası `/health` → `{"status":"ok",...,"mode":"lexical","modelReady":false}`.
+3. Kullanıcı yanıtlarında `modelFallback:true` ve `mode:"lexical"` görünür; UI küçük bir bilgi notu gösterir.
+4. Kalite beklentisi: hybrid %100 pozitif / %100 exact iken lexical-only ~%81 pozitif, %6/10 ilgisiz boş (Phase 3 ölçümü). Sorun giderilince `MODEL_ENABLED=true` + restart.
+
+## 5. App code rollback
+
+- Commit geçmişi: Phase 5 canlı `4668e16` + docs `2469197`; Phase 4 `df7ff27` + `c57b503`; Phase 3 `3dc8862`.
+- Tercih edilen yöntem: yeni bir `git revert <commit>` commit'i oluşturup `origin/main`'e push etmek (geçmişi bozmaz, Hostinger otomatik deploy eder).
+- Acil durumda Hostinger panelindeki önceki başarılı deployment/version'a dönülebilir; her deploy `current -> versions/<id>` symlink'i ile izlenir.
+- Kod rollback sonrası runtime verisi (`phase4-full-v1`) uyumludur; Phase 4 API'si Phase 5 UI olmadan da çalışır. UI/embed kapatmak için Phase 5 routes kaldırılmış önceki commit'e dönmek yeterlidir.
+
+## 6. WordPress embed rollback
+
+- Custom HTML bloğunu kaldırın; tema/plugin/DB değişikliği yapılmadığı için başka adım gerekmez.
+- Canlı WordPress'te widget eklenmeden önce Phase 6 CORS allowlist'inin doğru origin ile sınırlı olduğunu doğrulayın (`ALLOWED_ORIGINS=https://dmdwarrior.com`; wildcard yok).
+
+## 7. Rollback doğrulama kontrol listesi
+
+- [ ] `/health` beklenen `status`, `index_version`, `documents`, `chunks`, `mode` değerlerini döndürüyor.
+- [ ] `POST /api/search` en az 3 dilde (tr/en/ar) doğru sonuç/uyarı veriyor; boş sorgu 400, bilinmeyen locale 400.
+- [ ] `/` UI 200, `/robots.txt` `Disallow: /`, `/preview/wordpress` 200.
+- [ ] Model fallback modunda `modelFallback:true` görünüyor; kill switch modunda `service_disabled` 503 dönüyor.
+- [ ] Ana DMDWarrior sitesi ve üç araç etkilenmedi (sadece AI alt alanı değişti).
+- [ ] Loglarda sorgu metni/secret yok; süreç RSS normal aralıkta (~460–600 MB).
+
+## 8. Bilinen sınırlamalar
+
+- Canlı Hostinger'da Phase 6 kodu deploy edilmeden CORS/CSP/kill switch/backpressure canlıda aktif değildir (Gate 6 sonrası deploy gerekir).
+- Snapshot rollback sırasında UI/API kısa süre `503 initializing` döndürebilir (Hostinger restart + model/snapshot yükleme ~1,3 sn).
+- Hostinger platform cache nedeniyle eski statik asset'ler kısa süre önbellekten gelebilir; Phase 7'de cache purge adımı netleştirilecek.

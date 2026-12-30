@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-30T12:49:15.176Z",
+  "source": "npm run verify:ui (local Chrome headless, local server)",
+  "note": "Local measurements; staging/real WordPress Core Web Vitals still pending permission/access.",
+  "webVitals": {
+    "enDesktop": {
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "cls": 0,
+      "domContentLoadedMs": 31,
+      "loadMs": 32
+    },
+    "trMobileResults": {
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "cls": 0.0247,
+      "domContentLoadedMs": 28,
+      "loadMs": 29
+    },
+    "previewLazyInitial": {
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "cls": 0.0107,
+      "domContentLoadedMs": 47,
+      "loadMs": 48
+    },
+    "previewAfterWidgetResults": {
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "cls": 0.0892,
+      "domContentLoadedMs": 47,
+      "loadMs": 48
+    }
+  },
+  "standaloneResources": {
+    "domContentLoaded": 40,
+    "load": 40,
+    "paint": [
+      {
+        "name": "first-paint",
+        "startTime": 52
+      },
+      {
+        "name": "first-contentful-paint",
+        "startTime": 56
+      }
+    ],
+    "resources": [
+      {
+        "path": "/ui/app.css",
+        "transferSize": 18238,
+        "duration": 8
+      },
+      {
+        "path": "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+        "transferSize": 0,
+        "duration": 2
+      },
+      {
+        "path": "/ui/page.js",
+        "transferSize": 1506,
+        "duration": 7
+      },
+      {
+        "path": "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BGrJy1IGWwNufZsU6KAinKp0UPvqbVw59GLvYU5hkZF7v39Z7tXz4GVxz1BhftGuSDbrrSNKBMARjrj-rGGofoA/init",
+        "transferSize": 0,
+        "duration": 3
+      },
+      {
+        "path": "/ui/ui-core.js",
+        "transferSize": 7463,
+        "duration": 6
+      },
+      {
+        "path": "/ui/ui-app.js",
+        "transferSize": 22926,
+        "duration": 7
+      },
+      {
+        "path": "/ui/locales/en.json",
+        "transferSize": 3460,
+        "duration": 7
+      }
+    ],
+    "resourceCount": 7,
+    "transferBytes": 53593
+  }
+}

@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SUPPORTED_LOCALES, RTL_LOCALES, localeDirection } from '../../public/ui/ui-core.js';
+import { SUPPORTED_LOCALES, RTL_LOCALES, localeDirection } from '../../web/ui/ui-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const LOCALES_DIR = path.join(ROOT, 'public', 'ui', 'locales');
+const LOCALES_DIR = path.join(ROOT, 'web', 'ui', 'locales');
 const EXPECTED_STATUSES = ['ActiveNotRecruiting', 'Completed', 'EnrollingByInvitation', 'NotYetRecruiting', 'Recruiting', 'Terminated'];
 const EXPECTED_TYPES = ['article', 'clinical_trial', 'dictionary', 'tool'];
 
@@ -84,7 +84,7 @@ test('interpolation placeholders match across every locale', async () => {
 
 test('loader launcher labels match the launcherLabel in every locale file', async () => {
   const locales = await loadLocales();
-  const loader = await readFile(path.join(ROOT, 'public', 'embed', 'loader.js'), 'utf8');
+  const loader = await readFile(path.join(ROOT, 'web', 'embed', 'loader.js'), 'utf8');
   const block = loader.match(/var LOCALE_LABELS = \{([\s\S]*?)\n {2}\};/);
   assert.ok(block, 'LOCALE_LABELS block present');
   const labels = {};

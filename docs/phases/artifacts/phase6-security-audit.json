@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-30T12:52:01.577Z",
+  "dependencies": {
+    "direct": [
+      {
+        "name": "@huggingface/transformers",
+        "scope": "dependencies",
+        "declared": "4.4.0",
+        "pinned": true,
+        "lockVersion": "4.4.0",
+        "installedVersion": "4.4.0",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "express",
+        "scope": "dependencies",
+        "declared": "5.3.0",
+        "pinned": true,
+        "lockVersion": "5.3.0",
+        "installedVersion": "5.3.0",
+        "license": "MIT"
+      },
+      {
+        "name": "@eslint/js",
+        "scope": "devDependencies",
+        "declared": "10.0.1",
+        "pinned": true,
+        "lockVersion": "10.0.1",
+        "installedVersion": "10.0.1",
+        "license": "MIT"
+      },
+      {
+        "name": "eslint",
+        "scope": "devDependencies",
+        "declared": "10.17.0",
+        "pinned": true,
+        "lockVersion": "10.17.0",
+        "installedVersion": "10.17.0",
+        "license": "MIT"
+      },
+      {
+        "name": "globals",
+        "scope": "devDependencies",
+        "declared": "17.15.1",
+        "pinned": true,
+        "lockVersion": "17.15.1",
+        "installedVersion": "17.15.1",
+        "license": "MIT"
+      }
+    ],
+    "allDirectDependenciesPinned": true,
+    "lockfilePresent": true,
+    "npmAudit": {
+      "total": 0,
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "productionDependencies": 106,
+      "totalDependencies": 209,
+      "vulnerabilities": {},
+      "error": null
+    }
+  },
+  "repositoryHygiene": {
+    "trackedFiles": 182,
+    "forbiddenTrackedFiles": [],
+    "gitignoreChecks": {
+      "local_data": true,
+      "model_cache": true,
+      "runtime_package": true,
+      "env": true
+    },
+    "secretPatternScan": {
+      "filesScanned": 125,
+      "hits": []
+    }
+  },
+  "runtimeChecks": {
+    "runtimeOutboundNetworkHits": [],
+    "modelOfflineChecks": {
+      "allowRemoteModels_false": true,
+      "local_files_only_true": true,
+      "model_id_pinned_revision": true,
+      "no_fetch_in_embedder": true
+    },
+    "modelManifestPinned": true,
+    "snapshotVerify": {
+      "index_version": "phase4-full-v1",
+      "passed": 23,
+      "failed": 0
+    },
+    "thirdPartyTrackerAssetHits": []
+  },
+  "pass": {
+    "noVulnerabilities": true,
+    "allDirectPinned": true,
+    "noForbiddenTrackedFiles": true,
+    "gitignoreCoverage": true,
+    "noSecretPatternHits": true,
+    "runtimeNoOutboundNetwork": true,
+    "modelOfflineConfigured": true,
+    "noThirdPartyTrackers": true,
+    "allPassed": true
+  }
+}

@@ -1,5 +1,5 @@
 /**
- * API server runtime library (Phase 3).
+ * API server runtime library (Phase 3–6).
  * Loads the active snapshot (compact runtime form) and the local E5 model once.
  * If the model cannot be loaded, the server starts in lexical-only fallback mode
  * and reports `mode: "lexical"` honestly instead of failing closed.
@@ -9,7 +9,9 @@
  * a few seconds of process start.
  *
  * Env: PORT, HOST, DATA_DIR, MODEL_DIR, MODEL_ENABLED, SEARCH_MODE,
- *      RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS, MAX_BODY_BYTES, TRUST_PROXY
+ *      RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS, MAX_BODY_BYTES, TRUST_PROXY,
+ *      ALLOWED_ORIGINS, KILL_SWITCH, MAX_CONCURRENT_SEARCHES, MAX_QUEUE_SIZE,
+ *      QUEUE_TIMEOUT_MS, REQUEST_TIMEOUT_MS, HEADERS_TIMEOUT_MS, KEEP_ALIVE_TIMEOUT_MS
  */
 import { access } from 'node:fs/promises';
 import path from 'node:path';
@@ -18,7 +20,7 @@ import express from 'express';
 import { resolveActiveSnapshot, loadRuntimeSnapshot } from '../indexer/snapshot.js';
 import { E5Embedder } from '../model/embedder.js';
 import { SearchEngine } from '../search/engine.js';
-import { createApp } from './app.js';
+import { createApp, parseAllowedOrigins } from './app.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -38,6 +40,8 @@ export async function buildRuntime({ env = process.env, rootDir = ROOT } = {}) {
   const modelDir = path.resolve(rootDir, env.MODEL_DIR || 'model-cache');
   const modelEnabled = String(env.MODEL_ENABLED ?? 'true').toLowerCase() !== 'false';
   const mode = ['hybrid', 'lexical', 'semantic'].includes(env.SEARCH_MODE) ? env.SEARCH_MODE : 'hybrid';
+  const killSwitch = ['1', 'true', 'yes', 'on'].includes(String(env.KILL_SWITCH ?? '').toLowerCase());
+  const allowedOrigins = parseAllowedOrigins(env.ALLOWED_ORIGINS);
 
   const indexRoot = path.join(dataDir, 'index');
   try {
@@ -51,7 +55,7 @@ export async function buildRuntime({ env = process.env, rootDir = ROOT } = {}) {
   const snapshot = await loadRuntimeSnapshot(dir);
 
   let embedder = null;
-  if (modelEnabled) {
+  if (modelEnabled && !killSwitch) {
     try {
       const candidate = new E5Embedder({ modelDir });
       await candidate.load();
@@ -76,14 +80,20 @@ export async function buildRuntime({ env = process.env, rootDir = ROOT } = {}) {
     config: {
       mode,
       maxBodyBytes: Math.max(1024, intEnv(env, 'MAX_BODY_BYTES', 8192)),
-      trustProxy: env.TRUST_PROXY === 'true' ? 1 : env.TRUST_PROXY || false,
+      trustProxy: String(env.TRUST_PROXY ?? '').toLowerCase() === 'true' ? 1 : false,
+      allowedOrigins,
+      killSwitch,
+      maxConcurrentSearches: Math.max(1, intEnv(env, 'MAX_CONCURRENT_SEARCHES', 4)),
+      maxQueueSize: Math.max(0, intEnv(env, 'MAX_QUEUE_SIZE', 16)),
+      queueTimeoutMs: Math.max(100, intEnv(env, 'QUEUE_TIMEOUT_MS', 10_000)),
       rateLimit: {
         max: intEnv(env, 'RATE_LIMIT_MAX', 60),
         windowMs: Math.max(1000, intEnv(env, 'RATE_LIMIT_WINDOW_MS', 60_000)),
+        maxKeys: Math.max(100, intEnv(env, 'RATE_LIMIT_MAX_KEYS', 10_000)),
       },
     },
   });
-  return { app, engine, embedder, snapshot: { index_version: snapshot.manifest.index_version, documents: snapshot.documents.length, chunks: snapshot.manifest.chunk_count }, healthInfo };
+  return { app, engine, embedder, killSwitch, allowedOrigins, snapshot: { index_version: snapshot.manifest.index_version, documents: snapshot.documents.length, chunks: snapshot.manifest.chunk_count }, healthInfo };
 }
 
 export async function startServer({ env = process.env, rootDir = ROOT } = {}) {
@@ -105,10 +115,15 @@ export async function startServer({ env = process.env, rootDir = ROOT } = {}) {
     return res.status(503).json({ status: 'error', error: 'service_unavailable' });
   });
 
+  const requestTimeoutMs = Math.max(1000, intEnv(env, 'REQUEST_TIMEOUT_MS', 15_000));
   const server = await new Promise((resolve, reject) => {
     const s = bootstrap.listen(port, host, () => resolve(s));
     s.on('error', reject);
   });
+  // Bound slow-client/slow-body attacks (Node HTTP server timeouts).
+  server.requestTimeout = requestTimeoutMs;
+  server.headersTimeout = Math.min(requestTimeoutMs, Math.max(1000, intEnv(env, 'HEADERS_TIMEOUT_MS', 10_000)));
+  server.keepAliveTimeout = Math.max(1000, intEnv(env, 'KEEP_ALIVE_TIMEOUT_MS', 5000));
   const addr = server.address();
   const actualPort = typeof addr === 'object' && addr ? addr.port : port;
   console.log(`[server] listening on http://${host}:${actualPort} (initializing runtime...)`);

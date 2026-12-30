@@ -9,9 +9,10 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Phase 3 report:** [docs/phases/PHASE-3-SEARCH-REPORT.md](docs/phases/PHASE-3-SEARCH-REPORT.md)
 - **Phase 4 report:** [docs/phases/PHASE-4-INTEGRATION-REPORT.md](docs/phases/PHASE-4-INTEGRATION-REPORT.md)
 - **Phase 5 report:** [docs/phases/PHASE-5-UI-REPORT.md](docs/phases/PHASE-5-UI-REPORT.md)
+- **Phase 6 report:** [docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md](docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md)
 
-> Current stage: **Phase 5 — User Interface & WordPress Integration (COMPLETED, Gate 5 approved & deployed)**.
-> Phases 1–5 are approved. `https://ai.dmdwarrior.com` is live: `/` serves the 10-locale search UI, `/embed/loader.js` + `/embed/widget.js` the lazy WordPress embed, `/preview/wordpress` the mock WordPress staging preview, and `/api/search` + `/health` run on `phase4-full-v1` (9,030 docs / 40,736 chunks). Phase 5 commit `4668e16`. Phase 6 has not started (awaiting kickoff); live WordPress embedding still needs Phase 6 CORS allowlist (`https://dmdwarrior.com`).
+> Current stage: **Phase 6 — Security, Privacy & Performance Optimization (READY FOR REVIEW, Gate 6 pending)**.
+> Phases 1–5 are approved and live at `https://ai.dmdwarrior.com` (Phase 5 UI/embed commit `4668e16`; API on `phase4-full-v1`, 9,030 docs / 40,736 chunks). Phase 6 hardening (CORS allowlist, strict CSP/security headers, kill switch, concurrency/backpressure, timeouts, audit/pinning, `public/`→`web/` static serving fix) is tested locally but **not committed/pushed/deployed yet**. Phase 7 has not started; staging load tests need explicit permission.
 
 ## Architecture
 
@@ -49,28 +50,32 @@ src/search/engine.js        weighted fusion (semantic cosine + 0.003*normalized 
                             locale fallback, calibrated per-locale semanticMin, lexical-only fallback gate,
                             Phase 4 trial/termName/relatedLinks output from snapshot metadata
 src/model/embedder.js       local-only E5 q8 (offline; ~884 ms load)
-src/server/app.js           POST /api/search, GET /health, validation, rate limit, no-store, sanitized output
+src/server/app.js           POST /api/search, GET /health, validation, rate limit, no-store, sanitized output,
+                            Phase 6 CORS allowlist + CSP/security headers + kill switch + concurrency gate
 src/server/index.js         Hostinger entry point: calls startServer() unconditionally
-src/server/runtime.js       buildRuntime / startServer (binds port first, initializes runtime after), lexical fallback
+src/server/runtime.js       buildRuntime / startServer (binds port first, initializes runtime after), lexical fallback,
+                            env parsing for CORS/kill switch/concurrency/timeouts
 ```
 
 **Owner decision (Phase 3):** WordPress `page` records (Home/Contact/Privacy/etc.) are excluded from the AI index (`wp_page_excluded_by_owner`). **Phase 4 decision (Gate 4 approved):** 120 dictionary `categories/*` hub URLs without `DefinedTerm` data are excluded as `dictionary_category_page`. Active inventory: 9,030 content pages (4,180 articles · 520 clinical trials · 3,940 dictionary terms · 390 tool pages).
 
-**Phase 5 UI + WordPress embed (live, approved):**
+**Phase 5 UI + WordPress embed (live, approved; Phase 6 moves assets to `web/` for Express-controlled headers/CORS):**
 
 ```
-public/ui/        index.html, app.css, page.js, ui-app.js, ui-core.js + locales/*.json (10)
-public/embed/     loader.js (lazy classic script), widget.js (module mount), preview-wordpress.html
+web/ui/           index.html, app.css, page.js, ui-app.js, ui-core.js + locales/*.json (10)
+web/embed/        loader.js (lazy classic script), widget.js (module mount),
+                  preview-wordpress.html + preview.css/js (mock WordPress staging preview)
 src/server/app.js serves / (UI), /ui/*, /embed/*, /robots.txt, /preview/wordpress + existing API
-                  X-Robots-Tag: noindex, nofollow, noarchive on every response
+                  CSP/security headers, exact-origin CORS allowlist, kill switch, concurrency/backpressure
 ```
 
 - Standalone page: `GET /?locale=tr` (or `ar` for RTL). All visible strings come from locale JSON (42 keys x 10).
-- WordPress snippet (staging prototype; requires Phase 6 CORS before real cross-origin embedding):
+- WordPress snippet (staging prototype; CORS allowlist is implemented in Phase 6 code and becomes active after approved deploy):
   `<div data-dmdwarrior-ai data-locale="tr" data-lazy="interaction" data-theme="auto"></div><script src="https://ai.dmdwarrior.com/embed/loader.js" defer></script>`
 - Guide: [docs/deployment/WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md). Local mock WordPress preview: `/preview/wordpress` (`?locale=tr`, `?locale=ar`). No live WordPress/theme/plugin change.
+- Rollback/risk: [docs/deployment/ROLLBACK.md](docs/deployment/ROLLBACK.md), [docs/deployment/RISK-REGISTER.md](docs/deployment/RISK-REGISTER.md).
 
-**API (local):** `npm run start` → `POST /api/search` with `{query, locale?, limit?}` (limit 1–5, query ≤250 code points, JSON ≤8 KB); `GET /health`. Env: `PORT` (3000), `HOST` (127.0.0.1; use `0.0.0.0` behind a host proxy), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED`, `SEARCH_MODE`, `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`. No query logging, `Cache-Control: no-store`, model failure → honest `mode:"lexical"` + `modelFallback:true`.
+**API (local):** `npm run start` → `POST /api/search` with `{query, locale?, limit?}` (limit 1–5, query ≤250 code points, JSON ≤8 KB); `GET /health`. Env: `PORT` (3000), `HOST` (127.0.0.1; use `0.0.0.0` behind a host proxy), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED`, `SEARCH_MODE`, `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`, `ALLOWED_ORIGINS`, `KILL_SWITCH`, `MAX_CONCURRENT_SEARCHES`, `MAX_QUEUE_SIZE`, `QUEUE_TIMEOUT_MS`, `REQUEST_TIMEOUT_MS`, `HEADERS_TIMEOUT_MS`, `KEEP_ALIVE_TIMEOUT_MS`. No query logging, `Cache-Control: no-store`, model failure → honest `mode:"lexical"` + `modelFallback:true`; kill switch → `503 service_disabled` and `/health status:"disabled"`.
 
 Key source files:
 
@@ -83,8 +88,10 @@ Key source files:
 | `src/search/engine.js` | Hybrid search, hard exact-identifier filters, locale preference + labeled English fallback, relevance gate, lexical fallback, Phase 4 app metadata output |
 | `src/search/intents.js` | Definition / exon-tool query intent cues used for small type-aware ranking boosts |
 | `src/indexer/sources/adapters/` | Read-only data contracts for Clinical Trials, Dictionary and Exon Tool pages (pure, failure-isolated) |
-| `public/ui/` | Standalone search UI: shared widget component, pure helpers, scoped CSS, 10 locale JSON files |
-| `public/embed/` | Lazy WordPress loader, widget entry module, mock WordPress staging preview page |
+| `web/ui/` | Standalone search UI: shared widget component, pure helpers, scoped CSS, 10 locale JSON files |
+| `web/embed/` | Lazy WordPress loader, widget entry module, mock WordPress staging preview page + preview assets |
+| `scripts/benchmark/phase6-benchmark.mjs` | Phase 6 local resource/concurrency/static-asset/dry-run-job benchmark |
+| `scripts/verify/phase6-security-audit.mjs` | Dependency pin/license/audit, secret scan, gitignore/offline/no-tracker checks + cost control artifact |
 | `src/model/embedder.js` | Local-only E5 embedder (`query: ` / `passage: `, mean pooling, L2 normalize) |
 | `src/indexer/snapshot.js` | Checksum-verified snapshot loading + ACTIVE.json resolution |
 | `src/security/url.js` | HTTPS + host allowlist + public-result URL validation |
@@ -117,7 +124,7 @@ Notes:
 | Command | Supported | Description |
 |---|---|---|
 | `npm ci` | yes | Reproducible install from lockfile |
-| `npm test` | yes | 154 deterministic unit/integration/security/retrieval-fixture/UI tests (no network, no model needed) |
+| `npm test` | yes | 169 deterministic unit/integration/security/retrieval-fixture/UI tests (no network, no model needed) |
 | `npm run lint` | yes | ESLint 10 flat config (`eslint.config.js`) |
 | `npm run discover:sources` | yes | Read-only sitemap + WP REST discovery -> `local-data/discovery/` |
 | `npm run fetch:sample` | yes | Low-volume fetch of the 100-doc sample corpus -> `local-data/sample-corpus.jsonl` |
@@ -133,8 +140,10 @@ Notes:
 | `npm run index:verify` | yes | Verify active snapshot checksums, URLs, vectors, duplicates |
 | `npm run verify:model` | yes | Verify local model loading, dimension, normalization and sanity similarities |
 | `npm run verify:apps` | yes | Phase 4 app smoke: 40 real queries across CT/Dictionary/Tool in 10 locales via local API -> `docs/phases/artifacts/phase4-app-smoke.json` |
-| `npm run verify:ui` | yes | Phase 5 browser audit (Chrome/Edge headless via DevTools Protocol): 10 locales, 320/768/1280 overflow, keyboard, states, lazy widget, RTL -> `phase5-ui-browser-audit.json` + screenshots (needs local snapshot/model and Chrome/Edge) |
-| `npm run benchmark:ui` | yes | Phase 5 UI asset/lazy-loading byte comparison -> `phase5-ui-benchmark.json` |
+| `npm run verify:ui` | yes | Browser audit (Chrome/Edge headless via DevTools Protocol): 10 locales, 320/768/1280 overflow, keyboard, states, lazy widget, RTL, FCP/LCP/CLS -> `phase5-ui-browser-audit.json` + screenshots (needs local snapshot/model and Chrome/Edge) |
+| `npm run benchmark:ui` | yes | UI asset/lazy-loading byte comparison -> `phase5-ui-benchmark.json` |
+| `npm run benchmark:phase6` | yes | Phase 6 local resource baseline: cold start (hybrid/lexical), HTTP warm/concurrency 1/4/8/16, memory/CPU, static assets, dry-run job overlap -> `phase6-resource-benchmark.json` |
+| `npm run security:audit` | yes | Dependency pin/license/`npm audit`, secret scan, gitignore/tracked-file, offline-model/no-outbound/no-tracker checks -> `phase6-security-audit.json` + `phase6-cost-control.json` |
 | `npm run test:retrieval` | yes | Evaluate 180 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase4-eval-summary.json` |
 | `npm run test:retrieval:holdout` | yes | Evaluate the 40 held-out queries (hybrid) |
 | `npm run benchmark` | yes | Cold/warm/concurrency/fallback benchmark -> `docs/phases/artifacts/phase1-benchmark.json` |
@@ -193,9 +202,20 @@ Full details: [Phase 4 integration report](docs/phases/PHASE-4-INTEGRATION-REPOR
 - **Lazy loading / performance:** standalone initial 52,957 B raw (14,043 B gzip); embed before click **9,017 B raw (3,091 B gzip) = only `loader.js`**; after open 60,833 B raw (16,510 B gzip). Lazy initial is 85.2% smaller than full widget raw; local browser preview load ~49 ms, standalone FCP ~64 ms (local Chrome, cache cleared).
 - **SEO:** `/robots.txt` `Disallow: /`, `X-Robots-Tag: noindex, nofollow, noarchive` everywhere, meta robots, POST-only search without URL/query state, widget leaves canonical/hreflang/URL untouched.
 - **WordPress:** single Custom HTML block + `/embed/loader.js`; local mock WordPress staging preview `/preview/wordpress`; no live theme/plugin change. Real cross-origin WordPress embedding requires Phase 6 CORS allowlist (`https://dmdwarrior.com`) and a staging WordPress page test.
-- **Deployment:** commit `4668e16` pushed; Hostinger deploy `01a2c6f0-ccf4-7581-bd90-82d407b7b165` successful. Live `https://ai.dmdwarrior.com/` 200 (noindex), `/preview/wordpress` 200, `/robots.txt` `Disallow: /`, 10 locale files and lazy embed assets reachable; live smoke **34/34 PASS** (`phase5-live-smoke.json`), process RSS ~461 MB. Note: Hostinger Passenger serves `public/` static assets directly (platform 7-day cache; app `X-Robots-Tag` not applied on those static responses—`robots.txt` + HTML/API noindex cover SEO; cache-busting/purge is a Phase 6/7 item).
+- **Deployment:** commit `4668e16` pushed; Hostinger deploy `01a2c6f0-ccf4-7581-bd90-82d407b7b165` successful. Live `https://ai.dmdwarrior.com/` 200 (noindex), `/preview/wordpress` 200, `/robots.txt` `Disallow: /`, 10 locale files and lazy embed assets reachable; live smoke **34/34 PASS** (`phase5-live-smoke.json`), process RSS ~461 MB. Note: at Phase 5 time Hostinger Passenger served `public/` static assets directly (platform 7-day cache; app `X-Robots-Tag` not applied on those static responses—`robots.txt` + HTML/API noindex cover SEO); **Phase 6 moves these to `web/` so Express serves them with app headers/CORS/cache after deploy**.
 
 Full numbers, acceptance criteria and limitations: [Phase 5 UI report](docs/phases/PHASE-5-UI-REPORT.md).
+
+## Phase 6 measured results (summary, local — not deployed yet)
+
+- **Security hardening:** exact `https` CORS allowlist (`ALLOWED_ORIGINS`; same-origin POST allowed; disallowed API origin `403 origin_not_allowed`; preflight `204`), strict CSP + security headers/HSTS, kill switch (`KILL_SWITCH=true` → `503 service_disabled`, `/health status:"disabled"`), bounded concurrency gate (4 active + 16 queue; `503 server_busy`/`service_timeout`), bounded rate-limit memory, HTTP request/header/keep-alive timeouts, `TRUST_PROXY` strictly `true` only. `public/` → `web/` so Express serves `/ui/*` and `/embed/*` with CSP/CORS/X-Robots/cache headers (fixes Passenger bypassing app headers).
+- **Privacy/supply chain:** 15 new security tests (CORS, CSP, kill switch, backpressure, XSS/SQLi/SSRF/CRLF, logging/no-store/no cookies, body/type/schema); `npm audit` **0** vulnerabilities across 209 deps; all direct deps exact pinned; secret scan 0 hits; no runtime outbound network; model offline; no third-party trackers/fonts.
+- **Tests/audit:** `npm test` **169/169 PASS**, lint 0, build OK; `npm run verify:ui` **114/114 PASS**; `npm run security:audit` all pass.
+- **Local performance baseline (`phase6-resource-benchmark.json`):** cold `buildRuntime` ready ~1.33 s (lexical ~258 ms); HTTP warm p50 10.4 ms / p95 13.2 ms; concurrency 1/4/8/16 all 0 errors (p95 13.2 → 95.2 ms, ~103–127 qps); RSS ~541 MB, peak ~634 MB; lexical fallback ~253 MB; dry-run job + 6 queries all 200 in ~10–15 ms.
+- **Web Vitals (`phase6-web-vitals.json`, local Chrome):** desktop FCP/LCP 44 ms, CLS 0; mobile 320 results FCP/LCP 44 ms, CLS 0.0247; WP preview lazy FCP/LCP 56 ms, CLS 0.0107 (after widget results 0.0892).
+- **Cost:** **0 USD**; no paid service; direct licenses Apache-2.0/MIT; risk register (20 risks) and rollback runbook delivered. **Live remains Phase 5; Phase 6 deploy and staging load test await Gate 6 approval/permission.**
+
+Full details: [Phase 6 security & performance report](docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md).
 
 ## Deployment (Hostinger) — quick reference
 
@@ -205,8 +225,9 @@ Full numbers, acceptance criteria and limitations: [Phase 5 UI report](docs/phas
 - **Hostinger Start command:** `npm run start` (`node src/server/index.js`). Node.js 24. The entry file calls `startServer()` unconditionally and binds the port immediately (`503 initializing` until runtime ready), as required by Hostinger's 3-second `listen()` rule.
 - **Runtime data (not in git):** locally run `npm run deploy:package` → `runtime-package/` (`model-cache/` + `local-data/index/ACTIVE.json` + active snapshot). Upload it to the server's persistent storage (outside the git-cloned app folder) and set `DATA_DIR` and `MODEL_DIR` to it.
 - **Required env:** `HOST=0.0.0.0`, `PORT` (hosting-provided), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`; optional `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`.
-- **Current live state:** `https://ai.dmdwarrior.com` runs `phase4-full-v1` (9,030 docs / 40,736 chunks) behind the Phase 5 UI/embed (commit `4668e16`); `/` serves the search UI (`?locale=tr`, `?locale=ar`), `/preview/wordpress` the mock staging preview, `/embed/loader.js` the lazy WordPress loader; `/robots.txt` disallows all. Server keeps `phase3-full-v1` for rollback. Live WordPress embedding still awaits Phase 6 CORS allowlist.
+- **Current live state:** `https://ai.dmdwarrior.com` runs `phase4-full-v1` (9,030 docs / 40,736 chunks) behind the Phase 5 UI/embed (commit `4668e16` + docs `2469197`); `/` serves the search UI (`?locale=tr`, `?locale=ar`), `/preview/wordpress` the mock staging preview, `/embed/loader.js` the lazy WordPress loader; `/robots.txt` disallows all. Server keeps `phase3-full-v1` for rollback. **Phase 6 code is not deployed yet** (Gate 6 pending); after approval/deploy the static assets move to `web/` (Express-controlled CSP/CORS/cache headers), CORS allowlist (`ALLOWED_ORIGINS=https://dmdwarrior.com`), kill switch and concurrency/timeout env vars become active.
 - **Verify current live:** `GET /health` → `200` with `index_version:"phase4-full-v1"`, `documents:9030`, `chunks:40736`, `mode:"hybrid"`, `modelReady:true`. Live smoke evidence: `docs/phases/artifacts/phase5-live-smoke.json` (UI/embed) and `phase4-live-smoke.json` (API).
+- **Phase 6 env (after deploy):** `ALLOWED_ORIGINS=https://dmdwarrior.com`, `KILL_SWITCH=false`, `MAX_CONCURRENT_SEARCHES=4`, `MAX_QUEUE_SIZE=16`, `QUEUE_TIMEOUT_MS=10000`, `REQUEST_TIMEOUT_MS=15000`, `HEADERS_TIMEOUT_MS=10000`, `KEEP_ALIVE_TIMEOUT_MS=5000` (see `.env.example`).
 - Full step-by-step guide (Turkish): [docs/deployment/HOSTINGER.md](docs/deployment/HOSTINGER.md); WordPress embed guide: [docs/deployment/WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md).
 
 ## Data, privacy and cost rules

@@ -43,14 +43,14 @@ Aynı sayfada birden fazla widget olabilir; her biri kendi diliyle bağımsız b
 
 Yerel preview sayfasında mevcut sayfa yapısını taklit eden `<link rel="canonical">` ve `hreflang` etiketleri bilinçli olarak konur; widget yüklendikten sonra bu etiketlerin değişmediği tarayıcı testiyle doğrulanır (`scripts/verify/ui-browser-audit.mjs`).
 
-## 4. Gerçek WordPress'te canlıya geçiş için ön koşullar (henüz yapılmadı)
+## 4. Gerçek WordPress'te canlıya geçiş için ön koşullar
 
-1. **Gate 5 onayı** (tasarım + yerleşim) ve **Gate 6** güvenlik/CORS.
-2. **CORS allowlist:** WordPress sayfası `https://dmdwarrior.com` üzerindeyken widget, `https://ai.dmdwarrior.com/api/search` (JSON POST, `Content-Type: application/json`) ve `/ui/locales/*.json` isteklerini **cross-origin** yapacaktır. Phase 6'da `ALLOWED_ORIGINS=https://dmdwarrior.com` için tam eşleşmeli CORS + `OPTIONS` preflight + gerekli `Access-Control-Allow-*` başlıkları eklenmelidir. Wildcard (`*`) kullanılmamalıdır.
+1. **Gate 5 onayı** (tasarım + yerleşim, onaylandı) ve **Gate 6** güvenlik/CORS onayı + **Phase 6 kodunun deploy edilmesi** (henüz deploy edilmedi; canlı Phase 5 kodu CORS içermez).
+2. **CORS allowlist (Phase 6 kodunda hazır):** WordPress sayfası `https://dmdwarrior.com` üzerindeyken widget `https://ai.dmdwarrior.com/api/search` (JSON POST, `Content-Type: application/json`) ve `/ui/locales/*.json` / modül JS isteklerini **cross-origin** yapacaktır. Phase 6 kodu `ALLOWED_ORIGINS=https://dmdwarrior.com` için tam eşleşmeli CORS + `OPTIONS` preflight + gerekli `Access-Control-Allow-*` başlıklarını içerir; wildcard/path/http origin kabul edilmez. Canlı ortamda env'in bu değerde olduğu deploy sonrası doğrulanmalıdır (`curl -H "Origin: https://dmdwarrior.com" -I https://ai.dmdwarrior.com/api/search` preflight: 204 + ACAO).
 3. **Staging WordPress sayfası:** Canlı sayfalara dokunmadan ayrı bir staging sayfasında Custom HTML bloğu ile 10 dil, mobil/desktop, performans ve erişilebilirlik kontrolü.
 4. **Performans ölçümü:** Gerçek staging sayfasında widget öncesi/sonrası Core Web Vitals ve sayfa yükü karşılaştırması; lazy loader'ın FCP/LCP'yi bozmaması.
 
-Yukarıdaki maddeler tamamlanmadan canlı WordPress'e embed eklenmemelidir.
+Yukarıdaki maddeler tamamlanmadan canlı WordPress'e embed eklenmemelidir. Phase 6 kodu deploy edildiğinde statik dosyalar `web/` altından Express ile ve uygulama güvenlik başlıklarıyla sunulur (Passenger `public/` doğrudan sunumu devre dışı kalır).
 
 ## 5. SEO ve gizlilik notları
 
@@ -70,4 +70,4 @@ Yukarıdaki maddeler tamamlanmadan canlı WordPress'e embed eklenmemelidir.
 
 ## 7. Geri alma
 
-Custom HTML bloğunu kaldırmak yeterlidir. Tema/plugin dosyalarında değişiklik olmadığı için ek geri alma işlemi gerekmez. Sunucu tarafında `/embed/*` ve `/ui/*` yolları Phase 6/7 kill-switch kapsamında kapatılabilir (planlanacak).
+Custom HTML bloğunu kaldırmak yeterlidir. Tema/plugin dosyalarında değişiklik olmadığı için ek geri alma işlemi gerekmez. Acil durumda Phase 6 `KILL_SWITCH=true` API'yi kapatır (widget lokalize hata gösterir); ayrıntı: `docs/deployment/ROLLBACK.md`.

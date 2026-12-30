@@ -7,10 +7,10 @@ import {
   normalizeLocale, detectBrowserLocale, localeDirection, validateQuery, interpolate, message,
   typeLabel, trialStatusLabel, isSafeResultUrl, formatDate, mapResults, classifyHttpError,
   errorMessageKey, SUPPORTED_LOCALES,
-} from '../../public/ui/ui-core.js';
+} from '../../web/ui/ui-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const en = JSON.parse(await readFile(path.join(ROOT, 'public', 'ui', 'locales', 'en.json'), 'utf8'));
+const en = JSON.parse(await readFile(path.join(ROOT, 'web', 'ui', 'locales', 'en.json'), 'utf8'));
 
 test('normalizeLocale accepts base tags, region variants and falls back to en', () => {
   assert.equal(normalizeLocale('tr-TR'), 'tr');
@@ -121,7 +121,7 @@ test('mapResults filters unsafe data and builds localized result models', () => 
 });
 
 test('Arabic result labels use RTL locale strings', async () => {
-  const ar = JSON.parse(await readFile(path.join(ROOT, 'public', 'ui', 'locales', 'ar.json'), 'utf8'));
+  const ar = JSON.parse(await readFile(path.join(ROOT, 'web', 'ui', 'locales', 'ar.json'), 'utf8'));
   const models = mapResults([{
     id: 'dictionary:ar:exon-skipping', type: 'dictionary', locale: 'ar',
     title: 'تخطي الإكسونات', description: 'وصف', url: 'https://dmdwarrior.com/duchenne-dictionary/ar/exon-skipping',

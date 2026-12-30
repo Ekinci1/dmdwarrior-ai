@@ -31,6 +31,8 @@
     "verify:apps": "node scripts/verify/app-smoke.mjs --write-docs",
     "verify:ui": "node scripts/verify/ui-browser-audit.mjs --write-docs",
     "benchmark:ui": "node scripts/benchmark/ui-benchmark.mjs --write-docs",
+    "benchmark:phase6": "node scripts/benchmark/phase6-benchmark.mjs --write-docs",
+    "security:audit": "node scripts/verify/phase6-security-audit.mjs",
     "discover:sources": "node scripts/fetch/discover-sources.mjs",
     "fetch:sample": "node scripts/fetch/fetch-sample-corpus.mjs"
   },
@@ -39,8 +41,8 @@
     "express": "5.3.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.17.0",
-    "globals": "^17.15.1"
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1"
   }
 }

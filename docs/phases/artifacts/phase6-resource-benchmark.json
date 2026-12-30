@@ -1,0 +1,323 @@
+{
+  "generatedAt": "2026-12-30T12:45:58.347Z",
+  "durationMs": 10504.84,
+  "environment": {
+    "os": "Windows_NT 10.0.26300 (win32 x64)",
+    "node": "v24.18.0",
+    "logicalCpus": 16,
+    "totalMemGB": 15.75,
+    "snapshot": {
+      "index_version": "phase4-full-v1",
+      "documents": 9030,
+      "chunks": 40736
+    },
+    "modelReady": true
+  },
+  "coldStart": {
+    "hybridRuns": [
+      {
+        "node": "v24.18.0",
+        "mode": "hybrid",
+        "modelReady": true,
+        "indexVersion": "phase4-full-v1",
+        "documents": 9030,
+        "chunks": 40736,
+        "readyMs": 1409.9,
+        "firstQueryMs": 26.21,
+        "warmP50Ms": 10.54,
+        "warmP95Ms": 29.88,
+        "warmP99Ms": 29.88,
+        "rssMB": 501.1,
+        "maxRssMB": 617,
+        "heapUsedMB": 144
+      },
+      {
+        "node": "v24.18.0",
+        "mode": "hybrid",
+        "modelReady": true,
+        "indexVersion": "phase4-full-v1",
+        "documents": 9030,
+        "chunks": 40736,
+        "readyMs": 1243.9,
+        "firstQueryMs": 30.9,
+        "warmP50Ms": 14.07,
+        "warmP95Ms": 36.23,
+        "warmP99Ms": 36.23,
+        "rssMB": 525.8,
+        "maxRssMB": 586.5,
+        "heapUsedMB": 130.6
+      }
+    ],
+    "hybridMedian": {
+      "readyMs": 1326.9,
+      "firstQueryMs": 28.55,
+      "warmP50Ms": 12.3,
+      "warmP95Ms": 33.05,
+      "rssMB": 513.5,
+      "maxRssMB": 601.8
+    },
+    "lexicalOnly": {
+      "node": "v24.18.0",
+      "mode": "lexical",
+      "modelReady": false,
+      "indexVersion": "phase4-full-v1",
+      "documents": 9030,
+      "chunks": 40736,
+      "readyMs": 257.9,
+      "firstQueryMs": 22.69,
+      "warmP50Ms": 3.95,
+      "warmP95Ms": 22.69,
+      "warmP99Ms": 22.69,
+      "rssMB": 252.6,
+      "maxRssMB": 252.6,
+      "heapUsedMB": 57.2
+    }
+  },
+  "api": {
+    "warmSequential": {
+      "total": 24,
+      "ok": 24,
+      "errors": 0,
+      "latencyMs": {
+        "samples": 24,
+        "p50": 10.36,
+        "p95": 13.16,
+        "p99": 16.11,
+        "mean": 10.31,
+        "min": 6.37,
+        "max": 16.11
+      },
+      "p50Ms": 10.36
+    },
+    "concurrency": [
+      {
+        "concurrency": 1,
+        "totalQueries": 12,
+        "wallMs": 116.29,
+        "throughputQps": 103.19,
+        "latencyMs": {
+          "samples": 12,
+          "p50": 9.25,
+          "p95": 13.18,
+          "p99": 13.18,
+          "mean": 9.66,
+          "min": 6.5,
+          "max": 13.18
+        },
+        "statuses": {
+          "200": 12
+        },
+        "errors": [],
+        "errorCount": 0,
+        "cpuUserMs": 875,
+        "cpuSystemMs": 16,
+        "rssBeforeMB": 531.8,
+        "rssAfterMB": 538.8,
+        "heapUsedAfterMB": 120.8
+      },
+      {
+        "concurrency": 4,
+        "totalQueries": 12,
+        "wallMs": 100.71,
+        "throughputQps": 119.16,
+        "latencyMs": {
+          "samples": 12,
+          "p50": 29.77,
+          "p95": 44.97,
+          "p99": 44.97,
+          "mean": 30.82,
+          "min": 17.31,
+          "max": 44.97
+        },
+        "statuses": {
+          "200": 12
+        },
+        "errors": [],
+        "errorCount": 0,
+        "cpuUserMs": 875,
+        "cpuSystemMs": 0,
+        "rssBeforeMB": 538.8,
+        "rssAfterMB": 540.7,
+        "heapUsedAfterMB": 130.5
+      },
+      {
+        "concurrency": 8,
+        "totalQueries": 12,
+        "wallMs": 94.33,
+        "throughputQps": 127.22,
+        "latencyMs": {
+          "samples": 12,
+          "p50": 43.64,
+          "p95": 68.46,
+          "p99": 68.46,
+          "mean": 52.68,
+          "min": 41.85,
+          "max": 68.46
+        },
+        "statuses": {
+          "200": 12
+        },
+        "errors": [],
+        "errorCount": 0,
+        "cpuUserMs": 750,
+        "cpuSystemMs": 16,
+        "rssBeforeMB": 540.7,
+        "rssAfterMB": 540.9,
+        "heapUsedAfterMB": 140.2
+      },
+      {
+        "concurrency": 16,
+        "totalQueries": 12,
+        "wallMs": 96.41,
+        "throughputQps": 124.46,
+        "latencyMs": {
+          "samples": 12,
+          "p50": 79.48,
+          "p95": 95.16,
+          "p99": 95.16,
+          "mean": 73.37,
+          "min": 45.69,
+          "max": 95.16
+        },
+        "statuses": {
+          "200": 12
+        },
+        "errors": [],
+        "errorCount": 0,
+        "cpuUserMs": 735,
+        "cpuSystemMs": 15,
+        "rssBeforeMB": 540.9,
+        "rssAfterMB": 541.2,
+        "heapUsedAfterMB": 149.8
+      }
+    ],
+    "memory": {
+      "rssBeforeRuntimeMB": 76.3,
+      "rssAfterRuntimeMB": 541.2,
+      "heapUsedMB": 149.8,
+      "externalMB": 124.7,
+      "maxRssMB": 633.5
+    },
+    "staticAssets": [
+      {
+        "path": "/",
+        "status": 200,
+        "bytes": 864,
+        "ms": 6.16,
+        "cacheControl": "no-store",
+        "xRobots": "noindex, nofollow, noarchive",
+        "csp": true
+      },
+      {
+        "path": "/ui/app.css",
+        "status": 200,
+        "bytes": 17938,
+        "ms": 4.67,
+        "cacheControl": "public, max-age=3600",
+        "xRobots": "noindex, nofollow, noarchive",
+        "csp": true
+      },
+      {
+        "path": "/ui/page.js",
+        "status": 200,
+        "bytes": 1206,
+        "ms": 1.78,
+        "cacheControl": "public, max-age=3600",
+        "xRobots": "noindex, nofollow, noarchive",
+        "csp": true
+      },
+      {
+        "path": "/ui/ui-app.js",
+        "status": 200,
+        "bytes": 22626,
+        "ms": 2.01,
+        "cacheControl": "public, max-age=3600",
+        "xRobots": "noindex, nofollow, noarchive",
+        "csp": true
+      },
+      {
+        "path": "/ui/ui-core.js",
+        "status": 200,
+        "bytes": 7163,
+        "ms": 2.19,
+        "cacheControl": "public, max-age=3600",
+        "xRobots": "noindex, nofollow, noarchive",
+        "csp": true
+      },
+      {
+        "path": "/ui/locales/en.json",
+        "status": 200,
+        "bytes": 3160,
+        "ms": 2.2,
+        "cacheControl": "public, max-age=600",
+        "xRobots": "noindex, nofollow, noarchive",
+        "csp": true
+      },
+      {
+        "path": "/embed/loader.js",
+        "status": 200,
+        "bytes": 9017,
+        "ms": 1.46,
+        "cacheControl": "public, max-age=3600",
+        "xRobots": "noindex, nofollow, noarchive",
+        "csp": true
+      },
+      {
+        "path": "/preview/wordpress",
+        "status": 200,
+        "bytes": 2920,
+        "ms": 2.09,
+        "cacheControl": "no-store",
+        "xRobots": "noindex, nofollow, noarchive",
+        "csp": true
+      }
+    ],
+    "incrementalDryRunConcurrent": {
+      "jobMs": 3415.44,
+      "jobExitCode": 0,
+      "jobMode": "incremental",
+      "jobProcessed": null,
+      "jobPlanned": 9030,
+      "jobActions": {
+        "add": 0,
+        "refresh": 0,
+        "skip": 9030,
+        "verify_removed": 0
+      },
+      "queryStatuses": [
+        {
+          "status": 200,
+          "ms": 11.78
+        },
+        {
+          "status": 200,
+          "ms": 14.96
+        },
+        {
+          "status": 200,
+          "ms": 9.74
+        },
+        {
+          "status": 200,
+          "ms": 13.48
+        },
+        {
+          "status": 200,
+          "ms": 10.78
+        },
+        {
+          "status": 200,
+          "ms": 12.81
+        }
+      ],
+      "note": "Dry-run planner is read-only; runs locally while HTTP queries are served. No live cron/fetch."
+    }
+  },
+  "notes": [
+    "Local machine only; no tests were run against the live site.",
+    "Staging load test is pending explicit product-owner permission (see Phase 6 report).",
+    "Cold start uses buildRuntime (loadRuntimeSnapshot + local E5 model) in a fresh process, production path.",
+    "HTTP benchmark uses adaptive search concurrency gate max 4 / queue 16; 16 concurrent requests may queue.",
+    "Static assets now served by Express from web/ (moved from public/ to control headers/CORS/cache)."
+  ]
+}

@@ -1,5 +1,7 @@
 # Phase 5 — User Interface & WordPress Integration Report
 
+> **Phase 6 notu:** UI/embed kaynakları Phase 6'da `public/` → `web/` altına taşındı (Express tarafından güvenlik başlıkları/CORS ile sunulur). Bu raporun "Changed files" bölümündeki `public/` yolları Phase 5 zamanındaki yerleşimi anlatır; güncel yollar için Phase 6 raporuna bakın.
+
 | Alan | Değer |
 |---|---|
 | Phase | Phase 5 — User Interface & WordPress Integration |

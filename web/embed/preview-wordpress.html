@@ -11,23 +11,7 @@
   <link rel="alternate" hreflang="en" href="https://ai.dmdwarrior.com/preview/wordpress" data-preview-tag="hreflang">
   <link rel="alternate" hreflang="tr" href="https://ai.dmdwarrior.com/preview/wordpress?locale=tr" data-preview-tag="hreflang">
   <link rel="alternate" hreflang="ar" href="https://ai.dmdwarrior.com/preview/wordpress?locale=ar" data-preview-tag="hreflang">
-  <style>
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #ffffff; line-height: 1.6; }
-    .wp-header { background: #a30000; color: #fff; }
-    .wp-header__inner, .wp-main, .wp-footer__inner { max-width: 860px; margin: 0 auto; padding: 16px; }
-    .wp-header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-    .wp-brand { font-weight: 800; letter-spacing: .01em; }
-    .wp-nav { display: flex; flex-wrap: wrap; gap: 12px; font-size: .9rem; }
-    .wp-nav a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
-    .wp-main { padding-top: 28px; padding-bottom: 32px; }
-    .wp-preview-label { display: inline-block; margin-bottom: 14px; padding: 4px 10px; border: 1px solid #d59a2c; border-radius: 999px; background: #fff7e6; color: #4f3300; font-size: .8rem; font-weight: 700; }
-    .wp-main h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.2; margin: 0 0 12px; overflow-wrap: anywhere; }
-    .wp-main h2 { font-size: 1.25rem; margin: 28px 0 10px; }
-    .wp-main p { margin: 0 0 14px; overflow-wrap: anywhere; }
-    .wp-embed-slot { margin: 26px 0; }
-    .wp-footer { border-top: 1px solid #d4dce5; color: #4b5866; font-size: .85rem; }
-    @media (max-width: 560px) { .wp-nav { font-size: .82rem; } }
-  </style>
+  <link rel="stylesheet" href="/embed/preview.css">
 </head>
 <body>
   <header class="wp-header">
@@ -58,16 +42,7 @@
   <footer class="wp-footer">
     <div class="wp-footer__inner">Staging preview only — no live WordPress files are modified by this prototype.</div>
   </footer>
-  <script>
-    (function () {
-      var locale = new URLSearchParams(window.location.search).get('locale');
-      if (locale && /^[a-z]{2}$/.test(locale)) {
-        document.querySelectorAll('[data-dmdwarrior-ai]').forEach(function (el) {
-          el.setAttribute('data-locale', locale);
-        });
-      }
-    })();
-  </script>
+  <script src="/embed/preview.js" defer></script>
   <script src="/embed/loader.js" defer></script>
 </body>
 </html>

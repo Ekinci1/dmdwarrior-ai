@@ -17,7 +17,7 @@ import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promise
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { buildRuntime } from '../../src/server/runtime.js';
-import { SUPPORTED_LOCALES, localeDirection } from '../../public/ui/ui-core.js';
+import { SUPPORTED_LOCALES, localeDirection } from '../../web/ui/ui-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ARTIFACTS = path.join(ROOT, 'docs', 'phases', 'artifacts');
@@ -198,7 +198,7 @@ async function main() {
   await mkdir(ARTIFACTS, { recursive: true });
   const localeData = {};
   for (const locale of SUPPORTED_LOCALES) {
-    localeData[locale] = JSON.parse(await readFile(path.join(ROOT, 'public', 'ui', 'locales', `${locale}.json`), 'utf8'));
+    localeData[locale] = JSON.parse(await readFile(path.join(ROOT, 'web', 'ui', 'locales', `${locale}.json`), 'utf8'));
   }
 
   const runtime = await buildRuntime({
@@ -261,6 +261,35 @@ async function main() {
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Network.enable');
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: `(() => {
+        window.__ddwVitals = { lcp: 0, cls: 0 };
+        try {
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) window.__ddwVitals.lcp = entry.startTime;
+          }).observe({ type: 'largest-contentful-paint', buffered: true });
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (!entry.hadRecentInput) window.__ddwVitals.cls += entry.value;
+            }
+          }).observe({ type: 'layout-shift', buffered: true });
+        } catch (err) { /* observers unavailable */ }
+      })();`,
+    });
+    const readVitals = () => evaluate(cdp, `(() => {
+      const nav = performance.getEntriesByType('navigation')[0] || {};
+      const paints = performance.getEntriesByType('paint');
+      const fcp = paints.find((p) => p.name === 'first-contentful-paint');
+      const lcpEntries = performance.getEntriesByType('largest-contentful-paint');
+      const lcp = window.__ddwVitals?.lcp || (lcpEntries.length ? lcpEntries[lcpEntries.length - 1].startTime : 0);
+      return {
+        fcpMs: Math.round(fcp?.startTime || 0),
+        lcpMs: Math.round(lcp),
+        cls: Number((window.__ddwVitals?.cls || 0).toFixed(4)),
+        domContentLoadedMs: Math.round(nav.domContentLoadedEventEnd || 0),
+        loadMs: Math.round(nav.loadEventEnd || 0),
+      };
+    })()`);
 
     // ---- 1) All 10 locales: direction, complete visible strings, no overflow at 320/768/1280 ----
     for (const locale of SUPPORTED_LOCALES) {
@@ -394,6 +423,9 @@ async function main() {
     check('interaction:en:NCT-result-card-metadata-and-focus', enResultOk, enResult);
     report.interactions.enNct = enResult;
     await setViewport(cdp, 1280, 900);
+    const enResultVitals = await readVitals();
+    check('web-vitals:en-desktop-fcp-lcp-cls', enResultVitals.fcpMs > 0 && enResultVitals.lcpMs > 0 && enResultVitals.cls <= 0.1, enResultVitals);
+    report.webVitals = { enDesktop: enResultVitals };
     screenshots.push({ name: 'en-results', ...(await screenshot(cdp, 'phase5-preview-en-results.png')) });
 
     // Turkish tool query + mobile 320 with results visible.
@@ -424,6 +456,8 @@ async function main() {
     await setViewport(cdp, 320, 720);
     const trMobileOverflow = await overflowReport(cdp);
     check('interaction:tr:mobile-320-results-no-overflow', !trMobileOverflow.docOverflow && trMobileOverflow.offenders.length === 0, trMobileOverflow);
+    const trMobileVitals = await readVitals();
+    report.webVitals = { ...(report.webVitals || {}), trMobileResults: trMobileVitals };
     screenshots.push({ name: 'tr-mobile-results', ...(await screenshot(cdp, 'phase5-preview-tr-mobile.png')) });
 
     // Arabic RTL results + mobile overflow.
@@ -519,6 +553,7 @@ async function main() {
     await setViewport(cdp, 1280, 900);
     await navigate(cdp, `${baseUrl}/preview/wordpress`);
     await waitFor(cdp, `!!document.querySelector('.ddw-launcher__btn')`);
+    const previewInitialVitals = await readVitals();
     const previewInitial = await evaluate(cdp, `(() => ({
       launcherText: document.querySelector('.ddw-launcher__label')?.textContent?.trim() || '',
       launcherLang: document.querySelector('.ddw-launcher')?.getAttribute('lang') || '',
@@ -539,6 +574,8 @@ async function main() {
     const seoBefore = previewInitial.canonical.length === 1 && previewInitial.canonical[0].rel === 'canonical'
       && previewInitial.hreflang.length === 3 && previewInitial.metaRobots.includes('noindex');
     check('wordpress-preview:canonical-hreflang-present-before', seoBefore, { canonical: previewInitial.canonical, hreflang: previewInitial.hreflang });
+    check('web-vitals:preview-initial-lazy-fcp-lcp-cls', previewInitialVitals.fcpMs > 0 && previewInitialVitals.lcpMs > 0 && previewInitialVitals.cls <= 0.1, previewInitialVitals);
+    report.webVitals = { ...(report.webVitals || {}), previewLazyInitial: previewInitialVitals };
     report.widget.previewInitial = previewInitial;
 
     await evaluate(cdp, `(() => { document.querySelector('.ddw-launcher__btn').click(); return true; })()`);
@@ -577,6 +614,7 @@ async function main() {
     check('wordpress-preview:widget-search-results', widgetResult.count >= 1 && widgetResult.count <= 5 && widgetResult.firstType === 'tool' && widgetResult.relatedLinks > 0 && widgetResult.linkSafe && widgetResult.url === `${baseUrl}/preview/wordpress`, widgetResult);
     report.widget.afterOpen = previewAfter;
     report.widget.search = widgetResult;
+    report.webVitals = { ...(report.webVitals || {}), previewAfterWidgetResults: await readVitals() };
     const previewWidths = {};
     for (const width of [320, 768, 1280]) {
       await setViewport(cdp, width, width === 320 ? 720 : 900);
@@ -655,6 +693,7 @@ async function main() {
     locales: Object.fromEntries(Object.entries(report.locales).map(([k, v]) => [k, { pass: v.pass, dir: v.dir, mismatches: v.mismatches }])),
     interactions: { enNct: report.interactions.enNct, trTool: report.interactions.trTool, arRtl: report.interactions.arRtl },
     widget: { initialResources: report.widget.previewInitial?.resources, afterResources: report.widget.afterOpen?.resources, search: report.widget.search },
+    webVitals: report.webVitals,
     performance: { standalone: { resourceCount: report.performance.standalone.resourceCount, transferBytes: report.performance.standalone.transferBytes, paint: report.performance.standalone.paint } },
     screenshots,
     failures,

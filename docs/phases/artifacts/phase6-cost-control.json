@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-30T12:52:01.577Z",
+  "currency": "USD",
+  "estimatedMonthlyCost": 0,
+  "paidServicesUsed": [],
+  "runtimeModel": "local CPU ONNX (Xenova/multilingual-e5-small q8), no hosted inference API",
+  "storage": "existing Hostinger hosting filesystem + GitHub repository (existing plan)",
+  "directDependencies": [
+    {
+      "name": "@huggingface/transformers",
+      "scope": "dependencies",
+      "version": "4.4.0",
+      "license": "Apache-2.0",
+      "cost": 0
+    },
+    {
+      "name": "express",
+      "scope": "dependencies",
+      "version": "5.3.0",
+      "license": "MIT",
+      "cost": 0
+    },
+    {
+      "name": "@eslint/js",
+      "scope": "devDependencies",
+      "version": "10.0.1",
+      "license": "MIT",
+      "cost": 0
+    },
+    {
+      "name": "eslint",
+      "scope": "devDependencies",
+      "version": "10.17.0",
+      "license": "MIT",
+      "cost": 0
+    },
+    {
+      "name": "globals",
+      "scope": "devDependencies",
+      "version": "17.15.1",
+      "license": "MIT",
+      "cost": 0
+    }
+  ],
+  "externalNetworkCallsAtRuntime": {
+    "searchApi": "none (snapshot + local model only)",
+    "uiAssets": "same-origin only; no CDN/fonts/analytics",
+    "indexer": "read-only allowlisted dmdwarrior.com pages during explicit indexing jobs only"
+  },
+  "costGuardrails": [
+    "No paid API, GPU or plan upgrade configured; no third-party inference transfer.",
+    "Mission has no database/paid storage requirement; SQLite/MySQL not used.",
+    "Model-cache and snapshots stay local/git-ignored; runtime package uploaded manually."
+  ],
+  "audit": {
+    "vulnerabilities": 0,
+    "allDirectPinned": true,
+    "licenses": [
+      {
+        "name": "@huggingface/transformers",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "express",
+        "license": "MIT"
+      },
+      {
+        "name": "@eslint/js",
+        "license": "MIT"
+      },
+      {
+        "name": "eslint",
+        "license": "MIT"
+      },
+      {
+        "name": "globals",
+        "license": "MIT"
+      }
+    ]
+  },
+  "pass": {
+    "zeroEstimatedCost": true,
+    "noPaidServices": true,
+    "noRuntimeThirdPartyInference": true,
+    "auditClean": true,
+    "allPassed": true
+  }
+}
