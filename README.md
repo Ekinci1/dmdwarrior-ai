@@ -10,9 +10,10 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Phase 4 report:** [docs/phases/PHASE-4-INTEGRATION-REPORT.md](docs/phases/PHASE-4-INTEGRATION-REPORT.md)
 - **Phase 5 report:** [docs/phases/PHASE-5-UI-REPORT.md](docs/phases/PHASE-5-UI-REPORT.md)
 - **Phase 6 report:** [docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md](docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md)
+- **Phase 7 report:** [docs/phases/PHASE-7-DEPLOYMENT-REPORT.md](docs/phases/PHASE-7-DEPLOYMENT-REPORT.md)
 
-> Current stage: **Phase 6 — Security, Privacy & Performance Optimization (COMPLETED, Gate 6 approved & deployed)**.
-> Phases 1–6 are approved. `https://ai.dmdwarrior.com` runs Phase 6 code (commits `1b39006` + CSP launcher fix `c0c17e8`; deploy `01a2c708-9b5f-7743-a9a7-7342e2705602`) on API `phase4-full-v1` (9,030 docs / 40,736 chunks): strict CSP/security headers, exact-origin CORS allowlist + same-origin, kill switch, concurrency/backpressure, `/ui/*` + `/embed/*` served by Express from `web/` with app headers/cache. Live smoke **43/43 PASS**. Staging load-test permission granted but not executed (no separate staging URL/environment; live never load-tested). Phase 7 has not started.
+> Current stage: **Phase 7 — Testing, Deployment & Monitoring (READY FOR REVIEW, Gate 7 pending)**.
+> Phases 1–6 are approved and live at `https://ai.dmdwarrior.com` (Phase 6 code `1b39006` + `c0c17e8`; API `phase4-full-v1`, 9,030 docs / 40,736 chunks). Phase 7 adds final E2E/regression tests and fixes for user-reported searches (`ali taghizadeh`, `ENDEAVOR` trial page in 10 locales, Turkish lay constipation phrases); changes are tested locally (**176 tests, E2E 93/93, regressions 25/25**) but **not committed/pushed/deployed yet**. Deployment/maintenance/rollback runbooks and 24–72h monitoring plan are ready; live deploy, real WordPress staging/CWV, separate staging load test and cron install await Gate 7 approval/targets.
 
 ## Architecture
 
@@ -124,7 +125,7 @@ Notes:
 | Command | Supported | Description |
 |---|---|---|
 | `npm ci` | yes | Reproducible install from lockfile |
-| `npm test` | yes | 169 deterministic unit/integration/security/retrieval-fixture/UI tests (no network, no model needed) |
+| `npm test` | yes | 176 deterministic unit/integration/security/retrieval-fixture/UI/ranking-expansion tests (no network, no model needed) |
 | `npm run lint` | yes | ESLint 10 flat config (`eslint.config.js`) |
 | `npm run discover:sources` | yes | Read-only sitemap + WP REST discovery -> `local-data/discovery/` |
 | `npm run fetch:sample` | yes | Low-volume fetch of the 100-doc sample corpus -> `local-data/sample-corpus.jsonl` |
@@ -144,8 +145,10 @@ Notes:
 | `npm run benchmark:ui` | yes | UI asset/lazy-loading byte comparison -> `phase5-ui-benchmark.json` |
 | `npm run benchmark:phase6` | yes | Phase 6 local resource baseline: cold start (hybrid/lexical), HTTP warm/concurrency 1/4/8/16, memory/CPU, static assets, dry-run job overlap -> `phase6-resource-benchmark.json` |
 | `npm run security:audit` | yes | Dependency pin/license/`npm audit`, secret scan, gitignore/tracked-file, offline-model/no-outbound/no-tracker checks -> `phase6-security-audit.json` + `phase6-cost-control.json` |
-| `npm run test:retrieval` | yes | Evaluate 180 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase4-eval-summary.json` |
-| `npm run test:retrieval:holdout` | yes | Evaluate the 40 held-out queries (hybrid) |
+| `npm run test:retrieval` | yes | Evaluate 180 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase7-eval-summary.json` |
+| `npm run test:retrieval:regressions` | yes | Evaluate the 25 Phase 7 user-regression queries (Ali Taghizadeh, ENDEAVOR 10 locales, 10-locale constipation lay phrases) -> `phase7-regression-eval-summary.json` |
+| `npm run test:retrieval:holdout` | yes | Evaluate the 40 held-out queries (hybrid/lexical/semantic) |
+| `npm run verify:e2e` | yes | Phase 7 end-to-end local regression (93 checks: API/UI assets/SEO/security/CORS/10 locales/4 sources/user regressions/cron dry-run/rollback/verify) -> `phase7-e2e-report.json` |
 | `npm run benchmark` | yes | Cold/warm/concurrency/fallback benchmark -> `docs/phases/artifacts/phase1-benchmark.json` |
 | `npm run build` | yes | Safe deployment build check (Node/deps/sources only; never builds an index, needs no local-data/model-cache) |
 | `npm run deploy:package` | yes | Package active snapshot + local E5 model into git-ignored `runtime-package/` for server upload (`--out <dir>`) |
@@ -218,6 +221,17 @@ Full numbers, acceptance criteria and limitations: [Phase 5 UI report](docs/phas
 
 Full details: [Phase 6 security & performance report](docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md).
 
+## Phase 7 measured results (summary — tuned locally, not deployed yet)
+
+- **User-reported search fixes:** `ali taghizadeh` now finds the WordPress post (en/tr); `ENDEAVOR` returns the official trial page `clinical_trial:{locale}:elevidys-endeavor-phase-1-clinical-trial` in **all 10 locales** (top-5; top-1 in zh/ar) and `ENDEAVOR klinik çalışması` includes it; `oğlum kabız oldu` / `kabızlığın çözümü` return the tr constipation page (top-1), with 10-locale lay-term expansion for constipation phrases.
+- **Mechanism (retrieval only):** narrow lexical grace/rescue (`semanticLexicalGrace 0.02`, `lexicalRescueMin 0.8`, `lexicalRescueSemanticGrace 0.05`), rare-title match gate/doc rescue/boost (`titleMatchMaxDocs 5`, `titleGateSemanticGrace 0.08`, `titleDocSemanticGrace 0.1`, `titleMatchBoost 0.01`), curated lay-term expansion (`src/search/expansions.js`). No answer text is generated; exact identifier guardrails unchanged.
+- **Tests:** `npm test` **176/176 PASS** (7 new Phase 7 tests), lint 0, build OK; `npm run verify:e2e` **93/93 PASS** + user regressions **25/25** (`phase7-e2e-report.json`); `verify:apps` 40/40; `verify:ui` 116/116; `security:audit` all pass.
+- **Retrieval:** main 180 hybrid **100/100** pos, **50/50** exact (0 wrong), **10/10** irrelevant empty, **10/10** absent NCT, **10/10** advice; holdout 40 **20/20 + 20/20**; regressions 25/25; no regression from Phase 6.
+- **Ops readiness:** `DEPLOYMENT.md`, `MAINTENANCE.md` (24–72h monitoring plan, no raw query logs, 0 USD), `ROLLBACK.md` (kill switch/model fallback/snapshot/app/WordPress rollback), `RISK-REGISTER.md` (22 risks), `phase7-live-smoke.mjs` ready for post-deploy.
+- **Pending:** Phase 7 commit/push/deploy approval; live user examples still show Phase 6 behavior until deployed; separate staging target for load test; real WordPress staging + CWV; cron install approval. Cost **0 USD**.
+
+Full details: [Phase 7 deployment report](docs/phases/PHASE-7-DEPLOYMENT-REPORT.md).
+
 ## Deployment (Hostinger) — quick reference
 
 **Do NOT use `npm run index:sample` as a deployment build command.** It is a Phase 1 dev/demo tool that needs `local-data/sample-corpus.jsonl` and the local ONNX model, both intentionally git-ignored (spec §7). The production API does not use the 100-doc sample.
@@ -229,7 +243,7 @@ Full details: [Phase 6 security & performance report](docs/phases/PHASE-6-SECURI
 - **Current live state:** `https://ai.dmdwarrior.com` runs Phase 6 code (commits `1b39006` + `c0c17e8`; deploy `01a2c708-9b5f-7743-a9a7-7342e2705602`) on `phase4-full-v1` (9,030 docs / 40,736 chunks): `/` serves the search UI (`?locale=tr`, `?locale=ar`), `/preview/wordpress` the mock staging preview, `/embed/loader.js` + `/embed/launcher.css` + `/embed/widget.js` the lazy WordPress embed, `/robots.txt` disallows all. `/ui/*` + `/embed/*` are served by Express from `web/` with CSP/X-Robots/CORS/cache headers; CORS allowlist (`ALLOWED_ORIGINS=https://dmdwarrior.com`), kill switch, concurrency/timeout envs are active. Server keeps `phase3-full-v1` for rollback.
 - **Verify current live:** `GET /health` → `200` with `index_version:"phase4-full-v1"`, `documents:9030`, `chunks:40736`, `mode:"hybrid"`, `modelReady:true`. Live smoke evidence: `docs/phases/artifacts/phase6-live-smoke.json` (Phase 6 security/UI/embed), `phase5-live-smoke.json` and `phase4-live-smoke.json`.
 - **Phase 6 env (live defaults):** `ALLOWED_ORIGINS=https://dmdwarrior.com`, `KILL_SWITCH=false`, `MAX_CONCURRENT_SEARCHES=4`, `MAX_QUEUE_SIZE=16`, `QUEUE_TIMEOUT_MS=10000`, `REQUEST_TIMEOUT_MS=15000`, `HEADERS_TIMEOUT_MS=10000`, `KEEP_ALIVE_TIMEOUT_MS=5000` (see `.env.example`).
-- Full step-by-step guide (Turkish): [docs/deployment/HOSTINGER.md](docs/deployment/HOSTINGER.md); WordPress embed guide: [docs/deployment/WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md).
+- Full step-by-step guides (Turkish): [docs/deployment/DEPLOYMENT.md](docs/deployment/DEPLOYMENT.md), [HOSTINGER.md](docs/deployment/HOSTINGER.md), [MAINTENANCE.md](docs/deployment/MAINTENANCE.md), [ROLLBACK.md](docs/deployment/ROLLBACK.md); WordPress embed: [WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md).
 
 ## Data, privacy and cost rules
 

@@ -25,6 +25,7 @@ import {
 } from './identifiers.js';
 import { detectNotices } from './guardrails.js';
 import { isDefinitionQuery, isExonToolIntent } from './intents.js';
+import { expandQuery } from './expansions.js';
 
 /**
  * Calibration note (Phase 1 sample set; re-validated on the full corpus in Phase 3):
@@ -61,6 +62,17 @@ export const DEFAULT_SEARCH_OPTIONS = {
   definitionBoost: 0.01, // definition-style queries ("what is X", "X nedir", ...) prefer dictionary terms
   exonToolBoost: 0.015, // exon deletion/duplication queries prefer Exon Deletion Tool pages
   maxRelatedLinks: 3, // optional verified related links attached to tool results
+  // Phase 7 calibration: names/rare acronyms can have slightly lower semantic scores
+  // while having exact lexical evidence in title/body. These guards let strong lexical
+  // evidence rescue a query/document only within a narrow semantic grace window, so
+  // off-topic queries remain empty.
+  semanticLexicalGrace: 0.02, // hybrid gate: lexicalGate may pass if topSem >= semanticMin - grace
+  lexicalRescueMin: 0.8, // normalized lexical score required to rescue a doc
+  lexicalRescueSemanticGrace: 0.05, // rescued doc must be within semanticMin - grace
+  titleMatchMaxDocs: 5, // query token in <= N pool titles counts as a rare title match
+  titleGateSemanticGrace: 0.08, // rare title match may pass the hybrid gate within this semantic grace
+  titleDocSemanticGrace: 0.1, // rare-title-matched doc may be included within this semantic grace
+  titleMatchBoost: 0.01, // small ranking boost for docs whose title matches a rare query token
   relativeGap: 0.55,
   maxResults: 5,
 };
@@ -81,10 +93,12 @@ export class SearchEngine {
     this.docById = new Map();
     this.docIndexById = new Map();
     this.docByUrlKey = new Map();
+    this.titleTokensByDoc = new Map();
     documents.forEach((doc, idx) => {
       this.docById.set(doc.document_id, doc);
       this.docIndexById.set(doc.document_id, idx);
       this.docByUrlKey.set(String(doc.url).replace(/\/+$/, ''), doc);
+      this.titleTokensByDoc.set(doc.document_id, new Set(tokenize(String(doc.title ?? ''), doc.locale)));
     });
 
     // Chunk ranges per document (chunks are contiguous per document in all snapshots).
@@ -189,6 +203,9 @@ export class SearchEngine {
       return { status: 'invalid_request', error: normalized.error, locale, mode, results: [] };
     }
     const query = normalized.query;
+    // Phase 7: lay-phrase expansion for retrieval only (never for answers/guardrails).
+    const expandedQuery = expandQuery(query, locale);
+    const searchQuery = expandedQuery.query;
     const notices = detectNotices(query);
     const embedderAvailable = this.hasEmbedder;
     let semanticUsed = false;
@@ -275,7 +292,7 @@ export class SearchEngine {
 
     // ---- 4) Lexical BM25 scores ----
     const stopwords = stopwordsForLocale(locale);
-    const { tokens: queryTokens } = tokenizeQuery(query, locale, stopwords);
+    const { tokens: queryTokens } = tokenizeQuery(searchQuery, locale, stopwords);
     const lexDocScores = new Map();
     let matchedLexTerms;
     if (this.compactLexical) {
@@ -297,7 +314,7 @@ export class SearchEngine {
     const semDocScores = new Map();
     if (mode !== 'lexical' && embedderAvailable) {
       try {
-        const [queryVector] = await this.embedder.embedQueries([query]);
+        const [queryVector] = await this.embedder.embedQueries([searchQuery]);
         if (!queryVector || queryVector.length !== this.dimension) throw new Error('Unexpected query vector dimension');
         semanticUsed = true;
         const dim = this.dimension;
@@ -338,6 +355,8 @@ export class SearchEngine {
       fusion, lexicalBoostAlpha, rrfK, wLexical, wSemantic, lexicalMin,
       lexicalMinTerms, lexicalMinCoverage, lexicalMinTermsLarge, lexicalMinCoverageLarge,
       filterTrialBoost, definitionBoost, exonToolBoost, maxRelatedLinks, relativeGap,
+      semanticLexicalGrace, lexicalRescueMin, lexicalRescueSemanticGrace,
+      titleMatchMaxDocs, titleGateSemanticGrace, titleDocSemanticGrace, titleMatchBoost,
     } = this.options;
     const hasIdentifierFilter = filters.length > 0;
     // Type-aware ranking cues (Phase 4): prefer the relevant DMDWarrior app page for
@@ -356,6 +375,43 @@ export class SearchEngine {
       ((matchedLexTerms >= lexicalMinTerms && lexCoverage >= lexicalMinCoverage) ||
         (matchedLexTerms >= lexicalMinTermsLarge && lexCoverage >= lexicalMinCoverageLarge) ||
         (matchedLexTerms === 1 && queryTermCount === 1));
+
+    // Phase 7: rare query-token matches in page titles are strong entity signals
+    // (e.g. "ENDEAVOR", "Ali Taghizadeh", expanded "kabızlık"). Only tokens that
+    // occur in at most titleMatchMaxDocs titles of the locale pool qualify.
+    const maxTitleDocs = Number.isFinite(titleMatchMaxDocs) ? titleMatchMaxDocs : 5;
+    const titleCandidateTokens = new Set([...queryTokens].filter((t) => (
+      [...t].length >= 3 || (locale === 'zh' && [...t].length >= 2)
+    )));
+    const titleTokenCounts = new Map();
+    if (titleCandidateTokens.size > 0) {
+      for (const doc of pool) {
+        const titleTokens = this.titleTokensByDoc.get(doc.document_id);
+        if (!titleTokens) continue;
+        for (const token of titleCandidateTokens) {
+          if (titleTokens.has(token)) titleTokenCounts.set(token, (titleTokenCounts.get(token) || 0) + 1);
+        }
+      }
+    }
+    const rareTitleTokens = new Set(
+      [...titleTokenCounts.entries()].filter(([, count]) => count > 0 && count <= maxTitleDocs).map(([token]) => token),
+    );
+    const docHasTitleEvidence = (doc) => {
+      if (rareTitleTokens.size === 0) return false;
+      const titleTokens = this.titleTokensByDoc.get(doc.document_id);
+      if (!titleTokens) return false;
+      for (const token of rareTitleTokens) if (titleTokens.has(token)) return true;
+      return false;
+    };
+    // For a title-match gate (not just a boost), require a page title to contain
+    // all query tokens; this keeps generic weather/time words from passing the gate.
+    const hasFullTitleMatch = queryTokens.length > 0 && pool.some((doc) => {
+      const titleTokens = this.titleTokensByDoc.get(doc.document_id);
+      if (!titleTokens) return false;
+      for (const token of queryTokens) if (!titleTokens.has(token)) return false;
+      return true;
+    });
+
     let finalRanked = [];
 
     if (actualMode === 'lexical') {
@@ -370,11 +426,25 @@ export class SearchEngine {
       }
     } else {
       // Hybrid gate: exact-identifier filters are self-validating; otherwise the
-      // semantic score must clear the calibrated locale floor. Lexical-only
-      // evidence is used only when the semantic model is unavailable (fallback).
+      // semantic score must clear the calibrated locale floor. Phase 7 adds narrow
+      // lexical/title grace windows for names, acronyms and lay phrases.
+      const lexicalGracePass =
+        fusion === 'weighted' &&
+        semanticUsed &&
+        lexicalGate &&
+        topSem !== null &&
+        topSem >= semanticMin - semanticLexicalGrace;
+      const titleGracePass =
+        fusion === 'weighted' &&
+        semanticUsed &&
+        hasFullTitleMatch &&
+        topSem !== null &&
+        topSem >= semanticMin - titleGateSemanticGrace;
       const passes =
         hasIdentifierFilter ||
         (semanticUsed && topSem !== null && topSem >= semanticMin) ||
+        lexicalGracePass ||
+        titleGracePass ||
         (!semanticUsed && lexicalGate);
       if (passes) {
         const fused = [];
@@ -387,13 +457,24 @@ export class SearchEngine {
           for (const doc of pool) {
             const id = doc.document_id;
             const sem = semDocScores.get(id);
-            if (!hasIdentifierFilter && semanticUsed && (sem ?? -1) < semanticMin) continue;
             const lexNorm = (lexDocScores.get(id) || 0) / lexDenom;
+            if (!hasIdentifierFilter && semanticUsed) {
+              const semanticPass = (sem ?? -1) >= semanticMin;
+              const lexicalRescue =
+                lexicalGate &&
+                lexNorm >= lexicalRescueMin &&
+                (sem ?? -1) >= semanticMin - lexicalRescueSemanticGrace;
+              const titleRescue =
+                docHasTitleEvidence(doc) &&
+                (sem ?? -1) >= semanticMin - titleDocSemanticGrace;
+              if (!semanticPass && !lexicalRescue && !titleRescue) continue;
+            }
             let typeBoost = 0;
             if (hasTrialPriorityFilter && doc.source_type === 'clinical_trial') typeBoost += filterTrialBoost;
             if (definitionIntent && doc.source_type === 'dictionary') typeBoost += definitionBoost;
             if (exonToolIntent && doc.source_type === 'tool') typeBoost += exonToolBoost;
-            const score = (sem ?? 0) + lexicalBoostAlpha * lexNorm + typeBoost;
+            const titleBoost = docHasTitleEvidence(doc) ? titleMatchBoost : 0;
+            const score = (sem ?? 0) + lexicalBoostAlpha * lexNorm + typeBoost + titleBoost;
             if (score > 0) fused.push({ id, score });
           }
         } else {

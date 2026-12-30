@@ -1,6 +1,6 @@
 # Rollback Runbook — DMDWarrior AI (Phase 6)
 
-> Bu belge **yayın öncesi hazırlık** runbook'udur; Phase 6'da hiçbir canlı değişiklik/rollback uygulanmadı. Komutlar yalnızca ürün sahibi onayıyla çalıştırılır.
+> Phase 6 kodu canlıda ve `KILL_SWITCH`/`MODEL_ENABLED` mekanizmaları aktiftir; canlı rollback tatbikatı henüz yapılmadı. Bu belge Phase 7 final runbook'udur; komutlar yalnızca ürün sahibi onayıyla çalıştırılır.
 
 ## 1. Hızlı karar matrisi
 
@@ -13,7 +13,7 @@
 | WordPress widget sorunlu | WordPress Custom HTML bloğunu kaldır | Tema/plugin dosyası değişmediği için ek işlem yok |
 | UI asset cache eski kaldı | Deploy sonrası Hostinger cache purge / query-string cache-busting (Phase 7) | Asset'ler 1 saat (Express) / platform cache'te 7 gün olabilir |
 
-## 2. Kill switch (Phase 6 kodu deploy edildikten sonra)
+## 2. Kill switch (canlıda aktif, Phase 6)
 
 1. Hostinger Node.js ortam değişkenlerine `KILL_SWITCH=true` ekle (secret değildir).
 2. Uygulamayı yeniden başlat (Hostinger panel restart veya yeni deploy).
@@ -23,7 +23,7 @@
    - `GET /` ve statik UI yüklenmeye devam eder; arama denemeleri UI'da yerelleştirilmiş "hizmet geçici olarak kullanılamıyor" hatası gösterir.
 4. Geri açmak için `KILL_SWITCH=false` + restart; `/health` `status:"ok"`, `/api/search` normale döner.
 
-Not: Phase 6 deploy edilmeden önce canlıdaki Phase 5 kodu `KILL_SWITCH` değişkenini tanımaz; bu durumda model fallback için `MODEL_ENABLED=false` kullanılabilir veya kod rollback yapılır.
+Not: Canlıda kill switch canlı tatbikatı henüz yapılmadı; davranış yerel testlerle doğrulandı (`tests/security/security.test.js`). Model fallback için alternatif `MODEL_ENABLED=false` + restart (<1 sn lexical fallback, ~253 MB RSS).
 
 ## 3. Snapshot rollback (veri)
 
@@ -55,7 +55,7 @@ node scripts/index/verify-index.mjs
 
 ## 5. App code rollback
 
-- Commit geçmişi: Phase 5 canlı `4668e16` + docs `2469197`; Phase 4 `df7ff27` + `c57b503`; Phase 3 `3dc8862`.
+- Commit geçmişi (canlı): Phase 6 `1b39006` + `c0c17e8` + docs `75f4d89`; önceki: Phase 5 `4668e16` + `2469197`; Phase 4 `df7ff27` + `c57b503`; Phase 3 `3dc8862`. Phase 7 arama düzeltmeleri onaylı deploy sonrası eklenecek (yeni commit SHA'sı yayın kaydına yazılır).
 - Tercih edilen yöntem: yeni bir `git revert <commit>` commit'i oluşturup `origin/main`'e push etmek (geçmişi bozmaz, Hostinger otomatik deploy eder).
 - Acil durumda Hostinger panelindeki önceki başarılı deployment/version'a dönülebilir; her deploy `current -> versions/<id>` symlink'i ile izlenir.
 - Kod rollback sonrası runtime verisi (`phase4-full-v1`) uyumludur; Phase 4 API'si Phase 5 UI olmadan da çalışır. UI/embed kapatmak için Phase 5 routes kaldırılmış önceki commit'e dönmek yeterlidir.
@@ -76,6 +76,6 @@ node scripts/index/verify-index.mjs
 
 ## 8. Bilinen sınırlamalar
 
-- Canlı Hostinger'da Phase 6 kodu deploy edilmeden CORS/CSP/kill switch/backpressure canlıda aktif değildir (Gate 6 sonrası deploy gerekir).
+- Canlıda Phase 6 kodu (CORS/CSP/kill switch/backpressure/`web/` statik sunumu) aktiftir; Phase 7 arama düzeltmeleri yalnızca onaylı deploy sonrası canlıda etkin olur.
 - Snapshot rollback sırasında UI/API kısa süre `503 initializing` döndürebilir (Hostinger restart + model/snapshot yükleme ~1,3 sn).
-- Hostinger platform cache nedeniyle eski statik asset'ler kısa süre önbellekten gelebilir; Phase 7'de cache purge adımı netleştirilecek.
+- Hostinger platform cache nedeniyle eski statik asset'ler kısa süre önbellekten gelebilir; Phase 7'de deploy sonrası başlık/asset doğrulaması yapılır (statikler artık Express'ten `max-age=3600/600` ile sunulur).

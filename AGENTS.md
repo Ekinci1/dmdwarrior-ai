@@ -36,7 +36,8 @@ These rules apply to every agent/session working in this repository and compleme
 - Exact identifiers are hard guardrails: different NCT numbers, exon numbers or drug aliases must never be substituted for each other.
 - The assistant never generates free-text medical answers; advice-seeking queries carry a `notices: ["medical_advice"]` flag for the UI layer.
 - Snapshot builds stage into a temp directory, write checksummed files, keep the previous snapshot, and swap `ACTIVE.json` only after a complete build.
-- Search thresholds (`semanticMinByLocale`, `lexicalMin`, `relativeGap`, …) are calibrated values documented in the Phase 1 report and re-validated in Phase 3; Phase 4 type boosts (`definitionBoost`, `exonToolBoost`, `maxRelatedLinks`) are documented in the Phase 4 report. Re-validate them on a larger held-out set instead of silently changing them.
+- Search thresholds (`semanticMinByLocale`, `lexicalMin`, `relativeGap`, …) are calibrated values documented in the Phase 1 report and re-validated in Phase 3; Phase 4 type boosts (`definitionBoost`, `exonToolBoost`, `maxRelatedLinks`) are documented in the Phase 4 report; Phase 7 lexical grace/rescue, rare-title match gate/doc rescue/boost and lay-term retrieval-only expansion (`src/search/expansions.js`) are documented in the Phase 7 report. Re-validate on main 180 + holdout 40 + regression 25 sets instead of silently changing them; never let expansion alter guardrails or generate answer text.
+- Phase 7 release/ops rules: run `npm run verify:e2e`, `npm run test:retrieval:regressions`, `npm run verify:ui`, `npm run security:audit` before release; after an explicitly approved deployment run `node scripts/verify/phase7-live-smoke.mjs` (read-only smoke, never a load test). Never run load tests against the live site; staging load tests need an identified staging target + explicit permission. Cron install, real WordPress staging embed/CWV, kill-switch/rollback live drills and any deploy require separate explicit product-owner approval; never log raw queries.
 
 ## End of every session
 
@@ -54,7 +55,7 @@ npm run inventory
 npm run index:job -- --mode incremental --dry-run
 npm run index:job -- --mode incremental
 npm run enrich:apps
-npm run index:build -- --version phase5-full-v1 --reuse-from phase4-full-v1
+npm run index:build -- --version <new-version> --reuse-from phase4-full-v1
 npm run index:coverage
 npm run index:rollback -- --list
 npm run cron:dry-run
@@ -71,6 +72,9 @@ npm run start   # local API on 127.0.0.1:3000 (use HOST=0.0.0.0 behind a host pr
 npm run build   # safe deployment build check; NEVER use index:sample as a deploy build
 npm run deploy:package  # local runtime-package/ for server upload (git-ignored)
 npm run test:retrieval
+npm run test:retrieval:regressions
 npm run test:retrieval:holdout
+npm run verify:e2e
+node scripts/verify/phase7-live-smoke.mjs   # only after approved deploy; read-only smoke
 npm run benchmark
 ```
