@@ -73,9 +73,9 @@ Export içinde özel runtime dosyaları, kimlik bilgileri, hasta verisi veya kul
 | Kontrol | Bulgu | Durum |
 |---|---|---|
 | `ai.dmdwarrior.com` erişilebilirliği | HTTPS GET → HTTP 200; `Server: LiteSpeed`; `Content-Type: text/html; charset=UTF-8`; ~42,6 KB; `meta robots noindex`; `<html lang="tr">`; başlık "Çok yakında" (placeholder sayfa) | Yayında (placeholder) |
-| Node.js uygulaması | Bu oturumda hiçbir deploy yapılmadı; herhangi bir Node app oluşturulmadı. Subdomain şu an statik/LiteSpeed placeholder sunuyor; Node runtime bilgisi kamuya açık değil. | **PENDING** |
-| Hostinger plan adı ve limitleri | Ürün sahibi planı "Cloud Professional" olarak bildirdi (spesifikasyonda); gerçek limitler hPanel'den doğrulanmadı. | **PENDING** |
-| Node.js sürüm desteği | sunucuda hangi Node sürümleri seçilebilir bilinmiyor (yerel test: v24.18.0). | **PENDING** |
+| Node.js uygulaması | Ürün sahibi (30 Aralık 2026): Phase 1 commit/push sonrası `ai.dmdwarrior.com` kendisi tarafından GitHub'a bağlanıp yüklenecek. Bu oturumda deploy yapılmadı; subdomain hâlâ statik/LiteSpeed placeholder sunuyor. | Kullanıcı tarafından yapılacak |
+| Hostinger plan adı ve limitleri | Ürün sahibi planı "Cloud Professional" olarak bildirdi (spesifikasyonda); RAM/CPU/process/I/O limitleri hPanel'den henüz paylaşılmadı. | **PENDING** |
+| Node.js sürüm desteği | Ürün sahibi onayı (30 Aralık 2026): **Node 24 destekleniyor.** | **DOĞRULANDI (kullanıcı bildirimi)** |
 | RAM / CPU / process limitleri | Bilinmiyor; yerel ölçüm: cold peak RSS ~450 MB (model + örnek indeks). | **PENDING** |
 | Cron limitleri | Bilinmiyor (min aralık, max süre, env var desteği). | **PENDING** |
 | Kalıcı disk / snapshot / rollback | Bilinmiyor; ihtiyaç: model-cache (~134 MB) + index snapshot'ları + log/yedek için yazılabilir kalıcı disk. | **PENDING** |
@@ -83,7 +83,9 @@ Export içinde özel runtime dosyaları, kimlik bilgileri, hasta verisi veya kul
 | Mevcut kaynak kullanımı | WordPress/Node.js CPU-RAM baseline ve boş kapasite bilinmiyor. | **PENDING** |
 | Trafik tahmini | Son 30 gün eşzamanlı kullanıcı/arama verisi bilinmiyor. | **PENDING** |
 | Staging yük testi izni | Henüz verilmedi; canlıya yük testi yapılmadı. | **PENDING** |
-| MySQL ihtiyacı | Phase 1 prototipi için gerekmedi (JSONL + snapshot). Üretim için zorunlu değil; gerekirse ayrı uygulama DB'si. | Değerlendirilecek |
+| MySQL ihtiyacı | Ürün sahibi kararı (30 Aralık 2026): Phase 1–3 için zorunlu değil; JSONL + binary snapshot + manifest kullanılacak. Gerçek ihtiyaç doğarsa ayrı uygulama DB'si (WordPress DB'si değil). | Karar verildi: gerekmiyor |
+| Git / repo görünürlüğü | Phase 1 commit + push onaylandı ve yapıldı (`main`, commit `8a0f590`). Repo ürün sahibi tarafından **public** yapıldı; yerel dosyalarda secret/local-data/model-cache bulunmadığı `.gitignore` ve dosya listesiyle kontrol edildi. | Tamam (public repo) |
+| Phase 5 arayüz referansı | Ürün sahibi: `https://dmdwarrior.com/duchenne-exon-deletion-tool/` header'ı benzer alınacak; sonra gerekirse düzenlenecek. | Not edildi (Phase 5) |
 
 ### 2.2 Ürün sahibinden istenen hPanel bilgileri
 

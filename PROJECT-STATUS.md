@@ -2,74 +2,65 @@
 
 - **Son güncelleme:** 30 Aralık 2026
 - **Belge sürümü:** PROJECT-SPECIFICATION.md v1.0
-- **Son faz:** Phase 1 — Technical Feasibility & Performance Tests
-- **Güncel durum:** **READY FOR REVIEW** (uygulama ve ölçümler tamamlandı; Gate 1 onayı bekleniyor)
-- **Onay durumu:** Ürün sahibi onayı bekleniyor — Gate 1 (prototip + ölçümler + mimari). Sonraki faz onaylanmadı.
-- **Sonraki faz (Phase 2):** BAŞLAMADI — Gate 1 onayı olmadan geçilmez
+- **Son faz:** Phase 2 — Content Indexing & Data Infrastructure
+- **Güncel durum:** **READY FOR REVIEW** (uygulama, tam çekim, snapshot, coverage ve testler tamamlandı; Gate 2 onayı bekleniyor)
+- **Onay durumu:** Gate 1 onaylandı (Phase 1). **Gate 2 onayı bekleniyor** (Phase 2 kapsamı ve veri doğruluğu). Phase 2 commit/push onayı bekleniyor. Phase 3 onaylanmadı.
+- **Sonraki faz (Phase 3):** BAŞLAMADI — Gate 2 onayı olmadan geçilmez
 - **Maliyet:** 0 USD (ücretli servis/API/GPU/abonelik kullanılmadı)
-- **Git / deploy:** `git init -b main` + `origin` (`https://github.com/Ekinci1/dmdwarrior-ai.git`) tanımlı; **commit yok, push yok, deploy yok**; DNS/cron/WordPress/DB değişikliği yok.
+- **Git / deploy:** Phase 1 commit `8a0f590` → `origin/main` push edildi (repo public). **Phase 2 değişiklikleri commit/push EDİLMEDİ.** Deploy/cron/DNS/WordPress/DB değişikliği yok.
 
 ---
 
 ## Güncel checkpoint
 
-Phase 1 iş paketleri WP1–WP8 ve WP10 tamamlandı. Yerel prototip, model doğrulaması, 100 doc'luk dengeli örnek korpus, 120 + 20 etiketli sorgu, hibrit arama motoru, kalite değerlendirmesi, benchmark, testler ve rapor hazır. WP9 (Hostinger kapasite doğrulaması) hPanel bilgileri beklediği için PENDING; üretim uygunluğu bu nedenle raporlanmadı/askıya alındı. Gate 1 onayı bekleniyor.
+Phase 2 iş paketleri tamamlandı: 9.230 içerik URL'si envanterlendi, tamamı düşük hacimli/checkpoint'li çekimle kayıt altına alındı (9.230 published, 0 hata, 0 eksik), 41.731 chunk'lık `phase2-full-v1` snapshot'ı derlenip doğrulandı (21/21 PASS), coverage 8/8 PASS, artımlı ikinci çalıştırma 0 aksiyon/0 fetch, testler 94/94 PASS. Gate 2 onayı ve Phase 2 commit/push onayı bekleniyor.
 
-## Tamamlanan işler (Phase 1)
+## Tamamlanan işler (Phase 2)
 
-- **Ortam:** Node v24.18.0 + `@huggingface/transformers@4.4.0` + `onnxruntime-node@1.31.1` win32-x64 üzerinde doğrulandı; ESM JS, `node:test`, ESLint 10; `npm ci` için lockfile mevcut.
-- **Model:** `Xenova/multilingual-e5-small` ONNX q8, rev `761b726dd34fb83930e26aab4e9ac3899aa1fa78`, 134 MB toplam; SHA-256 manifest; offline yükleme (`allowRemoteModels=false`); 384 dim, L2 norm = 1; `query:`/`passage:` önekleri doğrulandı.
-- **Kaynak envanteri:** 9.620 benzersiz sitemap URL; içerik 9.230 sayfa (WP 4.260; Clinical Trials 520; Dictionary 4.060; Exon Tool 390) + 390 hub. WP REST yalnızca İngilizce (418 post + 8 sayfa); çeviriler `/{lang}/…` URL'lerinde (10 dil). Ayrıntı: `docs/phases/source-access-and-hosting-checklist.md`.
-- **Örnek korpus:** 10 dil × 10 doc = 100 yayımlanmış sayfa (40 sözlük, 30 CT, 20 makale, 10 araç) + 468 chunk; %100 çekim başarısı; canonical uyuşmazlığı 0; tüm URL'ler sitemap envanterinden.
-- **İndeks:** `local-data/index/snapshots/phase1-sample-v1` (documents 92.325 B + chunks 489.445 B + vectors 718.848 B + manifest; toplam 1.302.145 B); `npm run index:verify` **19/19 PASS**.
-- **Etiketli sorgular:** `tests/retrieval/queries.jsonl` 120 sorgu (10 dil × 12 kategori) + `holdout-queries.jsonl` 20 sorgu.
-- **Arama motoru:** BM25 + E5 cosine + RRF + hard NCT/ekzon/ilaç-alias guardrail + dil tercihi/etiketli fallback + relevance gate + lexical-only fallback (`src/search/*`, `src/model/*`).
-- **Kalite (`npm run test:retrieval`):**
-  - Hybrid: pozitif **70/70**, exact guardrail **20/20** (yanlış exact **0**), ilgisiz boş **10/10**, olmayan NCT boş **10/10**, tıbbi öneri uyarısı **10/10**, ihlal **0**; p50 4,19 / p95 7,88 ms.
-  - Semantic: 70/70 pozitif, 20/20 exact, 10/10 ilgisiz, 10/10 olmayan NCT.
-  - Lexical-only: 69/70 pozitif (ru 6/7), 20/20 exact, 7/10 ilgisiz boş (3 yanlış pozitif), 10/10 olmayan NCT.
-  - Held-out hybrid: **10/10 pozitif, 10/10 ilgisiz boş**, 0 ihlal.
-- **Benchmark (`npm run benchmark`, i7-11800H / 16T / 15,75 GB RAM):**
-  - Cold (medyan): hazır 1.216,9 ms (model 1.116,2 ms), ilk sorgu 26,59 ms, peak RSS **450,5 MB** (< 600 MB hedefi).
-  - Warm hybrid (360 sorgu): p50 4,07 / p95 6,48 / p99 8,15 ms; ~244 qps; CPU ~33 ms/sorgu.
-  - Eşzamanlılık 1/5/10: 0 hata, 0 timeout (5 s); p95 6,65 → 28,65 → 83,99 ms; throughput ~230 → 230 → 208 qps (kuyruk davranışı raporlandı; concurrency limiti seçilmedi).
-  - Model arızası fallback: 110/110 ilgili yanıt `mode:"lexical"` + `modelFallback:true`; lexical-only cold RSS 87 MB, p50 0,07 ms.
-  - 10k chunk projeksiyonu (ölçüm değil): vektör 15,36 MB; tahmini snapshot ~27,8 MB.
-- **Testler / lint:** `npm test` **58/58 PASS**, `npm run lint` **0 hata**, `npm audit` **0 açık**.
-- **Dokümantasyon:** `README.md`, `AGENTS.md`, `docs/phases/PHASE-1-FEASIBILITY-REPORT.md`, `docs/phases/source-access-and-hosting-checklist.md`, `docs/phases/artifacts/phase1-*.json`.
+- **Envanter:** 9.230 içerik URL'si: article 4.180, page 80, clinical_trial 520, dictionary 4.060, tool 390; 923 translation group (10/10 dil, tam); 390 hub + 70 arşiv gerekçeli hariç; 0 duplicate/conflict. (`phase2-inventory-summary.json`)
+- **Kayıtlar:** `local-data/content/records/` 9.230 JSON kayıt (atomik); 9.230 published, 0 unavailable, 0 missing; 41.731 chunk (ort. 4,52/doc, max 5); 0 boş başlık/açıklama/chunk; 0 canonical uyuşmazlığı; 0 duplicate URL; 952 doc'ta NCT; 4.260 dokümanda ISO tarih (WP); 10 CT sayfasında (1 çalışma: DT-DEC01) NCT yok. (`phase2-coverage.json`)
+- **Tam çekim:** job-…-8hjz (full) ve job-…-2hnn (resume) tamamlandı; 0 failure/0 blocked/0 transient. Operasyonel not: server restart bildirimi sonrası ilk süreç arka planda devam etti; resume 09:46–10:08 arasında eşzamanlı çalıştı (son ~4.643 sayfa iki kez çekilmiş olabilir; veri idempotent/atomik olduğu için 9.230 tekil kayıt, 0 hata). `job.lock` sonraki çalışmalar için eklendi. (`phase2-job-full.json`, `phase2-job-resume.json`)
+- **Snapshot:** aktif `phase2-full-v1` — 9.230 doc / 41.731 chunk; documents 9.228.548 B + chunks 44.099.506 B + vectors 64.098.816 B = 117.426.870 B (~117,43 MB); E5 q8 embedding 22 dk 31 sn (~30,9 chunk/s); `index:verify` **21/21 PASS**; `phase1-sample-v1` ve `.prev-*` rollback için korunuyor. (`phase2-index-build.json`, `phase2-index-verify.json`)
+- **Artımlı/idempotency:** Canlı dry-run ve canlı incremental (job-…-p0l8): 0 aksiyon, 9.230 skip (`lastmod_unchanged`), 0 fetch, 12,75 s, 0 hata. Fixture testleri: add/update/unchanged/404-unavailable/redirect/blocked/transient/kept/resume/limit/URL-slash/rollback.
+- **Coverage & rollback araçları:** `npm run index:coverage`, `npm run index:rollback -- --list/--to`, `npm run cron:dry-run`; rollback listesi `phase2-rollback-list.json`.
+- **Test/lint/audit:** `npm test` **94/94 PASS** (unit 58, integration 27, security 4, retrieval-fixture 5); `npm run lint` 0 hata; `npm audit` 0 açık.
+- **Full-site retrieval sanity (resmi değil, Phase 3 hazırlığı):** hybrid pozitif 69/70 (%98,6); ilgisiz 10/10 boş; olmayan NCT 10/10 boş; tıbbi öneri uyarısı 10/10; invariant ihlali 0; p50 12,2 ms / p95 24,4 ms. Eski kapalı-dünya `exact_only_top5` etiketi tam korpusta birden çok meşru eşleşme nedeniyle FAIL görünür; hard-filter sızıntısı **0**, beklenen trial/tool sonuçları döner. (`phase2-full-eval-sanity.json`)
+- **Tam snapshot bellek baseline'ı (lexical engine, model yok):** snapshot load 329 ms; RSS 359 MB → BM25 init 8.689 ms → RSS **630,5 MB**; model ile ~1,0–1,1 GB beklentisi. (`phase2-full-engine-baseline.json`)
+
+## Phase 1 özeti (tamamlandı, Gate 1 onaylı)
+
+Model `Xenova/multilingual-e5-small` q8 (134 MB); 100 doc'luk örnek korpus; 120 + 20 etiketli sorgu; hybrid 70/70 pozitif, exact 20/20 (0 yanlış), ilgisiz 10/10 boş; warm p50 ~4,1 ms / p95 ~6,5 ms; cold peak RSS ~450 MB; lexical fallback çalışıyor. Ayrıntı: `docs/phases/PHASE-1-FEASIBILITY-REPORT.md`; artifact'lar `docs/phases/artifacts/phase1-*.json`.
 
 ## Bekleyen işler / açık noktalar
 
-- **WP9 Hostinger uygunluğu (PENDING):** plan adı, Node.js sürüm desteği, RAM/CPU/process/I/O limitleri, cron limitleri, kalıcı disk/snapshot, outbound ağ, mevcut kaynak kullanımı, son 30 gün trafik tahmini, `ai.dmdwarrior.com` Node app durumu, staging test izni. İlgili istek listesi raporda (§10.2) ve `source-access-and-hosting-checklist.md` §2.2'de.
-- **Gate 1 onayı:** rapor/prototip/ölçümler/mimari için açık ürün sahibi onayı bekleniyor.
-- **Git:** ilk commit + push için ayrı onay bekleniyor; GitHub repo görünürlüğünün private olduğu doğrulanmalı.
-- **Phase 2 (başlamadı):** onay sonrası planlanan kapsam — adapter'lar, tam envanter, şema/chunking/snapshot, full/incremental index + checkpoint + dry-run + rollback, coverage raporu, cron dry-run. Üretim cron'u yalnızca son onayla.
+- **Gate 2 onayı (PENDING):** Phase 2 kapsamı ve veri doğruluğu.
+- **Phase 2 commit + push onayı (PENDING):** 53+ yeni/değişik dosya commit edilmedi. (Repo public.)
+- **Phase 3 (başlamadı):** API (`POST /api/search`, `GET /health`), validation, lexical fallback, resident model; tam korpus için açık-dünya etiket seti + eşik yeniden kalibrasyonu + held-out; **bellek optimizasyonu** (tam snapshot BM25/engine ayak izi Hostinger için kritik); rapor `PHASE-3-SEARCH-REPORT.md`.
+- **Hostinger (üretim uygunluğu PENDING):** Node 24 destekleniyor (kullanıcı onayı). RAM/CPU/process/I/O limitleri, cron limitleri, kalıcı disk, mevcut kaynak kullanımı hâlâ bekleniyor. Kullanıcı commit/push sonrası `ai.dmdwarrior.com`'u kendisi bağlayıp yükleyecek. Üretim cron'u kurulmadı.
+- **Editoryal (opsiyonel):** WP `page` kayıtlarının (Home/Contact/Privacy vb.) indekste kalması; CT/sözlük tarihleri; DT-DEC01 NCT'si.
+- **Phase 5 notu:** Arayüz header referansı `https://dmdwarrior.com/duchenne-exon-deletion-tool/`; metinler biz hazırlayıp onaya sunacağız.
 
-## Bilinen limitasyonlar
+## Bilinen limitasyonlar / riskler
 
-- Örneklem küçük (100 doc, dil başına 10); tüm siteye (~9.230 içerik sayfası) ölçek iddiası yok.
-- `semanticMin` eşikleri aynı 120 sorguluk setten kalibre edildi (in-sample); 20 held-out geçti ama Phase 3'te daha büyük bağımsız setle yeniden doğrulanmalı.
-- 8 dil için ana dil hakemliği yok (ürün sahibi: ileride).
-- İlaç/trial alias listesi prototip (4 grup); tam korpus için genişletilmeli.
-- CT ve Dictionary sayfalarında güvenilir ISO güncelleme tarihi çıkarılamadı; `updatedAt` yalnızca WP makalelerinde var.
-- Canlı korpusta tüm diller tam çeviri olduğundan İngilizce fallback gerçek veride tetiklenmedi; fixture testiyle doğrulandı.
-- Lexical-only fallback kalitesi düşük (3 ilgisiz yanlış pozitif, 1 ru pozitif kaçırma).
-- Tıbbi öneri algılama kural tabanlı; acil durum uyarısı Phase 5 UI kapsamında.
-- Hostinger kapasitesi doğrulanmadı → üretim uygunluğu PENDING. `ai.dmdwarrior.com` şu an LiteSpeed "Çok yakında" placeholder'ı; bu oturumda dokunulmadı.
-- Geliştirme makinesinde HF indirmesi için `NODE_USE_SYSTEM_CA=1` gerekli (TLS araya girme); runtime offline.
+- Tam snapshot runtime belleği (~630 MB lexical-only; modelle ~1,0–1,1 GB beklentisi) Hostinger RAM limitine karşı **yüksek risk** → Phase 3/6 optimizasyonu gerekli.
+- Snapshot disk 117,43 MB + model 134 MB; Hostinger disk kalıcılığı doğrulanmadı.
+- Phase 1 etiket seti kapalı-dünya (100 doc) — tam korpusta exact etiketler güncellenmeli, eşikler yeniden kalibre edilmeli.
+- CT/dictionary/tool için güvenilir ISO güncelleme tarihi yok (4.970 doc).
+- Chunk sınırı 5; dokümanların %78'i sınırda (uzun kuyruklar indeks dışı).
+- 10 CT sayfasında (1 çalışma) NCT yok.
+- 8 dilde ana dil hakemliği yok.
+- Eşzamanlı çekim olayı: veri etkilenmedi (0 hata/duplicate); `job.lock` sonraki çalışmalar için aktif.
+- HTML çıkarım gürültüsü (footer/CTA) bazı Next.js sayfalarında olabilir; sistematik örnekleme Phase 3/4'te.
 
 ## Sonraki güvenli adım
 
-Ürün sahibi Gate 1 onayını versin ve hPanel bilgilerini paylaşsın; onay sonrası (ayrı onayla) ilk commit/push değerlendirilir, ardından Phase 2 planı ürün sahibi onayına sunulur. Onay olmadan kod değişikliği, commit, push, deploy veya sonraki faza geçiş yapılmaz.
+Ürün sahibi Gate 2 onayını ve Phase 2 commit/push onayını verir; ardından Phase 3 planı/onayı ile arama API'si, tam korpus kalibrasyonu ve bellek optimizasyonu başlar. Onay olmadan commit/push/deploy/Phase 3 yok.
 
 ## Önemli dosyalar
 
-- `PROJECT-SPECIFICATION.md` — ana spesifikasyon
-- `PROJECT-STATUS.md` — bu dosya
-- `README.md`, `AGENTS.md`
-- `docs/phases/PHASE-1-PLAN.md` — onaylanan plan
-- `docs/phases/PHASE-1-FEASIBILITY-REPORT.md` — **Phase 1 teslimat raporu**
-- `docs/phases/source-access-and-hosting-checklist.md` — kaynak erişim + hosting kontrol listesi
-- `docs/phases/artifacts/` — benchmark, eval, holdout, model manifest/verify, index verify, source inventory
-- `tests/retrieval/queries.jsonl`, `tests/retrieval/holdout-queries.jsonl`
-- Git dışı: `model-cache/`, `local-data/` (korpus, snapshot, benchmark, raw cache)
+- `PROJECT-SPECIFICATION.md`, `PROJECT-STATUS.md`, `README.md`, `AGENTS.md`
+- `docs/phases/PHASE-1-FEASIBILITY-REPORT.md`, `docs/phases/PHASE-2-PLAN.md`, **`docs/phases/PHASE-2-INDEXING-REPORT.md`**
+- `docs/phases/source-access-and-hosting-checklist.md`
+- `docs/phases/artifacts/phase1-*.json`, `phase2-*.json`
+- `tests/retrieval/queries.jsonl`, `holdout-queries.jsonl`
+- Git dışı: `model-cache/`, `local-data/` (records 9.230, inventory, jobs, snapshots `phase2-full-v1` + `phase1-sample-v1`, coverage, raw cache)

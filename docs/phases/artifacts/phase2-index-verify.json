@@ -1,0 +1,153 @@
+{
+  "verifiedAt": "2026-12-30T10:32:00.166Z",
+  "snapshot": "C:\\Users\\ekinc\\AI\\local-data\\index\\snapshots\\phase2-full-v1",
+  "index_version": "phase2-full-v1",
+  "snapshot_files": {
+    "documents.json": {
+      "sha256": "a6ad9272141e7eda9c86d0259e90dc4beb537f0f44fc9e3c4d0349ac2519c93c",
+      "bytes": 9228548
+    },
+    "chunks.json": {
+      "sha256": "52119addf0413b2bae38d4881a457b122e7aa19f8c3161d1a430bb390b2dc36c",
+      "bytes": 44099506
+    },
+    "vectors.f32": {
+      "sha256": "56f5e0351505b6dd35bbe1412e350c89b764429c7e25f5d740c195e0b405f8ff",
+      "bytes": 64098816
+    }
+  },
+  "total_checks": 21,
+  "passed": 21,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "active.index_version == manifest.index_version",
+      "ok": true,
+      "detail": "phase2-full-v1 / phase2-full-v1"
+    },
+    {
+      "name": "documents == manifest.doc_count",
+      "ok": true,
+      "detail": "9230 / 9230"
+    },
+    {
+      "name": "chunks == manifest.chunk_count",
+      "ok": true,
+      "detail": "41731 / 41731"
+    },
+    {
+      "name": "vectors length == chunks * dim",
+      "ok": true,
+      "detail": "16024704"
+    },
+    {
+      "name": "embedding_dim == 384",
+      "ok": true,
+      "detail": "384"
+    },
+    {
+      "name": "no duplicate document_id",
+      "ok": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "name": "no duplicate URL",
+      "ok": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "name": "all URLs allowed (https, dmdwarrior.com)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all URLs valid public result URLs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all docs have title/description/status/locale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 10 locales represented",
+      "ok": true,
+      "detail": "{\"en\":923,\"tr\":923,\"zh\":923,\"hi\":923,\"es\":923,\"fr\":923,\"de\":923,\"pt\":923,\"ru\":923,\"ar\":923}"
+    },
+    {
+      "name": "all docs have required metadata fields",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all source types present",
+      "ok": true,
+      "detail": "{\"article\":4180,\"clinical_trial\":520,\"dictionary\":4060,\"page\":80,\"tool\":390}"
+    },
+    {
+      "name": "no duplicate chunk_id",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "chunk vector offsets contiguous",
+      "ok": true,
+      "detail": "0 bad offsets"
+    },
+    {
+      "name": "chunk text hashes match",
+      "ok": true,
+      "detail": "0 mismatches"
+    },
+    {
+      "name": "no orphan chunks",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "chunk embedding_model matches manifest",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "all chunk vectors L2-normalized",
+      "ok": true,
+      "detail": "0 bad norms"
+    },
+    {
+      "name": "document chunk_count matches chunks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every doc has >=1 chunk",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "counts": {
+    "documents": 9230,
+    "chunks": 41731,
+    "by_locale": {
+      "en": 923,
+      "tr": 923,
+      "zh": 923,
+      "hi": 923,
+      "es": 923,
+      "fr": 923,
+      "de": 923,
+      "pt": 923,
+      "ru": 923,
+      "ar": 923
+    },
+    "by_type": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 4060,
+      "page": 80,
+      "tool": 390
+    },
+    "vectors_bytes": 64098816
+  }
+}

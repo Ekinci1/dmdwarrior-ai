@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-30T10:40:00.000Z",
+  "note": "Local baseline on the full snapshot without the ONNX model (lexical engine only). Not a production guarantee. The real service also loads the E5 model (~350-450 MB RSS).",
+  "snapshot": "phase2-full-v1",
+  "docCount": 9230,
+  "chunkCount": 41731,
+  "snapshotLoadMs": 329,
+  "rssAfterSnapshotLoadMB": 359.1,
+  "bm25EngineInitMs": 8689,
+  "rssAfterEngineInitMB": 630.5,
+  "heapUsedAfterEngineInitMB": 350.2,
+  "maxRssMB": 630.5,
+  "lexicalQuerySamples": [
+    { "query": "exon skipping", "locale": "en", "status": "ok", "results": 5, "ms": 22 },
+    { "query": "ekzon atlama", "locale": "tr", "status": "ok", "results": 5, "ms": 9.5 },
+    { "query": "Viltolarsen phase 3 results", "locale": "en", "status": "ok", "results": 2, "ms": 5.3 },
+    { "query": "NCT04906460", "locale": "en", "status": "ok", "results": 2, "ms": 1.8 }
+  ],
+  "machine": "Windows 11 Pro x64, i7-11800H (16 logical CPUs), 15.75 GB RAM, Node v24.18.0"
+}

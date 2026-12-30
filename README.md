@@ -5,24 +5,35 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Specification:** [PROJECT-SPECIFICATION.md](PROJECT-SPECIFICATION.md) (7 phases, binding rules)
 - **Current status:** [PROJECT-STATUS.md](PROJECT-STATUS.md)
 - **Phase 1 report:** [docs/phases/PHASE-1-FEASIBILITY-REPORT.md](docs/phases/PHASE-1-FEASIBILITY-REPORT.md)
+- **Phase 2 report:** [docs/phases/PHASE-2-INDEXING-REPORT.md](docs/phases/PHASE-2-INDEXING-REPORT.md)
 
-> Current stage: **Phase 1 — Technical Feasibility & Performance Tests (READY FOR REVIEW, Gate 1 pending)**.
-> Phases 2–7 have not started. No public API server exists yet.
+> Current stage: **Phase 2 — Content Indexing & Data Infrastructure (READY FOR REVIEW, Gate 2 pending)**.
+> Phase 1 is approved (Gate 1) and committed (`8a0f590`). Phases 3–7 have not started. No public API server exists yet.
 
-## Architecture (Phase 1 prototype)
+## Architecture
+
+**Phase 2 full content pipeline (active snapshot `phase2-full-v1`):**
 
 ```
-DMDWarrior public sources (read-only, low-volume)
-  -> src/indexer/sources/http.js        allowlisted HTTPS fetcher + raw cache
-  -> src/indexer/normalize/html.js      metadata / main text extraction
-  -> src/indexer/normalize/chunk.js     deterministic chunking
-  -> local-data/sample-corpus.jsonl     100 docs (10 locales x 10 docs)
-  -> scripts/index/build-sample-index.mjs
-       E5 embeddings (Xenova/multilingual-e5-small, ONNX q8, local files only)
-  -> local-data/index/snapshots/phase1-sample-v1/
-       documents.json + chunks.json + vectors.f32 + manifest.json (SHA-256)
-  -> src/search/engine.js               BM25 + E5 cosine + RRF + exact-ID guardrails
+DMDWarrior public sitemaps (read-only, allowlisted, low rate)
+  -> src/indexer/sources/sitemaps.js     sitemap reader (WP post/page, CT, 10-lang dictionary, tool)
+  -> src/indexer/sources/inventory.js    URL -> {type, locale, source_id, translation_group_id, document_id}
+       local-data/inventory/             inventory.json / entries.jsonl / inventory-summary.json
+  -> scripts/index/run-job.mjs           full | incremental | dry-run | limit | resume | lock
+       fetch: src/indexer/sources/fetch-page.js   retry/backoff + ok|removed|redirected|blocked|transient
+       record: src/indexer/page-processor.js      metadata/chunks/NCT/canonical/content_hash
+       store: src/indexer/records.js              local-data/content/records/{type}/{locale}/*.json (atomic)
+       job: src/indexer/job.js                    checkpoint/resume + safe removal verification
+  -> scripts/index/build-index.mjs       E5 q8 local embeddings -> versioned snapshot (atomic swap)
+       local-data/index/snapshots/phase2-full-v1/
+         9,230 docs · 41,731 chunks · documents.json + chunks.json + vectors.f32 + manifest.json
+  -> scripts/index/coverage.mjs          coverage + quality checks
+  -> scripts/index/rollback.mjs          verified rollback to a previous snapshot
 ```
+
+**Phase 1 prototype (retained for comparison/rollback):** `phase1-sample-v1` — 100 docs / 468 chunks, built from `local-data/sample-corpus.jsonl` with `scripts/index/build-sample-index.mjs`.
+
+**Search engine (`src/search/engine.js`):** BM25 + E5 cosine + RRF + exact NCT/exon/drug-alias guardrails + locale preference with labeled English fallback + relevance gate + lexical-only fallback. Public HTTP API does not exist yet (Phase 3).
 
 Key source files:
 
@@ -64,11 +75,18 @@ Notes:
 | Command | Supported | Description |
 |---|---|---|
 | `npm ci` | yes | Reproducible install from lockfile |
-| `npm test` | yes | 58 deterministic unit/integration/security/retrieval-fixture tests (no network, no model needed) |
+| `npm test` | yes | 94 deterministic unit/integration/security/retrieval-fixture tests (no network, no model needed) |
 | `npm run lint` | yes | ESLint 10 flat config (`eslint.config.js`) |
 | `npm run discover:sources` | yes | Read-only sitemap + WP REST discovery -> `local-data/discovery/` |
 | `npm run fetch:sample` | yes | Low-volume fetch of the 100-doc sample corpus -> `local-data/sample-corpus.jsonl` |
-| `npm run index:sample` | yes | Build versioned sample snapshot with local E5 embeddings (offline) |
+| `npm run index:sample` | yes | Build the Phase 1 100-doc sample snapshot with local E5 embeddings (offline) |
+| `npm run inventory` | yes | Build full content inventory from fresh public sitemaps -> `local-data/inventory/` |
+| `npm run index:job -- --mode incremental --dry-run` | yes | Plan a full/incremental indexing job without fetching pages or writing records |
+| `npm run index:job -- --mode incremental` | yes | Execute an incremental content job (fetch changed/new pages, verify removals, checkpoint/resume, lock) |
+| `npm run index:build -- --version phase2-full-v1` | yes | Build a versioned full-site snapshot from `local-data/content/records` (local E5 embeddings) |
+| `npm run index:coverage` | yes | Coverage + data-quality report vs inventory and active snapshot |
+| `npm run index:rollback -- --list` / `-- --to <snapshot>` | yes | List snapshots or activate a verified previous snapshot |
+| `npm run cron:dry-run` | yes | Dry-run plan suitable for a future cron job (no cron installed) |
 | `npm run index:verify` | yes | Verify active snapshot checksums, URLs, vectors, duplicates |
 | `npm run verify:model` | yes | Verify local model loading, dimension, normalization and sanity similarities |
 | `npm run test:retrieval` | yes | Evaluate 120 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase1-eval-summary.json` |
@@ -81,12 +99,21 @@ Useful direct scripts: `node scripts/benchmark/evaluate.mjs --semantic-min 0.85 
 ## Phase 1 measured results (summary)
 
 - Model: `Xenova/multilingual-e5-small`, ONNX `q8` (`model_quantized.onnx`, 118,308,185 bytes, SHA-256 `f80102d3…f98c193`), 384 dims, MIT-licensed upstream `intfloat/multilingual-e5-small`. Model cache total 140,463,462 bytes.
-- Labeled evaluation (120 queries, 10 locales): hybrid **70/70** positive top-5 hits, **20/20** exact NCT/exon guardrail cases with **0** wrong exact matches, **10/10** irrelevant queries empty, **10/10** absent NCT empty, **10/10** medical-advice notices, **0** locale/URL/limit/duplicate invariant violations.
-- Held-out mini set (20 queries): hybrid **10/10** positives, **10/10** irrelevant empty.
+- Labeled evaluation (120 queries, 10 locales, 100-doc sample snapshot): hybrid **70/70** positive top-5 hits, **20/20** exact NCT/exon guardrail cases with **0** wrong exact matches, **10/10** irrelevant queries empty, **10/10** absent NCT empty, **10/10** medical-advice notices, **0** locale/URL/limit/duplicate invariant violations. Held-out 20 queries: **10/10** positives, **10/10** irrelevant empty.
 - Lexical-only fallback (no model): positive 69/70, exact 20/20, irrelevant empty 7/10 (degraded, as expected).
 - Local benchmark (i7-11800H, 16 logical CPUs, 15.75 GB RAM, Node 24.18.0): cold ready ~1.2 s median (model load ~1.1 s), warm hybrid p50 ~4.1 ms / p95 ~6.5 ms, peak RSS ~450 MB (single process, model + sample index). Concurrency 1/5/10: no errors/timeouts; p95 grows 6.7 → 28.7 → 84 ms; throughput stays ~210–245 qps (single-process ONNX inference serializes CPU work).
 
 Full numbers and limitations are in the [Phase 1 feasibility report](docs/phases/PHASE-1-FEASIBILITY-REPORT.md).
+
+## Phase 2 measured results (summary)
+
+- **Inventory:** 9,230 published content URLs across 10 locales — 4,180 articles, 80 WordPress pages, 520 clinical trials, 4,060 dictionary terms, 390 tool pages; 923 complete translation groups (10/10 locales); 390 hub + 70 archive URLs excluded by rule.
+- **Full fetch:** 9,230 / 9,230 records fetched (`published`), 0 failures, 0 unavailable, 0 missing; 41,731 chunks (avg 4.52/doc). 0 empty titles/descriptions/chunks, 0 canonical mismatches, 0 duplicate URLs. Coverage checks **8/8 PASS**.
+- **Snapshot:** active `phase2-full-v1` — 9,230 docs / 41,731 chunks; `documents.json` 9.2 MB, `chunks.json` 44.1 MB, `vectors.f32` 64.1 MB (117.43 MB total payload); embedding 22 min 31 s (~30.9 chunks/s); `index:verify` **21/21 PASS**; previous `phase1-sample-v1` retained for rollback.
+- **Incremental/idempotency:** live incremental run after the full fetch: 0 actions, 9,230 pages skipped (`lastmod_unchanged`), 0 network fetches, 12.75 s. Full/incremental/dry-run/limit/resume/removal-safety/rollback covered by tests (94/94 pass).
+- **Known production risk:** full snapshot runtime memory — lexical engine alone uses ~630 MB RSS (BM25 build ~8.7 s); with the E5 model expect ~1.0–1.1 GB RSS. Must be optimized / verified against Hostinger limits in Phase 3/6.
+
+Full numbers, evidence and limitations are in the [Phase 2 indexing report](docs/phases/PHASE-2-INDEXING-REPORT.md).
 
 ## Data, privacy and cost rules
 

@@ -45,6 +45,13 @@ npm run lint
 npm run discover:sources
 npm run fetch:sample
 npm run index:sample
+npm run inventory
+npm run index:job -- --mode incremental --dry-run
+npm run index:job -- --mode incremental
+npm run index:build -- --version phase2-full-v1
+npm run index:coverage
+npm run index:rollback -- --list
+npm run cron:dry-run
 npm run index:verify
 npm run verify:model
 npm run test:retrieval

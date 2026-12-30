@@ -1,0 +1,721 @@
+{
+  "job_id": "job-2026-12-30T09-21-48-184Z-fsp5",
+  "mode": "incremental",
+  "started_at": "2026-12-30T09:21:48.184Z",
+  "dry_run": true,
+  "planned": {
+    "totalInventory": 9230,
+    "totalRecords": 0,
+    "add": 9230,
+    "refresh": 0,
+    "skip": 0,
+    "verify_removed": 0,
+    "deferred": 0,
+    "reasons": {
+      "add:new": 9230
+    }
+  },
+  "finished_at": "2026-12-30T09:21:48.191Z",
+  "would_execute": 9230,
+  "deferred": 0,
+  "samples": [
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body",
+      "url": "https://dmdwarrior.com/ar/18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns",
+      "url": "https://dmdwarrior.com/ar/3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene",
+      "url": "https://dmdwarrior.com/ar/a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:accredited-duchenne-centers-adc-global-program",
+      "url": "https://dmdwarrior.com/ar/accredited-duchenne-centers-adc-global-program/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026",
+      "url": "https://dmdwarrior.com/ar/agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/ar/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/ar/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:agamree-vamorolone-latin-america-31-countries",
+      "url": "https://dmdwarrior.com/ar/agamree-vamorolone-latin-america-31-countries/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:agamree-vamorolone-will-be-covered-in-slovenia-by-the-slovenian-health-insurance-fund",
+      "url": "https://dmdwarrior.com/ar/agamree-vamorolone-will-be-covered-in-slovenia-by-the-slovenian-health-insurance-fund/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:age-specific-care-considerations-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/age-specific-care-considerations-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:aji-bio-pharma-gene-tools-llc-collaboration-for-duchenne-muscular-dystrophy-dmd",
+      "url": "https://dmdwarrior.com/ar/aji-bio-pharma-gene-tools-llc-collaboration-for-duchenne-muscular-dystrophy-dmd/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
+      "url": "https://dmdwarrior.com/ar/ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:alltrna-trna-technology-for-dmd",
+      "url": "https://dmdwarrior.com/ar/alltrna-trna-technology-for-dmd/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:ankle-foot-orthosis-afo-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/ankle-foot-orthosis-afo-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:anvisa-cancels-elevidys-registration-brazil",
+      "url": "https://dmdwarrior.com/ar/anvisa-cancels-elevidys-registration-brazil/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:approved-treatments-for-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/approved-treatments-for-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:assistive-devices-for-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/assistive-devices-for-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:atossa-therapeutics-receives-fda-orphan-drug-designation-for-z-endoxifen-for-the-treatment-of-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/atossa-therapeutics-receives-fda-orphan-drug-designation-for-z-endoxifen-for-the-treatment-of-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:atossa-therapeutics-receives-fda-rare-pediatric-disease-designation-for-z-endoxifen-for-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/atossa-therapeutics-receives-fda-rare-pediatric-disease-designation-for-z-endoxifen-for-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:autism-spectrum-disorders-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/autism-spectrum-disorders-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:avidity-biosciences-announces-positive-pre-bla-meeting-with-u-s-fda-for-del-zota-in-dmd44-with-a-submission-planned-for-q1-2026",
+      "url": "https://dmdwarrior.com/ar/avidity-biosciences-announces-positive-pre-bla-meeting-with-u-s-fda-for-del-zota-in-dmd44-with-a-submission-planned-for-q1-2026/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:avidity-biosciences-announces-positive-topline-del-zota-data-showing-consistent-statistically-significant-improvements-in-dystrophin",
+      "url": "https://dmdwarrior.com/ar/avidity-biosciences-announces-positive-topline-del-zota-data-showing-consistent-statistically-significant-improvements-in-dystrophin/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:avidity-biosciences-announces-u-s-managed-access-program-map-for-investigational-therapy-del-zota-in-dmd44",
+      "url": "https://dmdwarrior.com/ar/avidity-biosciences-announces-u-s-managed-access-program-map-for-investigational-therapy-del-zota-in-dmd44/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:avidity-biosciences-aoc-1044-safari44-phase-3-dmd-trial-nct07587242",
+      "url": "https://dmdwarrior.com/ar/avidity-biosciences-aoc-1044-safari44-phase-3-dmd-trial-nct07587242/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:avidity-biosciences-del-zota-increase-dystrophin-phase-1-2-clinical-trial",
+      "url": "https://dmdwarrior.com/ar/avidity-biosciences-del-zota-increase-dystrophin-phase-1-2-clinical-trial/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:avidity-biosciences-enters-into-agreement-to-be-acquired-by-novartis",
+      "url": "https://dmdwarrior.com/ar/avidity-biosciences-enters-into-agreement-to-be-acquired-by-novartis/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:avidity-biosciences-prepares-for-three-rare-muscle-disease-programs-2025-bla-submission-and-commercialization",
+      "url": "https://dmdwarrior.com/ar/avidity-biosciences-prepares-for-three-rare-muscle-disease-programs-2025-bla-submission-and-commercialization/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:becker-muscular-dystrophy-bmd",
+      "url": "https://dmdwarrior.com/ar/becker-muscular-dystrophy-bmd/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:becker-muscular-dystrophy-eligible-for-elevidys-gene-therapy",
+      "url": "https://dmdwarrior.com/ar/becker-muscular-dystrophy-eligible-for-elevidys-gene-therapy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:belief-biomed-announced-successful-completion-of-first-dose-of-bbm-d101-gene-therapy",
+      "url": "https://dmdwarrior.com/ar/belief-biomed-announced-successful-completion-of-first-dose-of-bbm-d101-gene-therapy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:belief-biomed-announces-ind-clearance-by-fda-for-duchenne-muscular-dystrophy-gene-therapy-candidate-bbm-d101",
+      "url": "https://dmdwarrior.com/ar/belief-biomed-announces-ind-clearance-by-fda-for-duchenne-muscular-dystrophy-gene-therapy-candidate-bbm-d101/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:belief-biomed-bbm-d101-gene-therapy-phase-1-2-clinical-trial-nct07058662",
+      "url": "https://dmdwarrior.com/ar/belief-biomed-bbm-d101-gene-therapy-phase-1-2-clinical-trial-nct07058662/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:belief-biomed-bbm-d101-gene-therapy-receives-ind-clearance-by-national-medical-products-administration-nmpa",
+      "url": "https://dmdwarrior.com/ar/belief-biomed-bbm-d101-gene-therapy-receives-ind-clearance-by-national-medical-products-administration-nmpa/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:biologics-license-application-bla",
+      "url": "https://dmdwarrior.com/ar/biologics-license-application-bla/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:biomarkers-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/biomarkers-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:biophytis-bio101-therapy-for-sarcopenia-could-bring-hope-to-duchenne-muscular-dystrophy-patients",
+      "url": "https://dmdwarrior.com/ar/biophytis-bio101-therapy-for-sarcopenia-could-bring-hope-to-duchenne-muscular-dystrophy-patients/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:bipap-machine-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/bipap-machine-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:blood-biomarkers-could-offer-more-tailored-treatment-for-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/blood-biomarkers-could-offer-more-tailored-treatment-for-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:bmn-351-exon-51-skipping-therapy-phase-2-clinical-trial-nct07573631",
+      "url": "https://dmdwarrior.com/ar/bmn-351-exon-51-skipping-therapy-phase-2-clinical-trial-nct07573631/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:bone-fractures-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/bone-fractures-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:bone-joint-health-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/bone-joint-health-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:brazil-suspends-use-of-elevidys-delandistrogene-moxeparvovec",
+      "url": "https://dmdwarrior.com/ar/brazil-suspends-use-of-elevidys-delandistrogene-moxeparvovec/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:brazilian-children-over-7-demand-elevidys-gene-therapy-from-anvisa",
+      "url": "https://dmdwarrior.com/ar/brazilian-children-over-7-demand-elevidys-gene-therapy-from-anvisa/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:breathing-exercises-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/breathing-exercises-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:brogidirsen-5-year-dmd-clinical-data",
+      "url": "https://dmdwarrior.com/ar/brogidirsen-5-year-dmd-clinical-data/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:brogidirsen-ns-089-ncnp-02-has-the-potential-to-slow-disease-progression-in-dmd-patients-amenable-to-exon-44-skipping",
+      "url": "https://dmdwarrior.com/ar/brogidirsen-ns-089-ncnp-02-has-the-potential-to-slow-disease-progression-in-dmd-patients-amenable-to-exon-44-skipping/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:calcium-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/calcium-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:call-from-families-to-european-medicines-agency-ema-re-examine-ataluren-translarna",
+      "url": "https://dmdwarrior.com/ar/call-from-families-to-european-medicines-agency-ema-re-examine-ataluren-translarna/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-announces-bmd-orphan-drug-designation-and-dmd-program-regulatory-development-for-deramiocel-cap-1002",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-announces-bmd-orphan-drug-designation-and-dmd-program-regulatory-development-for-deramiocel-cap-1002/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-announces-fda-acceptance-for-deramiocel-to-treat-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-announces-fda-acceptance-for-deramiocel-to-treat-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-announces-positive-4-year-data-of-deramiocel-cap-1002-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-announces-positive-4-year-data-of-deramiocel-cap-1002-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-announces-positive-data-demonstrating-long-term-efficacy-of-deramiocel-for-the-treatment-of-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-announces-positive-data-demonstrating-long-term-efficacy-of-deramiocel-for-the-treatment-of-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-announces-positive-topline-results",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-announces-positive-topline-results/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-deramiocel-mid-cycle-review-meeting-with-fda",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-deramiocel-mid-cycle-review-meeting-with-fda/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-provides-regulatory-update-on-deramiocel-bla-for-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-provides-regulatory-update-on-deramiocel-bla-for-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-publishes-peer-reviewed-study-about-cell-therapy-deramiocel",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-publishes-peer-reviewed-study-about-cell-therapy-deramiocel/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:capricor-therapeutics-submits-application-for-treatment-of-dmd-cardiomyopathy",
+      "url": "https://dmdwarrior.com/ar/capricor-therapeutics-submits-application-for-treatment-of-dmd-cardiomyopathy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:care-of-non-ambulatory-patients-with-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/care-of-non-ambulatory-patients-with-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:cedars-sinai-cell-therapy-prevents-damage-from-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/cedars-sinai-cell-therapy-prevents-damage-from-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:chilean-health-ministry-says-no-clinical-evidence-of-improvement-for-elevidys-gene-therapy",
+      "url": "https://dmdwarrior.com/ar/chilean-health-ministry-says-no-clinical-evidence-of-improvement-for-elevidys-gene-therapy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:circumcision-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/circumcision-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:ck-levels-after-duchenne-gene-therapy",
+      "url": "https://dmdwarrior.com/ar/ck-levels-after-duchenne-gene-therapy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:constipation-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/constipation-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:could-axolotls-self-regenerative-ability-be-effective-in-treating-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/could-axolotls-self-regenerative-ability-be-effective-in-treating-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:creatine-kinase-ck-dystrophin-level-nsaa-score-in-elevidys-gene-therapy",
+      "url": "https://dmdwarrior.com/ar/creatine-kinase-ck-dystrophin-level-nsaa-score-in-elevidys-gene-therapy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:creatine-kinase-level-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/creatine-kinase-level-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:crispr-cas13-could-accelerate-studies-on-rna-targeted-therapies",
+      "url": "https://dmdwarrior.com/ar/crispr-cas13-could-accelerate-studies-on-rna-targeted-therapies/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:cumberland-ifetroban-demonstrated-improvement-compared-to-placebo-treated-patients",
+      "url": "https://dmdwarrior.com/ar/cumberland-ifetroban-demonstrated-improvement-compared-to-placebo-treated-patients/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:cumberland-pharmaceuticals-phase-2-fight-dmd-ifetroban-duchenne-trial",
+      "url": "https://dmdwarrior.com/ar/cumberland-pharmaceuticals-phase-2-fight-dmd-ifetroban-duchenne-trial/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:data-monitoring-committee-recommended-initiating-an-increased-dose-for-group-2-in-entrada-therapeutics-exon-44-skipping-study",
+      "url": "https://dmdwarrior.com/ar/data-monitoring-committee-recommended-initiating-an-increased-dose-for-group-2-in-entrada-therapeutics-exon-44-skipping-study/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:del-zota-clinical-trial-begins-in-the-us-nct07250737",
+      "url": "https://dmdwarrior.com/ar/del-zota-clinical-trial-begins-in-the-us-nct07250737/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:del-zota-dmd-rna-therapy-from-avidity-biosciences-reverses-the-progression-of-disease",
+      "url": "https://dmdwarrior.com/ar/del-zota-dmd-rna-therapy-from-avidity-biosciences-reverses-the-progression-of-disease/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:del-zota-dmd44-fda-priority-review",
+      "url": "https://dmdwarrior.com/ar/del-zota-dmd44-fda-priority-review/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:del-zota-explore44-provides-nearly-30-normal-dystrophin-production-in-patients-amenable-to-exon-44-skipping",
+      "url": "https://dmdwarrior.com/ar/del-zota-explore44-provides-nearly-30-normal-dystrophin-production-in-patients-amenable-to-exon-44-skipping/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:del-zota-phase-3-safari44-clinical-trial-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/del-zota-phase-3-safari44-clinical-trial-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dental-health-in-duchenne-muscular-dystrophy",
+      "url": "https://dmdwarrior.com/ar/dental-health-in-duchenne-muscular-dystrophy/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:deramiocel-hope-3-24-month-results-duchenne",
+      "url": "https://dmdwarrior.com/ar/deramiocel-hope-3-24-month-results-duchenne/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:deramiocel-hope-3-new-analyses",
+      "url": "https://dmdwarrior.com/ar/deramiocel-hope-3-new-analyses/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:differences-between-dmd-and-bmd",
+      "url": "https://dmdwarrior.com/ar/differences-between-dmd-and-bmd/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dmd-associations-failure-treatment-access",
+      "url": "https://dmdwarrior.com/ar/dmd-associations-failure-treatment-access/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dmd-associations-hashtag-campaigns-effectiveness",
+      "url": "https://dmdwarrior.com/ar/dmd-associations-hashtag-campaigns-effectiveness/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dmd-donations-how-associations-use-donations",
+      "url": "https://dmdwarrior.com/ar/dmd-donations-how-associations-use-donations/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dmd-gene-therapy-nanotrophin-fda-pilot",
+      "url": "https://dmdwarrior.com/ar/dmd-gene-therapy-nanotrophin-fda-pilot/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dmd-genetic-testing",
+      "url": "https://dmdwarrior.com/ar/dmd-genetic-testing/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dmd-surgery-anesthesia",
+      "url": "https://dmdwarrior.com/ar/dmd-surgery-anesthesia/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dmd-warriors-turkish-representative-shares-his-views-on-elevidys-gene-therapy-is-it-effective-and-why-is-it-expensive",
+      "url": "https://dmdwarrior.com/ar/dmd-warriors-turkish-representative-shares-his-views-on-elevidys-gene-therapy-is-it-effective-and-why-is-it-expensive/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:does-my-child-have-duchenne-muscular-dystrophy-dmd",
+      "url": "https://dmdwarrior.com/ar/does-my-child-have-duchenne-muscular-dystrophy-dmd/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:dr-liubov-gushchina-exon-17-skipping-study-rewarded-with-grant",
+      "url": "https://dmdwarrior.com/ar/dr-liubov-gushchina-exon-17-skipping-study-rewarded-with-grant/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duchenne-carriers",
+      "url": "https://dmdwarrior.com/ar/duchenne-carriers/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duchenne-muscular-dystrophy-brain-effects",
+      "url": "https://dmdwarrior.com/ar/duchenne-muscular-dystrophy-brain-effects/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duchenne-muscular-dystrophy-market-grows-but-not-all-families-have-access-to-treatments",
+      "url": "https://dmdwarrior.com/ar/duchenne-muscular-dystrophy-market-grows-but-not-all-families-have-access-to-treatments/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duchenne-muscular-dystrophy-researches-to-watch-in-2027",
+      "url": "https://dmdwarrior.com/ar/duchenne-muscular-dystrophy-researches-to-watch-in-2027/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duchenne-muscular-dystrophy-speech-delay",
+      "url": "https://dmdwarrior.com/ar/duchenne-muscular-dystrophy-speech-delay/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duchenne-muscular-dystrophy-treatment-access",
+      "url": "https://dmdwarrior.com/ar/duchenne-muscular-dystrophy-treatment-access/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duchenne-muscular-dystrophy-treatment-cost",
+      "url": "https://dmdwarrior.com/ar/duchenne-muscular-dystrophy-treatment-cost/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:during-wave-dyne-regenxbio-genethon-and-others-plan-to-file-fda-application-potential-safety-issues-in-duchenne-worry-patients",
+      "url": "https://dmdwarrior.com/ar/during-wave-dyne-regenxbio-genethon-and-others-plan-to-file-fda-application-potential-safety-issues-in-duchenne-worry-patients/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duvyzat-givinostat-ema-approval",
+      "url": "https://dmdwarrior.com/ar/duvyzat-givinostat-ema-approval/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duvyzat-givinostat-nonsteroidal-drug",
+      "url": "https://dmdwarrior.com/ar/duvyzat-givinostat-nonsteroidal-drug/"
+    },
+    {
+      "action": "add",
+      "reason": "new",
+      "document_id": "article:ar:duvyzat-givinostat-positive-long-term-data-from-phase-2-and-phase-3-epidys-trials",
+      "url": "https://dmdwarrior.com/ar/duvyzat-givinostat-positive-long-term-data-from-phase-2-and-phase-3-epidys-trials/"
+    }
+  ],
+  "inventory_summary": {
+    "totalContentUrls": 9230,
+    "byType": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 4060,
+      "page": 80,
+      "tool": 390
+    },
+    "byLocale": {
+      "ar": 923,
+      "de": 923,
+      "en": 923,
+      "es": 923,
+      "fr": 923,
+      "hi": 923,
+      "pt": 923,
+      "ru": 923,
+      "tr": 923,
+      "zh": 923
+    },
+    "byTypeLocale": {
+      "article": {
+        "en": 418,
+        "tr": 418,
+        "zh": 418,
+        "hi": 418,
+        "es": 418,
+        "fr": 418,
+        "de": 418,
+        "pt": 418,
+        "ru": 418,
+        "ar": 418
+      },
+      "clinical_trial": {
+        "en": 52,
+        "tr": 52,
+        "zh": 52,
+        "hi": 52,
+        "es": 52,
+        "fr": 52,
+        "de": 52,
+        "pt": 52,
+        "ru": 52,
+        "ar": 52
+      },
+      "dictionary": {
+        "en": 406,
+        "tr": 406,
+        "zh": 406,
+        "hi": 406,
+        "es": 406,
+        "fr": 406,
+        "de": 406,
+        "pt": 406,
+        "ru": 406,
+        "ar": 406
+      },
+      "page": {
+        "en": 8,
+        "tr": 8,
+        "zh": 8,
+        "hi": 8,
+        "es": 8,
+        "fr": 8,
+        "de": 8,
+        "pt": 8,
+        "ru": 8,
+        "ar": 8
+      },
+      "tool": {
+        "en": 39,
+        "tr": 39,
+        "zh": 39,
+        "hi": 39,
+        "es": 39,
+        "fr": 39,
+        "de": 39,
+        "pt": 39,
+        "ru": 39,
+        "ar": 39
+      }
+    },
+    "excludedByReason": {
+      "archive": 70,
+      "hub_page": 390
+    },
+    "duplicateUrls": 0,
+    "conflictingIds": 0,
+    "translationGroups": {
+      "total": 923,
+      "complete": 923,
+      "incomplete": 0,
+      "incompleteSample": []
+    }
+  },
+  "inventory_sha256": "a5dfb22779aa438cbed3360dbd0c0bb4e366fbf9cbe66fc5e9dbbf2db7a46589",
+  "durationMs": 6179
+}

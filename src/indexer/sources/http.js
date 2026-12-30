@@ -88,11 +88,12 @@ export async function fetchText(inputUrl, {
   maxRedirects = 3,
   cacheDir = null,
   useCache = true,
+  saveCache = true,
   accept = 'text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.1',
   limiter = null,
 } = {}) {
   let url = parseAllowedUrl(inputUrl, allowedHosts).href;
-  if (useCache) {
+  if (useCache && cacheDir) {
     const cached = await readCache(cacheDir, url);
     if (cached) return cached;
   }
@@ -130,7 +131,7 @@ export async function fetchText(inputUrl, {
         bytes: Buffer.byteLength(text, 'utf8'),
         fromCache: false,
       };
-      if (useCache && res.status === 200) await writeCache(cacheDir, url, result);
+      if (saveCache && cacheDir && res.status === 200) await writeCache(cacheDir, url, result);
       return result;
     }
     throw new Error(`Too many redirects for ${url}`);

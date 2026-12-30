@@ -51,8 +51,13 @@ async function main() {
 
   const perLocale = Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, 0]));
   for (const d of documents) perLocale[d.locale] = (perLocale[d.locale] || 0) + 1;
-  const balanced = SUPPORTED_LOCALES.every((l) => perLocale[l] === 10);
-  check('balanced locale coverage (10 docs x 10 locales)', balanced && documents.length === 100, JSON.stringify(perLocale));
+  check('all 10 locales represented', SUPPORTED_LOCALES.every((l) => perLocale[l] > 0), JSON.stringify(perLocale));
+  const requiredDocFields = ['document_id', 'source_type', 'source_id', 'locale', 'translation_group_id', 'url', 'title', 'description', 'content_hash', 'status', 'chunk_count'];
+  const missingDocFields = documents.filter((d) => requiredDocFields.some((f) => d[f] === undefined || d[f] === null || d[f] === '')).map((d) => d.document_id);
+  check('all docs have required metadata fields', missingDocFields.length === 0, missingDocFields.slice(0, 5).join(', '));
+  const perType = {};
+  for (const d of documents) perType[d.source_type] = (perType[d.source_type] || 0) + 1;
+  check('all source types present', ['article', 'page', 'clinical_trial', 'dictionary', 'tool'].every((t) => (perType[t] || 0) > 0), JSON.stringify(perType));
 
   const chunkIds = new Set();
   let dupChunks = 0;
@@ -93,7 +98,7 @@ async function main() {
     passed: checks.length - failed.length,
     failed: failed.length,
     checks,
-    counts: { documents: documents.length, chunks: chunks.length, by_locale: perLocale, vectors_bytes: files['vectors.f32'].bytes },
+    counts: { documents: documents.length, chunks: chunks.length, by_locale: perLocale, by_type: perType, vectors_bytes: files['vectors.f32'].bytes },
   };
   console.log(JSON.stringify({ snapshot: summary.snapshot, index_version: summary.index_version, total_checks: summary.total_checks, passed: summary.passed, failed: summary.failed, failed_checks: failed }, null, 2));
   if (write) {

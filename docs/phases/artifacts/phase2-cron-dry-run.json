@@ -1,0 +1,120 @@
+{
+  "job_id": "job-2026-12-30T10-09-10-511Z-w266",
+  "mode": "incremental",
+  "started_at": "2026-12-30T10:09:10.511Z",
+  "dry_run": true,
+  "planned": {
+    "totalInventory": 9230,
+    "totalRecords": 9230,
+    "add": 0,
+    "refresh": 0,
+    "skip": 9230,
+    "verify_removed": 0,
+    "deferred": 0,
+    "reasons": {
+      "skip:lastmod_unchanged": 9230
+    }
+  },
+  "finished_at": "2026-12-30T10:09:18.639Z",
+  "would_execute": 0,
+  "deferred": 0,
+  "samples": [],
+  "inventory_summary": {
+    "totalContentUrls": 9230,
+    "byType": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 4060,
+      "page": 80,
+      "tool": 390
+    },
+    "byLocale": {
+      "ar": 923,
+      "de": 923,
+      "en": 923,
+      "es": 923,
+      "fr": 923,
+      "hi": 923,
+      "pt": 923,
+      "ru": 923,
+      "tr": 923,
+      "zh": 923
+    },
+    "byTypeLocale": {
+      "article": {
+        "en": 418,
+        "tr": 418,
+        "zh": 418,
+        "hi": 418,
+        "es": 418,
+        "fr": 418,
+        "de": 418,
+        "pt": 418,
+        "ru": 418,
+        "ar": 418
+      },
+      "clinical_trial": {
+        "en": 52,
+        "tr": 52,
+        "zh": 52,
+        "hi": 52,
+        "es": 52,
+        "fr": 52,
+        "de": 52,
+        "pt": 52,
+        "ru": 52,
+        "ar": 52
+      },
+      "dictionary": {
+        "en": 406,
+        "tr": 406,
+        "zh": 406,
+        "hi": 406,
+        "es": 406,
+        "fr": 406,
+        "de": 406,
+        "pt": 406,
+        "ru": 406,
+        "ar": 406
+      },
+      "page": {
+        "en": 8,
+        "tr": 8,
+        "zh": 8,
+        "hi": 8,
+        "es": 8,
+        "fr": 8,
+        "de": 8,
+        "pt": 8,
+        "ru": 8,
+        "ar": 8
+      },
+      "tool": {
+        "en": 39,
+        "tr": 39,
+        "zh": 39,
+        "hi": 39,
+        "es": 39,
+        "fr": 39,
+        "de": 39,
+        "pt": 39,
+        "ru": 39,
+        "ar": 39
+      }
+    },
+    "excludedByReason": {
+      "archive": 70,
+      "hub_page": 390
+    },
+    "duplicateUrls": 0,
+    "conflictingIds": 0,
+    "translationGroups": {
+      "total": 923,
+      "complete": 923,
+      "incomplete": 0,
+      "incompleteSample": []
+    }
+  },
+  "inventory_sha256": "33912c1fb0b3e0349f97fde17f7c342ec1c69ebe5eb7b406fda7a9fdf0ab294c",
+  "durationMs": 14180
+}

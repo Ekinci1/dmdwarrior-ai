@@ -1,0 +1,415 @@
+{
+  "generatedAt": "2026-12-30T10:32:59.503Z",
+  "inventory": {
+    "generatedAt": "2026-12-30T10:32:15.953Z",
+    "totalContentUrls": 9230,
+    "byType": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 4060,
+      "page": 80,
+      "tool": 390
+    },
+    "excludedByReason": {
+      "archive": 70,
+      "hub_page": 390
+    }
+  },
+  "recordCounts": {
+    "inventory": 9230,
+    "records": 9230,
+    "published": 9230,
+    "unavailable": 0,
+    "missing": 0
+  },
+  "unavailableReasons": {},
+  "coverageByTypeLocale": {
+    "article": {
+      "en": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 418,
+        "published": 418,
+        "unavailable": 0,
+        "missing": 0
+      }
+    },
+    "page": {
+      "en": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 8,
+        "published": 8,
+        "unavailable": 0,
+        "missing": 0
+      }
+    },
+    "clinical_trial": {
+      "en": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 52,
+        "published": 52,
+        "unavailable": 0,
+        "missing": 0
+      }
+    },
+    "dictionary": {
+      "en": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 406,
+        "published": 406,
+        "unavailable": 0,
+        "missing": 0
+      }
+    },
+    "tool": {
+      "en": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "tr": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "zh": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "hi": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "es": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "fr": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "de": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "pt": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ru": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      },
+      "ar": {
+        "inventory": 39,
+        "published": 39,
+        "unavailable": 0,
+        "missing": 0
+      }
+    }
+  },
+  "quality": {
+    "totalChunks": 41731,
+    "avgChunksPerPublishedDoc": 4.52,
+    "maxChunksPerDoc": 5,
+    "nctDocs": 952,
+    "docsWithDates": 4260,
+    "canonicalMismatchCount": 0,
+    "canonicalMismatchSample": [],
+    "missingTitleCount": 0,
+    "missingDescriptionCount": 0,
+    "emptyChunksCount": 0,
+    "duplicatePublishedUrls": 0
+  },
+  "checks": {
+    "all_inventory_records_processed": true,
+    "no_duplicate_published_urls": true,
+    "all_published_urls_valid_public": true,
+    "all_locales_supported": true,
+    "all_published_have_title_and_description": true,
+    "all_published_have_chunks": true,
+    "no_published_records_outside_inventory": true,
+    "no_url_or_group_mismatch": true
+  },
+  "allChecksPassed": true,
+  "missingSample": [],
+  "notInInventory": [],
+  "lastFullJob": {
+    "file": "job-2026-12-30T10-32-16-001Z-p0l8.json",
+    "mode": "incremental",
+    "processed": 0,
+    "total_actions": 0,
+    "counters": {
+      "added": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "kept": 0,
+      "failed": 0,
+      "failed_transient": 0,
+      "failed_blocked": 0,
+      "skipped_unchanged": 9230
+    },
+    "completed": true,
+    "interrupted": false,
+    "failures_total": 0,
+    "failures_sample": []
+  },
+  "activeSnapshot": {
+    "active": {
+      "active": "snapshots/phase2-full-v1",
+      "index_version": "phase2-full-v1",
+      "updated_at": "2026-12-30T10:31:54.079Z"
+    },
+    "index_version": "phase2-full-v1",
+    "doc_count": 9230,
+    "chunk_count": 41731,
+    "documents_by_locale": {
+      "ar": 923,
+      "de": 923,
+      "en": 923,
+      "es": 923,
+      "fr": 923,
+      "hi": 923,
+      "pt": 923,
+      "ru": 923,
+      "tr": 923,
+      "zh": 923
+    },
+    "documents_by_type": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 4060,
+      "page": 80,
+      "tool": 390
+    },
+    "snapshot_matches_published_records": true
+  }
+}

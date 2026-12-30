@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-30T10:31:54.081Z",
+  "snapshotDir": "phase2-full-v1",
+  "docCount": 9230,
+  "chunkCount": 41731,
+  "counts": {
+    "totalRecords": 9230,
+    "publishedRecords": 9230,
+    "unavailableExcluded": 0,
+    "skippedEmptyChunks": 0,
+    "documentsIndexed": 9230,
+    "chunks": 41731
+  },
+  "documentsByLocale": {
+    "ar": 923,
+    "de": 923,
+    "en": 923,
+    "es": 923,
+    "fr": 923,
+    "hi": 923,
+    "pt": 923,
+    "ru": 923,
+    "tr": 923,
+    "zh": 923
+  },
+  "documentsByType": {
+    "article": 4180,
+    "clinical_trial": 520,
+    "dictionary": 4060,
+    "page": 80,
+    "tool": 390
+  },
+  "files": {
+    "documents.json": {
+      "sha256": "a6ad9272141e7eda9c86d0259e90dc4beb537f0f44fc9e3c4d0349ac2519c93c",
+      "bytes": 9228548
+    },
+    "chunks.json": {
+      "sha256": "52119addf0413b2bae38d4881a457b122e7aa19f8c3161d1a430bb390b2dc36c",
+      "bytes": 44099506
+    },
+    "vectors.f32": {
+      "sha256": "56f5e0351505b6dd35bbe1412e350c89b764429c7e25f5d740c195e0b405f8ff",
+      "bytes": 64098816
+    }
+  },
+  "metrics": {
+    "model_load_ms": 1623,
+    "embedding_ms": 1351374,
+    "total_build_ms": 1353019,
+    "totalRecords": 9230,
+    "publishedRecords": 9230,
+    "unavailableExcluded": 0,
+    "skippedEmptyChunks": 0,
+    "documentsIndexed": 9230,
+    "chunks": 41731
+  }
+}
