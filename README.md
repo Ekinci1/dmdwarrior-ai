@@ -9,8 +9,8 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Phase 3 report:** [docs/phases/PHASE-3-SEARCH-REPORT.md](docs/phases/PHASE-3-SEARCH-REPORT.md)
 - **Phase 4 report:** [docs/phases/PHASE-4-INTEGRATION-REPORT.md](docs/phases/PHASE-4-INTEGRATION-REPORT.md)
 
-> Current stage: **Phase 4 — Clinical Trials, Dictionary & Exon Tool Integration (READY FOR REVIEW, Gate 4 pending)**.
-> Phases 1–3 are approved; Phase 3 API is live at `https://ai.dmdwarrior.com` (still serving `phase3-full-v1`). Phase 4 local active snapshot is `phase4-full-v1` (9,030 docs); **Phase 4 is not deployed yet** (separate approval required). Phases 5–7 have not started.
+> Current stage: **Phase 4 — Clinical Trials, Dictionary & Exon Tool Integration (COMPLETED, Gate 4 approved & deployed)**.
+> Phases 1–4 are approved. `https://ai.dmdwarrior.com` is live on `phase4-full-v1` (9,030 docs / 40,736 chunks; commit `df7ff27`). Phases 5–7 have not started (Phase 5 awaits kickoff).
 
 ## Architecture
 
@@ -161,6 +161,7 @@ Full numbers, contract and limitations: [Phase 3 search report](docs/phases/PHAS
 - **Tests:** **128/128 PASS**, lint 0, `npm audit` 0. New adapter fixtures (real public snippets + mock contracts) and app-integration tests (ranking, fallback, metadata isolation, sanitization).
 - **Retrieval:** 180 main queries hybrid **100/100** positives, **50/50** exact (0 wrong), **10/10** irrelevant empty, **10/10** absent NCT, **10/10** medical-advice notice; held-out 40: **20/20 + 20/20**. No regression vs Phase 3.
 - **App smoke (`npm run verify:apps`):** **40/40 PASS** (CT 20, Dictionary 10, Tool 10) over 10 locales; p50 10.9 ms / p95 48.6 ms.
+- **Deployment:** commit `df7ff27` pushed; runtime `phase4-full-v1` uploaded with SHA-256 verification; Hostinger deploy `01a2c6db-6bc8-7574-93d8-be572dda5d59` successful. Live `GET /health` 200 (`phase4-full-v1`, 9030 docs, 40736 chunks, hybrid, modelReady:true); live smoke **11/11 PASS** (`phase4-live-smoke.json`); live RSS ~480 MB.
 
 Full details: [Phase 4 integration report](docs/phases/PHASE-4-INTEGRATION-REPORT.md).
 
@@ -172,8 +173,8 @@ Full details: [Phase 4 integration report](docs/phases/PHASE-4-INTEGRATION-REPOR
 - **Hostinger Start command:** `npm run start` (`node src/server/index.js`). Node.js 24. The entry file calls `startServer()` unconditionally and binds the port immediately (`503 initializing` until runtime ready), as required by Hostinger's 3-second `listen()` rule.
 - **Runtime data (not in git):** locally run `npm run deploy:package` → `runtime-package/` (`model-cache/` + `local-data/index/ACTIVE.json` + active snapshot). Upload it to the server's persistent storage (outside the git-cloned app folder) and set `DATA_DIR` and `MODEL_DIR` to it.
 - **Required env:** `HOST=0.0.0.0`, `PORT` (hosting-provided), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`; optional `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`.
-- **Current live state:** `https://ai.dmdwarrior.com` is running and serves `phase3-full-v1` (9,150 docs / 41,336 chunks). Updating it to `phase4-full-v1` (9,030 docs / 40,736 chunks) requires regenerating `runtime-package/`, uploading runtime data and a deploy; **not done** (separate approval after Gate 4).
-- **Verify current live:** `GET /health` → `200` with `index_version:"phase3-full-v1"`, `documents:9150`, `chunks:41336`, `mode:"hybrid"`, `modelReady:true`. After a Phase 4 deployment expect `phase4-full-v1`, `documents:9030`, `chunks:40736`.
+- **Current live state:** `https://ai.dmdwarrior.com` runs `phase4-full-v1` (9,030 docs / 40,736 chunks), deployed 30 Dec 2026 (commit `df7ff27`); the server keeps `phase3-full-v1` for rollback.
+- **Verify current live:** `GET /health` → `200` with `index_version:"phase4-full-v1"`, `documents:9030`, `chunks:40736`, `mode:"hybrid"`, `modelReady:true`. Live smoke evidence: `docs/phases/artifacts/phase4-live-smoke.json`.
 - Full step-by-step guide (Turkish): [docs/deployment/HOSTINGER.md](docs/deployment/HOSTINGER.md).
 
 ## Data, privacy and cost rules

@@ -51,7 +51,7 @@ npm run inventory
 npm run index:job -- --mode incremental --dry-run
 npm run index:job -- --mode incremental
 npm run enrich:apps
-npm run index:build -- --version phase4-full-v1 --reuse-from phase3-full-v1
+npm run index:build -- --version phase5-full-v1 --reuse-from phase4-full-v1
 npm run index:coverage
 npm run index:rollback -- --list
 npm run cron:dry-run

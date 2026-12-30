@@ -4,17 +4,17 @@
 |---|---|
 | Phase | Phase 4 — Clinical Trials, Dictionary & Exon Tool Integration |
 | Date | 30 Aralık 2026 |
-| Status | **READY FOR REVIEW** |
-| Product owner approval | **PENDING (Gate 4)** |
+| Status | **COMPLETED — APPROVED & DEPLOYED** |
+| Product owner approval | **APPROVED (Gate 4, 30 Aralık 2026)** |
 | Active snapshot (local) | `phase4-full-v1` — 9.030 doc · 40.736 chunk · compact lexical index |
-| Live API (`ai.dmdwarrior.com`) | Still `phase3-full-v1` (9.150 doc); Phase 4 runtime deploy **not done** (needs separate approval) |
+| Live API (`ai.dmdwarrior.com`) | **`phase4-full-v1` deployed** (9.030 doc / 40.736 chunk / hybrid / modelReady:true); live smoke **11/11 PASS** (`phase4-live-smoke.json`); `phase3-full-v1` retained for rollback |
 | Sources | Clinical Trials Hub (520) · Duchenne Dictionary (3.940 terms) · Exon Deletion Tool (390) · Articles (4.180) |
 | Contracts | CT **520/520**, Dictionary **3.940/3.940**, Tool **390/390** (0 failures, 0 fallbacks invented) |
 | App smoke (10 locales × apps) | **40/40 PASS** (CT 20, Dictionary 10, Tool 10) · p50 10,9 ms / p95 48,6 ms |
 | Retrieval regression | Main 180 queries: hybrid **100/100** positives · **50/50** exact · **10/10** irrelevant empty · **10/10** absent NCT · **10/10** medical advice; held-out 40: **20/20 + 20/20** |
 | Cost impact | **0 USD** (no new dependency, no paid API/GPU; read-only public cached pages only) |
-| Git / deploy | Phase 4 changes **not committed / not pushed** yet; no deploy, DNS, cron or live WordPress/DB change |
-| Next phase | Phase 5 — **NOT STARTED** (Gate 4 approval required) |
+| Git / deploy | Phase 4 commit `df7ff27` pushed to `origin/main`; Hostinger deploy `01a2c6db-6bc8-7574-93d8-be572dda5d59` succeeded; runtime `phase4-full-v1` uploaded & checksum-verified; no DNS, cron or live WordPress/DB change |
+| Next phase | Phase 5 — **NOT STARTED** (awaiting product-owner kickoff) |
 
 ---
 
@@ -22,13 +22,13 @@
 
 - **Faz:** Phase 4 — Clinical Trials, Dictionary & Exon Tool Integration (yedi fazlı planın dördüncü fazı).
 - **Tarih:** 30 Aralık 2026.
-- **Durum:** READY FOR REVIEW. Üç uygulamanın veri sözleşmeleri (adapter), fixture + gerçek public sample + data-contract testleri, zenginleştirme, yeni snapshot, coverage, API entegrasyonu ve smoke doğrulaması tamamlandı; Gate 4 onayı bekleniyor.
+- **Durum:** COMPLETED — Gate 4 ürün sahibi tarafından onaylandı (30 Aralık 2026); commit `df7ff27` push edildi ve canlıya deploy edildi. Üç uygulamanın veri sözleşmeleri (adapter), fixture + gerçek public sample + data-contract testleri, zenginleştirme, yeni snapshot, coverage, API entegrasyonu, smoke ve canlı doğrulama tamamlandı.
 - **Ön koşul:** Gate 3 ürün sahibi tarafından onaylandı; Phase 4 ürün sahibi talebiyle başladı (`Gate 3 onaylıyorum. Phase 4'e geçelim.`).
-- **Ürün sahibi kararları / açık onay noktası:**
+- **Ürün sahibi kararları:**
   - CT güncelleme tarihleri (`lastUpdated`) ve sözlük yayın tarihleri yalnızca yayımlanmış sayfa verisinden okunur; tahmin edilmez.
   - DT-DEC01 klinik araştırmasının yayımlanmış sayfasında NCT numarası yoktur (10 dil sürümü de aynı); adapter NCT üretmez, `nctIds` boş kalır. Bu sayfalar NCT filtresiyle değil başlık/ilaç/konu aramasıyla bulunur.
-  - Sözlük `categories/*` sayfaları (12 kategori × 10 dil = 120 URL) sözlük terimi değil kategori hub sayfasıdır ve `DefinedTerm` JSON-LD içermez; `dictionary_category_page` kuralıyla envanterden çıkarıldı (envanter 9.150 → **9.030 doc**). **Gate 4'te bu kapsam kararı ayrıca onaylanmalıdır.**
-- **Gate 4 önerisi:** **GO (yerel entegrasyon doğruluğu ve kaynak izinleri için)**; canlıya alma ayrı onay gerektirir.
+  - Sözlük `categories/*` sayfaları (12 kategori × 10 dil = 120 URL) sözlük terimi değil kategori hub sayfasıdır ve `DefinedTerm` JSON-LD içermez; `dictionary_category_page` kuralıyla envanterden çıkarıldı (envanter 9.150 → **9.030 doc**). Gate 4 onayıyla kabul edildi.
+- **Gate 4 sonucu:** **APPROVED** — entegrasyon doğruluğu ve kaynak izinleri onaylandı; commit/push ve deploy yetkisi verildi. Canlı smoke (`phase4-live-smoke.json`): health + 11/11 arama kontrolü PASS; canlı süreç RSS ~480 MB.
 
 ---
 
@@ -156,7 +156,7 @@
 - `tests/unit/app-adapters.test.js`
 - `tests/integration/app-integration.test.js`
 - `docs/phases/PHASE-4-INTEGRATION-REPORT.md`
-- `docs/phases/artifacts/phase4-*.json` (enrichment, index-build, index-verify, coverage, eval-summary, holdout-eval-summary, app-smoke)
+- `docs/phases/artifacts/phase4-*.json` (enrichment, index-build, index-verify, coverage, eval-summary, holdout-eval-summary, app-smoke, live-smoke)
 
 **Güncellenen**
 - `src/indexer/page-processor.js` — `applyAppExtraction` + `APP_SOURCE_TYPES`, `processPageToRecord` opsiyonel `inventoryUrlSet`
@@ -176,7 +176,7 @@
 
 ## 8. Risks and limitations
 
-- **Canlı ortam hâlâ Phase 3 snapshot'ını kullanıyor** (`phase3-full-v1`, 9.150 doc); Phase 4 snapshot'ı ve API çıktısı canlıya deploy edilmedi. Canlıya alma Gate 4 + ayrı deploy onayı gerektirir (`npm run deploy:package` ile runtime paketi yenilenir).
+- **Canlı ortam Phase 4 snapshot'ını kullanıyor** (`phase4-full-v1`, 9.030 doc); `phase3-full-v1` rollback için sunucuda duruyor (`ACTIVE.json` phase4'ü gösteriyor). Hostinger idle davranışı nedeniyle 5 dk istek gelmezse süreç kapanıp sonraki istekte yeniden başlıyor (ilk istek ~1,5 sn init); bu davranış Phase 6'da izlenecek.
 - **Kapsam değişikliği:** dictionary kategori hub'larının çıkarılması doküman sayısını 9.150 → 9.030'a düşürdü; ürün sahibinin Gate 4'te onayı bekleniyor.
 - **CT updatedAt tarih formatı:** kaynaktaki yayımlanmış tarih yalnızca gün hassasiyetinde (`YYYY-MM-DD`); saat/uydurma değer eklenmez.
 - **DT-DEC01:** yayımlanmış kaynakta NCT yok; NCT ile aranamaz (uydurulmadı). Gelecekte kaynak sayfa NCT eklerse incremental job + `enrich:apps` sonrası otomatik alınır.
@@ -187,13 +187,12 @@
 
 ---
 
-## 9. Gate 4 recommendation
+## 9. Gate 4 outcome and deployment
 
-**Öneri: GO** — üç uygulamanın veri sözleşmeleri, 10 dil kapsamı, gerçek URL doğrulaması, izolasyon, API sanitizasyonu ve retrieval regresyonu tamam.
+**Gate 4: APPROVED (30 Aralık 2026).** Ürün sahibi entegrasyon doğruluğunu, kaynak izinlerini ve sözlük kategori hub'larının çıkarılmasını onayladı; commit/push ve deploy yetkisi verdi.
 
-Onayınızla:
-1. Phase 4 değişiklikleri commit edilip `origin/main`'e push edilir (ayrı onay),
-2. Phase 5 — User Interface & WordPress Integration fazına geçilir,
-3. İsteğe bağlı olarak Phase 4 runtime'ının (`phase4-full-v1`) canlıya alınması ayrı deploy onayıyla planlanır.
-
-Onay olmadan commit/push/deploy/Phase 5 yapılmaz.
+- **Commit / push:** `df7ff27` — `feat(phase4): integrate clinical trials, dictionary and exon tool data contracts` → `origin/main`.
+- **Runtime paketi:** `npm run deploy:package` → `phase4-full-v1` (9.030 doc / 40.736 chunk) + model; snapshot dosyaları sunucuya yüklendi, 5 dosyanın SHA-256'sı doğrulandı, `ACTIVE.json` atomik olarak `snapshots/phase4-full-v1`'e çevrildi; `phase3-full-v1` rollback için korundu.
+- **Hostinger deploy `01a2c6db-6bc8-7574-93d8-be572dda5d59`:** build OK, publish OK, restart OK; `runtime ready | index=phase4-full-v1 docs=9030 chunks=40736 model=ready`.
+- **Canlı smoke (`phase4-live-smoke.json`):** health + 11/11 arama kontrolü PASS — tr/zh/ar/en sorgularında `trial` metadata'sı, `termName`, tool `relatedLinks`, tıbbi öneri uyarısı, `no_results`, 400 validation; yanıt süreleri ~70–245 ms; süreç RSS ~480 MB.
+- **Sonraki adım:** Phase 5 — User Interface & WordPress Integration; ürün sahibinin başlatma talimatı bekleniyor.

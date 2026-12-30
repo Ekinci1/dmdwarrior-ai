@@ -4,8 +4,8 @@
 > `local-data/sample-corpus.jsonl`, `model-cache/` ve index snapshot'ları bilinçli olarak `.gitignore` içindedir
 > (spec §7: repo'ya büyük model dosyaları / gerçek runtime index / local data commit edilmez).
 > Üretim API'si 100 dokümanlık örnek korpusu değil, yerel aktif snapshot'ı kullanır.
-> **30 Aralık 2026 durumu:** canlı ortam `phase3-full-v1` (9.150 doc) sunuyor; Phase 4 yerel aktif snapshot `phase4-full-v1` (9.030 doc) ve canlıya alınması ayrı deploy onayına bağlı.
-> Runtime paketi her zaman `npm run deploy:package` ile o anki aktif snapshot'tan üretilir (aşağıdaki `phase3-full-v1` örnekleri aktif snapshot adıyla değişir).
+> **30 Aralık 2026 durumu:** canlı ortam `phase4-full-v1` (9.030 doc) sunuyor; sunucuda `phase3-full-v1` rollback için korunuyor.
+> Runtime paketi her zaman `npm run deploy:package` ile o anki aktif snapshot'tan üretilir (aşağıdaki örneklerdeki snapshot adı aktif snapshot ile değişir).
 
 ## 1. Neden `npm run index:sample` başarısız oldu?
 
@@ -29,7 +29,7 @@ npm run deploy:package
 #    runtime-package/model-cache/                 (E5 ONNX q8 + tokenizer, ~134 MB)
 #    runtime-package/local-data/index/ACTIVE.json
 #    runtime-package/local-data/index/snapshots/<aktif-snapshot>/...
-#    (şu an yerelde phase4-full-v1; canlıda phase3-full-v1)
+#    (yerel ve canlı aktif snapshot: phase4-full-v1)
 #    runtime-package/RUNTIME-README.txt
 ```
 
@@ -87,8 +87,8 @@ TRUST_PROXY=false
 ## 5. Doğrulama
 
 1. Deploy sonrası tarayıcı/curl: `GET https://ai.dmdwarrior.com/health` → `200`.
-   - Canlıdaki mevcut Phase 3 deploy'u: `{"status":"ok","service":"dmdwarrior-ai","index_version":"phase3-full-v1","documents":9150,"chunks":41336,"mode":"hybrid","modelReady":true}`
-   - Phase 4 runtime yüklendikten sonra beklenen: `{"status":"ok","service":"dmdwarrior-ai","index_version":"phase4-full-v1","documents":9030,"chunks":40736,"mode":"hybrid","modelReady":true}`
+   - Canlıdaki mevcut Phase 4 deploy'u: `{"status":"ok","service":"dmdwarrior-ai","index_version":"phase4-full-v1","documents":9030,"chunks":40736,"mode":"hybrid","modelReady":true}`
+   - Rollback için `phase3-full-v1` sunucuda korunuyor (`{"status":"ok",..."index_version":"phase3-full-v1","documents":9150,"chunks":41336,...}`).
 2. `POST https://ai.dmdwarrior.com/api/search` örnek gövde: `{"query":"Ekzon 44 için hangi araştırmalar var?","locale":"tr","limit":5}` → 5 gerçek DMDWarrior bağlantısı.
 3. Hata durumları: boş sorgu → 400 `empty_query`; `locale:"xx"` → 400 `unsupported_locale`.
 4. Başlamıyorsa: start logunda `Active index snapshot is missing` mesajı varsa `DATA_DIR`/`MODEL_DIR` yollarını kontrol edin; `model unavailable` varsa `MODEL_DIR` içindeki `Xenova/multilingual-e5-small` yapısını kontrol edin (uygulama yine de lexical fallback ile açılmalıdır).
