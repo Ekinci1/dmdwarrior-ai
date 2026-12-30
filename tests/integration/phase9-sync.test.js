@@ -113,6 +113,33 @@ test('live sync: initial build activates snapshot with excerpts; unchanged rerun
   }
 });
 
+test('live sync dry-run passes saveCache:false and writes no runtime files', async () => {
+  const tmp = await tmpDir();
+  try {
+    const entry = sitemapEntry('dry-run-page', { title: 'Dry run page' });
+    const pages = { [entry.loc]: pageHtml('Dry run page', 'Exon skipping is a strategy in Duchenne muscular dystrophy.') };
+    const base = makeDeps({ entries: [entry], pages });
+    let captured = null;
+    const deps = {
+      ...base.deps,
+      collectSitemapEntries: async (opts) => {
+        captured = opts;
+        return base.deps.collectSitemapEntries(opts);
+      },
+    };
+    const res = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, dryRun: true, allowEmptyRecords: true, deps });
+    assert.equal(res.report.status, 'dry_run');
+    assert.equal(res.report.dry_run, true);
+    assert.equal(captured.useCache, false);
+    assert.equal(captured.saveCache, false, 'dry-run must not write sitemap cache metadata into DATA_DIR');
+    const contentPaths = resolveContentPaths(tmp);
+    await assert.rejects(() => stat(contentPaths.rawDir), 'dry-run must not create DATA_DIR/raw');
+    await assert.rejects(() => stat(contentPaths.jobsDir), 'dry-run must not create DATA_DIR/jobs');
+  } finally {
+    await rm(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+});
+
 test('live sync: new content detected, snapshot incrementally built, only new chunks embedded, searchable; old snapshot retained', async () => {
   const tmp = await tmpDir();
   try {

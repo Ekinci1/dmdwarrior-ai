@@ -29,6 +29,7 @@ function locsOf(xml) {
 export async function collectSitemapEntries({
   cacheDir = null,
   useCache = true,
+  saveCache = Boolean(cacheDir),
   minIntervalMs = 300,
   timeoutMs = 30_000,
   onProgress = null,
@@ -38,7 +39,7 @@ export async function collectSitemapEntries({
     allowedHosts: DEFAULT_ALLOWED_HOSTS,
     cacheDir,
     useCache,
-    saveCache: Boolean(cacheDir),
+    saveCache: Boolean(saveCache && cacheDir),
     limiter,
     timeoutMs,
     maxBytes: 6_000_000,

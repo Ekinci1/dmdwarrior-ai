@@ -309,6 +309,7 @@ export async function runLiveSync({
       sitemapResult = await sitemapFetcher({
         cacheDir: sitemapCacheDir,
         useCache: false,
+        saveCache: !dryRun,
         minIntervalMs: 250,
       });
     } catch (err) {
