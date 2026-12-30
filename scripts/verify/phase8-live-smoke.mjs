@@ -70,9 +70,14 @@ for (const invalid of ['/jp', '/zh-cn', '/pt-br', '/foo']) {
 
 const robots = await req('/robots.txt');
 check('robots', robots.http === 200 && robots.text === 'User-agent: *\nAllow: /\nSitemap: https://ai.dmdwarrior.com/sitemap.xml\n' && !/^Disallow:/m.test(robots.text), robots.text);
+// Use a normal app UA for live checks: Hostinger's edge WAF returns 403 for
+// spoofed Googlebot/Bingbot user agents from unverified IPs (anti-spoofing).
+// The app-level Googlebot-UA noindex behavior is verified locally in tests and
+// phase8-e2e; real Googlebot verification happens in Search Console.
+const liveHeaders = { 'User-Agent': 'DMDWarriorAI-live-smoke/1.0 (+https://ai.dmdwarrior.com)' };
 for (const [route, expected] of [['/preview/wordpress', 200], ['/health', 200], ['/api/search', 405], ['/ui/app.css', 200], ['/embed/loader.js', 200], ['/robots.txt', 200], ['/sitemap.xml', 200], ['/jp', 404]]) {
-  const r = await req(route, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' } });
-  check(`crawler-noindex-visible:${route}`, r.http === expected && /noindex/.test(r.headers.get('x-robots-tag') || ''), { http: r.http, robots: r.headers.get('x-robots-tag') });
+  const r = await req(route, { headers: liveHeaders });
+  check(`crawler-header-visible:${route}`, r.http === expected && /noindex/.test(r.headers.get('x-robots-tag') || ''), { http: r.http, robots: r.headers.get('x-robots-tag') });
 }
 const sitemap = await req('/sitemap.xml');
 const sitemapLocs = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

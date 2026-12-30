@@ -4,12 +4,12 @@
 |---|---|
 | Phase | Phase 8 — Conversational AI Experience & Multilingual SEO (ürün sahibi tarafından 7 faz sonrası eklenen yeni faz) |
 | Plan tarihi | 30 Aralık 2026 |
-| Durum | **IMPLEMENTED — Gate 8 inceleme/onayı bekliyor** (commit/push/deploy için ayrı açık onay gerekir) |
+| Durum | **LIVE — Gate 8 koşullu onayı sonrası canlıya deploy edildi ve doğrulandı** (commit `b0b73db`; canlı smoke 67/67 PASS) |
 | Kapsam | Mevcut UI'ın konuşma odaklı AI asistanı olarak yeniden tasarımı + 10 dil için bağımsız indekslenebilir URL/SSR/SEO + kaynak temelli kısa asistan yanıtları + geçici takip bağlamı + WordPress widget uyumluluğu |
 | Ön koşul | Phase 1–7 tamamlandı ve Gate 7 onaylandı; canlı kod `27d5b79` + docs `45b4a6e`, Hostinger deploy `01a2c72a-4837-75ca-98b1-65512e192c60`, aktif snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk), 176 test PASS, `phase7-live-smoke.json` 35/35 PASS |
 | Bütçe | **0 USD ek aylık maliyet**; yeni ücretli API/servis/font/ikon/kütüphane/LLM yok |
-| Uygulama durumu | **Tamamlandı (yerel)** — Gate 8 onayı ve ayrı commit/push/deploy onayı bekleniyor; Phase 9 oluşturulmayacak |
-| Uygulama sonrası kararlar | Orijinal logo/favicon ürün sahibi eklerinden alınarak yalnızca boyutlandırıldı (`web/ui/brand/`); tema tercihi için yalnızca `ddw-theme` anahtarıyla Light/Dark/System `localStorage` istisnası uygulandı; sohbet/sorgu/kişisel veri saklanmıyor; staging WordPress/CWV/yük testi ayrı operasyonel iş olarak bırakıldı |
+| Uygulama durumu | **Tamamlandı ve canlıda** — commit `b0b73db` `origin/main`'e push edildi, Hostinger otomatik deploy tamamlandı; Gate 8 koşulları yerine getirildi. Phase 9 oluşturulmayacak. |
+| Uygulama sonrası kararlar | Orijinal logo/favicon ürün sahibi eklerinden alınarak yalnızca boyutlandırıldı (`web/ui/brand/`); tema tercihi için yalnızca `ddw-theme` anahtarıyla Light/Dark/System `localStorage` istisnası uygulandı; sohbet/sorgu/kişisel veri saklanmıyor; personal/genetik takip bağlamı taşınmıyor; robots.txt Google Search Central uyumu için yalnız `Allow: /` + `Sitemap:` içeriyor; staging WordPress/CWV/yük testi ayrı operasyonel iş olarak bırakıldı |
 
 ---
 
@@ -279,4 +279,4 @@
 
 ---
 
-**STOP — Gate 8 onayı bekleniyor.** Uygulama ve yerel testler tamamlandı; bu aşamada commit, push veya deploy yapılmadı; Phase 9 oluşturulmayacak. Ayrıntılı sonuçlar `docs/phases/PHASE-8-UI-SEO-REPORT.md` dosyasındadır.
+**Yayın tamamlandı — Gate 8 koşulları yerine getirildi.** Commit `b0b73db` push edildi, Hostinger otomatik deploy ile canlıya alındı; `verify:live:phase8` 67/67 PASS ve 10 dil canlı SEO kontrolü 10/10 PASS. Ayrıntılar `docs/phases/PHASE-8-UI-SEO-REPORT.md` dosyasındadır; Phase 9 oluşturulmayacak.

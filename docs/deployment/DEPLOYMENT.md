@@ -15,20 +15,20 @@
 | Runtime verisi | `/home/u574320886/dmdwarrior-ai-runtime/{model-cache,local-data}` (git dışı) |
 | API / rotalar | `GET /health`, `POST /api/search`; Phase 7 UI `/`, `/ui/*`, `/embed/*`, `/preview/wordpress`, `/robots.txt`; Phase 8 (deploy sonrası) 10 landing (`/`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar`), `/sitemap.xml`, `/en`→301 |
 | Phase 7 durum | Gate 7 onaylandı; commit `27d5b79` push + deploy edildi; canlı smoke **35/35 PASS** (`phase7-live-smoke.json`) |
-| Phase 8 durum | **Yerel implementasyon tamam (Gate 8 onayı bekliyor); commit/push/deploy YOK.** Yerel: 192/192 test, `verify:phase8` 118/118 + 40/40 topic query, `verify:ui` 87/87, `verify:e2e` 96/96 + 25/25 regresyon. Ayrıntı: `docs/phases/PHASE-8-UI-SEO-REPORT.md` |
+| Phase 8 durum | **LIVE — Gate 8 koşullu onayı sonrası commit `b0b73db` push + Hostinger otomatik deploy edildi (30 Aralık 2026 ~15:04 UTC).** Canlı smoke **67/67 PASS**; 10 dil canlı SEO kontrolü **10/10 PASS**; yanıt medyanı 88,5 ms. Kalan operasyonel işler: Search Console, hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV, ayrı staging yük testi. Ayrıntı: `docs/phases/PHASE-8-UI-SEO-REPORT.md` |
 
 ## 2. Yayın öncesi zorunlu kontroller (yerel)
 
 ```bash
 npm ci                    # lockfile exact
-npm test                  # Phase 8: 192/192 PASS beklenir
+npm test                  # Phase 8: 194/194 PASS beklenir
 npm run lint              # 0 hata
 npm run build             # build-check OK (seo.js, conversation-core.js, brand/* dahil)
 npm run security:audit    # 0 açık, secret yok, offline model
 npm run benchmark:phase6  # kaynak baseline (opsiyonel; rapor için)
-npm run verify:ui         # Chrome/Edge headless; Phase 8: 87/87 PASS (local snapshot+model gerekir)
+npm run verify:ui         # Chrome/Edge headless; Phase 8: 88/88 PASS (local snapshot+model gerekir)
 npm run verify:apps       # 40/40 PASS (local snapshot+model gerekir)
-npm run verify:phase8     # Phase 8: 118/118 + 40/40 topic query (10 dil SSR/SEO/redirect/sitemap/API/perf)
+npm run verify:phase8     # Phase 8: 119/119 + 40/40 topic query (10 dil SSR/SEO/redirect/sitemap/API/perf)
 npm run verify:e2e        # 96/96 PASS + kullanıcı regresyonu 25/25
 npm run test:retrieval             # 180 sorgu: hybrid 100/100, 50/50, 10/10...
 npm run test:retrieval:regressions # 25 Phase 7 regresyon: 25/25

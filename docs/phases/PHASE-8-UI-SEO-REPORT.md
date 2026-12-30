@@ -3,11 +3,11 @@
 | Alan | Değer |
 |---|---|
 | Tarih | 30 Aralık 2026 |
-| Durum | **IMPLEMENTED (yerel) — Gate 8 onayı bekliyor** |
-| Ortam | Node v24.18.0, Windows 11 x64; yerel runtime, snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk), local E5 q8 model |
-| Git / deploy | **Commit, push ve deploy YAPILMADI.** Canlı `https://ai.dmdwarrior.com` hâlâ Phase 7 (`27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60`) üzerinde. |
+| Durum | **LIVE — Gate 8 koşullu onayı sonrası canlıya deploy edildi ve doğrulandı** (Commit `b0b73db`; `verify:live:phase8` **67/67 PASS**) |
+| Ortam | Node v24.18.0, Windows 11 x64; yerel runtime + canlı `https://ai.dmdwarrior.com`; snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk), local E5 q8 model |
+| Git / deploy | **Commit `b0b73db` `origin/main`'e push edildi; Hostinger otomatik deploy ile canlıya alındı** (canlı geçiş 30 Aralık 2026 ~15:04 UTC'de doğrulandı). Önceki Phase 7 canlı sürümü `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60` rollback hedefi olarak korunuyor. |
 | Ek maliyet | **0 USD / ay** — yeni bağımlılık, ücretli API/LLM, font, ikon, CDN, analytics yok |
-| Kapsam | Konuşma odaklı AI asistanı UI, kaynak temelli kısa yanıtlar, geçici takip bağlamı, 10 dil URL/SSR/SEO, robots/sitemap, WordPress widget uyumluluğu, test/ölçüm ve dokümantasyon |
+| Kapsam | Konuşma odaklı AI asistanı UI, kaynak temelli kısa yanıtlar, geçici takip bağlamı, 10 dil URL/SSR/SEO, robots/sitemap, WordPress widget uyumluluğu, test/ölçüm, canlı doğrulama ve dokümantasyon |
 
 ---
 
@@ -18,7 +18,9 @@
 - Asistan yeni üretken model kullanmaz: yalnızca API sonuçlarındaki doğrulanmış `description`/`termName`/`trial`/`nctIds`/`updatedAt`/`relatedLinks` alanlarını gösterir, en iyi kaynağın açıklamasını kısaltılmış alıntı olarak sunar ve kaynak kartlarını bağlantılar.
 - Takip bağlamı yalnızca JS belleğinde tutulur; sayfa yenileme, New Conversation ve dil değiştirme bağlamı temizler. Kişisel/sağlık bilgisi içeren önceki sorgular sonraki sorguya taşınmaz. `localStorage` yalnızca onaylı `ddw-theme` (light/dark/system) anahtarını kullanır.
 - Tüm yerel testler geçti: `npm test` **194/194**, `npm run verify:phase8` **119/119 + 40/40 topic query**, `npm run verify:ui` **88/88**, `npm run verify:e2e` **96/96 + 25/25 kullanıcı regresyonu**, `npm run verify:apps` **40/40**, `npm run security:audit` PASS, lint 0, build OK.
-- **STOP — Gate 8 onayı ve ayrı commit/push/deploy onayı bekleniyor.**
+- **Canlı yayın doğrulaması tamamlandı:** `npm run verify:live:phase8` **67/67 PASS**; 10 dil URL'si, canonical/hreflang, robots.txt, sitemap.xml, redirect/404, CORS/static, exact NCT/ekson ve 25 regresyon canlıda doğrulandı; canlı yanıt süresi medyanı **88,5 ms** (min 71,3 ms, ilk cold istek 364,7 ms).
+- **Google Search Central uyumu:** `robots.txt` yalnız `Allow: /` + `Sitemap:` içerir; public noindex URL'leri (`/preview/wordpress`, `/health`, `/api/*`, `/embed/*`, `/ui/*`, 404) `X-Robots-Tag: noindex` başlığını crawler'a görünür şekilde döndürür ve robots ile engellenmez. Canlıda gözlenen Hostinger edge WAF'in doğrulanmamış IP'lerden spoofed Googlebot/Bingbot UA'larına 403 dönmesi hosting seviyesi anti-spoofing davranışıdır; uygulama seviyesi Googlebot-UA testi yerel olarak geçer, gerçek Googlebot erişimi Search Console URL Inspection ile doğrulanacaktır.
+- **Kalan operasyonel işler:** Hostinger hPanel CPU/RAM değerlerinin manuel panel kontrolü, Search Console sitemap/index/hreflang kontrolü (24–72 saat), gerçek WordPress staging embed/CWV ve ayrı staging yük testi. Canlıya yük testi yapılmadı.
 
 ---
 
@@ -199,20 +201,29 @@ Not: Aynı makinede ardışık ölçümlerde GC/OS yükü nedeniyle sapma görü
 | `npm run verify:ui` | **88/88 PASS** | 10 dil hydration/RTL/320-768-1280 overflow, tema + storage, Enter/Shift+Enter, loading, kaynaklı yanıt, clarification, follow-up, exact NCT/exon, personal/genetik takip izolasyonu, medical advice, no_results, hata+retry, New Conversation, reload temizliği, 4 konu kartı, dil linki geçişi, Arapça RTL konuşma, WordPress lazy/widget/Arabic RTL, LCP/CLS/INP, CSP/JS hatası 0 |
 | `npm run verify:e2e` | **96/96 PASS** + **25/25 regresyon** | Phase 7 API/arama/regresyon + Phase 8 SEO kontrolleri |
 | `npm run verify:apps` | **40/40 PASS** | CT 20 + Dictionary 10 + Tool 10 |
+| `npm run verify:live:phase8` | **67/67 PASS (canlı)** | `phase8-live-smoke.json`: 10 dil URL/redirect/404, robots/sitemap, preview, CORS/static, exact NCT/exon, 25 regresyon, medical advice/no_results |
 | `npm run security:audit` | **PASS** | Pin/license/audit 0 vulnerability, secret 0, offline model, dış ağ 0, third-party tracker 0 |
 | `npm run test:retrieval` | **hybrid 100/100 pozitif, 50/50 exact, 10/10 ilgisiz boş, 10/10 olmayan NCT, 10/10 medical advice** | 180 sorgu; p50 9,86 ms / p95 17,42 ms |
 | `npm run test:retrieval:holdout` | **20/20 + 20/20** | 40 held-out |
 | `npm run test:retrieval:regressions` | **25/25** | 10 dil kullanıcı regresyonu |
 | `npm run index:verify` (phase7-e2e içinde) | **23/23 PASS** | Snapshot `phase4-full-v1` |
 
-### 6.1 Yeni/güncellenen test dosyaları
+### 6.1 Canlı yayın doğrulaması (30 Aralık 2026)
+
+- **Deploy:** Commit `b0b73db` `origin/main`'e push edildi; Hostinger otomatik deploy tamamlandı (canlı geçiş 15:04 UTC civarında doğrulandı). Canlı `/health`: `status:"ok"`, `index_version:"phase4-full-v1"`, `documents:9030`, `chunks:40736`, `mode:"hybrid"`, `modelReady:true`.
+- **Live smoke (`docs/phases/artifacts/phase8-live-smoke.json`):** **67/67 PASS** — 10 landing URL'si, unique title kontrolü, `/en`→301 `/`, `/tr/`→301 `/tr`, `/?locale=tr`→301 `/tr`, `/?locale=zh-CN`→301 `/zh`, `/jp` / `/zh-cn` / `/pt-br` / `/foo`→404 HTML noindex, robots.txt, sitemap.xml 10 URL, preview canonical/hreflang + noindex, CORS/static, exact `NCT04906460` / `exon 44 deletion`, 25 Phase 7 regresyonu, medical advice, no_results.
+- **Canlı SEO kontrolü (`docs/phases/artifacts/phase8-live-seo-report.json`):** 10/10 landing HTTP 200, `X-Robots-Tag: index, follow`, `Cache-Control: public, max-age=300`, doğru `lang`/`dir` (`zh-Hans`, `pt-BR`, `ar` RTL), self canonical, 11 hreflang (10 dil + x-default), 10 unique title/description, OG/Twitter/JSON-LD; robots.txt yalnız `Allow: /` + `Sitemap:`; sitemap.xml tam 10 canonical URL; preview noindex/canonical etiketleri korunuyor; API exact NCT çalışıyor.
+- **Canlı yanıt süreleri (15 düşük hacimli istek; yük testi değil):** min **71,3 ms**, medyan **88,5 ms**, max **364,7 ms** (ilk cold istek); landing'ler ilk istek sonrası ~79–102 ms. Hostinger CPU/RAM değerleri uygulama HTTP yanıtlarında yayınlanmaz ve bu çalışma ortamında hPanel/SSH/API erişimi yoktur; hPanel kaynak kullanım grafiklerinden manuel kontrol edilmelidir (bkz. `MAINTENANCE.md`).
+- **Googlebot UA notu:** Hostinger/LiteSpeed edge, doğrulanmamış IP'lerden gönderilen spoofed Googlebot/Bingbot User-Agent isteklerine 403 döndürdü; normal UA ile tüm public noindex başlıkları görünür. Uygulama kodu Googlebot UA ile de aynı `X-Robots-Tag: noindex` başlığını döndürür (yerel test + `verify:phase8`); gerçek Googlebot erişimi Search Console URL Inspection ile doğrulanacaktır.
+
+### 6.2 Yeni/güncellenen test dosyaları
 
 - `tests/ui/server-ui.test.js` — Phase 8 SSR/SEO/redirect/404/sitemap/robots/Asset testleri
 - `tests/ui/conversation-core.test.js` — kaynak temelli yanıt, snippet truncation, 10 dil takip, personal bilgi taşımama, exact NCT/exon, limit, clarification
 - `tests/ui/theme-storage.test.js` — yalnızca `ddw-theme` anahtarı ve güvenli fallback
 - `tests/ui/locales.test.js`, `tests/ui/ui-core.test.js`, `tests/security/security.test.js` — Phase 8 beklentileri; API/widget regresyon testleri korundu
 - `scripts/verify/phase8-e2e.mjs`, `scripts/verify/phase8-live-smoke.mjs`, `scripts/verify/ui-browser-audit.mjs`, `scripts/verify/phase7-e2e.mjs`
-- Artifactler: `phase8-e2e-report.json`, `phase8-ui-browser-audit.json`, `phase8-resource-benchmark.json`, `phase8-preview-*.png`
+- Artifactler: `phase8-e2e-report.json`, `phase8-ui-browser-audit.json`, `phase8-resource-benchmark.json`, `phase8-live-smoke.json`, `phase8-live-seo-report.json`, `phase8-preview-*.png`
 
 ---
 
@@ -239,7 +250,7 @@ Not: Aynı makinede ardışık ölçümlerde GC/OS yükü nedeniyle sapma görü
 - `scripts/verify/phase8-e2e.mjs` *(yeni)*, `scripts/verify/phase8-live-smoke.mjs` *(yeni)*, `scripts/verify/ui-browser-audit.mjs` (Phase 8), `scripts/verify/phase7-e2e.mjs`, `scripts/verify/phase6-security-audit.mjs` (runtime tarama listesine `seo.js` eklendi), `scripts/verify/build-check.mjs`, `package.json`
 - `docs/phases/PHASE-8-PLAN.md` (durum güncellendi), `docs/phases/PHASE-8-UI-SEO-REPORT.md` *(yeni)*, `docs/deployment/MULTILINGUAL-SEO.md` *(yeni)*, `PROJECT-STATUS.md`, `README.md`, `AGENTS.md`
 - `docs/deployment/WORDPRESS-EMBED.md`, `DEPLOYMENT.md`, `HOSTINGER.md`, `ROLLBACK.md`, `MAINTENANCE.md`, `RISK-REGISTER.md` (Phase 8 notları)
-- `docs/phases/artifacts/phase8-*` *(yeni artifact/screenshot'lar)*
+- `docs/phases/artifacts/phase8-*` *(yeni artifact/screenshot'lar; canlı smoke + canlı SEO raporu dahil)*
 
 ---
 
@@ -257,31 +268,32 @@ Not: Aynı makinede ardışık ölçümlerde GC/OS yükü nedeniyle sapma görü
 ## 9. Bilinen sınırlamalar ve riskler
 
 1. **Staging WordPress / gerçek CWV / staging yük testi:** Ayrı staging ortamı/URL tanımlı değil; canlıya yük testi yapılmadı. Gerçek WordPress sayfasında embed + CWV ve staging yük testi ayrı onay/hedef gerektirir.
-2. **Search Console ve indeksleme:** Landing sayfalarının Google tarafından taranması/indekslenmesi ancak onaylı deploy sonrasında gerçekleşir; sitemap gönderimi ve kapsam/hreflang kontrolleri `MULTILINGUAL-SEO.md` yayın sonrası kontrol listesine bağlıdır.
+2. **Search Console ve indeksleme:** Landing sayfaları canlıda yayında ve taranabilir; Google'ın indekslemesi, sitemap submit ve kapsam/hreflang kontrolleri `MULTILINGUAL-SEO.md` yayın sonrası kontrol listesine bağlıdır. Gerçek Googlebot erişimi Search Console URL Inspection ile doğrulanmalıdır (Hostinger edge, doğrulanmamış IP'lerden spoofed Googlebot/Bingbot UA'larına 403 döndürüyor; uygulama seviyesi başlıklar doğru).
 3. **Çeviri kalitesi:** 10 dilde yeni SEO/konuşma metinleri doğal çeviriyle hazırlandı; 8 dil için ana dil konuşuru incelemesi yayın sonrası iyileştirme olarak önerilir.
 4. **Takip kalıpları:** 10 dil için kapsanan bağlaç/takip kalıpları sınırlıdır; kapsanmayan ifadeler yeni konu olarak işlenir veya açıklama ister. Yeni kalıplar eklenirse `conversation-core` testleri genişletilmelidir.
 5. **Logo görselleri:** Orijinal açık/koyu logo iki tema için ayrı dosya olarak yüklenir (~102 KB toplam); tasarım/oran/renk değiştirilmedi. Gerekirse gelecekte tema bazlı tek dosya yükleme optimizasyonu düşünülebilir.
-6. **Server bellek varyasyonu:** Phase 8 ölçümlerinde RSS 569–628 MB aralığında görüldü (aynı model/snapshot); Hostinger deploy sonrası RSS/CPU değerleri izlenmelidir.
-7. **Canlı deploy yapılmadı:** Commit/push/deploy ayrı onay bekliyor; `phase8-live-smoke.mjs` yalnızca onaylı deploy sonrası çalıştırılmalıdır.
+6. **Server bellek varyasyonu:** Phase 8 yerel ölçümlerinde RSS 569–628 MB / maxRSS 586–689 MB aralığında görüldü (aynı model/snapshot). Canlı yanıt süresi medyanı 88,5 ms ölçüldü; Hostinger hPanel CPU/RAM değerleri HTTP üzerinden yayınlanmadığı ve bu çalışma ortamında hPanel/SSH/API erişimi bulunmadığı için manuel hPanel kontrolü bekliyor.
+7. **Canlı yayın tamamlandı:** Commit `b0b73db` push + Hostinger otomatik deploy sonrası `phase8-live-smoke.json` 67/67 PASS ve `phase8-live-seo-report.json` allOk=true. Kalan operasyonel işler Search Console, hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV ve ayrı staging yük testidir.
+8. **Google Search Console / Hostinger edge:** Spoofed crawler UA'ları Hostinger WAF tarafından engellenebilir; bu uygulama kodu kaynaklı değildir. Search Console'da "Crawled as Googlebot" / URL Inspection ve sitemap kapsamı ile gerçek crawler erişimi doğrulanmalıdır.
 
 ---
 
 ## 10. Yayın ve geri dönüş planı
 
-### Yayın öncesi
+### Yayın öncesi (tamamlandı)
 
-1. Gate 8 onayı: tasarım, test sonuçları ve bu raporun ürün sahibi tarafından kabulü.
-2. Ayrı açık onay: commit + push + Hostinger deploy. Onay olmadan commit/push/deploy yapılmaz.
-3. Yerel son doğrulama: `npm test`, `npm run lint`, `npm run build`, `npm run verify:phase8`, `npm run verify:e2e`, `npm run verify:ui`, `npm run security:audit`.
+1. Gate 8 koşullu onayı: ürün sahibi robots/noindex Google Search Central uyumu, personal/genetik takip izolasyonu, son regression/security/build/SEO testleri ve Phase 7 rollback korunması şartıyla onayladı.
+2. Ayrı commit/push/deploy onayı verildi; yerel son doğrulama (`npm test` 194/194, lint 0, build OK, `verify:phase8` 119/119 + 40/40, `verify:e2e` 96/96 + 25/25, `verify:ui` 88/88, `security:audit` PASS) tamamlandı.
+3. `robots.txt` Google Search Central uyumu için yalnız `Allow: /` + `Sitemap:` olarak güncellendi; public noindex URL'leri `Disallow` edilmedi; Googlebot UA ile noindex başlığı görünürlüğü test edildi.
 
-### Yayın adımları (onay sonrası)
+### Yayın adımları (tamamlandı)
 
-1. Değişiklikleri commit et ve `origin/main`'e push et (ayrı onayla).
-2. Hostinger Node.js deploy: build `npm run build` (veya `npm ci`), start `npm run start`. Snapshot/model değişikliği yoktur; mevcut `DATA_DIR`/`MODEL_DIR` (`phase4-full-v1`) korunur. `npm run deploy:package` gerekmez (runtime veri değişmedi); yalnızca uygulama dosyaları güncellenir.
-3. Deploy sonrası düşük hacimli, salt-okunur smoke: `npm run verify:live:phase8` (`scripts/verify/phase8-live-smoke.mjs`) — 10 landing URL + redirect/404 + robots/sitemap + CORS/security + 25 regresyon; **yük testi değildir, canlıya yük testi yapılmaz**.
-4. `GET /health` 200, `https://ai.dmdwarrior.com/` 200 `index, follow`, `/tr` 200, `/robots.txt` yeni politika, `/sitemap.xml` 10 URL doğrulanır.
-5. Google Search Console: property doğrulama, sitemap submit, 24–72 saat sonra kapsam/hreflang/canonical kontrolü (ayrıntı: `docs/deployment/MULTILINGUAL-SEO.md`). DMDWarrior.com sitemap/canonical/hreflang/WordPress SEO ayarlarına dokunulmaz.
-6. İzleme: `MAINTENANCE.md` + RSS/CPU/5xx, noindex dışı istenmeyen URL oluşmaması.
+1. Değişiklikler `b0b73db` commit'i ile `origin/main`'e push edildi.
+2. Hostinger otomatik deploy tamamlandı; snapshot/model değişmedi (`phase4-full-v1`); `DATA_DIR`/`MODEL_DIR` korundu; `deploy:package` gerekmedi.
+3. Deploy sonrası düşük hacimli, salt-okunur smoke: `npm run verify:live:phase8` (`phase8-live-smoke.json`) **67/67 PASS** — **yük testi değildir, canlıya yük testi yapılmadı**.
+4. `GET /health` 200, `https://ai.dmdwarrior.com/` 200 `index, follow`, 10 dil URL'si, canonical/hreflang, `/robots.txt` yeni politika, `/sitemap.xml` 10 URL canlıda doğrulandı (`phase8-live-seo-report.json` allOk=true).
+5. **Kalan operasyonel adımlar:** Google Search Console property/sitemap submit + 24–72 saat kapsam/hreflang/canonical kontrolü (`docs/deployment/MULTILINGUAL-SEO.md`); Hostinger hPanel CPU/RAM manuel kontrolü; gerçek WordPress staging/CWV ve ayrı staging yük testi. DMDWarrior.com sitemap/canonical/hreflang/WordPress SEO ayarlarına dokunulmadı.
+6. İzleme: `MAINTENANCE.md` + hPanel RSS/CPU/5xx, noindex dışı istenmeyen URL oluşmaması.
 
 ### Geri dönüş (rollback)
 
@@ -299,4 +311,4 @@ Not: Aynı makinede ardışık ölçümlerde GC/OS yükü nedeniyle sapma görü
 
 ---
 
-**STOP — Gate 8 onayı bekleniyor.** Commit, push veya deploy için ayrı açık onay gereklidir; Phase 9 oluşturulmayacak.
+**Yayın tamamlandı — Gate 8 koşullu onayı yerine getirildi.** Commit `b0b73db` push edildi, Hostinger otomatik deploy ile canlıya alındı, `verify:live:phase8` **67/67 PASS** ve 10 dil canlı SEO kontrolü **10/10 PASS** tamamlandı. Phase 9 oluşturulmadı; kalan işler Search Console, hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV ve ayrı staging yük testidir.
