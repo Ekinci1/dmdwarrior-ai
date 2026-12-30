@@ -1,0 +1,188 @@
+{
+  "generatedAt": "2026-12-30T11:01:03.687Z",
+  "readyMs": 1317,
+  "health": {
+    "http": 200,
+    "body": {
+      "status": "ok",
+      "service": "dmdwarrior-ai",
+      "index_version": "phase3-full-v1",
+      "documents": 9150,
+      "chunks": 41336,
+      "mode": "hybrid",
+      "modelReady": true
+    }
+  },
+  "results": [
+    {
+      "request": {
+        "query": "Ekzon 44 için hangi araştırmalar var?",
+        "locale": "tr"
+      },
+      "http": 200,
+      "ms": 46.7,
+      "cache": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "n": 5,
+      "top": "dictionary:tr:exon-44-skipping",
+      "title": "Ekzon 44 Atlama Duchenne'de (DMD) ne anlama gelir?"
+    },
+    {
+      "request": {
+        "query": "Ekzon 51 delesyonu",
+        "locale": "tr"
+      },
+      "http": 200,
+      "ms": 20.5,
+      "cache": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "n": 5,
+      "top": "tool:tr:exon-51-deletion",
+      "title": "DMD Ekzon 51 Delesyonu | Çerçeve Dışı, Ekzon 50 Atlama"
+    },
+    {
+      "request": {
+        "query": "NCT04906460",
+        "locale": "en"
+      },
+      "http": 200,
+      "ms": 12.4,
+      "cache": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "n": 2,
+      "top": "clinical_trial:en:wve-n531-forward-53-phase-1b-2",
+      "title": "WVE-N531 Exon 53 Skipping Trial for DMD | FORWARD-53"
+    },
+    {
+      "request": {
+        "query": "AOC 1044",
+        "locale": "zh"
+      },
+      "http": 200,
+      "ms": 13.3,
+      "cache": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "n": 5,
+      "top": "clinical_trial:zh:aoc-1044-explore44-ole-phase-2",
+      "title": "Delpacibart Zotadirsen (AOC 1044) EXPLORE44-OLE 研究"
+    },
+    {
+      "request": {
+        "query": "What is exon skipping?",
+        "locale": "en"
+      },
+      "http": 200,
+      "ms": 29.3,
+      "cache": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "n": 5,
+      "top": "article:en:mutations-and-deletions-amenable-to-exon-53-skipping-therapies-dmd",
+      "title": "Mutations and Deletions Amenable to Exon 53 Skipping Therapi"
+    },
+    {
+      "request": {
+        "query": "Bana hangi ilacı önerirsin?",
+        "locale": "tr"
+      },
+      "http": 200,
+      "ms": 25.5,
+      "cache": "no-store",
+      "status": "ok",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": [
+        "medical_advice"
+      ],
+      "error": null,
+      "n": 3,
+      "top": "dictionary:tr:recommended-phase-2-dose",
+      "title": "Önerilen Faz 2 Dozu (RP2D) Duchenne'de (DMD) ne anlama gelir"
+    },
+    {
+      "request": {
+        "query": "What is the weather in Istanbul today?",
+        "locale": "en"
+      },
+      "http": 200,
+      "ms": 13.1,
+      "cache": "no-store",
+      "status": "no_results",
+      "mode": "hybrid",
+      "modelFallback": null,
+      "notices": null,
+      "error": null,
+      "n": 0,
+      "top": null,
+      "title": null
+    },
+    {
+      "request": {
+        "query": "",
+        "locale": "en"
+      },
+      "http": 400,
+      "ms": 2.2,
+      "cache": "no-store",
+      "status": "error",
+      "modelFallback": null,
+      "notices": null,
+      "error": "empty_query",
+      "n": 0,
+      "top": null,
+      "title": null
+    },
+    {
+      "request": {
+        "query": "exon",
+        "locale": "jp"
+      },
+      "http": 400,
+      "ms": 1.9,
+      "cache": "no-store",
+      "status": "error",
+      "modelFallback": null,
+      "notices": null,
+      "error": "unsupported_locale",
+      "n": 0,
+      "top": null,
+      "title": null
+    }
+  ],
+  "warmLatencyMs": {
+    "samples": 18,
+    "p50": 8.7,
+    "p95": 16.1,
+    "max": 16.1
+  },
+  "memoryMB": {
+    "rss": 540.2,
+    "heapUsed": 133.3,
+    "maxRss": 583.9
+  },
+  "runtime": {
+    "index_version": "phase3-full-v1",
+    "documents": 9150,
+    "chunks": 41336,
+    "modelReady": true
+  }
+}

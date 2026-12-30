@@ -41,6 +41,10 @@ test('prepareIndexInputs excludes unavailable/empty records and is deterministic
   assert.deepEqual(one, two);
   assert.equal(one.documents[0].index_version, 'v-test');
   assert.equal(one.documents[0].status, 'published');
+  assert.equal(one.documents[0].chunk_start, 0);
+  assert.equal(one.documents[0].chunk_count, 1);
+  assert.equal(one.documents[1].chunk_start, 1);
+  assert.equal(one.documents[1].chunk_count, 1);
 });
 
 test('prepareIndexInputs fills missing chunk text hashes and document defaults', () => {

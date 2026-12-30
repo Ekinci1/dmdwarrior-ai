@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-30T11:01:17.952Z",
+  "snapshot": "phase3-full-v1",
+  "note": "Local baseline: runtime snapshot loader + compact precomputed lexical index on 9,150 docs / 41,336 chunks. Compare with phase2-full-engine-baseline.json (legacy in-memory BM25 rebuild at startup).",
+  "runtimeLoadMs": 222,
+  "rssAfterRuntimeLoadMB": 216.3,
+  "lexicalEngineInitMs": 13,
+  "rssAfterLexicalEngineMB": 223.6,
+  "firstLexicalQueryMs": 31,
+  "modelLoadMs": 884,
+  "rssAfterModelLoadMB": 505.9,
+  "fullEngineInitMs": 9,
+  "rssWithModelAndEngineMB": 509.7,
+  "heapUsedWithModelMB": 134.9,
+  "maxRssMB": 590.6,
+  "sampleHybridQueryLatencyMs": {
+    "exon skipping (en)": 37.5,
+    "ekzon atlama (tr)": 16.3,
+    "viltolarsen tr": 16.5,
+    "NCT04906460 (en)": 7.7,
+    "zh exon skipping": 39.9
+  },
+  "phase2Comparison": {
+    "lexicalOnlyEngineInitMs": 8689,
+    "lexicalOnlyRssMB": 630.5,
+    "phase2ExpectedWithModel": "~1.0-1.1 GB RSS",
+    "phase3MeasuredWithModelRssMB": 509.7,
+    "phase3MeasuredWithModelMaxRssMB": 590.6
+  },
+  "buildReuse": "phase3-full-v1 rebuilt with --reuse-from phase2-full-v1: 41,336/41,336 vectors reused, 0 embedded, total build 8.25s (lexical build 6.5s)",
+  "machine": "Windows 11 Pro x64, Intel i7-11800H (16 logical CPUs), 15.75 GB RAM, Node v24.18.0"
+}

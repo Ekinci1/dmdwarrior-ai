@@ -1,7 +1,13 @@
 /**
- * Hybrid search engine prototype (Phase 1).
+ * Hybrid search engine (Phase 1 prototype, extended in Phase 3).
  *   lexical BM25 + E5 semantic cosine + Reciprocal Rank Fusion + exact-identifier
  *   guardrails + locale preference with labeled English fallback + relevance gate.
+ *
+ * Two snapshot forms are supported:
+ *  - Phase 3+ snapshots with compact precomputed `lexical` index and chunk ranges
+ *    on documents (no chunks/text needed at runtime -> low memory, fast startup).
+ *  - Phase 1/2 snapshots without lexical index: legacy in-memory BM25 built from
+ *    chunks (kept for tests and rollback compatibility).
  *
  * The engine only returns records that exist in the loaded index snapshot; it
  * never generates titles, descriptions, URLs or medical answers.
@@ -9,6 +15,7 @@
 import { SUPPORTED_LOCALES, normalizeQueryInput, tokenize, tokenizeQuery } from './text.js';
 import { stopwordsForLocale } from './stopwords.js';
 import { BM25Index } from './bm25.js';
+import { CompactLexicalIndex } from './lexical-index.js';
 import {
   detectDrugGroups,
   extractNctIds,
@@ -19,83 +26,143 @@ import {
 import { detectNotices } from './guardrails.js';
 
 /**
- * Calibration note (Phase 1, 30 Dec 2026):
+ * Calibration note (Phase 1 sample set; re-validated on the full corpus in Phase 3):
  * per-locale semantic floors sit between the highest off-topic top score and the
- * lowest positive top score observed in the 120-query labeled set (see
- * docs/phases/PHASE-1-FEASIBILITY-REPORT.md). They are provisional starting values
- * and MUST be re-validated on a larger held-out set in Phase 3.
+ * lowest positive top score. See docs/phases/PHASE-3-SEARCH-REPORT.md.
  */
 export const DEFAULT_SEMANTIC_MIN_BY_LOCALE = {
-  en: 0.83,
-  tr: 0.84,
-  zh: 0.87,
-  hi: 0.81,
-  es: 0.84,
-  fr: 0.84,
-  de: 0.83,
-  pt: 0.84,
-  ru: 0.82,
-  ar: 0.83,
+  en: 0.84,
+  tr: 0.85,
+  zh: 0.88,
+  hi: 0.83,
+  es: 0.85,
+  fr: 0.85,
+  de: 0.84,
+  pt: 0.86,
+  ru: 0.83,
+  ar: 0.84,
 };
 
 export const DEFAULT_SEARCH_OPTIONS = {
+  fusion: 'weighted', // 'weighted' (semantic score + small normalized lexical tie-breaker) or 'rrf'
+  lexicalBoostAlpha: 0.003,
   rrfK: 60,
   wLexical: 1.0,
   wSemantic: 1.0,
-  semanticMin: 0.84,
+  semanticMin: 0.85,
   semanticMinByLocale: DEFAULT_SEMANTIC_MIN_BY_LOCALE,
-  lexicalMin: 1.0,
+  lexicalMin: 2.0,
   lexicalMinTerms: 2,
-  lexicalStrongMin: 12.0,
+  lexicalMinCoverage: 0.8,
+  lexicalMinTermsLarge: 3,
+  lexicalMinCoverageLarge: 0.6,
+  filterTrialBoost: 0.03, // when a drug alias filter is active, prefer clinical_trial pages slightly
   relativeGap: 0.55,
   maxResults: 5,
 };
 
 export class SearchEngine {
   /**
-   * @param {object} snapshot { manifest, documents, chunks, vectors }
+   * @param {object} snapshot { manifest, documents, chunks?, vectors, lexical? }
    * @param {{embedder?: object|null, options?: object}} [deps]
    */
-  constructor({ manifest, documents, chunks, vectors }, { embedder = null, options = {} } = {}) {
+  constructor({ manifest, documents, chunks = null, vectors, lexical = null }, { embedder = null, options = {} } = {}) {
     this.manifest = manifest;
     this.documents = documents;
-    this.chunks = chunks;
     this.vectors = vectors;
     this.embedder = embedder;
     this.options = { ...DEFAULT_SEARCH_OPTIONS, ...options };
     this.dimension = manifest.embedding_dim;
 
-    this.docById = new Map(documents.map((d) => [d.document_id, d]));
-    this.chunkIndexById = new Map(chunks.map((c, i) => [c.chunk_id, i]));
-    this.chunksByDoc = new Map();
-    this.docMeta = new Map();
-
-    this.bm25 = new BM25Index();
-    for (const doc of documents) {
-      this.chunksByDoc.set(doc.document_id, []);
-    }
-    chunks.forEach((chunk, index) => {
-      const doc = this.docById.get(chunk.document_id);
-      if (!doc) throw new Error(`Chunk ${chunk.chunk_id} references unknown document ${chunk.document_id}`);
-      this.chunksByDoc.get(doc.document_id).push(index);
+    this.docById = new Map();
+    this.docIndexById = new Map();
+    documents.forEach((doc, idx) => {
+      this.docById.set(doc.document_id, doc);
+      this.docIndexById.set(doc.document_id, idx);
     });
 
-    for (const doc of documents) {
-      const chunkTexts = this.chunksByDoc.get(doc.document_id).map((i) => this.chunks[i].text);
-      const exonNumbers = doc.exon_numbers ?? extractDocExonNumbers(doc);
-      const aliasGroups = doc.alias_groups ?? detectDrugGroups([doc.source_id, doc.title, doc.description, ...chunkTexts].join(' '));
-      this.docMeta.set(doc.document_id, { exonNumbers, aliasGroups });
-
-      const stopwords = stopwordsForLocale(doc.locale);
-      const bm25IndexText = `${doc.title}\n${doc.title}\n${doc.description}\n${(doc.nct_ids || []).join(' ')}`;
-      const baseTokens = tokenize(bm25IndexText, doc.locale).filter((t) => !stopwords.has(t));
-      for (const idx of this.chunksByDoc.get(doc.document_id)) {
-        const chunk = this.chunks[idx];
-        const chunkTokens = tokenize(chunk.text, doc.locale).filter((t) => !stopwords.has(t));
-        this.bm25.addDocument(chunk.chunk_id, [...baseTokens, ...chunkTokens]);
+    // Chunk ranges per document (chunks are contiguous per document in all snapshots).
+    this.docRanges = new Map();
+    const hasRanges = documents.every((d) => Number.isInteger(d.chunk_start) && Number.isInteger(d.chunk_count));
+    if (hasRanges) {
+      let expectedNext = 0;
+      for (const doc of documents) {
+        if (doc.chunk_start !== expectedNext) throw new Error(`Non-contiguous chunk_start for ${doc.document_id}`);
+        this.docRanges.set(doc.document_id, { start: doc.chunk_start, count: doc.chunk_count });
+        expectedNext += doc.chunk_count;
+      }
+      this.totalChunks = expectedNext;
+    } else {
+      if (!Array.isArray(chunks)) throw new Error('Snapshot has neither document chunk ranges nor chunks');
+      this.totalChunks = chunks.length;
+      const temp = new Map();
+      chunks.forEach((c, i) => {
+        const r = temp.get(c.document_id);
+        if (!r) temp.set(c.document_id, { start: i, count: 1, last: i });
+        else { r.count++; r.last = i; }
+      });
+      for (const doc of documents) {
+        const r = temp.get(doc.document_id);
+        if (!r || r.last - r.start + 1 !== r.count) throw new Error(`Non-contiguous chunks for ${doc.document_id}`);
+        this.docRanges.set(doc.document_id, { start: r.start, count: r.count });
       }
     }
-    this.bm25.finalize();
+
+    this._chunks = Array.isArray(chunks) ? chunks : null;
+    this._chunkIndexById = this._chunks ? new Map(this._chunks.map((c, i) => [c.chunk_id, i])) : null;
+    this.chunkDocByIdx = new Array(this.totalChunks);
+    for (const doc of documents) {
+      const r = this.docRanges.get(doc.document_id);
+      for (let i = r.start; i < r.start + r.count; i++) this.chunkDocByIdx[i] = doc.document_id;
+    }
+
+    // Per-document guardrail metadata (precomputed at build time for new snapshots).
+    this.docMeta = new Map();
+    let legacyLexicalText = null; // only used when a document lacks precomputed alias/exon metadata
+    if (Array.isArray(chunks) && documents.some((d) => !Array.isArray(d.alias_groups) || !Array.isArray(d.exon_numbers))) {
+      legacyLexicalText = new Map(documents.map((d) => [d.document_id, []]));
+      chunks.forEach((c) => {
+        if (this.docRanges.has(c.document_id)) legacyLexicalText.get(c.document_id).push(c.text);
+      });
+    }
+    for (const doc of documents) {
+      const chunkTexts = legacyLexicalText ? legacyLexicalText.get(doc.document_id) : [];
+      const exonNumbers = Array.isArray(doc.exon_numbers) ? doc.exon_numbers : extractDocExonNumbers(doc);
+      const aliasGroups = Array.isArray(doc.alias_groups) ? doc.alias_groups : detectDrugGroups([doc.source_id, doc.title, doc.description, ...chunkTexts].join(' '));
+      this.docMeta.set(doc.document_id, { exonNumbers, aliasGroups });
+    }
+
+    // Lexical index: compact precomputed (Phase 3) or legacy in-memory BM25.
+    if (lexical && lexical.meta && lexical.buffer) {
+      this.compactLexical = new CompactLexicalIndex({ meta: lexical.meta, buffer: lexical.buffer, documents });
+      this.bm25 = null;
+      this.chunkToDocId = null;
+    } else {
+      this.compactLexical = null;
+      if (!Array.isArray(chunks)) throw new Error('Snapshot needs compact lexical index or chunks');
+      this.chunkToDocId = chunks.map((c) => c.document_id);
+      this.bm25 = new BM25Index();
+      for (const doc of documents) {
+        const stopwords = stopwordsForLocale(doc.locale);
+        const bm25IndexText = `${doc.title}\n${doc.title}\n${doc.description}\n${(doc.nct_ids || []).join(' ')}`;
+        const baseTokens = tokenize(bm25IndexText, doc.locale).filter((t) => !stopwords.has(t));
+        const range = this.docRanges.get(doc.document_id);
+        for (let idx = range.start; idx < range.start + range.count; idx++) {
+          const chunk = chunks[idx];
+          const chunkTokens = tokenize(chunk.text, doc.locale).filter((t) => !stopwords.has(t));
+          this.bm25.addDocument(chunk.chunk_id, [...baseTokens, ...chunkTokens]);
+        }
+      }
+      this.bm25.finalize();
+    }
+  }
+
+  get hasEmbedder() {
+    return Boolean(this.embedder && typeof this.embedder.embedQueries === 'function');
+  }
+
+  get usesCompactLexical() {
+    return Boolean(this.compactLexical);
   }
 
   /**
@@ -117,7 +184,7 @@ export class SearchEngine {
     }
     const query = normalized.query;
     const notices = detectNotices(query);
-    const embedderAvailable = Boolean(this.embedder && typeof this.embedder.embedQueries === 'function');
+    const embedderAvailable = this.hasEmbedder;
     let semanticUsed = false;
     let modelFallback = false;
     let actualMode = mode;
@@ -167,7 +234,9 @@ export class SearchEngine {
             semanticMin,
             lexicalMin: this.options.lexicalMin,
             lexicalMinTerms: this.options.lexicalMinTerms,
-            lexicalStrongMin: this.options.lexicalStrongMin,
+            lexicalMinCoverage: this.options.lexicalMinCoverage,
+            lexicalMinTermsLarge: this.options.lexicalMinTermsLarge,
+            lexicalMinCoverageLarge: this.options.lexicalMinCoverageLarge,
             relativeGap: this.options.relativeGap,
           },
         }
@@ -186,12 +255,15 @@ export class SearchEngine {
     if (pool.length === 0) return emptyResponse({ mode: actualMode });
 
     // ---- 3) Candidate chunks ----
-    const allowedChunkIds = new Set();
+    const allowedChunkIds = this.compactLexical ? null : new Set();
     const allowedChunkIndices = [];
+    const allowedDocIndices = new Set();
     for (const doc of pool) {
-      for (const idx of this.chunksByDoc.get(doc.document_id)) {
-        allowedChunkIds.add(this.chunks[idx].chunk_id);
+      allowedDocIndices.add(this.docIndexById.get(doc.document_id));
+      const range = this.docRanges.get(doc.document_id);
+      for (let idx = range.start; idx < range.start + range.count; idx++) {
         allowedChunkIndices.push(idx);
+        if (allowedChunkIds) allowedChunkIds.add(this._chunks[idx].chunk_id);
       }
     }
 
@@ -199,12 +271,21 @@ export class SearchEngine {
     const stopwords = stopwordsForLocale(locale);
     const { tokens: queryTokens } = tokenizeQuery(query, locale, stopwords);
     const lexDocScores = new Map();
-    for (const hit of this.bm25.search(queryTokens, { allowedIds: allowedChunkIds, limit: 5000 })) {
-      const chunk = this.chunks[this.chunkIndexById.get(hit.id)];
-      const prev = lexDocScores.get(chunk.document_id) || 0;
-      if (hit.score > prev) lexDocScores.set(chunk.document_id, hit.score);
+    let matchedLexTerms;
+    if (this.compactLexical) {
+      const byDocIndex = this.compactLexical.search(locale, queryTokens, allowedDocIndices);
+      for (const [docIdx, score] of byDocIndex) lexDocScores.set(this.documents[docIdx].document_id, score);
+      matchedLexTerms = this.compactLexical.countMatchedTerms(locale, queryTokens, allowedDocIndices);
+    } else {
+      // Legacy path (Phase 1/2 snapshots without a precomputed lexical index).
+      for (const hit of this.bm25.search(queryTokens, { allowedIds: allowedChunkIds, limit: 5000 })) {
+        const chunkIdx = this._chunkIndexById.get(hit.id);
+        const docId = this._chunks[chunkIdx].document_id;
+        const prev = lexDocScores.get(docId) || 0;
+        if (hit.score > prev) lexDocScores.set(docId, hit.score);
+      }
+      matchedLexTerms = this.bm25.countMatchedTerms(queryTokens, allowedChunkIds);
     }
-    const matchedLexTerms = this.bm25.countMatchedTerms(queryTokens, allowedChunkIds);
 
     // ---- 5) Semantic E5 cosine scores (local embedder; falls back to lexical on failure) ----
     const semDocScores = new Map();
@@ -216,12 +297,12 @@ export class SearchEngine {
         const dim = this.dimension;
         const vectors = this.vectors;
         for (const idx of allowedChunkIndices) {
-          const chunk = this.chunks[idx];
+          const docId = this.chunkDocByIdx[idx];
           const offset = idx * dim;
           let score = 0;
           for (let d = 0; d < dim; d++) score += queryVector[d] * vectors[offset + d];
-          const prev = semDocScores.get(chunk.document_id);
-          if (prev === undefined || score > prev) semDocScores.set(chunk.document_id, score);
+          const prev = semDocScores.get(docId);
+          if (prev === undefined || score > prev) semDocScores.set(docId, score);
         }
       } catch {
         modelFallback = true;
@@ -247,14 +328,25 @@ export class SearchEngine {
 
     const semRank = new Map(semRanked.map((r, i) => [r.id, i + 1]));
     const lexRank = new Map(lexRanked.map((r, i) => [r.id, i + 1]));
-    const { rrfK, wLexical, wSemantic, lexicalMin, lexicalMinTerms, lexicalStrongMin, relativeGap } = this.options;
+    const {
+      fusion, lexicalBoostAlpha, rrfK, wLexical, wSemantic, lexicalMin,
+      lexicalMinTerms, lexicalMinCoverage, lexicalMinTermsLarge, lexicalMinCoverageLarge,
+      filterTrialBoost, relativeGap,
+    } = this.options;
     const hasIdentifierFilter = filters.length > 0;
+    // For exact drug-code or NCT queries, prefer the official clinical_trial record
+    // slightly over articles that merely mention the same identifier.
+    const hasTrialPriorityFilter = filters.some((f) => f.type === 'drug' || f.type === 'nct');
+    const queryTermCount = new Set(queryTokens).size;
+    const lexCoverage = queryTermCount > 0 ? matchedLexTerms / queryTermCount : 0;
     const topSem = semRanked[0]?.score ?? null;
     const topLex = lexRanked[0]?.score ?? null;
     const lexicalGate =
       topLex !== null &&
       topLex >= lexicalMin &&
-      (matchedLexTerms >= lexicalMinTerms || topLex >= lexicalStrongMin);
+      ((matchedLexTerms >= lexicalMinTerms && lexCoverage >= lexicalMinCoverage) ||
+        (matchedLexTerms >= lexicalMinTermsLarge && lexCoverage >= lexicalMinCoverageLarge) ||
+        (matchedLexTerms === 1 && queryTermCount === 1));
     let finalRanked = [];
 
     if (actualMode === 'lexical') {
@@ -277,13 +369,30 @@ export class SearchEngine {
         (!semanticUsed && lexicalGate);
       if (passes) {
         const fused = [];
-        for (const doc of pool) {
-          const id = doc.document_id;
-          if (!hasIdentifierFilter && semanticUsed && (semDocScores.get(id) ?? -1) < semanticMin) continue;
-          let score = 0;
-          if (semRank.has(id)) score += wSemantic / (rrfK + semRank.get(id));
-          if (lexRank.has(id)) score += wLexical / (rrfK + lexRank.get(id));
-          if (score > 0) fused.push({ id, score });
+        if (fusion === 'weighted') {
+          // Measured fusion (Phase 3): semantic cosine is the primary relevance
+          // signal; lexical BM25 adds only a small bounded tie-breaker so noisy
+          // lexical hits (e.g. cross-word CJK bigrams) cannot outrank the best
+          // semantic matches. Hard identifier filters still restrict the pool.
+          const lexDenom = topLex !== null && topLex > 0 ? topLex : 1;
+          for (const doc of pool) {
+            const id = doc.document_id;
+            const sem = semDocScores.get(id);
+            if (!hasIdentifierFilter && semanticUsed && (sem ?? -1) < semanticMin) continue;
+            const lexNorm = (lexDocScores.get(id) || 0) / lexDenom;
+            const trialBoost = hasTrialPriorityFilter && doc.source_type === 'clinical_trial' ? filterTrialBoost : 0;
+            const score = (sem ?? 0) + lexicalBoostAlpha * lexNorm + trialBoost;
+            if (score > 0) fused.push({ id, score });
+          }
+        } else {
+          for (const doc of pool) {
+            const id = doc.document_id;
+            if (!hasIdentifierFilter && semanticUsed && (semDocScores.get(id) ?? -1) < semanticMin) continue;
+            let score = 0;
+            if (semRank.has(id)) score += wSemantic / (rrfK + semRank.get(id));
+            if (lexRank.has(id)) score += wLexical / (rrfK + lexRank.get(id));
+            if (score > 0) fused.push({ id, score });
+          }
         }
         fused.sort((a, b) => b.score - a.score || byId(a, b));
         if (fused.length > 0) {

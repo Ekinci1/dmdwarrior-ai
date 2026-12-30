@@ -18,8 +18,9 @@ import { SNAPSHOT_FILES, loadSnapshot, sha256Hex } from './snapshot.js';
  * @param {Float32Array} params.vectors
  * @param {object} params.manifestBase embedding_model, embedding_dtype, embedding_dim, embedding_max_tokens, embedding_prefixes, pooling, ...
  * @param {object} [params.manifestExtra]
+ * @param {{meta:object, bin:Buffer}|null} [params.lexical] optional precomputed compact BM25 index
  */
-export async function writeSnapshot({ indexRoot, version, documents, chunks, vectors, manifestBase, manifestExtra = {} }) {
+export async function writeSnapshot({ indexRoot, version, documents, chunks, vectors, manifestBase, manifestExtra = {}, lexical = null }) {
   if (!/^[a-zA-Z0-9._-]+$/.test(version)) throw new Error(`Invalid snapshot version: ${version}`);
   const dim = manifestBase.embedding_dim;
   if (vectors.length !== chunks.length * dim) throw new Error(`Vector length ${vectors.length} != chunks ${chunks.length} x dim ${dim}`);
@@ -39,6 +40,14 @@ export async function writeSnapshot({ indexRoot, version, documents, chunks, vec
   for (const name of SNAPSHOT_FILES) {
     await writeFile(path.join(stagedDir, name), bufs[name]);
     files[name] = { sha256: sha256Hex(bufs[name]), bytes: bufs[name].length };
+  }
+  if (lexical && lexical.meta && lexical.bin) {
+    const lexJsonBuf = Buffer.from(JSON.stringify(lexical.meta) + '\n', 'utf8');
+    const lexBinBuf = Buffer.isBuffer(lexical.bin) ? lexical.bin : Buffer.from(lexical.bin);
+    await writeFile(path.join(stagedDir, 'lexical.json'), lexJsonBuf);
+    await writeFile(path.join(stagedDir, 'lexical.bin'), lexBinBuf);
+    files['lexical.json'] = { sha256: sha256Hex(lexJsonBuf), bytes: lexJsonBuf.length };
+    files['lexical.bin'] = { sha256: sha256Hex(lexBinBuf), bytes: lexBinBuf.length };
   }
 
   const manifest = {

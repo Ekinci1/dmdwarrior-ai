@@ -1,0 +1,125 @@
+{
+  "job_id": "job-2026-12-30T10-50-15-390Z-r6am",
+  "mode": "incremental",
+  "started_at": "2026-12-30T10:50:15.390Z",
+  "dry_run": false,
+  "planned": {
+    "totalInventory": 9150,
+    "totalRecords": 9150,
+    "add": 0,
+    "refresh": 0,
+    "skip": 9150,
+    "verify_removed": 0,
+    "deferred": 0,
+    "reasons": {
+      "skip:lastmod_unchanged": 9150
+    }
+  },
+  "checkpoint_path": "C:\\Users\\ekinc\\AI\\local-data\\content\\checkpoint.json",
+  "concurrency": 3,
+  "total_actions": 0,
+  "processed": 0,
+  "deferred": 0,
+  "counters": {
+    "added": 0,
+    "updated": 0,
+    "unchanged": 0,
+    "removed": 0,
+    "kept": 0,
+    "failed": 0,
+    "failed_transient": 0,
+    "failed_blocked": 0,
+    "skipped_unchanged": 9150
+  },
+  "completed": true,
+  "interrupted": false,
+  "last_document_id": null,
+  "finished_at": "2026-12-30T10:50:18.174Z",
+  "failures": [],
+  "inventory_summary": {
+    "totalContentUrls": 9150,
+    "byType": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 4060,
+      "tool": 390
+    },
+    "byLocale": {
+      "ar": 915,
+      "de": 915,
+      "en": 915,
+      "es": 915,
+      "fr": 915,
+      "hi": 915,
+      "pt": 915,
+      "ru": 915,
+      "tr": 915,
+      "zh": 915
+    },
+    "byTypeLocale": {
+      "article": {
+        "en": 418,
+        "tr": 418,
+        "zh": 418,
+        "hi": 418,
+        "es": 418,
+        "fr": 418,
+        "de": 418,
+        "pt": 418,
+        "ru": 418,
+        "ar": 418
+      },
+      "clinical_trial": {
+        "en": 52,
+        "tr": 52,
+        "zh": 52,
+        "hi": 52,
+        "es": 52,
+        "fr": 52,
+        "de": 52,
+        "pt": 52,
+        "ru": 52,
+        "ar": 52
+      },
+      "dictionary": {
+        "en": 406,
+        "tr": 406,
+        "zh": 406,
+        "hi": 406,
+        "es": 406,
+        "fr": 406,
+        "de": 406,
+        "pt": 406,
+        "ru": 406,
+        "ar": 406
+      },
+      "tool": {
+        "en": 39,
+        "tr": 39,
+        "zh": 39,
+        "hi": 39,
+        "es": 39,
+        "fr": 39,
+        "de": 39,
+        "pt": 39,
+        "ru": 39,
+        "ar": 39
+      }
+    },
+    "excludedByReason": {
+      "wp_page_excluded_by_owner": 80,
+      "archive": 70,
+      "hub_page": 390
+    },
+    "duplicateUrls": 0,
+    "conflictingIds": 0,
+    "translationGroups": {
+      "total": 915,
+      "complete": 915,
+      "incomplete": 0,
+      "incompleteSample": []
+    }
+  },
+  "inventory_sha256": "a279aa4e724de79c8a19e72f9ac85f8c7ee944eed4389cae3586099e96614e58",
+  "durationMs": 9539
+}

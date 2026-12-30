@@ -6,9 +6,10 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Current status:** [PROJECT-STATUS.md](PROJECT-STATUS.md)
 - **Phase 1 report:** [docs/phases/PHASE-1-FEASIBILITY-REPORT.md](docs/phases/PHASE-1-FEASIBILITY-REPORT.md)
 - **Phase 2 report:** [docs/phases/PHASE-2-INDEXING-REPORT.md](docs/phases/PHASE-2-INDEXING-REPORT.md)
+- **Phase 3 report:** [docs/phases/PHASE-3-SEARCH-REPORT.md](docs/phases/PHASE-3-SEARCH-REPORT.md)
 
-> Current stage: **Phase 2 — Content Indexing & Data Infrastructure (READY FOR REVIEW, Gate 2 pending)**.
-> Phase 1 is approved (Gate 1) and committed (`8a0f590`). Phases 3–7 have not started. No public API server exists yet.
+> Current stage: **Phase 3 — Multilingual AI & Hybrid Search Engine (READY FOR REVIEW, Gate 3 pending)**.
+> Phase 1 (`8a0f590`) and Phase 2 (`b4bee8b`) are approved and pushed. Phases 4–7 have not started. Local API exists (`npm run start`); **not deployed**.
 
 ## Architecture
 
@@ -33,7 +34,22 @@ DMDWarrior public sitemaps (read-only, allowlisted, low rate)
 
 **Phase 1 prototype (retained for comparison/rollback):** `phase1-sample-v1` — 100 docs / 468 chunks, built from `local-data/sample-corpus.jsonl` with `scripts/index/build-sample-index.mjs`.
 
-**Search engine (`src/search/engine.js`):** BM25 + E5 cosine + RRF + exact NCT/exon/drug-alias guardrails + locale preference with labeled English fallback + relevance gate + lexical-only fallback. Public HTTP API does not exist yet (Phase 3).
+**Phase 3 search runtime + API (active snapshot `phase3-full-v1`: 9,150 docs · 41,336 chunks):**
+
+```
+src/indexer/snapshot.js     loadRuntimeSnapshot: verify all checksums, keep docs+vectors+lexical only
+src/search/lexical-index.js compact precomputed BM25 (lexical.json + lexical.bin, per-locale typed arrays)
+src/search/engine.js        weighted fusion (semantic cosine + 0.003*normalized lexical + NCT/drug trial boost),
+                            exact NCT/exon/drug-alias hard guardrails, locale fallback, calibrated per-locale
+                            semanticMin, lexical-only fallback with coverage gate
+src/model/embedder.js       local-only E5 q8 (offline; ~884 ms load)
+src/server/app.js           POST /api/search, GET /health, validation, rate limit, no-store, sanitized output
+src/server/index.js         buildRuntime / startServer (npm run start), offline model, lexical fallback
+```
+
+**Owner decision (Phase 3):** WordPress `page` records (Home/Contact/Privacy/etc.) are excluded from the AI index (`wp_page_excluded_by_owner`), so the active inventory is 9,150 content pages (4,180 articles · 520 clinical trials · 4,060 dictionary terms · 390 tool pages).
+
+**API (local):** `npm run start` → `POST /api/search` with `{query, locale?, limit?}` (limit 1–5, query ≤250 code points, JSON ≤8 KB); `GET /health`. Env: `PORT` (3000), `HOST` (127.0.0.1; use `0.0.0.0` behind a host proxy), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED`, `SEARCH_MODE`, `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`. No query logging, `Cache-Control: no-store`, model failure → honest `mode:"lexical"` + `modelFallback:true`.
 
 Key source files:
 
@@ -75,7 +91,7 @@ Notes:
 | Command | Supported | Description |
 |---|---|---|
 | `npm ci` | yes | Reproducible install from lockfile |
-| `npm test` | yes | 94 deterministic unit/integration/security/retrieval-fixture tests (no network, no model needed) |
+| `npm test` | yes | 107 deterministic unit/integration/security/retrieval-fixture tests (no network, no model needed) |
 | `npm run lint` | yes | ESLint 10 flat config (`eslint.config.js`) |
 | `npm run discover:sources` | yes | Read-only sitemap + WP REST discovery -> `local-data/discovery/` |
 | `npm run fetch:sample` | yes | Low-volume fetch of the 100-doc sample corpus -> `local-data/sample-corpus.jsonl` |
@@ -92,7 +108,9 @@ Notes:
 | `npm run test:retrieval` | yes | Evaluate 120 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase1-eval-summary.json` |
 | `npm run test:retrieval:holdout` | yes | Evaluate the 20 held-out queries (hybrid) |
 | `npm run benchmark` | yes | Cold/warm/concurrency/fallback benchmark -> `docs/phases/artifacts/phase1-benchmark.json` |
-| `npm run start` | **not implemented** | Public HTTP API is Phase 3; no server exists in Phase 1 |
+| `npm run build` | yes | Safe deployment build check (Node/deps/sources only; never builds an index, needs no local-data/model-cache) |
+| `npm run deploy:package` | yes | Package active snapshot + local E5 model into git-ignored `runtime-package/` for server upload (`--out <dir>`) |
+| `npm run start` | yes | Start the local API server (default 127.0.0.1:3000) with active snapshot + local E5 model; lexical fallback if model unavailable |
 
 Useful direct scripts: `node scripts/benchmark/evaluate.mjs --semantic-min 0.85 --relative-gap 0.5` (threshold experiments), `node scripts/verify/smoke-search.mjs` (sample outputs).
 
@@ -114,6 +132,26 @@ Full numbers and limitations are in the [Phase 1 feasibility report](docs/phases
 - **Known production risk:** full snapshot runtime memory — lexical engine alone uses ~630 MB RSS (BM25 build ~8.7 s); with the E5 model expect ~1.0–1.1 GB RSS. Must be optimized / verified against Hostinger limits in Phase 3/6.
 
 Full numbers, evidence and limitations are in the [Phase 2 indexing report](docs/phases/PHASE-2-INDEXING-REPORT.md).
+
+## Phase 3 measured results (summary)
+
+- **Active snapshot `phase3-full-v1`:** 9,150 docs / 41,336 chunks (WP pages excluded per owner decision); rebuilt with vector reuse from Phase 2: 41,336/41,336 vectors reused, 0 embeddings, **7.9 s** total build; compact BM25 `lexical.bin` 17.2 MB + `lexical.json` 2.5 MB (2.70M postings, 175.6k terms). `index:verify` **23/23 PASS**; coverage **8/8 PASS** (9,150/9,150).
+- **Memory/startup optimization:** runtime snapshot load 222 ms; compact lexical engine init **13 ms** (was 8,689 ms legacy BM25); model + engine RSS **~510 MB** (was projected ~1.0–1.1 GB); peak RSS ~584–591 MB; API cold ready **~1.3 s**.
+- **Retrieval (180 labeled queries, 10 locales, open-world exact scoring):** hybrid **100/100** positives (100% in every locale), **50/50** exact guardrail (0 wrong exact), **10/10** irrelevant empty, **10/10** absent NCT empty, **10/10** medical-advice notice, 0 invariant violations; latency p50 9.2 ms / p95 14.0 ms. Semantic 100/100 + 48/50 exact (0 wrong). Lexical-only fallback 81/100 + 6/10 irrelevant empty (degraded, documented). **Held-out 40 queries:** hybrid 20/20 positives + 20/20 irrelevant empty (semantic same; lexical 19/20 + 19/20).
+- **API smoke (real snapshot + model):** `/health` OK; warm p50 8.7 ms / p95 16.1 ms; medical-advice notice, no_results and 400 validation behaviors verified; no query echoed/logged.
+
+Full numbers, contract and limitations: [Phase 3 search report](docs/phases/PHASE-3-SEARCH-REPORT.md).
+
+## Deployment (Hostinger) — quick reference
+
+**Do NOT use `npm run index:sample` as a deployment build command.** It is a Phase 1 dev/demo tool that needs `local-data/sample-corpus.jsonl` and the local ONNX model, both intentionally git-ignored (spec §7). The production API uses the 9,150-doc `phase3-full-v1` snapshot, not the 100-doc sample.
+
+- **Hostinger Build command:** `npm run build` (safe prerequisite check; needs no `local-data/` or `model-cache/`) or `npm ci`.
+- **Hostinger Start command:** `npm run start` (`node src/server/index.js`). Node.js 24.
+- **Runtime data (not in git):** locally run `npm run deploy:package` → `runtime-package/` (~276 MB: `model-cache/` + `local-data/index/ACTIVE.json` + active snapshot). Upload it to the server's persistent storage (preferably outside the git-cloned app folder) and set `DATA_DIR` and `MODEL_DIR` to it.
+- **Required env:** `HOST=0.0.0.0`, `PORT` (hosting-provided), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED=true`, `SEARCH_MODE=hybrid`; optional `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`.
+- **Verify:** `GET /health` → `200` with `index_version:"phase3-full-v1"`, `documents:9150`, `chunks:41336`, `mode:"hybrid"`, `modelReady:true`.
+- Full step-by-step guide (Turkish): [docs/deployment/HOSTINGER.md](docs/deployment/HOSTINGER.md).
 
 ## Data, privacy and cost rules
 

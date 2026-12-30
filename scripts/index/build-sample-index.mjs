@@ -27,8 +27,25 @@ async function main() {
   const modelDir = path.resolve(ROOT, process.env.MODEL_DIR || 'model-cache');
   const dtype = argValue('dtype', 'q8');
 
-  const docs = (await readFile(corpusPath, 'utf8')).trim().split('\n').map((l) => JSON.parse(l));
+  let docs;
+  try {
+    docs = (await readFile(corpusPath, 'utf8')).trim().split('\n').map((l) => JSON.parse(l));
+  } catch (err) {
+    if (err?.code === 'ENOENT') {
+      throw new Error(
+        `Sample corpus not found: ${path.relative(ROOT, corpusPath)}. ` +
+        'This is a Phase 1 development/demo tool, NOT a deployment build command and NOT needed for the production API. ' +
+        'For deployment use "npm run build" (then "npm run start" with DATA_DIR/MODEL_DIR runtime data). ' +
+        'To regenerate this sample locally, first run "npm run fetch:sample".',
+        { cause: err },
+      );
+    }
+    throw err;
+  }
   if (docs.length === 0) throw new Error('Empty corpus');
+  if (!(await stat(path.join(modelDir, 'Xenova', 'multilingual-e5-small', 'onnx', 'model_quantized.onnx')).catch(() => null))) {
+    throw new Error('Local E5 model is missing under model-cache/. Run "node scripts/model/download-model.mjs" first (dev-time only).');
+  }
   const startedAt = performance.now();
   const embedder = new E5Embedder({ modelDir, dtype });
   const modelLoadMs = await embedder.load();

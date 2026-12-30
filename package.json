@@ -2,15 +2,18 @@
   "name": "dmdwarrior-ai",
   "version": "0.1.0",
   "private": true,
-  "description": "DMDWarrior AI — multilingual content assistant (Phase 1 feasibility prototype)",
+  "description": "DMDWarrior AI — multilingual content assistant (local hybrid search API, offline E5 embeddings)",
   "type": "module",
   "engines": {
     "node": ">=24.0.0"
   },
   "scripts": {
+    "build": "node scripts/verify/build-check.mjs",
+    "deploy:package": "node scripts/deploy/package-runtime.mjs",
     "test": "node --test \"tests/**/*.test.js\"",
-    "test:retrieval": "node scripts/benchmark/evaluate.mjs --min-queries 100 --write-docs",
-    "test:retrieval:holdout": "node scripts/benchmark/evaluate.mjs --queries tests/retrieval/holdout-queries.jsonl --modes hybrid --out-prefix holdout-",
+    "start": "node src/server/index.js",
+    "test:retrieval": "node scripts/benchmark/evaluate.mjs --modes hybrid,lexical,semantic --min-queries 100 --write-docs --docs-artifact phase3-eval-summary.json",
+    "test:retrieval:holdout": "node scripts/benchmark/evaluate.mjs --queries tests/retrieval/holdout-queries.jsonl --modes hybrid,lexical,semantic --out-prefix holdout-",
     "lint": "eslint .",
     "index:sample": "node scripts/index/build-sample-index.mjs",
     "index:verify": "node scripts/index/verify-index.mjs",
@@ -26,7 +29,8 @@
     "fetch:sample": "node scripts/fetch/fetch-sample-corpus.mjs"
   },
   "dependencies": {
-    "@huggingface/transformers": "4.4.0"
+    "@huggingface/transformers": "4.4.0",
+    "express": "5.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

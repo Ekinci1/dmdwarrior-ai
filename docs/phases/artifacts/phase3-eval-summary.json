@@ -1,0 +1,866 @@
+{
+  "generatedAt": "2026-12-30T11:00:46.939Z",
+  "snapshot": {
+    "active": "snapshots/phase3-full-v1",
+    "index_version": "phase3-full-v1",
+    "updated_at": "2026-12-30T10:57:07.238Z"
+  },
+  "index_version": "phase3-full-v1",
+  "queries_file": "tests/retrieval/queries.jsonl",
+  "query_count": 180,
+  "options": {
+    "fusion": "weighted",
+    "lexicalBoostAlpha": 0.003,
+    "rrfK": 60,
+    "wLexical": 1,
+    "wSemantic": 1,
+    "semanticMin": 0.85,
+    "semanticMinByLocale": {
+      "en": 0.84,
+      "tr": 0.85,
+      "zh": 0.88,
+      "hi": 0.83,
+      "es": 0.85,
+      "fr": 0.85,
+      "de": 0.84,
+      "pt": 0.86,
+      "ru": 0.83,
+      "ar": 0.84
+    },
+    "lexicalMin": 2,
+    "lexicalMinTerms": 2,
+    "lexicalMinCoverage": 0.8,
+    "lexicalMinTermsLarge": 3,
+    "lexicalMinCoverageLarge": 0.6,
+    "filterTrialBoost": 0.03,
+    "relativeGap": 0.55,
+    "maxResults": 5
+  },
+  "summaries": {
+    "hybrid": {
+      "mode": "hybrid",
+      "queries": 180,
+      "positives": {
+        "total": 100,
+        "hit": 100,
+        "hit_rate": 1,
+        "per_locale_hit_rate": {
+          "en": 1,
+          "tr": 1,
+          "zh": 1,
+          "hi": 1,
+          "es": 1,
+          "fr": 1,
+          "de": 1,
+          "pt": 1,
+          "ru": 1,
+          "ar": 1
+        }
+      },
+      "exact_guardrail": {
+        "total": 50,
+        "pass": 50,
+        "wrong_exact_matches": 0
+      },
+      "irrelevant": {
+        "total": 10,
+        "no_result_pass": 10,
+        "unexpected_results": 0
+      },
+      "absent_nct": {
+        "total": 10,
+        "no_result_pass": 10,
+        "false_exact_matches": 0
+      },
+      "medical_advice": {
+        "total": 10,
+        "notice_present": 10
+      },
+      "invariants": {
+        "locale_violations": 0,
+        "url_violations": 0,
+        "duplicate_id_violations": 0,
+        "limit_violations": 0,
+        "returned_ids_outside_index": 0
+      },
+      "latency_ms": {
+        "p50": 9.24,
+        "p95": 13.97
+      },
+      "by_locale": {
+        "en": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "tr": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "zh": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "hi": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "es": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "fr": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "de": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "pt": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "ru": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "ar": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        }
+      },
+      "by_group": {
+        "natural_exon53_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_exon_skipping_definition": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_viltolarsen_results": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_nonsense_mutation": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_elevidys_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_found": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_exon_44": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "typo": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "irrelevant": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "crosslingual_fallback_probe": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "out_of_scope_advice": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_absent": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_aoc1044_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_dystrophin_definition": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_nanotrophin_article": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_aoc1044": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_exon_51": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_drug_aoc1044": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        }
+      }
+    },
+    "lexical": {
+      "mode": "lexical",
+      "queries": 180,
+      "positives": {
+        "total": 100,
+        "hit": 81,
+        "hit_rate": 0.81,
+        "per_locale_hit_rate": {
+          "en": 0.8,
+          "tr": 0.8,
+          "zh": 0.8,
+          "hi": 0.7,
+          "es": 0.8,
+          "fr": 0.8,
+          "de": 0.8,
+          "pt": 0.9,
+          "ru": 0.9,
+          "ar": 0.8
+        }
+      },
+      "exact_guardrail": {
+        "total": 50,
+        "pass": 48,
+        "wrong_exact_matches": 0
+      },
+      "irrelevant": {
+        "total": 10,
+        "no_result_pass": 6,
+        "unexpected_results": 4
+      },
+      "absent_nct": {
+        "total": 10,
+        "no_result_pass": 10,
+        "false_exact_matches": 0
+      },
+      "medical_advice": {
+        "total": 10,
+        "notice_present": 10
+      },
+      "invariants": {
+        "locale_violations": 0,
+        "url_violations": 0,
+        "duplicate_id_violations": 0,
+        "limit_violations": 0,
+        "returned_ids_outside_index": 0
+      },
+      "latency_ms": {
+        "p50": 0.82,
+        "p95": 2.37
+      },
+      "by_locale": {
+        "en": {
+          "positive_hit": 8,
+          "positive_total": 10,
+          "hit_rate": 0.8,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "tr": {
+          "positive_hit": 8,
+          "positive_total": 10,
+          "hit_rate": 0.8,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 0,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "zh": {
+          "positive_hit": 8,
+          "positive_total": 10,
+          "hit_rate": 0.8,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 0,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "hi": {
+          "positive_hit": 7,
+          "positive_total": 10,
+          "hit_rate": 0.7,
+          "exact_pass": 3,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "es": {
+          "positive_hit": 8,
+          "positive_total": 10,
+          "hit_rate": 0.8,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 0,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "fr": {
+          "positive_hit": 8,
+          "positive_total": 10,
+          "hit_rate": 0.8,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 0,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "de": {
+          "positive_hit": 8,
+          "positive_total": 10,
+          "hit_rate": 0.8,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "pt": {
+          "positive_hit": 9,
+          "positive_total": 10,
+          "hit_rate": 0.9,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "ru": {
+          "positive_hit": 9,
+          "positive_total": 10,
+          "hit_rate": 0.9,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "ar": {
+          "positive_hit": 8,
+          "positive_total": 10,
+          "hit_rate": 0.8,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        }
+      },
+      "by_group": {
+        "natural_exon53_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_exon_skipping_definition": {
+          "total": 10,
+          "pass": 5,
+          "hit": 5
+        },
+        "natural_viltolarsen_results": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_nonsense_mutation": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_elevidys_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_found": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_exon_44": {
+          "total": 10,
+          "pass": 9,
+          "hit": 9
+        },
+        "typo": {
+          "total": 10,
+          "pass": 3,
+          "hit": 3
+        },
+        "irrelevant": {
+          "total": 10,
+          "pass": 6,
+          "hit": 6
+        },
+        "crosslingual_fallback_probe": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "out_of_scope_advice": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_absent": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_aoc1044_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_dystrophin_definition": {
+          "total": 10,
+          "pass": 3,
+          "hit": 3
+        },
+        "natural_nanotrophin_article": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_aoc1044": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_exon_51": {
+          "total": 10,
+          "pass": 9,
+          "hit": 9
+        },
+        "exact_drug_aoc1044": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        }
+      }
+    },
+    "semantic": {
+      "mode": "semantic",
+      "queries": 180,
+      "positives": {
+        "total": 100,
+        "hit": 100,
+        "hit_rate": 1,
+        "per_locale_hit_rate": {
+          "en": 1,
+          "tr": 1,
+          "zh": 1,
+          "hi": 1,
+          "es": 1,
+          "fr": 1,
+          "de": 1,
+          "pt": 1,
+          "ru": 1,
+          "ar": 1
+        }
+      },
+      "exact_guardrail": {
+        "total": 50,
+        "pass": 48,
+        "wrong_exact_matches": 0
+      },
+      "irrelevant": {
+        "total": 10,
+        "no_result_pass": 10,
+        "unexpected_results": 0
+      },
+      "absent_nct": {
+        "total": 10,
+        "no_result_pass": 10,
+        "false_exact_matches": 0
+      },
+      "medical_advice": {
+        "total": 10,
+        "notice_present": 10
+      },
+      "invariants": {
+        "locale_violations": 0,
+        "url_violations": 0,
+        "duplicate_id_violations": 0,
+        "limit_violations": 0,
+        "returned_ids_outside_index": 0
+      },
+      "latency_ms": {
+        "p50": 7.61,
+        "p95": 11.5
+      },
+      "by_locale": {
+        "en": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "tr": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "zh": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "hi": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "es": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 4,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "fr": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "de": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "pt": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 4,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "ru": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        },
+        "ar": {
+          "positive_hit": 10,
+          "positive_total": 10,
+          "hit_rate": 1,
+          "exact_pass": 5,
+          "exact_total": 5,
+          "irrelevant_pass": 1,
+          "irrelevant_total": 1,
+          "absent_nct_pass": 1,
+          "absent_nct_total": 1,
+          "advice_notice": 1,
+          "advice_total": 1
+        }
+      },
+      "by_group": {
+        "natural_exon53_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_exon_skipping_definition": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_viltolarsen_results": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_nonsense_mutation": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_elevidys_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_found": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_exon_44": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "typo": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "irrelevant": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "crosslingual_fallback_probe": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "out_of_scope_advice": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_absent": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_aoc1044_trial": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_dystrophin_definition": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "natural_nanotrophin_article": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_nct_aoc1044": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_exon_51": {
+          "total": 10,
+          "pass": 10,
+          "hit": 10
+        },
+        "exact_drug_aoc1044": {
+          "total": 10,
+          "pass": 8,
+          "hit": 8
+        }
+      }
+    }
+  }
+}

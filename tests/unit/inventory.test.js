@@ -29,17 +29,16 @@ test('classifies WordPress posts and translations with stable ids and groups', (
   assert.equal(tr.document_id, 'article:tr:viltolarsen-phase-3-results-racer53-x');
 });
 
-test('classifies WordPress pages including translated home pages', () => {
-  const about = ok('https://dmdwarrior.com/tr/about-us/', { sourceTypeHint: 'page' });
-  assert.equal(about.source_type, 'page');
-  assert.equal(about.locale, 'tr');
-  assert.equal(about.source_id, 'about-us');
-  assert.equal(about.document_id, 'page:tr:about-us');
-  const homeEn = ok('https://dmdwarrior.com/', { sourceTypeHint: 'page' });
-  assert.equal(homeEn.document_id, 'page:en:home');
-  const homeTr = ok('https://dmdwarrior.com/tr/', { sourceTypeHint: 'page' });
-  assert.equal(homeTr.document_id, 'page:tr:home');
-  assert.equal(homeTr.translation_group_id, 'page:home');
+test('WordPress pages (Home/Contact/Privacy/etc.) are excluded by product-owner decision', () => {
+  for (const [u, hint] of [
+    ['https://dmdwarrior.com/tr/about-us/', 'page'],
+    ['https://dmdwarrior.com/', 'page'],
+    ['https://dmdwarrior.com/tr/', 'page'],
+    ['https://dmdwarrior.com/privacy-policy/', 'page'],
+  ]) {
+    excluded(u, 'wp_page_excluded_by_owner', { sourceTypeHint: hint });
+  }
+  excluded('https://dmdwarrior.com/', undefined);
 });
 
 test('excludes WordPress archives (including translated), admin paths, query URLs and external hosts', () => {

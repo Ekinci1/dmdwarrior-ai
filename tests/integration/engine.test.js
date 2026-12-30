@@ -96,6 +96,7 @@ const SNAPSHOT = {
 };
 
 const OPTIONS = {
+  fusion: 'rrf',
   semanticMin: 0.9,
   semanticMinByLocale: { en: 0.9, tr: 0.9, de: 0.9 },
   lexicalMin: 0.1,

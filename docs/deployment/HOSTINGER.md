@@ -1,0 +1,104 @@
+# Hostinger Node.js Deployment — DMDWarrior AI
+
+> **Önemli:** `npm run index:sample` bir Phase 1 **geliştirme/demo** aracıdır; dağıtım build komutu **değildir**.
+> `local-data/sample-corpus.jsonl`, `model-cache/` ve index snapshot'ları bilinçli olarak `.gitignore` içindedir
+> (spec §7: repo'ya büyük model dosyaları / gerçek runtime index / local data commit edilmez).
+> Üretim API'si 100 dokümanlık örnek korpusu değil, **9.150 dokümanlık `phase3-full-v1`** snapshot'ını kullanır.
+
+## 1. Neden `npm run index:sample` başarısız oldu?
+
+| Katman | Sorun |
+|---|---|
+| Build komutu yanlış | Hostinger/panel build komutu `npm run index:sample` çalıştırıyor. Bu komut `local-data/sample-corpus.jsonl` ister (git'te yok) → `ENOENT`. |
+| Model eksik | `sample-corpus.jsonl` commit edilse bile `build-sample-index.mjs` `model-cache/Xenova/multilingual-e5-small/onnx/model_quantized.onnx` (~118 MB, git dışı) ister → ikinci hata. |
+| Runtime verisi eksik | API (`npm run start`) `DATA_DIR/index/ACTIVE.json` + snapshot dosyaları ve `MODEL_DIR` model dosyaları olmadan başlayamaz. Bunlar da git'te yoktur. |
+| Repo sürümü | Uzak repo `b4bee8b` (Phase 2) seviyesinde; Phase 3 API'si (`start` script'i, `src/server/*`) henüz push edilmedi. |
+
+**Çözüm, `sample-corpus.jsonl` commit etmek değildir** (yanlış korpus + model yok + spec ihlali). Doğru çözüm:
+1. Phase 3 + deploy düzeltmelerini push etmek,
+2. Hostinger build komutunu `npm run build` (veya `npm ci`), start komutunu `npm run start` yapmak,
+3. Runtime paketini (model + aktif snapshot) sunucuya ayrı yüklemek.
+
+## 2. Runtime paketini oluştur (yerel makinede)
+
+```bash
+npm run deploy:package
+# -> runtime-package/  (~276 MB)
+#    runtime-package/model-cache/                 (E5 ONNX q8 + tokenizer, ~134 MB)
+#    runtime-package/local-data/index/ACTIVE.json
+#    runtime-package/local-data/index/snapshots/phase3-full-v1/...
+#    runtime-package/RUNTIME-README.txt
+```
+
+- Paket, aktif snapshot'ı `index:verify` benzeri checksum doğrulamasından geçirir ve model dosyalarını `model-manifest.json` SHA-256'larıyla doğrular.
+- `runtime-package/` `.gitignore` içindedir; **commit edilmez**.
+
+## 3. Runtime paketini sunucuya yükle
+
+Öneri: git ile klonlanan uygulama klasörünün **dışında**, kalıcı bir klasöre yükleyin (böylece sonraki deploy'lar silmez):
+
+```
+/home/<kullanici>/dmdwarrior-ai-runtime/
+  model-cache/...
+  local-data/index/ACTIVE.json
+  local-data/index/snapshots/phase3-full-v1/...
+```
+
+- Yükleme yöntemi: Hostinger File Manager (zip yükleyip çıkarma), SFTP/SSH (`scp`/`rsync`) veya barındırmanın izin verdiği dosya yöneticisi.
+- Yer kısıtı: runtime ~276 MB + `node_modules` birkaç yüz MB; kalıcı disk limitini hPanel'den doğrulayın.
+- Alternatif: Paketi uygulama klasörü içine (`<app>/runtime-package/`) yüklerseniz env'lerde `DATA_DIR=./runtime-package/local-data`, `MODEL_DIR=./runtime-package/model-cache` kullanılabilir; ancak yeniden deploy'da silinme riskine karşı klasör dışına koymak daha güvenlidir.
+
+## 4. Hostinger Node.js uygulama ayarları
+
+| Ayar | Değer |
+|---|---|
+| Node.js sürümü | **24** |
+| Root / application directory | Repo kökü (package.json'un olduğu yer) |
+| **Build command** | **`npm run build`** (veya `npm ci`) — **`npm run index:sample` DEĞİL** |
+| **Start command** | **`npm run start`** (`node src/server/index.js`) |
+| Entry point (istenirse) | `src/server/index.js` |
+| Health check path | `/health` |
+
+`npm run build` yalnızca ön koşulları doğrular (Node ≥24, kaynak dosyalar, bağımlılıklar); **hiçbir indeks/model oluşturmaz**, `local-data/` veya `model-cache/` gerektirmez.
+
+### Ortam değişkenleri (Environment variables)
+
+```
+HOST=0.0.0.0
+PORT=<hosting/proxy tarafından verilen port; sabit gerekiyorsa 3000>
+DATA_DIR=/home/<kullanici>/dmdwarrior-ai-runtime/local-data
+MODEL_DIR=/home/<kullanici>/dmdwarrior-ai-runtime/model-cache
+MODEL_ENABLED=true
+SEARCH_MODE=hybrid
+RATE_LIMIT_MAX=60
+RATE_LIMIT_WINDOW_MS=60000
+MAX_BODY_BYTES=8192
+TRUST_PROXY=false
+```
+
+- `MODEL_ENABLED=false` yaparsanız model yüklemeden **lexical-only fallback** ile açılır (`/health` → `mode:"lexical", modelReady:false`) — ilk kurulum testi için faydalıdır; normal mod `true`.
+- `HOST=0.0.0.0` yalnızca uygulama bir reverse proxy/LiteSpeed arkasından erişilecekse gereklidir.
+- `TRUST_PROXY` yalnızca proxy güven sınırı doğrulandıktan sonra `true` yapılmalıdır (rate limit IP'si için).
+- Gizli bilgi paylaşmayın; bu değişkenlerin hiçbiri secret değildir.
+
+## 5. Doğrulama
+
+1. Deploy sonrası tarayıcı/curl: `GET https://ai.dmdwarrior.com/health` → `200` ve
+   `{"status":"ok","service":"dmdwarrior-ai","index_version":"phase3-full-v1","documents":9150,"chunks":41336,"mode":"hybrid","modelReady":true}`.
+2. `POST https://ai.dmdwarrior.com/api/search` örnek gövde: `{"query":"Ekzon 44 için hangi araştırmalar var?","locale":"tr","limit":5}` → 5 gerçek DMDWarrior bağlantısı.
+3. Hata durumları: boş sorgu → 400 `empty_query`; `locale:"xx"` → 400 `unsupported_locale`.
+4. Başlamıyorsa: start logunda `Active index snapshot is missing` mesajı varsa `DATA_DIR`/`MODEL_DIR` yollarını kontrol edin; `model unavailable` varsa `MODEL_DIR` içindeki `Xenova/multilingual-e5-small` yapısını kontrol edin (uygulama yine de lexical fallback ile açılmalıdır).
+
+## 6. Kaynak ihtiyacı
+
+- Yerel ölçüm: API + model + tam snapshot ~**510 MB kararlı RSS**, ~**584 MB peak** (Node 24, i7-11800H). Hostinger plan limitleri hPanel'den doğrulanmalıdır; RAM limiti yetersizse ücretsiz alternatifler (ör. `MODEL_ENABLED=false`, yalnız lexical fallback — kalite düşer) değerlendirilir; ücretli yükseltme kullanıcı onayı olmadan yapılmaz.
+- Disk: runtime paketi ~276 MB + `node_modules` (~birkaç yüz MB).
+- Üretimde tam indeks yeniden üretimi bu makinede yapılmaz; yeni snapshot yerelde üretilip yüklenir. Cron yalnızca onaylı Phase 6/7 planıyla kurulur.
+
+## 7. Sık yapılan hatalar
+
+- ❌ Build command = `npm run index:sample` → `ENOENT local-data/sample-corpus.jsonl`.
+- ❌ `local-data/` veya `model-cache/` klasörünü git'e eklemek → repo şişer, spec §7 ihlali; üretim snapshot'ı da bu değildir.
+- ❌ Runtime paketini yüklemeden `npm run start` → `Active index snapshot is missing` (API 503/başlamaz).
+- ❌ Repo'da Phase 3 (`start` script'i) push edilmeden deploy → `npm run start` bulunamaz.
+- ❌ `HOST` varsayılanı `127.0.0.1` bırakıp proxy üzerinden erişmeyi beklemek → `HOST=0.0.0.0` gerekir.

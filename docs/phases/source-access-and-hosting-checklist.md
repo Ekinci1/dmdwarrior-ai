@@ -1,7 +1,7 @@
 # Phase 1 — Kaynak Erişim ve Hosting Uygunluk Listesi
 
-- **Tarih:** 30 Aralık 2026
-- **Durum:** Kaynak erişimi (kamuya açık kısım) doğrulandı; **hosting uygunluğu PENDING** (hPanel bilgileri bekleniyor)
+- **Tarih:** 30 Aralık 2026 (Phase 3 güncellemesi)
+- **Durum:** Kaynak erişimi doğrulandı; aktif indeks envanteri **9.150 içerik** (ürün sahibi kararıyla 80 WP sayfası — Home/Contact/Privacy vb. — `wp_page_excluded_by_owner` ile hariç; Phase 2'deki 9.230 içerikten 80'i çıkarıldı). **Hosting uygunluğu PENDING** (RAM/CPU/cron/disk limitleri hPanel'den bekleniyor; Node 24 desteği kullanıcı tarafından onaylandı).
 - **Yöntem:** Yalnızca salt okunur, düşük hacimli HTTPS GET istekleri (`dmdwarrior.com`, 400 ms aralık, allowlist, timeout + boyut sınırı). Canlı sistemlerde değişiklik yapılmadı.
 - **İlgili artifact:** `docs/phases/artifacts/phase1-source-inventory.json`
 
@@ -11,7 +11,8 @@
 
 | Kaynak | Erişim yolu | Lokant sayısı | Gerçek URL deseni (doğrulandı) | Dil eşleme | Kimlik doğrulama | Durum |
 |---|---|---|---|---|---|---|
-| **WordPress** (post + sayfa) | Sitemap: `sitemap_index.xml` → `post-sitemap1..3.xml`, `page-sitemap.xml`; REST: `/wp-json/wp/v2/posts`, `/pages`; yayımlanmış HTML | 4.260 (418 post + 8 sayfa × 10 dil) | EN: `https://dmdwarrior.com/{slug}/` · Çeviri: `https://dmdwarrior.com/{lang}/{slug}/` | URL öneki `tr, zh, hi, es, fr, de, pt, ru, ar`; EN öneksiz. `hreflang`: `en-US, tr-TR, zh-CN, hi-IN, es-ES, fr-FR, de-DE, pt-BR, ru-RU, ar` + `x-default` | Yok (public) | **DOĞRULANDI** (sitemap + REST + 2 örnek sayfa: EN & `/tr/`; çeviri başlığı gerçek Türkçe; canonical kendi URL'si) |
+| **WordPress** (post; sayfalar hariç) | Sitemap: `sitemap_index.xml` → `post-sitemap1..3.xml`; REST: `/wp-json/wp/v2/posts`; yayımlanmış HTML | **4.180** (418 post × 10 dil) — 8 sayfa × 10 = 80 URL (`page-sitemap.xml`) ürün sahibi kararıyla indekste yok | EN: `https://dmdwarrior.com/{slug}/` · Çeviri: `https://dmdwarrior.com/{lang}/{slug}/` | URL öneki `tr, zh, hi, es, fr, de, pt, ru, ar`; EN öneksiz. `hreflang`: `en-US, tr-TR, zh-CN, hi-IN, es-ES, fr-FR, de-DE, pt-BR, ru-RU, ar` + `x-default` | Yok (public) | **DOĞRULANDI** (sitemap + REST + 2 örnek sayfa: EN & `/tr/`; çeviri başlığı gerçek Türkçe; canonical kendi URL'si) |
+| WordPress `page` (Home/Contact/Privacy/About/Apps/Blog/Support/What Can You Do?) | `page-sitemap.xml` | 80 (8 × 10) | — | — | — | **HARİÇ** — `wp_page_excluded_by_owner` (Phase 3 ürün sahibi kararı) |
 | **WordPress REST** | `/wp-json/wp/v2/posts`, `/pages` | EN: 418 post + 8 sayfa | `X-WP-Total: 418`; sayfalar: 8 (`About Us`, `Apps`, `Blog`, `Contact`, `Home`, `Privacy Policy`, `Support`, `What Can You Do?`) | **Yalnızca İngilizce** içerik döndürüyor; TranslatePress REST namespace yok (`/wp-json/` namespaces listesinde `translatepress`/`trp` yok) | Yok | **DOĞRULANDI** — çeviriler REST'ten değil, yayımlanmış HTML/sitemap'ten alınmalı |
 | **Clinical Trials Hub** | `https://dmdwarrior.com/clinical-trials/sitemap.xml`; sayfa HTML + JSON-LD `MedicalStudy` | 520 (52 çalışma × 10 dil) + 390 hub sayfası (kategori/ülke listeleri) | EN: `/clinical-trials/{slug}` · Çeviri: `/clinical-trials/{lang}/{slug}` (sonda slash yok) | `lang` segmenti: `tr, zh, hi, es, fr, de, pt, ru, ar`; EN öneksiz | Yok | **DOĞRULANDI** (örnek: WVE-N531 FORWARD-53 → NCT04906460; AOC 1044 SAFARI44 → NCT07587242; ELEVIDYS ENVISION → NCT05881408; JSON-LD'de `identifier`, `status`, `sponsor`) |
 | **Duchenne Dictionary** | `https://dmdwarrior.com/duchenne-dictionary/sitemap.xml` → 10 dil sitemap'i: `.../sitemaps/{lang}` | 4.060 (406 terim × 10 dil; her dil sitemap'inde 407 loc = kök + 406) | EN: `/duchenne-dictionary/{term}` · Çeviri: `/duchenne-dictionary/{lang}/{term}` | `en, tr, zh, hi, es, fr, de, pt, ru, ar` — iç kodlarla aynı | Yok | **DOĞRULANDI** (her dilde 407 loc; örnek `exon-skipping`; JSON-LD `DefinedTerm`; terim başlıkları çevrili) |
@@ -19,7 +20,7 @@
 | Diğer (kategori/arşiv) | `category-sitemap.xml` | 70 URL | `/category/...` | — | — | Envanterde `archive`; içerik indeksine alınmamalı |
 | `robots.txt` | `https://dmdwarrior.com/robots.txt` | — | Rank Math; `/wp-admin/` disallow; AI eğitim botları bloklu | — | — | **DOĞRULANDI**; sitemap satırları mevcut; koruma aşma yok |
 
-**Toplam sitemap envanteri:** 9.620 benzersiz URL → içerik sayfaları 9.230 (WP 4.260 + CT 520 + Dictionary 4.060 + Tool 390), hub/arşiv 390.
+**Toplam sitemap envanteri:** 9.620 benzersiz URL → **aktif içerik envanteri 9.150** (WP makale 4.180 + CT 520 + Dictionary 4.060 + Tool 390); hariç: 80 WP page (ürün sahibi kararı) + 390 hub/arşiv + 70 arşiv URL'si.
 
 ### 1.1 Doğrulanan dil URL kodları
 

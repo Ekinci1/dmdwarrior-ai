@@ -63,12 +63,16 @@ test('foldToken folds Latin diacritics but keeps non-Latin scripts intact', () =
   assert.equal(foldToken('экзон'), 'экзон');
 });
 
-test('Chinese tokenization adds Han character bigrams', () => {
-  const t = tokenize('外显子跳跃', 'zh');
-  assert.ok(t.includes('外显'));
-  assert.ok(t.includes('显子'));
-  assert.ok(t.includes('子跳'));
-  assert.ok(t.includes('跳跃'));
+test('Chinese tokenization adds Han bigrams within words but not across word boundaries', () => {
+  const t = tokenize('巧克力蛋糕', 'zh');
+  assert.ok(t.includes('巧克'));
+  assert.ok(t.includes('克力'));
+  assert.ok(t.includes('蛋糕'));
+  assert.ok(!t.includes('力蛋'));
+  const q = tokenize('什么是外显子跳跃', 'zh');
+  assert.ok(!q.includes('是什'), 'must not create cross-word bigram from 是+什么');
+  assert.ok(!q.includes('么外'));
+  assert.ok(q.includes('跳跃'));
 });
 
 test('tokenizeQuery removes stopwords for the locale', () => {

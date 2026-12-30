@@ -15,7 +15,7 @@ async function main() {
   const indexRoot = path.resolve(ROOT, process.env.DATA_DIR || 'local-data', 'index');
   const write = process.argv.includes('--write');
   const { dir, active } = await resolveActiveSnapshot(indexRoot);
-  const { manifest, documents, chunks, vectors, files } = await loadSnapshot(dir);
+  const { manifest, documents, chunks, vectors, lexical, files } = await loadSnapshot(dir);
   const checks = [];
   const check = (name, ok, detail = '') => checks.push({ name, ok: Boolean(ok), detail: String(detail) });
 
@@ -57,7 +57,7 @@ async function main() {
   check('all docs have required metadata fields', missingDocFields.length === 0, missingDocFields.slice(0, 5).join(', '));
   const perType = {};
   for (const d of documents) perType[d.source_type] = (perType[d.source_type] || 0) + 1;
-  check('all source types present', ['article', 'page', 'clinical_trial', 'dictionary', 'tool'].every((t) => (perType[t] || 0) > 0), JSON.stringify(perType));
+  check('all source types present', ['article', 'clinical_trial', 'dictionary', 'tool'].every((t) => (perType[t] || 0) > 0), JSON.stringify(perType));
 
   const chunkIds = new Set();
   let dupChunks = 0;
@@ -87,6 +87,21 @@ async function main() {
   const chunkCountBad = documents.filter((d) => (docChunkCounts.get(d.document_id) || 0) !== d.chunk_count).map((d) => d.document_id);
   check('document chunk_count matches chunks', chunkCountBad.length === 0, chunkCountBad.slice(0, 3).join(', '));
   check('every doc has >=1 chunk', documents.every((d) => (docChunkCounts.get(d.document_id) || 0) >= 1), '');
+
+  const hasChunkStart = documents.some((d) => d.chunk_start !== undefined);
+  let rangeBad = 0;
+  if (hasChunkStart) {
+    let expected = 0;
+    for (const d of documents) {
+      if (d.chunk_start !== expected) { rangeBad++; break; }
+      for (let i = d.chunk_start; i < d.chunk_start + d.chunk_count; i++) {
+        if (!chunks[i] || chunks[i].document_id !== d.document_id) { rangeBad++; break; }
+      }
+      expected += d.chunk_count;
+    }
+  }
+  check('document chunk ranges contiguous and aligned (if present)', rangeBad === 0, `${rangeBad} bad ranges`);
+  check('compact lexical index present and valid', Boolean(lexical && manifest.files['lexical.json'] && manifest.files['lexical.bin'] && lexical.meta?.schema === 1 && lexical.meta?.binBytes === files['lexical.bin'].bytes), lexical ? `postings=${lexical.meta?.totalPostings} vocab=${lexical.meta?.totalVocab}` : 'missing');
 
   const failed = checks.filter((c) => !c.ok);
   const summary = {

@@ -55,11 +55,11 @@ function segmenterFor(locale) {
   return segmenters.get(key);
 }
 
-const HAN_RUN = /\p{Script=Han}+/gu;
-
 /**
  * Tokenize text for BM25. Adds compact identifier forms (e.g. `wve n531` ->
- * `wven531`) and Chinese character bigrams for robust lexical matching.
+ * `wven531`) and Chinese character bigrams *within* ICU word segments. Bigrams are
+ * deliberately not generated across word boundaries (avoids matches such as "是什"
+ * from "什么是" that made off-topic Chinese queries look relevant).
  * @returns {string[]}
  */
 export function tokenize(text, locale = 'en') {
@@ -68,13 +68,10 @@ export function tokenize(text, locale = 'en') {
   const seg = segmenterFor(locale);
   for (const part of seg.segment(norm)) {
     if (!part.isWordLike) continue;
-    tokens.push(foldToken(part.segment));
-  }
-  // Chinese character bigrams (and single chars) in addition to ICU words.
-  if (locale === 'zh' || /\p{Script=Han}/u.test(norm)) {
-    for (const m of norm.matchAll(HAN_RUN)) {
-      const chars = [...m[0]];
-      if (chars.length === 1) tokens.push(chars[0]);
+    const folded = foldToken(part.segment);
+    tokens.push(folded);
+    if (/\p{Script=Han}/u.test(part.segment) && [...part.segment].length > 1) {
+      const chars = [...part.segment];
       for (let i = 0; i < chars.length - 1; i++) tokens.push(chars[i] + chars[i + 1]);
     }
   }

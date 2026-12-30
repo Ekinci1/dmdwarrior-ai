@@ -30,6 +30,7 @@ export function prepareIndexInputs({ records, version, embeddingModel = E5_MODEL
     }
     const exonNumbers = extractDocExonNumbers({ source_id: rec.source_id, title: rec.title, description: rec.description });
     const aliasGroups = detectDrugGroups([rec.source_id, rec.title, rec.description, ...chunkList.map((c) => c.text)].join(' '));
+    const chunkStart = chunks.length;
     documents.push({
       document_id: rec.document_id,
       source_type: rec.source_type,
@@ -49,6 +50,7 @@ export function prepareIndexInputs({ records, version, embeddingModel = E5_MODEL
       index_version: version,
       exon_numbers: exonNumbers,
       alias_groups: aliasGroups,
+      chunk_start: chunkStart,
       chunk_count: chunkList.length,
     });
     for (const c of chunkList) {

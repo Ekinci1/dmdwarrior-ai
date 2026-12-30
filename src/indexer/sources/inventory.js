@@ -104,7 +104,10 @@ export function classifyContentUrl(rawUrl, { allowedHosts = ['dmdwarrior.com'], 
     return { included: true, record: contentRecord({ source_type: 'tool', source_id, locale, url: url.href }) };
   }
 
-  // ---- WordPress content (posts, pages, archives) ----
+  // ---- WordPress content (posts, archives; WP pages excluded by product-owner decision) ----
+  if (sourceTypeHint === 'page') {
+    return { included: false, reason: 'wp_page_excluded_by_owner', detail: 'WordPress page (Home/Contact/Privacy/... not needed in the AI index)' };
+  }
   if (WP_EXCLUDED_PREFIXES.has(first) && WP_ARCHIVE_PREFIXES.has(first)) {
     return { included: false, reason: 'archive', detail: first };
   }
@@ -116,10 +119,6 @@ export function classifyContentUrl(rawUrl, { allowedHosts = ['dmdwarrior.com'], 
   if (segments.length > 1 && LOCALES.has(first)) {
     wpLocale = first;
     slugSegments = segments.slice(1);
-  } else if (sourceTypeHint === 'page' && segments.length === 1 && LOCALES.has(first)) {
-    // Translated home page URL, e.g. /tr/ (sitemap page-sitemap).
-    wpLocale = first;
-    slugSegments = [];
   }
   if (slugSegments.length === 1 && (slugSegments[0] === 'feed' || slugSegments[0] === 'comments')) {
     return { included: false, reason: 'feed_or_comments' };
@@ -128,9 +127,9 @@ export function classifyContentUrl(rawUrl, { allowedHosts = ['dmdwarrior.com'], 
   if (slugSegments.length > 0 && WP_ARCHIVE_PREFIXES.has(slugSegments[0])) {
     return { included: false, reason: 'archive', detail: slugSegments[0] };
   }
-  const slug = slugSegments.length === 0 ? 'home' : slugSegments.join('/');
-  const source_type = sourceTypeHint === 'page' ? 'page' : 'article';
-  return { included: true, record: contentRecord({ source_type, source_id: slug, locale: wpLocale, url: url.href }) };
+  if (slugSegments.length === 0) return { included: false, reason: 'hub_page', detail: 'WordPress root/home' };
+  const slug = slugSegments.join('/');
+  return { included: true, record: contentRecord({ source_type: 'article', source_id: slug, locale: wpLocale, url: url.href }) };
 }
 
 function hintForSitemap(sitemapName = '') {

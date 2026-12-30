@@ -40,7 +40,7 @@ async function main() {
 
   const counts = { inventory: invEntries.length, records: records.size, published: 0, unavailable: 0, missing: 0 };
   const byTypeLocale = {};
-  for (const t of ['article', 'page', 'clinical_trial', 'dictionary', 'tool']) {
+  for (const t of ['article', 'clinical_trial', 'dictionary', 'tool']) {
     byTypeLocale[t] = Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, { inventory: 0, published: 0, unavailable: 0, missing: 0 }]));
   }
   for (const e of invEntries) {
@@ -178,7 +178,8 @@ async function main() {
   if (flag('write-docs')) {
     const docsDir = path.join(ROOT, 'docs', 'phases', 'artifacts');
     await mkdir(docsDir, { recursive: true });
-    await writeFile(path.join(docsDir, 'phase2-coverage.json'), JSON.stringify(report, null, 2) + '\n');
+    const docsArtifact = arg('docs-artifact', 'phase3-coverage.json');
+    await writeFile(path.join(docsDir, docsArtifact), JSON.stringify(report, null, 2) + '\n');
   }
   console.log(JSON.stringify({
     inventory: report.inventory,

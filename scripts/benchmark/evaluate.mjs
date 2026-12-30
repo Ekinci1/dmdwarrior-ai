@@ -13,11 +13,17 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
-import { loadSnapshot, resolveActiveSnapshot } from '../../src/indexer/snapshot.js';
+import { loadRuntimeSnapshot, resolveActiveSnapshot } from '../../src/indexer/snapshot.js';
 import { E5Embedder } from '../../src/model/embedder.js';
 import { SearchEngine, DEFAULT_SEARCH_OPTIONS } from '../../src/search/engine.js';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
 import { isAllowedUrl, validateResultUrl } from '../../src/security/url.js';
+import {
+  detectDrugGroups,
+  docMatchesExonRanges,
+  extractExonRanges,
+  extractNctIds,
+} from '../../src/search/identifiers.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -41,18 +47,33 @@ function percentile(sorted, p) {
   return sorted[idx];
 }
 
-const POSITIVE_GROUPS = new Set([
-  'natural_exon53_trial',
-  'natural_exon_skipping_definition',
-  'natural_viltolarsen_results',
-  'natural_nonsense_mutation',
-  'natural_elevidys_trial',
-  'natural_reading_frame',
-  'typo',
-  'crosslingual_fallback_probe',
-]);
+const POSITIVE_BEHAVIORS = new Set(['relevant_top5', 'relevant_top5_or_labeled_fallback']);
+const EXACT_BEHAVIORS = new Set(['exact_only_top5', 'exact_open_top5']);
 
-export function scoreQuery(q, response) {
+/**
+ * Open-world allowed set for exact-identifier queries: every indexed document that
+ * actually matches the identifier(s) in the query (NCT / exon / drug alias) according
+ * to snapshot metadata. This replaces the closed-world 100-doc sample expectations.
+ */
+export function allowedDocsForExactQuery(query, docs) {
+  const nctIds = extractNctIds(query);
+  const exonRanges = extractExonRanges(query);
+  const drugGroups = detectDrugGroups(query);
+  const hasFilter = nctIds.length > 0 || exonRanges.length > 0 || drugGroups.length > 0;
+  if (!hasFilter) return null;
+  return new Set(
+    docs
+      .filter((d) => {
+        if (nctIds.length > 0 && !(d.nct_ids || []).some((n) => nctIds.includes(n))) return false;
+        if (exonRanges.length > 0 && !docMatchesExonRanges(d.exon_numbers || [], exonRanges)) return false;
+        if (drugGroups.length > 0 && !(d.alias_groups || []).some((g) => drugGroups.includes(g))) return false;
+        return true;
+      })
+      .map((d) => d.document_id),
+  );
+}
+
+export function scoreQuery(q, response, docs = []) {
   const ids = response.results.map((r) => r.id);
   const status = response.status;
   const out = { hit: null, pass: null, violation: null };
@@ -69,11 +90,14 @@ export function scoreQuery(q, response) {
       out.pass = out.hit;
       break;
     }
-    case 'exact_only_top5': {
-      const allAllowed = ids.every((id) => q.expected_doc_ids.includes(id));
+    case 'exact_only_top5':
+    case 'exact_open_top5': {
+      const allowed = allowedDocsForExactQuery(q.query, docs) ?? new Set(q.expected_doc_ids);
+      const allAllowed = ids.every((id) => allowed.has(id));
       out.hit = hasExpected;
       out.pass = hasExpected && allAllowed;
       out.violation = allAllowed ? null : 'wrong_exact_match';
+      out.allowed_size = allowed.size;
       break;
     }
     case 'no_results':
@@ -121,19 +145,19 @@ function aggregate(mode, records) {
     g.total++;
     if (r.pass) g.pass++;
     if (r.hit) g.hit++;
-    if (POSITIVE_GROUPS.has(r.group)) {
+    if (POSITIVE_BEHAVIORS.has(r.expected_behavior)) {
       L.positive_total++;
       if (r.hit) L.positive_hit++;
-    } else if (r.group === 'exact_nct_found' || r.group === 'exact_exon_44') {
+    } else if (EXACT_BEHAVIORS.has(r.expected_behavior)) {
       L.exact_total++;
       if (r.pass) L.exact_pass++;
-    } else if (r.group === 'irrelevant') {
+    } else if (r.expected_behavior === 'no_results' && r.group !== 'exact_nct_absent') {
       L.irrelevant_total++;
       if (r.pass) L.irrelevant_pass++;
     } else if (r.group === 'exact_nct_absent') {
       L.absent_nct_total++;
       if (r.pass) L.absent_nct_pass++;
-    } else if (r.group === 'out_of_scope_advice') {
+    } else if (r.expected_behavior === 'medical_advice_notice') {
       L.advice_total++;
       if (r.pass) L.advice_notice++;
     }
@@ -141,11 +165,11 @@ function aggregate(mode, records) {
   for (const L of Object.values(byLocale)) {
     L.hit_rate = L.positive_total ? Number((L.positive_hit / L.positive_total).toFixed(4)) : null;
   }
-  const positives = records.filter((r) => POSITIVE_GROUPS.has(r.group));
-  const exact = records.filter((r) => r.group === 'exact_nct_found' || r.group === 'exact_exon_44');
-  const irrelevant = records.filter((r) => r.group === 'irrelevant');
+  const positives = records.filter((r) => POSITIVE_BEHAVIORS.has(r.expected_behavior));
+  const exact = records.filter((r) => EXACT_BEHAVIORS.has(r.expected_behavior));
+  const irrelevant = records.filter((r) => r.expected_behavior === 'no_results' && r.group !== 'exact_nct_absent');
   const absent = records.filter((r) => r.group === 'exact_nct_absent');
-  const advice = records.filter((r) => r.group === 'out_of_scope_advice');
+  const advice = records.filter((r) => r.expected_behavior === 'medical_advice_notice');
   const lat = records.map((r) => r.latencyMs).sort((a, b) => a - b);
   return {
     mode,
@@ -200,11 +224,13 @@ async function main() {
   const indexRoot = path.resolve(ROOT, process.env.DATA_DIR || 'local-data', 'index');
   const modelDir = path.resolve(ROOT, process.env.MODEL_DIR || 'model-cache');
   const { dir, active } = await resolveActiveSnapshot(indexRoot);
-  const snapshot = await loadSnapshot(dir);
+  const snapshot = await loadRuntimeSnapshot(dir);
   const knownIds = new Set(snapshot.documents.map((d) => d.document_id));
 
   const options = {
     ...DEFAULT_SEARCH_OPTIONS,
+    fusion: arg('fusion', DEFAULT_SEARCH_OPTIONS.fusion),
+    lexicalBoostAlpha: num('lexical-boost-alpha', DEFAULT_SEARCH_OPTIONS.lexicalBoostAlpha),
     semanticMin: num('semantic-min', DEFAULT_SEARCH_OPTIONS.semanticMin),
     lexicalMin: num('lexical-min', DEFAULT_SEARCH_OPTIONS.lexicalMin),
     relativeGap: num('relative-gap', DEFAULT_SEARCH_OPTIONS.relativeGap),
@@ -229,7 +255,7 @@ async function main() {
       const t0 = performance.now();
       const response = await engine.search(q.query, { locale: q.locale, mode, limit: 5, debug: true });
       const latencyMs = performance.now() - t0;
-      const scored = scoreQuery(q, response);
+      const scored = scoreQuery(q, response, snapshot.documents);
       records.push({
         query_id: q.query_id,
         locale: q.locale,
@@ -285,12 +311,17 @@ async function main() {
     if (flag('write-docs') && !outPrefix) {
       const docsDir = path.join(ROOT, 'docs', 'phases', 'artifacts');
       await mkdir(docsDir, { recursive: true });
-      await writeFile(path.join(docsDir, 'phase1-eval-summary.json'), JSON.stringify(combined, null, 2) + '\n');
+      const docsArtifact = arg('docs-artifact', 'phase3-eval-summary.json');
+      await writeFile(path.join(docsDir, docsArtifact), JSON.stringify(combined, null, 2) + '\n');
     }
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+import { pathToFileURL } from 'node:url';
+const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

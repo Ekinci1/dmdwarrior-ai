@@ -27,6 +27,7 @@ These rules apply to every agent/session working in this repository and compleme
 - Tests use `node:test` and must be deterministic, offline and fixture-based (`npm test`). Real-model evaluation is `npm run test:retrieval` / `npm run test:retrieval:holdout`; benchmarks are `npm run benchmark`.
 - Keep dependencies minimal and pinned; verify licenses and `npm audit` for new packages.
 - Model files and index snapshots are local only: `model-cache/` and `local-data/` are gitignored. Runtime model loading must stay offline (`env.allowRemoteModels = false`); if the model is missing, fall back to lexical-only and report `mode: "lexical"` + `modelFallback: true`.
+- Deployment: Hostinger build command is `npm run build` (or `npm ci`) and start command is `npm run start`. Never use `npm run index:sample`, `fetch:sample`, `inventory`, `index:job`, or `index:build` as deployment build steps. Runtime data (`model-cache` + `local-data/index`) is uploaded separately via `npm run deploy:package` and referenced with `DATA_DIR`/`MODEL_DIR`; never commit `local-data/`, `model-cache/` or `runtime-package/`. See `docs/deployment/HOSTINGER.md`.
 - Results must come only from the loaded snapshot: `id, type, locale, title, description, url, isLanguageFallback` plus optional `updatedAt` / `nctIds`. Never expose scores, vectors or internal debug data in public responses.
 - Exact identifiers are hard guardrails: different NCT numbers, exon numbers or drug aliases must never be substituted for each other.
 - The assistant never generates free-text medical answers; advice-seeking queries carry a `notices: ["medical_advice"]` flag for the UI layer.
@@ -54,6 +55,11 @@ npm run index:rollback -- --list
 npm run cron:dry-run
 npm run index:verify
 npm run verify:model
+npm test
+npm run lint
+npm run start   # local API on 127.0.0.1:3000 (use HOST=0.0.0.0 behind a host proxy)
+npm run build   # safe deployment build check; NEVER use index:sample as a deploy build
+npm run deploy:package  # local runtime-package/ for server upload (git-ignored)
 npm run test:retrieval
 npm run test:retrieval:holdout
 npm run benchmark
