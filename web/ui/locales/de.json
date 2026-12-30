@@ -1,8 +1,8 @@
 {
   "languageName": "Deutsch",
   "dir": "ltr",
-  "pageTitle": "DMDWarrior AI — Veröffentlichte DMD-Inhalte durchsuchen",
-  "metaDescription": "Durchsuchen Sie veröffentlichte Artikel, klinische Studien, Wörterbucheinträge und Exon-Tools auf DMDWarrior in 10 Sprachen.",
+  "pageTitle": "DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag",
+  "metaDescription": "Fragen Sie zu Duchenne-Muskeldystrophie und entdecken Sie veröffentlichte Forschung, Behandlungen, klinische Studien und Alltagshilfen auf DMDWarrior in 10 Sprachen.",
   "skipToContent": "Zum Hauptinhalt springen",
   "brandTagline": "Veröffentlichte DMDWarrior-Inhalte in 10 Sprachen durchsuchen",
   "heroTitle": "Verlässliche DMDWarrior-Inhalte schneller finden",
@@ -33,10 +33,10 @@
   "errorTooLong": "Der Suchtext darf höchstens 250 Zeichen lang sein.",
   "retry": "Erneut versuchen",
   "typeLabels": {
-    "article": "Artikel",
-    "clinical_trial": "Klinische Studie",
-    "dictionary": "Wörterbucheintrag",
-    "tool": "Exon-Tool"
+    "article": "Artikel & Nachrichten",
+    "clinical_trial": "Klinische Studien",
+    "dictionary": "Duchenne-Wörterbuch",
+    "tool": "Exon-Deletions-Tool"
   },
   "statusLabels": {
     "ActiveNotRecruiting": "Aktiv, keine Rekrutierung",
@@ -56,5 +56,66 @@
   "languageSelectorLabel": "Sprache",
   "footerDisclaimer": "Nur zu Informationszwecken. DMDWarrior AI ersetzt niemals eine professionelle medizinische Beratung.",
   "footerDataNote": "Ergebnisse stammen ausschließlich von auf DMDWarrior veröffentlichten Seiten.",
-  "launcherLabel": "DMDWarrior mit KI durchsuchen"
+  "launcherLabel": "DMDWarrior mit KI durchsuchen",
+  "htmlLang": "de",
+  "hreflang": "de",
+  "ogLocale": "de_DE",
+  "seoTitle": "DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag",
+  "seoDescription": "Fragen Sie zu Duchenne-Muskeldystrophie und entdecken Sie veröffentlichte Forschung, Behandlungen, klinische Studien und Alltagshilfen auf DMDWarrior in 10 Sprachen.",
+  "welcomeTitle": "Wie kann ich Ihnen heute helfen?",
+  "welcomeDescription": "Entdecken Sie mit DMDWarrior AI Forschung, Behandlungen, klinische Studien und Alltagshilfen rund um Duchenne.",
+  "composerPlaceholder": "Fragen Sie mich alles über Duchenne...",
+  "sourceStatement": "Unterstützt durch das Wissen von DMDWarrior",
+  "assistantIntro": "Ich habe die folgenden Informationen in den veröffentlichten Inhalten von DMDWarrior gefunden.",
+  "assistantClarify": "Könnten Sie Ihre Frage genauer formulieren? Nennen Sie zum Beispiel das Thema, die Exon-Nummer, den Behandlungsnamen oder die NCT-Nummer.",
+  "assistantNoResults": "Ich habe zu dieser Frage nicht genügend veröffentlichte DMDWarrior-Inhalte gefunden. Könnten Sie sie anders formulieren oder ein anderes Thema fragen?",
+  "assistantLoading": "DMDWarrior-Inhalte werden durchsucht…",
+  "sendLabel": "Nachricht senden",
+  "newConversation": "Neue Unterhaltung",
+  "themeLabel": "Design",
+  "themeLight": "Hell",
+  "themeDark": "Dunkel",
+  "themeSystem": "System",
+  "conversationLabel": "Unterhaltung",
+  "sourcesHeading": "Quellen",
+  "userMessageLabel": "Sie",
+  "assistantMessageLabel": "DMDWarrior AI",
+  "topics": {
+    "clinicalTrials": {
+      "title": "Klinische Studien",
+      "description": "Aktuelle Forschung entdecken.",
+      "query": "Wie funktioniert die WVE-N531 FORWARD-53 Exon-53-Skipping-Studie?"
+    },
+    "treatments": {
+      "title": "Behandlungen & Genetik",
+      "description": "Therapieansätze kennenlernen.",
+      "query": "Viltolarsen RACER53-X Phase-3-Ergebnisse"
+    },
+    "understand": {
+      "title": "Duchenne verstehen",
+      "description": "Medizinische Fachbegriffe entdecken.",
+      "query": "Was ist Exon-Skipping bei Duchenne-Muskeldystrophie?"
+    },
+    "dailyCare": {
+      "title": "Alltagshilfe",
+      "description": "Praktische Informationen finden.",
+      "query": "mein Sohn ist verstopft"
+    }
+  },
+  "productName": "DMDWarrior AI",
+  "composerLabel": "Frage stellen",
+  "topicsLabel": "Vorgeschlagene Themen",
+  "noscriptNotice": "Zum Durchsuchen der DMDWarrior-Inhalte ist JavaScript erforderlich. Die Sprachlinks und Themenkarten unten bleiben verfügbar.",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "zh": "中文",
+    "hi": "हिन्दी",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "ru": "Русский",
+    "ar": "العربية"
+  }
 }

@@ -1,21 +1,32 @@
 /**
- * Search widget UI (Phase 5).
- * Shared by the standalone page (/ui/page.js) and the WordPress embed
- * (/embed/widget.js). All visible text comes from the locale JSON files;
- * dynamic content is always inserted with textContent (no HTML injection).
+ * DMDWarrior AI conversational assistant UI (Phase 8).
+ *
+ * Shared by the standalone localized landing page (/ui/page.js) and the
+ * WordPress embed (/embed/widget.js). All visible text comes from the locale
+ * JSON files; dynamic content is inserted with textContent / DOM APIs only.
+ * Conversation state lives only in page memory. The only optional browser
+ * storage is the light/dark/system theme preference (key "ddw-theme").
  */
 import {
   SUPPORTED_LOCALES,
   LOCALE_NAMES,
   normalizeLocale,
   localeDirection,
+  htmlLangForLocale,
+  hreflangForLocale,
+  localeRoute,
   validateQuery,
   message,
   errorMessageKey,
   classifyHttpError,
-  mapResults,
 } from './ui-core.js';
+import {
+  buildAssistantReply,
+  buildLastTopic,
+  resolveFollowUp,
+} from './conversation-core.js';
 
+export const THEME_STORAGE_KEY = 'ddw-theme';
 let uidCounter = 0;
 
 function createEl(doc, tag, className = '', text = null) {
@@ -23,6 +34,55 @@ function createEl(doc, tag, className = '', text = null) {
   if (className) el.className = className;
   if (text !== null) el.textContent = text;
   return el;
+}
+
+function createSvg(doc, className, paths = []) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = doc.createElementNS(ns, 'svg');
+  svg.setAttribute('class', className);
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  for (const d of paths) {
+    const path = doc.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+  }
+  return svg;
+}
+
+const TOPIC_ICON_PATHS = {
+  clinicalTrials: ['M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3'],
+  treatments: ['M4 7h16M7 4v6M17 4v6M7 14h10M7 18h6'],
+  understand: ['M4 5a3 3 0 0 1 3-1h5v16H7a3 3 0 0 0-3 1V5zm16 0a3 3 0 0 0-3-1h-5v16h5a3 3 0 0 1 3 1V5z'],
+  dailyCare: ['M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1z'],
+};
+const TOPIC_ORDER = ['clinicalTrials', 'treatments', 'understand', 'dailyCare'];
+const SEND_ICON_PATHS = ['M5 12h14M13 6l6 6-6 6'];
+
+export function normalizeTheme(value) {
+  return value === 'light' || value === 'dark' ? value : 'system';
+}
+
+export function readStoredTheme(storage = null) {
+  try {
+    const store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return 'system';
+    const raw = store.getItem(THEME_STORAGE_KEY);
+    return raw === 'light' || raw === 'dark' || raw === 'system' ? raw : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+export function storeTheme(value, storage = null) {
+  try {
+    const store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return;
+    store.setItem(THEME_STORAGE_KEY, normalizeTheme(value));
+  } catch {
+    // Storage may be disabled; theme stays in memory.
+  }
 }
 
 export async function loadLocaleMessages(locale, { baseUrl = '', fetchImpl = fetch } = {}) {
@@ -44,12 +104,16 @@ export async function loadLocaleMessages(locale, { baseUrl = '', fetchImpl = fet
 export async function mountSearchWidget(container, options = {}) {
   if (!container) throw new Error('mountSearchWidget requires a container element');
   const doc = container.ownerDocument || document;
+  const win = doc.defaultView || (typeof window !== 'undefined' ? window : null);
   const mode = options.mode === 'widget' ? 'widget' : 'page';
-  const showLanguageSelect = options.showLanguageSelect === true;
+  const showLanguageLinks = mode === 'page' || options.showLanguageSelect === true;
   const baseUrl = String(options.baseUrl || '').replace(/\/+$/, '');
   const apiBase = options.apiBase === undefined ? baseUrl : String(options.apiBase || '').replace(/\/+$/, '');
   const fetchImpl = options.fetchImpl || ((...args) => fetch(...args));
-  const theme = ['light', 'dark', 'auto'].includes(options.theme) ? options.theme : 'auto';
+  const persistTheme = options.persistTheme === true || (mode === 'page' && options.persistTheme !== false);
+  let theme = options.theme !== undefined
+    ? normalizeTheme(options.theme)
+    : (persistTheme ? readStoredTheme() : 'system');
   let locale = normalizeLocale(options.locale);
   let messages = options.messages || null;
   let localeFallback = false;
@@ -61,22 +125,22 @@ export async function mountSearchWidget(container, options = {}) {
     localeFallback = loaded.locale !== normalizeLocale(options.locale);
   }
 
+  const asset = (pathname) => `${baseUrl}${pathname}`;
   const uid = `ddw-${++uidCounter}`;
   const mainId = `${uid}-main`;
-  const inputId = `${uid}-query`;
-  const hintId = `${uid}-hint`;
-  const formErrorId = `${uid}-form-error`;
-  const resultsTitleId = `${uid}-results-title`;
-  const resultsBodyId = `${uid}-results-body`;
+  const welcomeTitleId = `${uid}-welcome-title`;
+  const logId = `${uid}-log`;
+  const productName = message(messages, 'productName') || 'DMDWarrior AI';
+  const languageNames = { ...LOCALE_NAMES, ...(messages.languageNames || {}) };
 
-  const root = createEl(doc, 'div', `ddw-root ddw-mode-${mode}`);
-  root.setAttribute('lang', locale);
+  const root = createEl(doc, 'div', `ddw-root ddw-mode-${mode} ddw-welcome-view`);
+  root.setAttribute('lang', message(messages, 'htmlLang') || htmlLangForLocale(locale));
   root.setAttribute('dir', message(messages, 'dir') || localeDirection(locale));
-  if (theme !== 'auto') root.setAttribute('data-theme', theme);
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-locale', locale);
 
-  let skipLink = null;
   if (mode === 'page') {
-    skipLink = createEl(doc, 'a', 'ddw-skip-link');
+    const skipLink = createEl(doc, 'a', 'ddw-skip-link', message(messages, 'skipToContent'));
     skipLink.href = `#${mainId}`;
     root.appendChild(skipLink);
   }
@@ -84,227 +148,353 @@ export async function mountSearchWidget(container, options = {}) {
   // ---- Header ----
   const header = createEl(doc, 'header', 'ddw-header');
   const brand = createEl(doc, 'div', 'ddw-brand');
-  const brandMark = createEl(doc, 'span', 'ddw-brand__mark', 'D');
-  brandMark.setAttribute('aria-hidden', 'true');
-  const brandText = createEl(doc, 'div', 'ddw-brand__text');
-  const brandName = createEl(doc, 'span', 'ddw-brand__name', 'DMDWarrior AI');
-  const brandTagline = createEl(doc, 'span', 'ddw-brand__tagline');
-  brandText.append(brandName, brandTagline);
-  brand.append(brandMark, brandText);
-  header.appendChild(brand);
+  const brandLogo = createEl(doc, 'span', 'ddw-brand__logo');
+  brandLogo.setAttribute('aria-hidden', 'true');
+  const logoLight = createEl(doc, 'img', 'ddw-logo ddw-logo--light');
+  logoLight.src = asset('/ui/brand/dmdwarrior-logo-light.png');
+  logoLight.alt = '';
+  logoLight.width = 600;
+  logoLight.height = 200;
+  const logoDark = createEl(doc, 'img', 'ddw-logo ddw-logo--dark');
+  logoDark.src = asset('/ui/brand/dmdwarrior-logo-dark.png');
+  logoDark.alt = '';
+  logoDark.width = 600;
+  logoDark.height = 200;
+  brandLogo.append(logoLight, logoDark);
+  const brandName = createEl(doc, 'span', 'ddw-brand__name', productName);
+  brand.append(brandLogo, brandName);
 
-  let localeSelect = null;
-  let localeLabel = null;
-  if (showLanguageSelect && mode === 'page') {
-    const localeWrap = createEl(doc, 'div', 'ddw-locale');
-    localeLabel = createEl(doc, 'label', 'ddw-locale__label');
-    localeLabel.htmlFor = `${uid}-locale`;
-    localeSelect = createEl(doc, 'select', 'ddw-locale__select');
-    localeSelect.id = `${uid}-locale`;
-    localeSelect.name = 'locale';
-    for (const code of SUPPORTED_LOCALES) {
-      const opt = createEl(doc, 'option', '', LOCALE_NAMES[code] || code);
-      opt.value = code;
-      localeSelect.appendChild(opt);
-    }
-    localeSelect.value = locale;
-    localeWrap.append(localeLabel, localeSelect);
-    header.appendChild(localeWrap);
+  const headerActions = createEl(doc, 'div', 'ddw-header__actions');
+  const themeControl = createEl(doc, 'div', 'ddw-theme-control');
+  const themeSelect = createEl(doc, 'select', 'ddw-theme-select');
+  themeSelect.id = `${uid}-theme`;
+  themeSelect.setAttribute('aria-label', message(messages, 'themeLabel'));
+  for (const [value, labelKey] of [['light', 'themeLight'], ['dark', 'themeDark'], ['system', 'themeSystem']]) {
+    const option = createEl(doc, 'option', '', message(messages, labelKey));
+    option.value = value;
+    themeSelect.appendChild(option);
   }
+  themeSelect.value = theme;
+  themeControl.appendChild(themeSelect);
+
+  const newConversationBtn = createEl(doc, 'button', 'ddw-new-conversation', message(messages, 'newConversation'));
+  newConversationBtn.type = 'button';
+  newConversationBtn.hidden = true;
+  newConversationBtn.addEventListener('click', () => newConversation());
+
+  let languageNav = null;
+  if (showLanguageLinks) {
+    languageNav = createEl(doc, 'nav', 'ddw-lang');
+    languageNav.setAttribute('aria-label', message(messages, 'languageSelectorLabel'));
+    for (const code of SUPPORTED_LOCALES) {
+      const link = createEl(doc, 'a', '', languageNames[code] || code);
+      link.href = localeRoute(code);
+      link.setAttribute('hreflang', hreflangForLocale(code));
+      link.setAttribute('lang', htmlLangForLocale(code));
+      if (code === locale) link.setAttribute('aria-current', 'page');
+      languageNav.appendChild(link);
+    }
+  }
+  headerActions.append(themeControl, newConversationBtn);
+  if (languageNav) headerActions.appendChild(languageNav);
+  header.append(brand, headerActions);
   root.appendChild(header);
 
   // ---- Main ----
   const main = createEl(doc, 'main', 'ddw-main');
   main.id = mainId;
 
-  let heroTitle = null;
-  let heroSubtitle = null;
-  if (mode === 'page') {
-    const hero = createEl(doc, 'section', 'ddw-hero');
-    heroTitle = createEl(doc, 'h1', 'ddw-hero__title');
-    heroSubtitle = createEl(doc, 'p', 'ddw-hero__subtitle');
-    hero.append(heroTitle, heroSubtitle);
-    main.appendChild(hero);
+  const medicalNotice = createEl(doc, 'div', 'ddw-notice ddw-notice--compact');
+  medicalNotice.setAttribute('role', 'note');
+  const noticeMark = createEl(doc, 'span', 'ddw-notice__mark', 'i');
+  noticeMark.setAttribute('aria-hidden', 'true');
+  const noticeText = createEl(doc, 'p', 'ddw-notice__text', message(messages, 'medicalNotice'));
+  medicalNotice.append(noticeMark, noticeText);
+  main.appendChild(medicalNotice);
+
+  // ---- Welcome view ----
+  const welcome = createEl(doc, 'section', 'ddw-welcome');
+  welcome.setAttribute('aria-labelledby', welcomeTitleId);
+  const welcomeHero = createEl(doc, 'div', 'ddw-welcome__hero');
+  const assistantAvatar = createEl(doc, 'img', 'ddw-welcome__assistant');
+  assistantAvatar.src = asset('/ui/brand/assistant-64.png');
+  assistantAvatar.alt = '';
+  assistantAvatar.width = 64;
+  assistantAvatar.height = 64;
+  const welcomeProduct = createEl(doc, 'p', 'ddw-welcome__product', productName);
+  const welcomeTitle = createEl(doc, 'h1', 'ddw-welcome__title', message(messages, 'welcomeTitle'));
+  welcomeTitle.id = welcomeTitleId;
+  const welcomeDescription = createEl(doc, 'p', 'ddw-welcome__description', message(messages, 'welcomeDescription'));
+  welcomeHero.append(assistantAvatar, welcomeProduct, welcomeTitle, welcomeDescription);
+  welcome.appendChild(welcomeHero);
+
+  const composers = [];
+  function createComposer(variant) {
+    const form = createEl(doc, 'form', `ddw-composer ddw-composer--${variant}`);
+    form.setAttribute('role', 'search');
+    form.noValidate = true;
+    const inputId = `${uid}-${variant}-input`;
+    const hintId = `${uid}-${variant}-hint`;
+    const errorId = `${uid}-${variant}-error`;
+    const label = createEl(doc, 'label', 'ddw-sr-only', message(messages, 'composerLabel'));
+    label.htmlFor = inputId;
+    const box = createEl(doc, 'div', 'ddw-composer__box');
+    const input = createEl(doc, 'textarea', 'ddw-composer__input');
+    input.id = inputId;
+    input.name = 'query';
+    input.rows = 2;
+    input.maxLength = 250;
+    input.placeholder = message(messages, 'composerPlaceholder');
+    input.setAttribute('aria-label', message(messages, 'composerLabel'));
+    input.setAttribute('aria-describedby', `${hintId} ${errorId}`);
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('enterkeyhint', 'send');
+    input.spellcheck = false;
+    const button = createEl(doc, 'button', 'ddw-send');
+    button.type = 'submit';
+    button.setAttribute('aria-label', message(messages, 'sendLabel'));
+    button.appendChild(createSvg(doc, 'ddw-send__icon', SEND_ICON_PATHS));
+    box.append(input, button);
+    const hint = createEl(doc, 'p', 'ddw-composer__hint', message(messages, 'queryHint'));
+    hint.id = hintId;
+    const error = createEl(doc, 'p', 'ddw-error');
+    error.id = errorId;
+    error.setAttribute('role', 'alert');
+    error.hidden = true;
+    const errorText = createEl(doc, 'span', 'ddw-error__text');
+    error.appendChild(errorText);
+    form.append(label, box, hint, error);
+    const composer = { variant, form, input, button, hint, error, errorText };
+    composers.push(composer);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        if (state === 'loading') return;
+        const text = input.value;
+        clearTransientInput(input);
+        handleQuery(text);
+      }
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (state === 'loading') return;
+      const text = input.value;
+      clearTransientInput(input);
+      handleQuery(text);
+    });
+    return composer;
   }
 
-  const searchSection = createEl(doc, 'section', 'ddw-search');
-  const medicalNotice = createEl(doc, 'div', 'ddw-notice');
-  medicalNotice.setAttribute('role', 'note');
-  const noticeMark = createEl(doc, 'span', 'ddw-notice__mark', '!');
-  noticeMark.setAttribute('aria-hidden', 'true');
-  const noticeText = createEl(doc, 'p', 'ddw-notice__text');
-  medicalNotice.append(noticeMark, noticeText);
-  searchSection.appendChild(medicalNotice);
+  function clearTransientInput(input) {
+    // Keep the welcome input value when a topic card triggers a search so the
+    // transition is predictable; follow-up input clears after submit.
+    if (input && input.closest && input.closest('.ddw-composer--followup')) input.value = '';
+  }
 
-  const form = createEl(doc, 'form', 'ddw-search-form');
-  form.setAttribute('role', 'search');
-  form.noValidate = true;
-  const searchLabel = createEl(doc, 'label', 'ddw-label');
-  searchLabel.htmlFor = inputId;
-  const searchRow = createEl(doc, 'div', 'ddw-search-row');
-  const input = createEl(doc, 'input', 'ddw-input');
-  input.id = inputId;
-  input.name = 'query';
-  input.type = 'search';
-  input.inputMode = 'search';
-  input.enterKeyHint = 'search';
-  input.autocomplete = 'off';
-  input.spellcheck = false;
-  input.setAttribute('aria-describedby', `${hintId} ${formErrorId}`);
-  const submitButton = createEl(doc, 'button', 'ddw-button');
-  submitButton.type = 'submit';
-  searchRow.append(input, submitButton);
-  const queryHint = createEl(doc, 'p', 'ddw-hint');
-  queryHint.id = hintId;
-  const formError = createEl(doc, 'p', 'ddw-error');
-  formError.id = formErrorId;
-  formError.setAttribute('role', 'alert');
-  formError.hidden = true;
-  const formErrorText = createEl(doc, 'span', 'ddw-error__text');
-  const retryButton = createEl(doc, 'button', 'ddw-link-button');
-  retryButton.type = 'button';
-  retryButton.hidden = true;
-  formError.append(formErrorText, retryButton);
-  form.append(searchLabel, searchRow, queryHint, formError);
-  searchSection.appendChild(form);
+  const welcomeComposer = createComposer('welcome');
+  welcome.appendChild(welcomeComposer.form);
+  welcome.appendChild(createEl(doc, 'p', 'ddw-source-statement', message(messages, 'sourceStatement')));
 
-  const examplesWrap = createEl(doc, 'div', 'ddw-examples');
-  const examplesLabel = createEl(doc, 'span', 'ddw-examples__label');
-  const examplesChips = createEl(doc, 'div', 'ddw-examples__chips');
-  examplesWrap.append(examplesLabel, examplesChips);
-  searchSection.appendChild(examplesWrap);
-  main.appendChild(searchSection);
+  const topics = createEl(doc, 'div', 'ddw-topics');
+  topics.setAttribute('role', 'group');
+  topics.setAttribute('aria-label', message(messages, 'topicsLabel'));
+  for (const key of TOPIC_ORDER) {
+    const topic = (messages.topics && messages.topics[key]) || {};
+    const card = createEl(doc, 'button', `ddw-topic ddw-topic--${key}`);
+    card.type = 'button';
+    card.setAttribute('data-topic-key', key);
+    card.setAttribute('data-topic-query', String(topic.query || ''));
+    card.appendChild(createSvg(doc, 'ddw-topic__icon', TOPIC_ICON_PATHS[key]));
+    const textWrap = createEl(doc, 'span', 'ddw-topic__text');
+    textWrap.appendChild(createEl(doc, 'span', 'ddw-topic__title', String(topic.title || '')));
+    textWrap.appendChild(createEl(doc, 'span', 'ddw-topic__desc', String(topic.description || '')));
+    card.appendChild(textWrap);
+    card.addEventListener('click', () => {
+      if (state === 'loading') return;
+      const query = String(topic.query || '');
+      welcomeComposer.input.value = query;
+      handleQuery(query);
+    });
+    topics.appendChild(card);
+  }
+  welcome.appendChild(topics);
+  main.appendChild(welcome);
 
-  const resultsSection = createEl(doc, 'section', 'ddw-results');
-  resultsSection.setAttribute('aria-labelledby', resultsTitleId);
-  resultsSection.hidden = true;
-  const resultsHeader = createEl(doc, 'div', 'ddw-results__header');
-  const resultsTitle = createEl(doc, 'h2', 'ddw-results__title');
-  resultsTitle.id = resultsTitleId;
-  resultsTitle.tabIndex = -1;
-  const resultsQuery = createEl(doc, 'p', 'ddw-results__query');
-  resultsHeader.append(resultsTitle, resultsQuery);
-  const statusEl = createEl(doc, 'div', 'ddw-status');
-  statusEl.setAttribute('role', 'status');
-  statusEl.setAttribute('aria-live', 'polite');
-  const resultsBody = createEl(doc, 'div', 'ddw-results__body');
-  resultsBody.id = resultsBodyId;
-  resultsSection.append(resultsHeader, statusEl, resultsBody);
-  main.appendChild(resultsSection);
+  // ---- Conversation view ----
+  const conversation = createEl(doc, 'section', 'ddw-conversation');
+  conversation.setAttribute('aria-label', message(messages, 'conversationLabel'));
+  conversation.hidden = true;
+  const log = createEl(doc, 'div', 'ddw-conversation__log');
+  log.id = logId;
+  log.setAttribute('role', 'log');
+  log.setAttribute('aria-live', 'polite');
+  log.setAttribute('aria-relevant', 'additions text');
+  log.setAttribute('aria-label', message(messages, 'conversationLabel'));
+  const composerDock = createEl(doc, 'div', 'ddw-conversation__composer');
+  const followUpComposer = createComposer('followup');
+  composerDock.appendChild(followUpComposer.form);
+  conversation.append(log, composerDock);
+  main.appendChild(conversation);
 
   const footer = createEl(doc, 'footer', 'ddw-footer');
-  const footerDisclaimer = createEl(doc, 'p', 'ddw-footer__disclaimer');
-  const footerDataNote = createEl(doc, 'p', 'ddw-footer__note');
-  footer.append(footerDisclaimer, footerDataNote);
+  footer.append(
+    createEl(doc, 'p', 'ddw-footer__disclaimer', message(messages, 'footerDisclaimer')),
+    createEl(doc, 'p', 'ddw-footer__note', message(messages, 'footerDataNote')),
+  );
   main.appendChild(footer);
   root.appendChild(main);
+  root.setAttribute('data-ddw-mounted', '1');
   container.replaceChildren(root);
 
+  // ---- State (memory only) ----
   let state = 'idle';
-  let lastQuery = '';
-  let lastResponse = null;
-  let lastErrorKind = null;
+  let lastTopic = null;
+  let lastAttempt = null;
   let requestSeq = 0;
   let activeController = null;
 
-  function setFormError(rawKind) {
-    if (!rawKind) {
-      formError.hidden = true;
-      formErrorText.textContent = '';
-      retryButton.hidden = true;
-      input.removeAttribute('aria-invalid');
+  function setTheme(nextTheme, { persist = false } = {}) {
+    theme = normalizeTheme(nextTheme);
+    root.setAttribute('data-theme', theme);
+    themeSelect.value = theme;
+    if (persist && persistTheme) storeTheme(theme);
+  }
+  themeSelect.addEventListener('change', () => setTheme(themeSelect.value, { persist: true }));
+
+  function setBusy(busy) {
+    if (busy) root.setAttribute('aria-busy', 'true');
+    else root.removeAttribute('aria-busy');
+    for (const composer of composers) composer.button.disabled = Boolean(busy);
+  }
+
+  function setFormError(kind) {
+    if (!kind) {
+      for (const composer of composers) {
+        composer.error.hidden = true;
+        composer.errorText.textContent = '';
+        composer.input.removeAttribute('aria-invalid');
+      }
       return;
     }
-    const kind = rawKind === 'empty' ? 'invalid_query' : rawKind;
-    formErrorText.textContent = message(messages, errorMessageKey(kind));
-    formError.hidden = false;
-    retryButton.hidden = kind === 'invalid_query' || kind === 'too_long';
-    retryButton.textContent = message(messages, 'retry');
-    input.setAttribute('aria-invalid', 'true');
+    const key = kind === 'empty' ? 'invalid_query' : kind;
+    const text = message(messages, errorMessageKey(key === 'invalid_query' || key === 'too_long' ? key : 'invalid_query'));
+    for (const composer of composers) {
+      composer.error.hidden = false;
+      composer.errorText.textContent = text;
+      composer.input.setAttribute('aria-invalid', 'true');
+    }
   }
 
-  function rebuildExamples() {
-    const examples = Array.isArray(messages.examples) ? messages.examples.slice(0, 3) : [];
-    examplesChips.replaceChildren();
-    for (const text of examples) {
-      if (typeof text !== 'string' || !text.trim()) continue;
-      const chip = createEl(doc, 'button', 'ddw-chip', text);
+  function activeInput() {
+    return conversation.hidden ? welcomeComposer.input : followUpComposer.input;
+  }
+
+  function focusInput(input = activeInput(), { preventScroll = true } = {}) {
+    if (!input) return;
+    try { input.focus({ preventScroll }); } catch { try { input.focus(); } catch { /* noop */ } }
+  }
+
+  function showConversationView() {
+    welcome.hidden = true;
+    conversation.hidden = false;
+    root.classList.add('ddw-chat-active');
+    root.classList.remove('ddw-welcome-view');
+    newConversationBtn.hidden = false;
+    setFormError(null);
+  }
+
+  function showWelcomeView() {
+    conversation.hidden = true;
+    welcome.hidden = false;
+    root.classList.remove('ddw-chat-active');
+    root.classList.add('ddw-welcome-view');
+    newConversationBtn.hidden = true;
+  }
+
+  function createAvatar(docRef) {
+    const avatar = createEl(docRef, 'img', 'ddw-msg__avatar');
+    avatar.src = asset('/ui/brand/assistant-64.png');
+    avatar.alt = '';
+    avatar.width = 32;
+    avatar.height = 32;
+    return avatar;
+  }
+
+  function appendUserMessage(text) {
+    const article = createEl(doc, 'article', 'ddw-msg ddw-msg--user');
+    const role = createEl(doc, 'span', 'ddw-msg__role', message(messages, 'userMessageLabel'));
+    const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
+    bubble.appendChild(createEl(doc, 'p', 'ddw-msg__text', text));
+    article.append(role, bubble);
+    log.appendChild(article);
+    return article;
+  }
+
+  function appendLoadingMessage() {
+    const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant ddw-msg--loading');
+    article.setAttribute('role', 'status');
+    article.appendChild(createAvatar(doc));
+    const body = createEl(doc, 'div', 'ddw-msg__body');
+    body.appendChild(createEl(doc, 'span', 'ddw-msg__role', message(messages, 'assistantMessageLabel')));
+    const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
+    const loadingLine = createEl(doc, 'p', 'ddw-msg__loading');
+    const spinner = createEl(doc, 'span', 'ddw-spinner');
+    spinner.setAttribute('aria-hidden', 'true');
+    loadingLine.append(spinner, createEl(doc, 'span', 'ddw-msg__text', message(messages, 'assistantLoading')));
+    bubble.appendChild(loadingLine);
+    body.appendChild(bubble);
+    article.appendChild(body);
+    log.appendChild(article);
+    return article;
+  }
+
+  function createSuggestionList() {
+    const examples = Array.isArray(messages.examples) ? messages.examples.filter((item) => typeof item === 'string' && item.trim()).slice(0, 3) : [];
+    if (examples.length === 0) return null;
+    const wrap = createEl(doc, 'div', 'ddw-suggestions');
+    wrap.appendChild(createEl(doc, 'p', 'ddw-suggestions__label', message(messages, 'examplesLabel')));
+    const list = createEl(doc, 'div', 'ddw-suggestions__chips');
+    for (const example of examples) {
+      const chip = createEl(doc, 'button', 'ddw-suggestion', example);
       chip.type = 'button';
       chip.addEventListener('click', () => {
-        input.value = text;
-        submitSearch(text);
+        if (state === 'loading') return;
+        followUpComposer.input.value = example;
+        handleQuery(example);
       });
-      examplesChips.appendChild(chip);
+      list.appendChild(chip);
     }
-    examplesWrap.hidden = examplesChips.childElementCount === 0;
+    wrap.appendChild(list);
+    return wrap;
   }
 
-  function applyStaticMessages() {
-    root.setAttribute('lang', locale);
-    root.setAttribute('dir', message(messages, 'dir') || localeDirection(locale));
-    if (skipLink) skipLink.textContent = message(messages, 'skipToContent');
-    brandTagline.textContent = message(messages, 'brandTagline');
-    if (heroTitle) heroTitle.textContent = message(messages, 'heroTitle');
-    if (heroSubtitle) heroSubtitle.textContent = message(messages, 'heroSubtitle');
-    noticeText.textContent = message(messages, 'medicalNotice');
-    searchLabel.textContent = message(messages, 'searchLabel');
-    input.placeholder = message(messages, 'searchPlaceholder');
-    input.setAttribute('aria-label', message(messages, 'searchLabel'));
-    submitButton.textContent = state === 'loading' ? message(messages, 'searching') : message(messages, 'searchButton');
-    queryHint.textContent = message(messages, 'queryHint');
-    retryButton.textContent = message(messages, 'retry');
-    examplesLabel.textContent = message(messages, 'examplesLabel');
-    if (localeLabel) localeLabel.textContent = message(messages, 'languageSelectorLabel');
-    if (localeSelect) localeSelect.setAttribute('aria-label', message(messages, 'languageSelectorLabel'));
-    resultsTitle.textContent = message(messages, 'resultsTitle');
-    footerDisclaimer.textContent = message(messages, 'footerDisclaimer');
-    footerDataNote.textContent = message(messages, 'footerDataNote');
-    if (mode === 'page' && doc.documentElement) {
-      doc.documentElement.lang = locale;
-      doc.documentElement.dir = message(messages, 'dir') || localeDirection(locale);
-      if (doc.title) doc.title = message(messages, 'pageTitle');
-      const meta = doc.querySelector && doc.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute('content', message(messages, 'metaDescription'));
+  function appendAssistantText(text, { suggestions = false } = {}) {
+    const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant');
+    article.appendChild(createAvatar(doc));
+    const body = createEl(doc, 'div', 'ddw-msg__body');
+    body.appendChild(createEl(doc, 'span', 'ddw-msg__role', message(messages, 'assistantMessageLabel')));
+    const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
+    bubble.appendChild(createEl(doc, 'p', 'ddw-msg__intro', text));
+    if (suggestions) {
+      const suggestionsEl = createSuggestionList();
+      if (suggestionsEl) bubble.appendChild(suggestionsEl);
     }
-    rebuildExamples();
-    if (formError.hidden === false && (state === 'invalid_query' || state === 'too_long')) {
-      formErrorText.textContent = message(messages, errorMessageKey(state));
-    }
-    if (state === 'error' && lastErrorKind) renderError();
-    if (state === 'ok' || state === 'no_results') renderResponse(lastResponse, false);
-  }
-
-  function setLoadingUI(query) {
-    state = 'loading';
-    lastErrorKind = null;
-    setFormError(null);
-    resultsSection.hidden = false;
-    resultsTitle.textContent = message(messages, 'resultsTitle');
-    resultsQuery.textContent = message(messages, 'resultsFor', { query });
-    resultsQuery.hidden = false;
-    statusEl.textContent = message(messages, 'searching');
-    resultsBody.replaceChildren();
-    for (let i = 0; i < 3; i++) {
-      const skeleton = createEl(doc, 'div', 'ddw-skeleton');
-      skeleton.setAttribute('aria-hidden', 'true');
-      skeleton.append(createEl(doc, 'span', 'ddw-skeleton__line ddw-skeleton__line--short'));
-      skeleton.append(createEl(doc, 'span', 'ddw-skeleton__line ddw-skeleton__line--title'));
-      skeleton.append(createEl(doc, 'span', 'ddw-skeleton__line'));
-      resultsBody.appendChild(skeleton);
-    }
-    root.setAttribute('aria-busy', 'true');
-    submitButton.disabled = true;
-    submitButton.textContent = message(messages, 'searching');
+    body.appendChild(bubble);
+    article.appendChild(body);
+    log.appendChild(article);
+    return article;
   }
 
   function createRelatedLinks(model) {
     const wrap = createEl(doc, 'div', 'ddw-card__related');
-    wrap.appendChild(createEl(doc, 'h4', 'ddw-card__related-title', message(messages, 'relatedLinksHeading')));
+    wrap.appendChild(createEl(doc, 'p', 'ddw-card__related-title', message(messages, 'relatedLinksHeading')));
     const list = createEl(doc, 'ul', 'ddw-related-list');
     for (const link of model.relatedLinks) {
       const item = createEl(doc, 'li', 'ddw-related-list__item');
       const anchor = createEl(doc, 'a', 'ddw-card__related-link', link.title);
       anchor.href = link.url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
       const relatedLabels = messages.typeLabels || {};
       const kind = createEl(doc, 'span', 'ddw-card__related-type', relatedLabels[link.type] || link.type);
       item.append(anchor, kind);
@@ -324,9 +514,11 @@ export async function mountSearchWidget(container, options = {}) {
     }
     card.appendChild(top);
 
-    const heading = createEl(doc, 'h3', 'ddw-card__title');
+    const heading = createEl(doc, 'p', 'ddw-card__title');
     const link = createEl(doc, 'a', 'ddw-card__link', model.title);
     link.href = model.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     heading.appendChild(link);
     card.appendChild(heading);
 
@@ -347,10 +539,7 @@ export async function mountSearchWidget(container, options = {}) {
 
     if (model.nctIds.length > 0) {
       const nctWrap = createEl(doc, 'div', 'ddw-card__ncts');
-      for (const id of model.nctIds) {
-        const chip = createEl(doc, 'span', 'ddw-nct', id);
-        nctWrap.appendChild(chip);
-      }
+      for (const id of model.nctIds) nctWrap.appendChild(createEl(doc, 'span', 'ddw-nct', id));
       card.appendChild(nctWrap);
     }
 
@@ -368,110 +557,107 @@ export async function mountSearchWidget(container, options = {}) {
     return card;
   }
 
-  function renderResponse(response, focusHeading = true) {
-    const rawResults = Array.isArray(response?.results) ? response.results : [];
-    const models = mapResults(rawResults, locale, messages);
-    const hasResults = models.length > 0 && response.status !== 'no_results';
-    state = hasResults ? 'ok' : 'no_results';
-    lastResponse = response;
-    lastErrorKind = null;
-    setFormError(null);
-    resultsSection.hidden = false;
-    root.removeAttribute('aria-busy');
-    submitButton.disabled = false;
-    submitButton.textContent = message(messages, 'searchButton');
-    resultsTitle.textContent = message(messages, 'resultsTitle');
-    resultsQuery.textContent = message(messages, 'resultsFor', { query: lastQuery });
-    resultsQuery.hidden = false;
-    resultsBody.replaceChildren();
+  function appendAssistantReply(reply) {
+    const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant');
+    article.appendChild(createAvatar(doc));
+    const body = createEl(doc, 'div', 'ddw-msg__body');
+    body.appendChild(createEl(doc, 'span', 'ddw-msg__role', message(messages, 'assistantMessageLabel')));
+    const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
+    bubble.appendChild(createEl(doc, 'p', 'ddw-msg__intro', reply.intro));
 
-    if (Array.isArray(response?.notices) && response.notices.includes('medical_advice')) {
+    if (reply.medicalAdvice) {
       const advice = createEl(doc, 'div', 'ddw-advice');
       advice.setAttribute('role', 'alert');
       const mark = createEl(doc, 'span', 'ddw-advice__mark', '!');
       mark.setAttribute('aria-hidden', 'true');
-      const text = createEl(doc, 'p', 'ddw-advice__text', message(messages, 'adviceNotice'));
-      advice.append(mark, text);
-      resultsBody.appendChild(advice);
+      advice.append(mark, createEl(doc, 'p', 'ddw-advice__text', message(messages, 'adviceNotice')));
+      bubble.appendChild(advice);
     }
-    if (response?.modelFallback) {
-      resultsBody.appendChild(createEl(doc, 'p', 'ddw-mode-note', message(messages, 'modelFallbackNotice')));
+    if (reply.modelFallback) {
+      bubble.appendChild(createEl(doc, 'p', 'ddw-mode-note', message(messages, 'modelFallbackNotice')));
     }
 
-    if (!hasResults) {
-      if (Array.isArray(response?.notices) && response.notices.includes('medical_advice')) {
-        statusEl.textContent = '';
-      } else {
-        statusEl.textContent = message(messages, 'resultCount', { count: 0 });
+    if (reply.kind === 'ok') {
+      if (reply.snippet) {
+        const snippet = createEl(doc, 'blockquote', 'ddw-reply__snippet', reply.snippet);
+        bubble.appendChild(snippet);
       }
-      const empty = createEl(doc, 'div', 'ddw-empty');
-      empty.appendChild(createEl(doc, 'p', 'ddw-empty__title', message(messages, 'noResultsTitle')));
-      empty.appendChild(createEl(doc, 'p', 'ddw-empty__body', message(messages, 'noResultsBody')));
-      resultsBody.appendChild(empty);
+      bubble.appendChild(createEl(doc, 'h2', 'ddw-sources__heading', message(messages, 'sourcesHeading')));
+      const list = createEl(doc, 'ol', 'ddw-sources');
+      for (const model of reply.models) list.appendChild(createCard(model));
+      bubble.appendChild(list);
     } else {
-      statusEl.textContent = message(messages, 'resultCount', { count: models.length });
-      const list = createEl(doc, 'ol', 'ddw-results__list');
-      for (const model of models) list.appendChild(createCard(model));
-      resultsBody.appendChild(list);
+      const suggestionsEl = createSuggestionList();
+      if (suggestionsEl) bubble.appendChild(suggestionsEl);
     }
-    if (focusHeading) {
-      try { resultsTitle.focus({ preventScroll: false }); } catch { resultsTitle.focus(); }
-    }
+    body.appendChild(bubble);
+    article.appendChild(body);
+    log.appendChild(article);
+    return article;
   }
 
-  function renderError() {
-    if (!lastErrorKind) return;
-    state = 'error';
-    resultsSection.hidden = false;
-    root.removeAttribute('aria-busy');
-    submitButton.disabled = false;
-    submitButton.textContent = message(messages, 'searchButton');
-    resultsTitle.textContent = message(messages, 'resultsTitle');
-    resultsQuery.textContent = message(messages, 'resultsFor', { query: lastQuery });
-    resultsQuery.hidden = false;
-    statusEl.textContent = '';
-    resultsBody.replaceChildren();
-    const errorBox = createEl(doc, 'div', 'ddw-error-state');
-    errorBox.setAttribute('role', 'alert');
-    errorBox.appendChild(createEl(doc, 'p', 'ddw-error-state__title', message(messages, 'errorTitle')));
-    errorBox.appendChild(createEl(doc, 'p', 'ddw-error-state__body', message(messages, errorMessageKey(lastErrorKind))));
-    const button = createEl(doc, 'button', 'ddw-button ddw-button--secondary', message(messages, 'retry'));
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      if (lastQuery) submitSearch(lastQuery);
-      else input.focus();
+  function appendErrorMessage(kind, attempt) {
+    const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant ddw-msg--error');
+    article.setAttribute('role', 'alert');
+    article.appendChild(createAvatar(doc));
+    const body = createEl(doc, 'div', 'ddw-msg__body');
+    body.appendChild(createEl(doc, 'span', 'ddw-msg__role', message(messages, 'assistantMessageLabel')));
+    const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
+    bubble.appendChild(createEl(doc, 'p', 'ddw-msg__intro ddw-msg__title', message(messages, 'errorTitle')));
+    bubble.appendChild(createEl(doc, 'p', 'ddw-msg__error-text', message(messages, errorMessageKey(kind))));
+    const retry = createEl(doc, 'button', 'ddw-button ddw-button--secondary ddw-retry', message(messages, 'retry'));
+    retry.type = 'button';
+    retry.addEventListener('click', () => {
+      if (state === 'loading') return;
+      retry.disabled = true;
+      const errorArticle = retry.closest ? retry.closest('.ddw-msg--error') : null;
+      if (errorArticle) errorArticle.remove();
+      if (attempt) executeSearch(attempt);
     });
-    errorBox.appendChild(button);
-    resultsBody.appendChild(errorBox);
+    bubble.appendChild(retry);
+    body.appendChild(bubble);
+    article.appendChild(body);
+    log.appendChild(article);
+    return article;
   }
 
-  async function submitSearch(rawQuery) {
-    const validated = validateQuery(rawQuery);
-    if (!validated.ok) {
-      const kind = validated.error === 'too_long' ? 'too_long' : 'invalid_query';
-      state = kind;
-      lastErrorKind = null;
-      setFormError(kind);
-      resultsSection.hidden = true;
-      input.focus();
-      return;
+  function newConversation() {
+    requestSeq++;
+    if (activeController) {
+      try { activeController.abort(); } catch { /* noop */ }
+      activeController = null;
     }
-    const query = validated.query;
-    input.value = query;
-    lastQuery = query;
-    lastErrorKind = null;
-    if (activeController) activeController.abort();
+    state = 'idle';
+    lastTopic = null;
+    lastAttempt = null;
+    setBusy(false);
+    setFormError(null);
+    log.replaceChildren();
+    welcomeComposer.input.value = '';
+    followUpComposer.input.value = '';
+    showWelcomeView();
+    try { if (typeof win?.scrollTo === 'function') win.scrollTo(0, 0); } catch { /* noop */ }
+    focusInput(welcomeComposer.input, { preventScroll: true });
+  }
+
+  async function executeSearch(attempt) {
+    state = 'loading';
+    setFormError(null);
+    setBusy(true);
+    if (activeController) {
+      try { activeController.abort(); } catch { /* noop */ }
+    }
     const controller = new AbortController();
     activeController = controller;
     const reqId = ++requestSeq;
     let timedOut = false;
-    const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 20_000);
-    setLoadingUI(query);
+    const timeout = setTimeout(() => { timedOut = true; try { controller.abort(); } catch { /* noop */ } }, 20_000);
+    const loadingEl = appendLoadingMessage();
     try {
       const response = await fetchImpl(`${apiBase}/api/search`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ query, locale, limit: 5 }),
+        body: JSON.stringify({ query: attempt.effectiveQuery, locale, limit: 5 }),
         signal: controller.signal,
       });
       let payload = null;
@@ -479,79 +665,94 @@ export async function mountSearchWidget(container, options = {}) {
       if (reqId !== requestSeq) return;
       if (!response.ok) {
         const kind = classifyHttpError(response.status, payload?.error);
+        loadingEl.remove();
         if (kind === 'invalid_query' || kind === 'too_long') {
           state = kind;
-          resultsSection.hidden = true;
           setFormError(kind);
-          input.focus();
+          focusInput();
           return;
         }
-        lastErrorKind = kind;
-        renderError();
-        try { resultsTitle.focus(); } catch { /* noop */ }
+        state = 'error';
+        appendErrorMessage(kind, attempt);
+        const retry = log.querySelector('.ddw-retry');
+        if (retry) { try { retry.focus({ preventScroll: true }); } catch { /* noop */ } }
         return;
       }
       if (!payload || typeof payload !== 'object' || !Array.isArray(payload.results)) {
-        lastErrorKind = 'server';
-        renderError();
-        try { resultsTitle.focus(); } catch { /* noop */ }
+        loadingEl.remove();
+        state = 'error';
+        appendErrorMessage('server', attempt);
         return;
       }
-      renderResponse(payload, true);
+      loadingEl.remove();
+      const reply = buildAssistantReply(payload, locale, messages);
+      appendAssistantReply(reply);
+      lastTopic = buildLastTopic({
+        originalQuery: attempt.originalQuery,
+        effectiveQuery: attempt.effectiveQuery,
+        response: payload,
+        locale,
+        messages,
+        usedContext: attempt.usedContext,
+      });
+      state = reply.kind === 'ok' ? 'ok' : 'no_results';
     } catch (err) {
       if (reqId !== requestSeq) return;
       if (err?.name === 'AbortError' && !timedOut) return;
-      lastErrorKind = 'network';
-      renderError();
-      try { resultsTitle.focus(); } catch { /* noop */ }
+      loadingEl.remove();
+      state = 'error';
+      appendErrorMessage('network', attempt);
     } finally {
       clearTimeout(timeout);
       if (reqId === requestSeq) {
         activeController = null;
-        root.removeAttribute('aria-busy');
-        submitButton.disabled = false;
-        submitButton.textContent = message(messages, 'searchButton');
+        setBusy(false);
       }
     }
   }
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    submitSearch(input.value);
-  });
-  retryButton.addEventListener('click', () => {
-    if (lastQuery) submitSearch(lastQuery);
-    else input.focus();
-  });
+  async function handleQuery(rawQuery) {
+    if (state === 'loading') return;
+    if (!conversation.hidden) followUpComposer.input.value = '';
+    const validated = validateQuery(rawQuery);
+    if (!validated.ok) {
+      const kind = validated.error === 'too_long' ? 'too_long' : 'invalid_query';
+      state = kind;
+      setFormError(kind);
+      focusInput();
+      return;
+    }
+    const originalQuery = validated.query;
+    setFormError(null);
+    const resolution = resolveFollowUp(lastTopic, originalQuery, locale);
+    showConversationView();
+    appendUserMessage(originalQuery);
 
-  if (localeSelect) {
-    localeSelect.addEventListener('change', async () => {
-      const nextLocale = normalizeLocale(localeSelect.value);
-      if (nextLocale === locale) return;
-      localeSelect.disabled = true;
-      try {
-        const loaded = await loadLocaleMessages(nextLocale, { baseUrl, fetchImpl });
-        locale = loaded.locale;
-        messages = loaded.messages;
-        localeSelect.value = locale;
-        applyStaticMessages();
-        if (lastQuery && state !== 'idle') {
-          input.value = lastQuery;
-          await submitSearch(lastQuery);
-        } else if (state === 'error') {
-          renderError();
-        }
-      } catch {
-        localeSelect.value = locale;
-      } finally {
-        localeSelect.disabled = false;
-      }
-    });
+    if (resolution.action === 'clarify') {
+      appendAssistantText(message(messages, 'assistantClarify'), { suggestions: true });
+      state = 'idle';
+      focusInput(followUpComposer.input);
+      return;
+    }
+
+    const effectiveValidated = validateQuery(resolution.query || originalQuery);
+    if (!effectiveValidated.ok) {
+      setFormError('too_long');
+      state = 'too_long';
+      focusInput(followUpComposer.input);
+      return;
+    }
+    lastAttempt = {
+      originalQuery,
+      effectiveQuery: effectiveValidated.query,
+      usedContext: resolution.usedContext === true,
+    };
+    focusInput(followUpComposer.input);
+    await executeSearch(lastAttempt);
   }
 
-  applyStaticMessages();
   if (mode === 'widget' && options.autoFocus !== false) {
-    try { input.focus({ preventScroll: true }); } catch { input.focus(); }
+    focusInput(welcomeComposer.input, { preventScroll: true });
   }
 
   return {
@@ -559,6 +760,10 @@ export async function mountSearchWidget(container, options = {}) {
     getLocale: () => locale,
     getMessages: () => messages,
     localeFallback,
-    submit: submitSearch,
+    getTheme: () => theme,
+    setTheme,
+    getState: () => state,
+    newConversation,
+    submit: handleQuery,
   };
 }

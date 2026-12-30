@@ -1,0 +1,1288 @@
+{
+  "generatedAt": "2026-12-30T15:01:25.572Z",
+  "indexVersion": "phase4-full-v1",
+  "modelReady": true,
+  "summary": {
+    "checks": 119,
+    "passed": 119,
+    "failed": 0,
+    "allPass": true
+  },
+  "localeReport": {
+    "en": {
+      "route": "/",
+      "url": "https://ai.dmdwarrior.com/",
+      "lang": "en",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 10344,
+      "title": "DMDWarrior AI — Duchenne Research, Trials & Care Assistant",
+      "description": "Ask about Duchenne muscular dystrophy and explore published research, treatments, clinical trials and everyday care in 10 languages with DMDWarrior AI.",
+      "h1": "How can I help you today?",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "tr": {
+      "route": "/tr",
+      "url": "https://ai.dmdwarrior.com/tr",
+      "lang": "tr",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 10643,
+      "title": "DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı",
+      "description": "Duchenne kas distrofisi hakkında sorun; DMDWarrior'da yayımlanmış araştırmaları, tedavileri, klinik çalışmaları ve günlük bakım bilgilerini 10 dilde keşfedin.",
+      "h1": "Bugün size nasıl yardımcı olabilirim?",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "zh": {
+      "route": "/zh",
+      "url": "https://ai.dmdwarrior.com/zh",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 10307,
+      "title": "DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手",
+      "description": "用 DMDWarrior AI 询问杜氏肌营养不良症，探索以 10 种语言发布的科研、治疗、临床试验和日常护理内容。",
+      "h1": "今天我能为您提供什么帮助？",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "hi": {
+      "route": "/hi",
+      "url": "https://ai.dmdwarrior.com/hi",
+      "lang": "hi",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 12941,
+      "title": "DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक",
+      "description": "ड्यूशेन मस्कुलर डिस्ट्रॉफी के बारे में पूछें और DMDWarrior पर 10 भाषाओं में प्रकाशित शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल की जानकारी पाएँ।",
+      "h1": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "es": {
+      "route": "/es",
+      "url": "https://ai.dmdwarrior.com/es",
+      "lang": "es",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 10625,
+      "title": "DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne",
+      "description": "Pregunta sobre la distrofia muscular de Duchenne y explora investigación, tratamientos, ensayos clínicos y cuidado diario publicados en DMDWarrior en 10 idiomas.",
+      "h1": "¿Cómo puedo ayudarte hoy?",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "fr": {
+      "route": "/fr",
+      "url": "https://ai.dmdwarrior.com/fr",
+      "lang": "fr",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 10764,
+      "title": "DMDWarrior AI — Assistant de recherche, essais et soins Duchenne",
+      "description": "Posez vos questions sur la dystrophie musculaire de Duchenne et explorez recherches, traitements, essais cliniques et soins quotidiens publiés sur DMDWarrior en 10 langues.",
+      "h1": "Comment puis-je vous aider aujourd'hui ?",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "de": {
+      "route": "/de",
+      "url": "https://ai.dmdwarrior.com/de",
+      "lang": "de",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 10611,
+      "title": "DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag",
+      "description": "Fragen Sie zu Duchenne-Muskeldystrophie und entdecken Sie veröffentlichte Forschung, Behandlungen, klinische Studien und Alltagshilfen auf DMDWarrior in 10 Sprachen.",
+      "h1": "Wie kann ich Ihnen heute helfen?",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "pt": {
+      "route": "/pt",
+      "url": "https://ai.dmdwarrior.com/pt",
+      "lang": "pt-BR",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 10616,
+      "title": "DMDWarrior AI — Assistente de pesquisa, ensaios e cuidados em Duchenne",
+      "description": "Pergunte sobre a distrofia muscular de Duchenne e explore pesquisas, tratamentos, ensaios clínicos e cuidados diários publicados no DMDWarrior em 10 idiomas.",
+      "h1": "Como posso ajudar você hoje?",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "ru": {
+      "route": "/ru",
+      "url": "https://ai.dmdwarrior.com/ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "http": 200,
+      "bytes": 12412,
+      "title": "DMDWarrior AI — ассистент по исследованиям, лечению и уходу при миодистрофии Дюшенна",
+      "description": "Задавайте вопросы о мышечной дистрофии Дюшенна и изучайте опубликованные исследования, методы лечения, клинические испытания и повседневный уход на DMDWarrior на 10 языках.",
+      "h1": "Чем я могу помочь вам сегодня?",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    },
+    "ar": {
+      "route": "/ar",
+      "url": "https://ai.dmdwarrior.com/ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "http": 200,
+      "bytes": 11435,
+      "title": "DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني",
+      "description": "اسأل عن ضمور العضلات الدوشيني واستكشف الأبحاث المنشورة والعلاجات والتجارب السريرية والرعاية اليومية على DMDWarrior بعشر لغات.",
+      "h1": "كيف يمكنني مساعدتك اليوم؟",
+      "robots": "index, follow",
+      "cache": "public, max-age=300"
+    }
+  },
+  "topicSummary": {
+    "total": 40,
+    "passed": 40,
+    "failures": []
+  },
+  "performance": {
+    "landingRequests": {
+      "count": 30,
+      "p50Ms": 1,
+      "p95Ms": 2,
+      "maxMs": 2.3
+    },
+    "apiRequests": {
+      "count": 10,
+      "p50Ms": 7.2,
+      "p95Ms": 10.6,
+      "maxMs": 10.6
+    },
+    "cpu": {
+      "userMs": 984,
+      "systemMs": 16,
+      "wallMs": 120
+    },
+    "memory": {
+      "rssMB": 626.4,
+      "heapUsedMB": 132.7,
+      "maxRssMB": 688.6
+    },
+    "ssrHtml": {
+      "rawBytes": 10344,
+      "gzipBytes": 2897
+    },
+    "assets": [
+      {
+        "route": "/ui/app.css",
+        "rawBytes": 27218,
+        "gzipBytes": 5467
+      },
+      {
+        "route": "/ui/page.js",
+        "rawBytes": 1382,
+        "gzipBytes": 690
+      },
+      {
+        "route": "/ui/ui-app.js",
+        "rawBytes": 30499,
+        "gzipBytes": 7492
+      },
+      {
+        "route": "/ui/ui-core.js",
+        "rawBytes": 7976,
+        "gzipBytes": 2560
+      },
+      {
+        "route": "/ui/conversation-core.js",
+        "rawBytes": 23163,
+        "gzipBytes": 7893
+      },
+      {
+        "route": "/ui/locales/en.json",
+        "rawBytes": 5831,
+        "gzipBytes": 2213
+      },
+      {
+        "route": "/embed/loader.js",
+        "rawBytes": 7383,
+        "gzipBytes": 2407
+      },
+      {
+        "route": "/embed/launcher.css",
+        "rawBytes": 2165,
+        "gzipBytes": 879
+      },
+      {
+        "route": "/embed/widget.js",
+        "rawBytes": 929,
+        "gzipBytes": 480
+      }
+    ],
+    "note": "Local warm measurements on this machine; not a live/staging load test."
+  },
+  "failures": [],
+  "checks": [
+    {
+      "name": "health:200-ok",
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "service": "dmdwarrior-ai",
+        "index_version": "phase4-full-v1",
+        "documents": 9030,
+        "chunks": 40736,
+        "mode": "hybrid",
+        "modelReady": true
+      }
+    },
+    {
+      "name": "seo:en:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "en",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:tr:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "tr",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:zh:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "zh-Hans",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:hi:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "hi",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:es:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "es",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:fr:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "fr",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:de:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "de",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:pt:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "pt-BR",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:ru:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "ru",
+        "dir": "ltr"
+      }
+    },
+    {
+      "name": "seo:ar:landing-200-ssr-metadata",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "canonical": true,
+        "hreflang": true,
+        "metadata": true,
+        "lang": "ar",
+        "dir": "rtl"
+      }
+    },
+    {
+      "name": "seo:10-unique-titles-and-descriptions",
+      "ok": true,
+      "detail": {
+        "titles": 10,
+        "descriptions": 10
+      }
+    },
+    {
+      "name": "redirect:/en",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/"
+      }
+    },
+    {
+      "name": "redirect:/en/",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/"
+      }
+    },
+    {
+      "name": "redirect:/tr/",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/tr"
+      }
+    },
+    {
+      "name": "redirect:/zh/",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/zh"
+      }
+    },
+    {
+      "name": "redirect:/pt/",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/pt"
+      }
+    },
+    {
+      "name": "redirect:/ar/",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/ar"
+      }
+    },
+    {
+      "name": "redirect:/?locale=tr",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/tr"
+      }
+    },
+    {
+      "name": "redirect:/?locale=zh-CN",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/zh"
+      }
+    },
+    {
+      "name": "redirect:/?locale=pt_BR",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/pt"
+      }
+    },
+    {
+      "name": "redirect:/?locale=xx",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/"
+      }
+    },
+    {
+      "name": "redirect:/tr?locale=zh",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/tr"
+      }
+    },
+    {
+      "name": "redirect:/en?locale=tr",
+      "ok": true,
+      "detail": {
+        "http": 301,
+        "location": "/"
+      }
+    },
+    {
+      "name": "404:/jp",
+      "ok": true,
+      "detail": {
+        "http": 404,
+        "type": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "name": "404:/zh-cn",
+      "ok": true,
+      "detail": {
+        "http": 404,
+        "type": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "name": "404:/pt-br",
+      "ok": true,
+      "detail": {
+        "http": 404,
+        "type": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "name": "404:/foo",
+      "ok": true,
+      "detail": {
+        "http": 404,
+        "type": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "name": "404:/tr/extra",
+      "ok": true,
+      "detail": {
+        "http": 404,
+        "type": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "name": "404:/en/extra",
+      "ok": true,
+      "detail": {
+        "http": 404,
+        "type": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "name": "preview:locale-query-not-redirected",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "seo:robots",
+      "ok": true,
+      "detail": "User-agent: *\nAllow: /\nSitemap: https://ai.dmdwarrior.com/sitemap.xml\n"
+    },
+    {
+      "name": "seo:sitemap-10-canonical-exact",
+      "ok": true,
+      "detail": {
+        "locs": [
+          "https://ai.dmdwarrior.com/",
+          "https://ai.dmdwarrior.com/tr",
+          "https://ai.dmdwarrior.com/zh",
+          "https://ai.dmdwarrior.com/hi",
+          "https://ai.dmdwarrior.com/es",
+          "https://ai.dmdwarrior.com/fr",
+          "https://ai.dmdwarrior.com/de",
+          "https://ai.dmdwarrior.com/pt",
+          "https://ai.dmdwarrior.com/ru",
+          "https://ai.dmdwarrior.com/ar"
+        ]
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/tr",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/zh",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/hi",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/es",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/fr",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/de",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/pt",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/ru",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "sitemap:200:https://ai.dmdwarrior.com/ar",
+      "ok": true,
+      "detail": {
+        "http": 200
+      }
+    },
+    {
+      "name": "noindex:/health",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/api/search",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/preview/wordpress",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/ui/app.css",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/ui/page.js",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/ui/conversation-core.js",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/ui/locales/en.json",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/ui/brand/favicon-32.png",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/embed/loader.js",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/embed/launcher.css",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/robots.txt",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/sitemap.xml",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "noindex:/api/missing",
+      "ok": true,
+      "detail": {
+        "http": 404,
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "preview:noindex-tags-preserved",
+      "ok": true
+    },
+    {
+      "name": "cors:preflight-allowed",
+      "ok": true
+    },
+    {
+      "name": "cors:preflight-denied",
+      "ok": true
+    },
+    {
+      "name": "cors:post-allowed",
+      "ok": true
+    },
+    {
+      "name": "cors:post-denied",
+      "ok": true
+    },
+    {
+      "name": "validation:empty-query",
+      "ok": true,
+      "detail": {
+        "http": 400,
+        "error": "empty_query"
+      }
+    },
+    {
+      "name": "validation:unsupported-locale",
+      "ok": true,
+      "detail": {
+        "http": 400,
+        "error": "unsupported_locale"
+      }
+    },
+    {
+      "name": "validation:too-long",
+      "ok": true,
+      "detail": {
+        "http": 400,
+        "error": "query_too_long"
+      }
+    },
+    {
+      "name": "validation:invalid-json",
+      "ok": true,
+      "detail": {
+        "http": 400,
+        "error": "invalid_json"
+      }
+    },
+    {
+      "name": "validation:wrong-content-type",
+      "ok": true,
+      "detail": {
+        "http": 400,
+        "error": "invalid_content_type"
+      }
+    },
+    {
+      "name": "validation:extra-key",
+      "ok": true,
+      "detail": {
+        "http": 400,
+        "error": "invalid_body"
+      }
+    },
+    {
+      "name": "validation:bad-limit",
+      "ok": true,
+      "detail": {
+        "http": 400,
+        "error": "invalid_limit"
+      }
+    },
+    {
+      "name": "validation:get-not-allowed",
+      "ok": true,
+      "detail": {
+        "http": 405,
+        "error": "method_not_allowed"
+      }
+    },
+    {
+      "name": "guardrail:nct-exact",
+      "ok": true,
+      "detail": {
+        "top": "clinical_trial:en:wve-n531-forward-53-phase-1b-2"
+      }
+    },
+    {
+      "name": "guardrail:nct-absent-no-results",
+      "ok": true
+    },
+    {
+      "name": "guardrail:exon-tool-exact",
+      "ok": true
+    },
+    {
+      "name": "no_results:weather",
+      "ok": true
+    },
+    {
+      "name": "medical-advice:en",
+      "ok": true
+    },
+    {
+      "name": "medical-advice:tr",
+      "ok": true
+    },
+    {
+      "name": "medical-advice:ar",
+      "ok": true
+    },
+    {
+      "name": "topic-query:en:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:en:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Viltolarsen RACER53-X phase 3 results",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:en:understand",
+      "ok": true,
+      "detail": {
+        "query": "What is exon skipping in Duchenne muscular dystrophy?",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:en:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "my son is constipated",
+        "status": "ok",
+        "count": 2,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:tr:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "WVE-N531 FORWARD-53 ekzon 53 atlama çalışması nasıl işliyor?",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:tr:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Viltolarsen RACER53-X faz 3 sonuçları",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:tr:understand",
+      "ok": true,
+      "detail": {
+        "query": "Duchenne kas distrofisinde ekzon atlama nedir?",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:tr:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "oğlum kabız oldu",
+        "status": "ok",
+        "count": 3,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:zh:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "WVE-N531 FORWARD-53 外显子53跳跃试验是如何进行的？",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:zh:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Viltolarsen RACER53-X 3期结果",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:zh:understand",
+      "ok": true,
+      "detail": {
+        "query": "杜兴氏肌营养不良中的外显子跳跃是什么？",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:zh:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "我的儿子便秘",
+        "status": "ok",
+        "count": 2,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:hi:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "WVE-N531 FORWARD-53 एक्सॉन 53 स्किपिंग ट्रायल कैसे काम करता है?",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:hi:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Viltolarsen RACER53-X चरण 3 परिणाम",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:hi:understand",
+      "ok": true,
+      "detail": {
+        "query": "ड्यूशेन मस्कुलर डिस्ट्रॉफी में एक्सॉन स्किपिंग क्या है?",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:hi:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "मेरा बेटा कब्ज से पीड़ित है",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:es:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "¿Cómo funciona el ensayo de salto del exón 53 WVE-N531 FORWARD-53?",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:es:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Resultados de fase 3 de Viltolarsen RACER53-X",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:es:understand",
+      "ok": true,
+      "detail": {
+        "query": "¿Qué es el salto de exón en la distrofia muscular de Duchenne?",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:es:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "mi hijo está estreñido",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:fr:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "Comment fonctionne l'essai de saut de l'exon 53 WVE-N531 FORWARD-53 ?",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:fr:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Résultats de phase 3 de Viltolarsen RACER53-X",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:fr:understand",
+      "ok": true,
+      "detail": {
+        "query": "Qu'est-ce que le saut d'exon dans la dystrophie musculaire de Duchenne ?",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:fr:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "mon fils est constipé",
+        "status": "ok",
+        "count": 2,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:de:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "Wie funktioniert die WVE-N531 FORWARD-53 Exon-53-Skipping-Studie?",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:de:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Viltolarsen RACER53-X Phase-3-Ergebnisse",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:de:understand",
+      "ok": true,
+      "detail": {
+        "query": "Was ist Exon-Skipping bei Duchenne-Muskeldystrophie?",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:de:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "mein Sohn ist verstopft",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:pt:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "Como funciona o estudo de salto do éxon 53 WVE-N531 FORWARD-53?",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:pt:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Resultados da fase 3 do Viltolarsen RACER53-X",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:pt:understand",
+      "ok": true,
+      "detail": {
+        "query": "O que é salto de éxon na distrofia muscular de Duchenne?",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:pt:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "meu filho está constipado",
+        "status": "ok",
+        "count": 4,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:ru:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "Как работает исследование WVE-N531 FORWARD-53 по пропуску экзона 53?",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:ru:treatments",
+      "ok": true,
+      "detail": {
+        "query": "Вилтоларсен RACER53-X результаты фазы 3",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:ru:understand",
+      "ok": true,
+      "detail": {
+        "query": "Что такое пропуск экзона при мышечной дистрофии Дюшенна?",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:ru:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "мой сын страдает запором",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:ar:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "query": "كيف تعمل تجربة WVE-N531 FORWARD-53 لتخطي الإكسون 53؟",
+        "status": "ok",
+        "count": 3,
+        "topType": "clinical_trial"
+      }
+    },
+    {
+      "name": "topic-query:ar:treatments",
+      "ok": true,
+      "detail": {
+        "query": "نتائج المرحلة الثالثة من Viltolarsen RACER53-X",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "topic-query:ar:understand",
+      "ok": true,
+      "detail": {
+        "query": "ما هو تخطي الإكسونات في ضمور العضلات الدوشيني؟",
+        "status": "ok",
+        "count": 5,
+        "topType": "dictionary"
+      }
+    },
+    {
+      "name": "topic-query:ar:dailyCare",
+      "ok": true,
+      "detail": {
+        "query": "ابني يعاني من الإمساك",
+        "status": "ok",
+        "count": 5,
+        "topType": "article"
+      }
+    },
+    {
+      "name": "conversation:followup-real-engine",
+      "ok": true,
+      "detail": {
+        "resolvedQuery": "exon skipping exon 44",
+        "status": "ok",
+        "count": 5
+      }
+    },
+    {
+      "name": "conversation:personal-genetic-followup-isolated",
+      "ok": true,
+      "detail": {
+        "topic": {
+          "query": "my son has exon 44 deletion",
+          "locale": "en",
+          "resultIds": [
+            "tool:en:exon-44-deletion",
+            "article:en:mutations-and-deletions-amenable-to-exon-44-skipping-therapies-dmd",
+            "dictionary:en:exon-44-skipping",
+            "article:en:avidity-biosciences-announces-u-s-managed-access-program-map-for-investigational-therapy-del-zota-in-dmd44",
+            "clinical_trial:en:entrada-therapeutics-exon-44-skipping-entr-601-44-elevate-44-phase-1-2-clinical-trial"
+          ],
+          "type": "tool",
+          "topicTerms": null,
+          "personal": true
+        },
+        "resolved": {
+          "action": "search",
+          "query": "exon 45",
+          "usedContext": false,
+          "contentType": "standalone"
+        }
+      }
+    },
+    {
+      "name": "performance:ssr-html-small",
+      "ok": true,
+      "detail": {
+        "ssr": {
+          "rawBytes": 10344,
+          "gzipBytes": 2897
+        },
+        "landing": {
+          "count": 30,
+          "p50Ms": 1,
+          "p95Ms": 2,
+          "maxMs": 2.3
+        },
+        "api": {
+          "count": 10,
+          "p50Ms": 7.2,
+          "p95Ms": 10.6,
+          "maxMs": 10.6
+        }
+      }
+    }
+  ]
+}

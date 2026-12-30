@@ -1,8 +1,8 @@
 {
   "languageName": "Español",
   "dir": "ltr",
-  "pageTitle": "DMDWarrior AI — Buscar contenido DMD publicado",
-  "metaDescription": "Busca artículos publicados, ensayos clínicos, términos del diccionario y herramientas de exón en DMDWarrior en 10 idiomas.",
+  "pageTitle": "DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne",
+  "metaDescription": "Pregunta sobre la distrofia muscular de Duchenne y explora investigación, tratamientos, ensayos clínicos y cuidado diario publicados en DMDWarrior en 10 idiomas.",
   "skipToContent": "Saltar al contenido principal",
   "brandTagline": "Busca contenido publicado de DMDWarrior en 10 idiomas",
   "heroTitle": "Encuentra contenido fiable de DMDWarrior más rápido",
@@ -33,10 +33,10 @@
   "errorTooLong": "El texto de búsqueda puede tener como máximo 250 caracteres.",
   "retry": "Reintentar",
   "typeLabels": {
-    "article": "Artículo",
-    "clinical_trial": "Ensayo clínico",
-    "dictionary": "Término del diccionario",
-    "tool": "Herramienta de exón"
+    "article": "Artículos y noticias",
+    "clinical_trial": "Ensayos clínicos",
+    "dictionary": "Diccionario de Duchenne",
+    "tool": "Herramienta de deleción de exones"
   },
   "statusLabels": {
     "ActiveNotRecruiting": "Activo, no reclutando",
@@ -56,5 +56,66 @@
   "languageSelectorLabel": "Idioma",
   "footerDisclaimer": "Solo para fines informativos. DMDWarrior AI nunca sustituye el consejo médico profesional.",
   "footerDataNote": "Los resultados provienen únicamente de páginas publicadas en DMDWarrior.",
-  "launcherLabel": "Buscar en DMDWarrior con IA"
+  "launcherLabel": "Buscar en DMDWarrior con IA",
+  "htmlLang": "es",
+  "hreflang": "es",
+  "ogLocale": "es_ES",
+  "seoTitle": "DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne",
+  "seoDescription": "Pregunta sobre la distrofia muscular de Duchenne y explora investigación, tratamientos, ensayos clínicos y cuidado diario publicados en DMDWarrior en 10 idiomas.",
+  "welcomeTitle": "¿Cómo puedo ayudarte hoy?",
+  "welcomeDescription": "Explora la investigación, los tratamientos, los ensayos clínicos y el cuidado diario en Duchenne con DMDWarrior AI.",
+  "composerPlaceholder": "Pregúntame lo que quieras sobre Duchenne...",
+  "sourceStatement": "Con el respaldo del conocimiento de DMDWarrior",
+  "assistantIntro": "He encontrado la siguiente información en el contenido publicado de DMDWarrior.",
+  "assistantClarify": "¿Podrías aclarar tu pregunta? Por ejemplo, incluye el tema, el número de exón, el nombre del tratamiento o el número NCT.",
+  "assistantNoResults": "No encontré suficiente contenido publicado de DMDWarrior para esa pregunta. ¿Podrías reformularla o preguntar sobre otro tema?",
+  "assistantLoading": "Buscando en el contenido de DMDWarrior…",
+  "sendLabel": "Enviar mensaje",
+  "newConversation": "Nueva conversación",
+  "themeLabel": "Tema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "themeSystem": "Sistema",
+  "conversationLabel": "Conversación",
+  "sourcesHeading": "Fuentes",
+  "userMessageLabel": "Tú",
+  "assistantMessageLabel": "DMDWarrior AI",
+  "topics": {
+    "clinicalTrials": {
+      "title": "Ensayos clínicos",
+      "description": "Explora la investigación en curso.",
+      "query": "¿Cómo funciona el ensayo de salto del exón 53 WVE-N531 FORWARD-53?"
+    },
+    "treatments": {
+      "title": "Tratamientos y genética",
+      "description": "Descubre enfoques de tratamiento.",
+      "query": "Resultados de fase 3 de Viltolarsen RACER53-X"
+    },
+    "understand": {
+      "title": "Entender Duchenne",
+      "description": "Explora la terminología médica.",
+      "query": "¿Qué es el salto de exón en la distrofia muscular de Duchenne?"
+    },
+    "dailyCare": {
+      "title": "Cuidado diario",
+      "description": "Encuentra información práctica.",
+      "query": "mi hijo está estreñido"
+    }
+  },
+  "productName": "DMDWarrior AI",
+  "composerLabel": "Haz una pregunta",
+  "topicsLabel": "Temas sugeridos",
+  "noscriptNotice": "Se necesita JavaScript para buscar contenido de DMDWarrior. Los enlaces de idioma y las tarjetas de temas siguen disponibles.",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "zh": "中文",
+    "hi": "हिन्दी",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "ru": "Русский",
+    "ar": "العربية"
+  }
 }

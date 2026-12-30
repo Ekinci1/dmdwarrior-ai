@@ -4,6 +4,42 @@
  */
 export const SUPPORTED_LOCALES = ['en', 'tr', 'zh', 'hi', 'es', 'fr', 'de', 'pt', 'ru', 'ar'];
 export const RTL_LOCALES = ['ar'];
+export const LOCALE_ROUTES = {
+  en: '/',
+  tr: '/tr',
+  zh: '/zh',
+  hi: '/hi',
+  es: '/es',
+  fr: '/fr',
+  de: '/de',
+  pt: '/pt',
+  ru: '/ru',
+  ar: '/ar',
+};
+export const HREFLANG_BY_LOCALE = {
+  en: 'en',
+  tr: 'tr',
+  zh: 'zh-Hans',
+  hi: 'hi',
+  es: 'es',
+  fr: 'fr',
+  de: 'de',
+  pt: 'pt-BR',
+  ru: 'ru',
+  ar: 'ar',
+};
+export const HTML_LANG_BY_LOCALE = {
+  en: 'en',
+  tr: 'tr',
+  zh: 'zh-Hans',
+  hi: 'hi',
+  es: 'es',
+  fr: 'fr',
+  de: 'de',
+  pt: 'pt-BR',
+  ru: 'ru',
+  ar: 'ar',
+};
 export const LOCALE_NAMES = {
   en: 'English',
   tr: 'Türkçe',
@@ -19,6 +55,18 @@ export const LOCALE_NAMES = {
 export const ALLOWED_RESULT_TYPES = ['article', 'clinical_trial', 'dictionary', 'tool'];
 export const MAX_QUERY_CODE_POINTS = 250;
 export const RESULT_LIMIT = 5;
+
+export function localeRoute(locale) {
+  return LOCALE_ROUTES[normalizeLocale(locale)] || '/';
+}
+
+export function htmlLangForLocale(locale) {
+  return HTML_LANG_BY_LOCALE[normalizeLocale(locale)] || 'en';
+}
+
+export function hreflangForLocale(locale) {
+  return HREFLANG_BY_LOCALE[normalizeLocale(locale)] || 'en';
+}
 
 export function normalizeLocale(value, fallback = 'en') {
   const raw = String(value ?? '').trim().toLowerCase();

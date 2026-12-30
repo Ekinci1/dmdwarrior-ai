@@ -73,16 +73,19 @@ try {
   check('health:200-ok', health.http === 200 && health.json?.status === 'ok' && health.json?.index_version === 'phase4-full-v1' && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.modelReady === true, health.json);
 
   const root = await req('/');
-  check('ui:root-200-noindex-csp', root.http === 200 && /noindex/.test(root.headers.get('x-robots-tag') || '') && /default-src 'none'/.test(root.headers.get('content-security-policy') || '') && root.headers.get('cache-control') === 'no-store' && /<div id="ddw-app"><\/div>/.test(root.text));
-  check('ui:root-no-inline-script-style', !/<script(?![^>]*\bsrc=)[^>]*>/i.test(root.text) && !/<style\b/i.test(root.text));
+  check('ui:root-200-indexable-ssr', root.http === 200 && root.headers.get('x-robots-tag') === 'index, follow' && /default-src 'none'/.test(root.headers.get('content-security-policy') || '') && /'sha256-/.test(root.headers.get('content-security-policy') || '') && root.headers.get('cache-control') === 'public, max-age=300' && /<div id="ddw-app">\s*<div class="ddw-root/.test(root.text) && /<h1[^>]*>How can I help you today\?<\/h1>/.test(root.text));
+  check('ui:root-no-inline-script-style', !/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/i.test(root.text) && !/<style\b/i.test(root.text));
 
   const robots = await req('/robots.txt');
-  check('seo:robots-disallow-all', robots.http === 200 && robots.text === 'User-agent: *\nDisallow: /\n');
+  check('seo:robots-policy', robots.http === 200 && robots.text.includes('Allow: /\n') && robots.text.includes('Sitemap: https://ai.dmdwarrior.com/sitemap.xml') && !/^Disallow:/m.test(robots.text));
+
+  const sitemap = await req('/sitemap.xml');
+  check('seo:sitemap-10-urls', sitemap.http === 200 && /application\/xml/.test(sitemap.headers.get('content-type') || '') && (sitemap.text.match(/<url>/g) || []).length === 10);
 
   const preview = await req('/preview/wordpress');
   check('ui:wordpress-preview-200-noindex', preview.http === 200 && /noindex/.test(preview.headers.get('x-robots-tag') || '') && /data-preview-tag="canonical"/.test(preview.text) && /data-preview-tag="hreflang"/.test(preview.text));
 
-  for (const asset of ['/ui/app.css', '/ui/page.js', '/ui/ui-app.js', '/ui/ui-core.js', '/embed/loader.js', '/embed/launcher.css', '/embed/widget.js', '/embed/preview.css', '/embed/preview.js']) {
+  for (const asset of ['/ui/app.css', '/ui/page.js', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/conversation-core.js', '/ui/brand/favicon-32.png', '/embed/loader.js', '/embed/launcher.css', '/embed/widget.js', '/embed/preview.css', '/embed/preview.js']) {
     const r = await req(asset, { headers: { Origin: 'https://dmdwarrior.com' } });
     const denied = await req(asset, { headers: { Origin: 'https://evil.example' } });
     check(`static:${asset}`, r.http === 200 && /noindex/.test(r.headers.get('x-robots-tag') || '') && r.headers.get('access-control-allow-origin') === 'https://dmdwarrior.com' && !denied.headers.get('access-control-allow-origin') && !r.headers.get('cache-control')?.includes('no-store'), { http: r.http, cache: r.headers.get('cache-control') });
@@ -92,7 +95,7 @@ try {
     const r = await req(`/ui/locales/${locale}.json`, { headers: { Origin: 'https://dmdwarrior.com' } });
     const data = r.json;
     const keys = data ? Object.keys(data).length : 0;
-    check(`locale-file:${locale}`, r.http === 200 && keys === 42 && (locale !== 'ar' || data.dir === 'rtl') && r.headers.get('access-control-allow-origin') === 'https://dmdwarrior.com', { keys });
+    check(`locale-file:${locale}`, r.http === 200 && keys >= 70 && data?.welcomeTitle?.trim().length > 0 && data?.topics?.clinicalTrials?.query?.trim().length > 0 && (locale !== 'ar' || data.dir === 'rtl') && r.headers.get('access-control-allow-origin') === 'https://dmdwarrior.com', { keys });
   }
 
   // ---- CORS preflight + API security/validation ----

@@ -143,7 +143,12 @@
     var mark = document.createElement('span');
     mark.className = 'ddw-launcher__mark';
     mark.setAttribute('aria-hidden', 'true');
-    mark.textContent = 'D';
+    var markImg = document.createElement('img');
+    markImg.src = baseUrl + '/ui/brand/favicon-32.png';
+    markImg.alt = '';
+    markImg.width = 36;
+    markImg.height = 36;
+    mark.appendChild(markImg);
     var text = document.createElement('span');
     text.className = 'ddw-launcher__text';
     var brand = document.createElement('span');

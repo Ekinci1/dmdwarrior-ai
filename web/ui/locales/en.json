@@ -1,8 +1,8 @@
 {
   "languageName": "English",
   "dir": "ltr",
-  "pageTitle": "DMDWarrior AI — Search published DMD content",
-  "metaDescription": "Search published articles, clinical trials, dictionary terms and exon tools on DMDWarrior in 10 languages.",
+  "pageTitle": "DMDWarrior AI — Duchenne Research, Trials & Care Assistant",
+  "metaDescription": "Ask about Duchenne muscular dystrophy and explore published research, treatments, clinical trials and everyday care in 10 languages with DMDWarrior AI.",
   "skipToContent": "Skip to main content",
   "brandTagline": "Search published DMDWarrior content in 10 languages",
   "heroTitle": "Find trusted DMDWarrior content, faster",
@@ -33,10 +33,10 @@
   "errorTooLong": "Search text can be at most 250 characters.",
   "retry": "Try again",
   "typeLabels": {
-    "article": "Article",
-    "clinical_trial": "Clinical trial",
-    "dictionary": "Dictionary term",
-    "tool": "Exon tool"
+    "article": "Articles & News",
+    "clinical_trial": "Clinical Trials",
+    "dictionary": "Duchenne Dictionary",
+    "tool": "Exon Deletion Tool"
   },
   "statusLabels": {
     "ActiveNotRecruiting": "Active, not recruiting",
@@ -56,5 +56,66 @@
   "languageSelectorLabel": "Language",
   "footerDisclaimer": "For informational use only. DMDWarrior AI never replaces professional medical advice.",
   "footerDataNote": "Results come only from pages published on DMDWarrior.",
-  "launcherLabel": "Search DMDWarrior with AI"
+  "launcherLabel": "Search DMDWarrior with AI",
+  "htmlLang": "en",
+  "hreflang": "en",
+  "ogLocale": "en_US",
+  "seoTitle": "DMDWarrior AI — Duchenne Research, Trials & Care Assistant",
+  "seoDescription": "Ask about Duchenne muscular dystrophy and explore published research, treatments, clinical trials and everyday care in 10 languages with DMDWarrior AI.",
+  "welcomeTitle": "How can I help you today?",
+  "welcomeDescription": "Explore Duchenne research, treatments, clinical trials and everyday care with DMDWarrior AI.",
+  "composerPlaceholder": "Ask me anything about Duchenne...",
+  "sourceStatement": "Powered by DMDWarrior Knowledge",
+  "assistantIntro": "I found the following information in DMDWarrior's published content.",
+  "assistantClarify": "Could you clarify your question? For example, include the topic, exon number, treatment name or NCT number.",
+  "assistantNoResults": "I couldn't find enough published DMDWarrior content for that question. Could you try rephrasing it or asking about a different topic?",
+  "assistantLoading": "Searching DMDWarrior content…",
+  "sendLabel": "Send message",
+  "newConversation": "New conversation",
+  "themeLabel": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "conversationLabel": "Conversation",
+  "sourcesHeading": "Sources",
+  "userMessageLabel": "You",
+  "assistantMessageLabel": "DMDWarrior AI",
+  "topics": {
+    "clinicalTrials": {
+      "title": "Clinical Trials",
+      "description": "Explore ongoing research.",
+      "query": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?"
+    },
+    "treatments": {
+      "title": "Treatments & Genetics",
+      "description": "Discover treatment approaches.",
+      "query": "Viltolarsen RACER53-X phase 3 results"
+    },
+    "understand": {
+      "title": "Understand Duchenne",
+      "description": "Explore medical terminology.",
+      "query": "What is exon skipping in Duchenne muscular dystrophy?"
+    },
+    "dailyCare": {
+      "title": "Daily Care",
+      "description": "Find practical information.",
+      "query": "my son is constipated"
+    }
+  },
+  "productName": "DMDWarrior AI",
+  "composerLabel": "Ask a question",
+  "topicsLabel": "Suggested topics",
+  "noscriptNotice": "JavaScript is needed to search DMDWarrior content. The language links and topic cards below remain available.",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "zh": "中文",
+    "hi": "हिन्दी",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "ru": "Русский",
+    "ar": "العربية"
+  }
 }

@@ -1,6 +1,6 @@
 /* Mock WordPress staging preview page styles (preview only, not loaded on live WordPress). */
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; background: #ffffff; line-height: 1.6; }
-.wp-header { background: #a30000; color: #fff; }
+.wp-header { background: #c10000; color: #fff; }
 .wp-header__inner, .wp-main, .wp-footer__inner { max-width: 860px; margin: 0 auto; padding: 16px; }
 .wp-header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .wp-brand { font-weight: 800; letter-spacing: .01em; }

@@ -1,8 +1,8 @@
 {
   "languageName": "Türkçe",
   "dir": "ltr",
-  "pageTitle": "DMDWarrior AI — Yayımlanmış DMD içeriğinde arama",
-  "metaDescription": "DMDWarrior'daki yayımlanmış makaleleri, klinik araştırmaları, sözlük terimlerini ve ekzon araçlarını 10 dilde arayın.",
+  "pageTitle": "DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı",
+  "metaDescription": "Duchenne kas distrofisi hakkında sorun; DMDWarrior'da yayımlanmış araştırmaları, tedavileri, klinik çalışmaları ve günlük bakım bilgilerini 10 dilde keşfedin.",
   "skipToContent": "Ana içeriğe geç",
   "brandTagline": "DMDWarrior'da yayımlanmış içeriklerde 10 dilde arama",
   "heroTitle": "Güvenilir DMDWarrior içeriğine daha hızlı ulaşın",
@@ -33,10 +33,10 @@
   "errorTooLong": "Arama metni en fazla 250 karakter olabilir.",
   "retry": "Tekrar dene",
   "typeLabels": {
-    "article": "Makale",
-    "clinical_trial": "Klinik araştırma",
-    "dictionary": "Sözlük terimi",
-    "tool": "Ekzon aracı"
+    "article": "Makaleler ve Haberler",
+    "clinical_trial": "Klinik Araştırmalar",
+    "dictionary": "Duchenne Sözlüğü",
+    "tool": "Ekzon Delesyon Aracı"
   },
   "statusLabels": {
     "ActiveNotRecruiting": "Aktif, hasta alımı durmuş",
@@ -56,5 +56,66 @@
   "languageSelectorLabel": "Dil",
   "footerDisclaimer": "Yalnızca bilgi amaçlıdır. DMDWarrior AI profesyonel tıbbi tavsiyenin yerini tutmaz.",
   "footerDataNote": "Sonuçlar yalnızca DMDWarrior'da yayımlanmış sayfalardan gelir.",
-  "launcherLabel": "DMDWarrior AI ile ara"
+  "launcherLabel": "DMDWarrior AI ile ara",
+  "htmlLang": "tr",
+  "hreflang": "tr",
+  "ogLocale": "tr_TR",
+  "seoTitle": "DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı",
+  "seoDescription": "Duchenne kas distrofisi hakkında sorun; DMDWarrior'da yayımlanmış araştırmaları, tedavileri, klinik çalışmaları ve günlük bakım bilgilerini 10 dilde keşfedin.",
+  "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
+  "welcomeDescription": "DMDWarrior AI ile Duchenne araştırmalarını, tedavileri, klinik çalışmaları ve günlük bakımı keşfedin.",
+  "composerPlaceholder": "Duchenne hakkında her şeyi sorun...",
+  "sourceStatement": "DMDWarrior Bilgi Birikimi ile güçlendirildi",
+  "assistantIntro": "DMDWarrior'ın yayımlanmış içeriğinde aşağıdaki bilgileri buldum.",
+  "assistantClarify": "Sorunuzu biraz daha açar mısınız? Örneğin konu, ekzon numarası, tedavi adı veya NCT numarası belirtebilirsiniz.",
+  "assistantNoResults": "Bu soru için yeterli yayımlanmış DMDWarrior içeriği bulamadım. Sorunuzu farklı bir şekilde ifade etmeyi veya başka bir konu sormayı deneyebilir misiniz?",
+  "assistantLoading": "DMDWarrior içeriği aranıyor…",
+  "sendLabel": "Mesaj gönder",
+  "newConversation": "Yeni sohbet",
+  "themeLabel": "Tema",
+  "themeLight": "Açık",
+  "themeDark": "Koyu",
+  "themeSystem": "Sistem",
+  "conversationLabel": "Sohbet",
+  "sourcesHeading": "Kaynaklar",
+  "userMessageLabel": "Siz",
+  "assistantMessageLabel": "DMDWarrior AI",
+  "topics": {
+    "clinicalTrials": {
+      "title": "Klinik Araştırmalar",
+      "description": "Devam eden araştırmaları keşfedin.",
+      "query": "WVE-N531 FORWARD-53 ekzon 53 atlama çalışması nasıl işliyor?"
+    },
+    "treatments": {
+      "title": "Tedaviler ve Genetik",
+      "description": "Tedavi yaklaşımlarını keşfedin.",
+      "query": "Viltolarsen RACER53-X faz 3 sonuçları"
+    },
+    "understand": {
+      "title": "Duchenne'u Anlayın",
+      "description": "Tıbbi terminolojiyi keşfedin.",
+      "query": "Duchenne kas distrofisinde ekzon atlama nedir?"
+    },
+    "dailyCare": {
+      "title": "Günlük Bakım",
+      "description": "Pratik bilgiler bulun.",
+      "query": "oğlum kabız oldu"
+    }
+  },
+  "productName": "DMDWarrior AI",
+  "composerLabel": "Bir soru sorun",
+  "topicsLabel": "Önerilen konular",
+  "noscriptNotice": "DMDWarrior içeriğini aramak için JavaScript gerekir. Aşağıdaki dil bağlantıları ve konu kartları kullanılabilir olmaya devam eder.",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "zh": "中文",
+    "hi": "हिन्दी",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "ru": "Русский",
+    "ar": "العربية"
+  }
 }

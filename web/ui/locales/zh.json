@@ -1,8 +1,8 @@
 {
   "languageName": "中文",
   "dir": "ltr",
-  "pageTitle": "DMDWarrior AI — 搜索已发布的 DMD 内容",
-  "metaDescription": "用 10 种语言搜索 DMDWarrior 上已发布的文章、临床试验、词典词条和外显子工具。",
+  "pageTitle": "DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手",
+  "metaDescription": "用 DMDWarrior AI 询问杜氏肌营养不良症，探索以 10 种语言发布的科研、治疗、临床试验和日常护理内容。",
   "skipToContent": "跳到主要内容",
   "brandTagline": "用 10 种语言搜索 DMDWarrior 已发布内容",
   "heroTitle": "更快找到值得信赖的 DMDWarrior 内容",
@@ -33,10 +33,10 @@
   "errorTooLong": "搜索内容最多 250 个字符。",
   "retry": "重试",
   "typeLabels": {
-    "article": "文章",
+    "article": "文章与新闻",
     "clinical_trial": "临床试验",
-    "dictionary": "词典词条",
-    "tool": "外显子工具"
+    "dictionary": "Duchenne 词典",
+    "tool": "外显子缺失工具"
   },
   "statusLabels": {
     "ActiveNotRecruiting": "进行中，未招募",
@@ -56,5 +56,66 @@
   "languageSelectorLabel": "语言",
   "footerDisclaimer": "仅供参考。DMDWarrior AI 不能替代专业医疗建议。",
   "footerDataNote": "结果仅来自 DMDWarrior 已发布的页面。",
-  "launcherLabel": "使用 AI 搜索 DMDWarrior"
+  "launcherLabel": "使用 AI 搜索 DMDWarrior",
+  "htmlLang": "zh-Hans",
+  "hreflang": "zh-Hans",
+  "ogLocale": "zh_CN",
+  "seoTitle": "DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手",
+  "seoDescription": "用 DMDWarrior AI 询问杜氏肌营养不良症，探索以 10 种语言发布的科研、治疗、临床试验和日常护理内容。",
+  "welcomeTitle": "今天我能为您提供什么帮助？",
+  "welcomeDescription": "使用 DMDWarrior AI 探索杜氏肌营养不良的研究、治疗、临床试验和日常护理。",
+  "composerPlaceholder": "输入您想了解的杜氏肌营养不良问题...",
+  "sourceStatement": "由 DMDWarrior 知识库提供支持",
+  "assistantIntro": "我在 DMDWarrior 已发布的内容中找到了以下信息。",
+  "assistantClarify": "您能进一步说明问题吗？例如包含主题、外显子编号、治疗名称或 NCT 编号。",
+  "assistantNoResults": "我没有找到足够的 DMDWarrior 已发布内容来回答这个问题。您可以换一种说法，或尝试询问其他主题。",
+  "assistantLoading": "正在搜索 DMDWarrior 内容…",
+  "sendLabel": "发送消息",
+  "newConversation": "新对话",
+  "themeLabel": "主题",
+  "themeLight": "浅色",
+  "themeDark": "深色",
+  "themeSystem": "跟随系统",
+  "conversationLabel": "对话",
+  "sourcesHeading": "来源",
+  "userMessageLabel": "您",
+  "assistantMessageLabel": "DMDWarrior AI",
+  "topics": {
+    "clinicalTrials": {
+      "title": "临床试验",
+      "description": "探索正在进行的研究。",
+      "query": "WVE-N531 FORWARD-53 外显子53跳跃试验是如何进行的？"
+    },
+    "treatments": {
+      "title": "治疗与遗传学",
+      "description": "了解治疗途径。",
+      "query": "Viltolarsen RACER53-X 3期结果"
+    },
+    "understand": {
+      "title": "了解杜氏肌营养不良",
+      "description": "探索医学术语。",
+      "query": "杜兴氏肌营养不良中的外显子跳跃是什么？"
+    },
+    "dailyCare": {
+      "title": "日常护理",
+      "description": "查找实用信息。",
+      "query": "我的儿子便秘"
+    }
+  },
+  "productName": "DMDWarrior AI",
+  "composerLabel": "提问",
+  "topicsLabel": "建议主题",
+  "noscriptNotice": "搜索 DMDWarrior 内容需要启用 JavaScript。下方的语言链接和主题卡片仍然可用。",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "zh": "中文",
+    "hi": "हिन्दी",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "ru": "Русский",
+    "ar": "العربية"
+  }
 }

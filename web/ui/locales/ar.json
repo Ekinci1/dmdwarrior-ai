@@ -1,8 +1,8 @@
 {
   "languageName": "العربية",
   "dir": "rtl",
-  "pageTitle": "DMDWarrior AI — البحث في محتوى DMD المنشور",
-  "metaDescription": "ابحث في المقالات المنشورة والتجارب السريرية ومصطلحات القاموس وأدوات الإكسونات على DMDWarrior بـ 10 لغات.",
+  "pageTitle": "DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني",
+  "metaDescription": "اسأل عن ضمور العضلات الدوشيني واستكشف الأبحاث المنشورة والعلاجات والتجارب السريرية والرعاية اليومية على DMDWarrior بعشر لغات.",
   "skipToContent": "تخطَّ إلى المحتوى الرئيسي",
   "brandTagline": "ابحث في محتوى DMDWarrior المنشور بـ 10 لغات",
   "heroTitle": "اعثر على محتوى DMDWarrior الموثوق بسرعة أكبر",
@@ -33,10 +33,10 @@
   "errorTooLong": "يمكن أن يحتوي نص البحث على 250 حرفًا كحد أقصى.",
   "retry": "أعد المحاولة",
   "typeLabels": {
-    "article": "مقال",
-    "clinical_trial": "تجربة سريرية",
-    "dictionary": "مصطلح في القاموس",
-    "tool": "أداة الإكسونات"
+    "article": "المقالات والأخبار",
+    "clinical_trial": "التجارب السريرية",
+    "dictionary": "قاموس دوشين",
+    "tool": "أداة حذف الإكسونات"
   },
   "statusLabels": {
     "ActiveNotRecruiting": "نشط، لا يجري التوظيف",
@@ -56,5 +56,66 @@
   "languageSelectorLabel": "اللغة",
   "footerDisclaimer": "لأغراض المعلومات فقط. لا تحل DMDWarrior AI محل الاستشارة الطبية المهنية.",
   "footerDataNote": "تأتي النتائج فقط من الصفحات المنشورة على DMDWarrior.",
-  "launcherLabel": "ابحث في DMDWarrior بالذكاء الاصطناعي"
+  "launcherLabel": "ابحث في DMDWarrior بالذكاء الاصطناعي",
+  "htmlLang": "ar",
+  "hreflang": "ar",
+  "ogLocale": "ar_AR",
+  "seoTitle": "DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني",
+  "seoDescription": "اسأل عن ضمور العضلات الدوشيني واستكشف الأبحاث المنشورة والعلاجات والتجارب السريرية والرعاية اليومية على DMDWarrior بعشر لغات.",
+  "welcomeTitle": "كيف يمكنني مساعدتك اليوم؟",
+  "welcomeDescription": "استكشف أبحاث وعلاجات وتجارب سريرية ورعاية يومية لمرض ضمور العضلات الدوشيني مع DMDWarrior AI.",
+  "composerPlaceholder": "اسألني أي شيء عن ضمور العضلات الدوشيني...",
+  "sourceStatement": "مدعوم بمعرفة DMDWarrior",
+  "assistantIntro": "وجدت المعلومات التالية في المحتوى المنشور على DMDWarrior.",
+  "assistantClarify": "هل يمكنك توضيح سؤالك؟ مثلاً اذكر الموضوع أو رقم الإكسون أو اسم العلاج أو رقم NCT.",
+  "assistantNoResults": "لم أجد محتوى منشورًا كافيًا على DMDWarrior لهذا السؤال. هل يمكنك إعادة صياغته أو السؤال عن موضوع آخر؟",
+  "assistantLoading": "جارٍ البحث في محتوى DMDWarrior…",
+  "sendLabel": "إرسال الرسالة",
+  "newConversation": "محادثة جديدة",
+  "themeLabel": "المظهر",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "themeSystem": "النظام",
+  "conversationLabel": "المحادثة",
+  "sourcesHeading": "المصادر",
+  "userMessageLabel": "أنت",
+  "assistantMessageLabel": "DMDWarrior AI",
+  "topics": {
+    "clinicalTrials": {
+      "title": "التجارب السريرية",
+      "description": "استكشف الأبحاث الجارية.",
+      "query": "كيف تعمل تجربة WVE-N531 FORWARD-53 لتخطي الإكسون 53؟"
+    },
+    "treatments": {
+      "title": "العلاجات والوراثة",
+      "description": "اكتشف طرق العلاج.",
+      "query": "نتائج المرحلة الثالثة من Viltolarsen RACER53-X"
+    },
+    "understand": {
+      "title": "فهم مرض دوشين",
+      "description": "استكشف المصطلحات الطبية.",
+      "query": "ما هو تخطي الإكسونات في ضمور العضلات الدوشيني؟"
+    },
+    "dailyCare": {
+      "title": "الرعاية اليومية",
+      "description": "اعثر على معلومات عملية.",
+      "query": "ابني يعاني من الإمساك"
+    }
+  },
+  "productName": "DMDWarrior AI",
+  "composerLabel": "اطرح سؤالاً",
+  "topicsLabel": "مواضيع مقترحة",
+  "noscriptNotice": "يتطلب البحث في محتوى DMDWarrior تفعيل JavaScript. تبقى روابط اللغات وبطاقات المواضيع أدناه متاحة.",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "zh": "中文",
+    "hi": "हिन्दी",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "ru": "Русский",
+    "ar": "العربية"
+  }
 }

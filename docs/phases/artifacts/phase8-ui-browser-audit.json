@@ -1,0 +1,1984 @@
+{
+  "generatedAt": "2026-12-30T15:01:50.738Z",
+  "browser": "chrome.exe",
+  "baseUrl": "http://127.0.0.1:63911",
+  "modelReady": true,
+  "indexVersion": "phase4-full-v1",
+  "checks": [
+    {
+      "name": "locale:en:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "How can I help you today?",
+        "htmlLang": "en",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:en:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:en:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:en:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:en:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:tr:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "Bugün size nasıl yardımcı olabilirim?",
+        "htmlLang": "tr",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:tr:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:tr:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:tr:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:tr:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:zh:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "今天我能为您提供什么帮助？",
+        "htmlLang": "zh-Hans",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:zh:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:zh:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:zh:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:zh:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:hi:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+        "htmlLang": "hi",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:hi:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:hi:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:hi:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:hi:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:es:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "¿Cómo puedo ayudarte hoy?",
+        "htmlLang": "es",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:es:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:es:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:es:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:es:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:fr:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "Comment puis-je vous aider aujourd'hui ?",
+        "htmlLang": "fr",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:fr:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:fr:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:fr:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:fr:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:de:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "Wie kann ich Ihnen heute helfen?",
+        "htmlLang": "de",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:de:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:de:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:de:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:de:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:pt:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "Como posso ajudar você hoje?",
+        "htmlLang": "pt-BR",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:pt:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:pt:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:pt:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:pt:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ru:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "Чем я могу помочь вам сегодня?",
+        "htmlLang": "ru",
+        "dir": "ltr",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:ru:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:ru:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ru:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ru:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ar:localized-hydrated",
+      "ok": true,
+      "detail": {
+        "h1": "كيف يمكنني مساعدتك اليوم؟",
+        "htmlLang": "ar",
+        "dir": "rtl",
+        "topicsOk": true,
+        "langLinksExact": true,
+        "themeOk": true,
+        "rawKeyLeak": false
+      }
+    },
+    {
+      "name": "locale:ar:no-csp-or-js-errors",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:ar:no-overflow-1280",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ar:no-overflow-768",
+      "ok": true,
+      "detail": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "locale:ar:no-overflow-320",
+      "ok": true,
+      "detail": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "theme:initial-storage-clean",
+      "ok": true,
+      "detail": {
+        "local": {},
+        "session": {},
+        "cookie": "",
+        "dbs": []
+      }
+    },
+    {
+      "name": "theme:dark-switches-logo-and-saves-only-theme",
+      "ok": true,
+      "detail": {
+        "themeChange": {
+          "theme": "dark",
+          "stored": "dark",
+          "keys": [
+            "ddw-theme"
+          ],
+          "light": "none",
+          "dark": "block"
+        },
+        "themeDarkStore": {
+          "local": {
+            "ddw-theme": "dark"
+          },
+          "session": {},
+          "cookie": "",
+          "dbs": []
+        }
+      }
+    },
+    {
+      "name": "theme:persists-across-reload",
+      "ok": true,
+      "detail": {
+        "theme": "dark",
+        "select": "dark",
+        "stored": "dark"
+      }
+    },
+    {
+      "name": "theme:light-switches-logo",
+      "ok": true,
+      "detail": {
+        "theme": "light",
+        "stored": "light",
+        "light": "block",
+        "dark": "none",
+        "keys": [
+          "ddw-theme"
+        ]
+      }
+    },
+    {
+      "name": "theme:system-restored",
+      "ok": true,
+      "detail": {
+        "theme": "system",
+        "stored": "system",
+        "keys": [
+          "ddw-theme"
+        ]
+      }
+    },
+    {
+      "name": "conversation:shift-enter-newline-no-submit",
+      "ok": true,
+      "detail": {
+        "value": "line one\n",
+        "convHidden": true,
+        "count": 0
+      }
+    },
+    {
+      "name": "conversation:loading-state-accessible",
+      "ok": true,
+      "detail": {
+        "role": "status",
+        "text": "DMDWarrior AISearching DMDWarrior content…",
+        "hasSpinner": true,
+        "busy": "true",
+        "welcomeHidden": true,
+        "conversationHidden": false
+      }
+    },
+    {
+      "name": "conversation:grounded-reply-with-source-cards",
+      "ok": true,
+      "detail": {
+        "url": "/",
+        "welcomeHidden": true,
+        "conversationHidden": false,
+        "newConversationVisible": true,
+        "userText": "What is exon skipping in Duchenne muscular dystrophy?",
+        "intro": "I found the following information in DMDWarrior's published content.",
+        "snippet": "Exon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.",
+        "sourcesHeading": "Sources",
+        "cardCount": 5,
+        "cardTitles": [
+          "What does Exon Skipping mean in Duchenne (DMD)?",
+          "What does Exon 45–55 Skipping mean in Duchenne (DMD)?",
+          "What does Exon 53 Skipping mean in Duchenne (DMD)?",
+          "What does Exon 45 Skipping mean in Duchenne (DMD)?",
+          "What does Exon 44 Skipping mean in Duchenne (DMD)?"
+        ],
+        "badges": [
+          "Duchenne Dictionary",
+          "Duchenne Dictionary",
+          "Duchenne Dictionary",
+          "Duchenne Dictionary",
+          "Duchenne Dictionary"
+        ],
+        "links": [
+          "https://dmdwarrior.com/duchenne-dictionary/exon-skipping",
+          "https://dmdwarrior.com/duchenne-dictionary/exon-45-55-skipping",
+          "https://dmdwarrior.com/duchenne-dictionary/exon-53-skipping",
+          "https://dmdwarrior.com/duchenne-dictionary/exon-45-skipping",
+          "https://dmdwarrior.com/duchenne-dictionary/exon-44-skipping"
+        ],
+        "firstDescription": "Exon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.",
+        "firstTitle": "What does Exon Skipping mean in Duchenne (DMD)?",
+        "firstType": "dictionary",
+        "snippetMatchesSource": true,
+        "roleCount": "DMDWarrior AI",
+        "theme": "system"
+      }
+    },
+    {
+      "name": "conversation:first-request-is-post-no-query-url",
+      "ok": true,
+      "detail": {
+        "url": "http://127.0.0.1:63911/api/search",
+        "body": {
+          "query": "What is exon skipping in Duchenne muscular dystrophy?",
+          "locale": "en",
+          "limit": 5
+        }
+      }
+    },
+    {
+      "name": "conversation:clarification-no-api-call",
+      "ok": true,
+      "detail": {
+        "userText": "What about it?",
+        "text": "Could you clarify your question? For example, include the topic, exon number, treatment name or NCT number.",
+        "suggestions": 3
+      }
+    },
+    {
+      "name": "conversation:followup-context-exact-exon",
+      "ok": true,
+      "detail": {
+        "query": "Exon Skipping exon 44",
+        "state": {
+          "userText": "What about exon 44?",
+          "cardCount": 5,
+          "intro": "I found the following information in DMDWarrior's published content."
+        }
+      }
+    },
+    {
+      "name": "conversation:exact-nct-new-topic",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "NCT04906460",
+          "locale": "en",
+          "limit": 5
+        },
+        "state": {
+          "cardCount": 2,
+          "ncts": [
+            "NCT04906460",
+            "NCT04906460",
+            "NCT05524883",
+            "NCT05670730",
+            "NCT05753462",
+            "NCT05996003",
+            "NCT06053814",
+            "NCT06280209"
+          ],
+          "firstType": "clinical_trial",
+          "firstBadge": "Clinical Trials",
+          "meta": "Sponsor: Wave Life SciencesStatus: Active, not recruiting",
+          "trialTitle": "WVE-N531 Exon 53 Skipping Trial for DMD | FORWARD-53"
+        }
+      }
+    },
+    {
+      "name": "conversation:medical-advice-alert",
+      "ok": true,
+      "detail": {
+        "role": "alert",
+        "text": "We cannot recommend medicines or treatments. Below are only related published DMDWarrior pages; please consult your healthcare professional for medical decisions.",
+        "cards": 5
+      }
+    },
+    {
+      "name": "conversation:no-results-state",
+      "ok": true,
+      "detail": {
+        "text": "I couldn't find enough published DMDWarrior content for that question. Could you try rephrasing it or asking about a different topic?",
+        "cards": 0,
+        "suggestions": 3
+      }
+    },
+    {
+      "name": "conversation:error-and-retry",
+      "ok": true,
+      "detail": {
+        "errorState": {
+          "role": "alert",
+          "text": "Check your internet connection and try again.",
+          "retry": "Try again"
+        },
+        "retryState": {
+          "errorGone": true,
+          "cardCount": 5
+        }
+      }
+    },
+    {
+      "name": "privacy:conversation-not-stored",
+      "ok": true,
+      "detail": {
+        "noChatData": true,
+        "localKeys": [
+          "ddw-theme"
+        ],
+        "sessionKeys": [],
+        "cookie": "",
+        "dbs": []
+      }
+    },
+    {
+      "name": "conversation:new-conversation-clears-state",
+      "ok": true,
+      "detail": {
+        "welcomeHidden": false,
+        "conversationHidden": true,
+        "logChildren": 0,
+        "inputValue": "",
+        "focused": true,
+        "url": "/",
+        "newButtonHidden": true
+      }
+    },
+    {
+      "name": "conversation:new-conversation-clears-followup-context",
+      "ok": true,
+      "detail": {
+        "text": "Could you clarify your question? For example, include the topic, exon number, treatment name or NCT number.",
+        "requests": 0
+      }
+    },
+    {
+      "name": "conversation:reload-clears-memory-context",
+      "ok": true,
+      "detail": {
+        "afterReload": {
+          "welcomeHidden": false,
+          "conversationHidden": true,
+          "logChildren": 0,
+          "msgCount": 0,
+          "url": "/"
+        },
+        "reloadContext": {
+          "text": "Could you clarify your question? For example, include the topic, exon number, treatment name or NCT number."
+        },
+        "requests": 0
+      }
+    },
+    {
+      "name": "topic-card:clinicalTrials",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
+          "locale": "en",
+          "limit": 5
+        },
+        "cardState": {
+          "userText": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
+          "cardCount": 3,
+          "firstType": "clinical_trial",
+          "firstBadge": "Clinical Trials",
+          "cardTypes": [
+            "clinical_trial",
+            "clinical_trial",
+            "article"
+          ]
+        }
+      }
+    },
+    {
+      "name": "topic-card:treatments",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "Viltolarsen RACER53-X phase 3 results",
+          "locale": "en",
+          "limit": 5
+        },
+        "cardState": {
+          "userText": "Viltolarsen RACER53-X phase 3 results",
+          "cardCount": 5,
+          "firstType": "article",
+          "firstBadge": "Articles & News",
+          "cardTypes": [
+            "article",
+            "clinical_trial",
+            "dictionary",
+            "dictionary",
+            "dictionary"
+          ]
+        }
+      }
+    },
+    {
+      "name": "topic-card:understand",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "What is exon skipping in Duchenne muscular dystrophy?",
+          "locale": "en",
+          "limit": 5
+        },
+        "cardState": {
+          "userText": "What is exon skipping in Duchenne muscular dystrophy?",
+          "cardCount": 5,
+          "firstType": "dictionary",
+          "firstBadge": "Duchenne Dictionary",
+          "cardTypes": [
+            "dictionary",
+            "dictionary",
+            "dictionary",
+            "dictionary",
+            "dictionary"
+          ]
+        }
+      }
+    },
+    {
+      "name": "topic-card:dailyCare",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "my son is constipated",
+          "locale": "en",
+          "limit": 5
+        },
+        "cardState": {
+          "userText": "my son is constipated",
+          "cardCount": 2,
+          "firstType": "article",
+          "firstBadge": "Articles & News",
+          "cardTypes": [
+            "article",
+            "article"
+          ]
+        }
+      }
+    },
+    {
+      "name": "conversation:personal-genetic-not-carried",
+      "ok": true,
+      "detail": {
+        "body": {
+          "query": "exon 45",
+          "locale": "en",
+          "limit": 5
+        }
+      }
+    },
+    {
+      "name": "language-switch:tr-link-full-navigation-clears-context",
+      "ok": true,
+      "detail": {
+        "path": "/tr",
+        "search": "",
+        "htmlLang": "tr",
+        "h1": "Bugün size nasıl yardımcı olabilirim?",
+        "welcomeHidden": false,
+        "msgCount": 0,
+        "activeHref": "/tr"
+      }
+    },
+    {
+      "name": "rtl:arabic-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "rtl:arabic-conversation",
+      "ok": true,
+      "detail": {
+        "arConversation": {
+          "dir": "rtl",
+          "direction": "rtl",
+          "welcomeHidden": true,
+          "cardCount": 5,
+          "intro": "وجدت المعلومات التالية في المحتوى المنشور على DMDWarrior.",
+          "userText": "ما هو تخطي الإكسونات في ضمور العضلات الدوشيني؟",
+          "csp": []
+        },
+        "arConversationOverflow": {
+          "viewport": 390,
+          "scrollWidth": 390,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    {
+      "name": "mobile:turkish-390-no-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "desktop:english-1280-no-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "performance:lcp-cls-inp-budget",
+      "ok": true,
+      "detail": {
+        "welcome": {
+          "fcpMs": 56,
+          "lcpMs": 76,
+          "cls": 0,
+          "inpMs": 0,
+          "eventCount": 0,
+          "domContentLoadedMs": 14,
+          "loadMs": 19,
+          "csp": [],
+          "errors": []
+        },
+        "afterInteraction": {
+          "fcpMs": 56,
+          "lcpMs": 76,
+          "cls": 0,
+          "inpMs": 32,
+          "eventCount": 36,
+          "domContentLoadedMs": 14,
+          "loadMs": 19,
+          "csp": [],
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "performance:ssr-html-under-20kb",
+      "ok": true,
+      "detail": {
+        "rawBytes": 10344
+      }
+    },
+    {
+      "name": "wordpress:lazy-initial-only-loader",
+      "ok": true,
+      "detail": {
+        "previewInitial": {
+          "state": "lazy",
+          "initialized": "1",
+          "launcherLabel": "Search DMDWarrior with AI",
+          "launcherDir": "ltr",
+          "launcherLang": "en",
+          "metaRobots": "noindex, nofollow, noarchive",
+          "canonical": [
+            "https://ai.dmdwarrior.com/preview/wordpress"
+          ],
+          "hreflang": [
+            {
+              "hreflang": "en",
+              "href": "https://ai.dmdwarrior.com/preview/wordpress"
+            },
+            {
+              "hreflang": "tr",
+              "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+            },
+            {
+              "hreflang": "ar",
+              "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+            }
+          ],
+          "url": "/preview/wordpress"
+        },
+        "resourcesPreviewInitial": [
+          "/embed/preview.css",
+          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "/embed/preview.js",
+          "/embed/loader.js",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B0KyEbbHaEcqI-fQqKjQP9FeixBc7TLLtw1mH9Nr6y_JxwZ7F4tj046NGzKoIjeNbD2eyJtTmFdrGWIFNc6aXuA/init",
+          "/embed/launcher.css",
+          "/ui/brand/favicon-32.png",
+          "/favicon.ico"
+        ]
+      }
+    },
+    {
+      "name": "wordpress:click-loads-widget-assets-and-keeps-tags",
+      "ok": true,
+      "detail": {
+        "previewAfter": {
+          "state": "ready",
+          "hasWidgetRoot": true,
+          "h1": "How can I help you today?",
+          "inputFocused": true,
+          "url": "/preview/wordpress",
+          "canonical": [
+            "https://ai.dmdwarrior.com/preview/wordpress"
+          ],
+          "hreflang": [
+            {
+              "hreflang": "en",
+              "href": "https://ai.dmdwarrior.com/preview/wordpress"
+            },
+            {
+              "hreflang": "tr",
+              "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+            },
+            {
+              "hreflang": "ar",
+              "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+            }
+          ],
+          "theme": "system",
+          "csp": []
+        },
+        "widgetAssetsLoaded": true,
+        "tagsUntouched": true,
+        "resourcesPreviewAfter": [
+          "/embed/preview.css",
+          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+          "/embed/preview.js",
+          "/embed/loader.js",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B0KyEbbHaEcqI-fQqKjQP9FeixBc7TLLtw1mH9Nr6y_JxwZ7F4tj046NGzKoIjeNbD2eyJtTmFdrGWIFNc6aXuA/init",
+          "/embed/launcher.css",
+          "/ui/brand/favicon-32.png",
+          "/favicon.ico",
+          "/ui/app.css",
+          "/embed/widget.js",
+          "/ui/ui-app.js",
+          "/ui/ui-core.js",
+          "/ui/conversation-core.js",
+          "/ui/locales/en.json",
+          "/ui/brand/dmdwarrior-logo-light.png",
+          "/ui/brand/dmdwarrior-logo-dark.png",
+          "/ui/brand/assistant-64.png"
+        ]
+      }
+    },
+    {
+      "name": "wordpress:widget-grounded-conversation",
+      "ok": true,
+      "detail": {
+        "url": "/preview/wordpress",
+        "cardCount": 5,
+        "firstType": "tool",
+        "firstBadge": "Exon Deletion Tool",
+        "firstTitle": "DMD Exon 44 Deletion | Out-Of-Frame, Exon 45 Skip",
+        "relatedLinks": 3,
+        "linkSafe": true,
+        "notice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional.",
+        "canonical": [
+          "https://ai.dmdwarrior.com/preview/wordpress"
+        ],
+        "hreflang": [
+          {
+            "hreflang": "en",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress"
+          },
+          {
+            "hreflang": "tr",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+          },
+          {
+            "hreflang": "ar",
+            "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wordpress:widget-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "docOverflow": false,
+        "offenders": []
+      }
+    },
+    {
+      "name": "wordpress:arabic-preview-launcher-rtl",
+      "ok": true,
+      "detail": {
+        "label": "ابحث في DMDWarrior بالذكاء الاصطناعي",
+        "dir": "rtl",
+        "lang": "ar"
+      }
+    },
+    {
+      "name": "wordpress:arabic-widget-rtl",
+      "ok": true,
+      "detail": {
+        "dir": "rtl",
+        "lang": "ar",
+        "h1": "كيف يمكنني مساعدتك اليوم؟",
+        "csp": []
+      }
+    },
+    {
+      "name": "global:no-runtime-exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    {
+      "path": "docs/phases/artifacts/phase8-preview-conversation-desktop.png",
+      "bytes": 125586
+    },
+    {
+      "path": "docs/phases/artifacts/phase8-preview-dark.png",
+      "bytes": 113782
+    },
+    {
+      "path": "docs/phases/artifacts/phase8-preview-ar-rtl.png",
+      "bytes": 133621
+    },
+    {
+      "path": "docs/phases/artifacts/phase8-preview-ar-conversation.png",
+      "bytes": 84324
+    },
+    {
+      "path": "docs/phases/artifacts/phase8-preview-tr-mobile.png",
+      "bytes": 141429
+    },
+    {
+      "path": "docs/phases/artifacts/phase8-preview-welcome-desktop.png",
+      "bytes": 199208
+    },
+    {
+      "path": "docs/phases/artifacts/phase8-preview-wordpress-widget.png",
+      "bytes": 95924
+    }
+  ],
+  "locales": {
+    "en": {
+      "path": "/",
+      "htmlLang": "en",
+      "dir": "ltr",
+      "h1": "How can I help you today?",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "tr": {
+      "path": "/tr",
+      "htmlLang": "tr",
+      "dir": "ltr",
+      "h1": "Bugün size nasıl yardımcı olabilirim?",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "zh": {
+      "path": "/zh",
+      "htmlLang": "zh-Hans",
+      "dir": "ltr",
+      "h1": "今天我能为您提供什么帮助？",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "hi": {
+      "path": "/hi",
+      "htmlLang": "hi",
+      "dir": "ltr",
+      "h1": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "es": {
+      "path": "/es",
+      "htmlLang": "es",
+      "dir": "ltr",
+      "h1": "¿Cómo puedo ayudarte hoy?",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "fr": {
+      "path": "/fr",
+      "htmlLang": "fr",
+      "dir": "ltr",
+      "h1": "Comment puis-je vous aider aujourd'hui ?",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "de": {
+      "path": "/de",
+      "htmlLang": "de",
+      "dir": "ltr",
+      "h1": "Wie kann ich Ihnen heute helfen?",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "pt": {
+      "path": "/pt",
+      "htmlLang": "pt-BR",
+      "dir": "ltr",
+      "h1": "Como posso ajudar você hoje?",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "ru": {
+      "path": "/ru",
+      "htmlLang": "ru",
+      "dir": "ltr",
+      "h1": "Чем я могу помочь вам сегодня?",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    },
+    "ar": {
+      "path": "/ar",
+      "htmlLang": "ar",
+      "dir": "rtl",
+      "h1": "كيف يمكنني مساعدتك اليوم؟",
+      "topics": 4,
+      "languageLinks": 10,
+      "overflow": {
+        "320": {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "768": {
+          "viewport": 768,
+          "scrollWidth": 768,
+          "docOverflow": false,
+          "offenders": []
+        },
+        "1280": {
+          "viewport": 1280,
+          "scrollWidth": 1280,
+          "docOverflow": false,
+          "offenders": []
+        }
+      }
+    }
+  },
+  "conversation": {
+    "loading": {
+      "role": "status",
+      "text": "DMDWarrior AISearching DMDWarrior content…",
+      "hasSpinner": true,
+      "busy": "true",
+      "welcomeHidden": true,
+      "conversationHidden": false
+    },
+    "reply": {
+      "url": "/",
+      "welcomeHidden": true,
+      "conversationHidden": false,
+      "newConversationVisible": true,
+      "userText": "What is exon skipping in Duchenne muscular dystrophy?",
+      "intro": "I found the following information in DMDWarrior's published content.",
+      "snippet": "Exon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.",
+      "sourcesHeading": "Sources",
+      "cardCount": 5,
+      "cardTitles": [
+        "What does Exon Skipping mean in Duchenne (DMD)?",
+        "What does Exon 45–55 Skipping mean in Duchenne (DMD)?",
+        "What does Exon 53 Skipping mean in Duchenne (DMD)?",
+        "What does Exon 45 Skipping mean in Duchenne (DMD)?",
+        "What does Exon 44 Skipping mean in Duchenne (DMD)?"
+      ],
+      "badges": [
+        "Duchenne Dictionary",
+        "Duchenne Dictionary",
+        "Duchenne Dictionary",
+        "Duchenne Dictionary",
+        "Duchenne Dictionary"
+      ],
+      "links": [
+        "https://dmdwarrior.com/duchenne-dictionary/exon-skipping",
+        "https://dmdwarrior.com/duchenne-dictionary/exon-45-55-skipping",
+        "https://dmdwarrior.com/duchenne-dictionary/exon-53-skipping",
+        "https://dmdwarrior.com/duchenne-dictionary/exon-45-skipping",
+        "https://dmdwarrior.com/duchenne-dictionary/exon-44-skipping"
+      ],
+      "firstDescription": "Exon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.",
+      "firstTitle": "What does Exon Skipping mean in Duchenne (DMD)?",
+      "firstType": "dictionary",
+      "snippetMatchesSource": true,
+      "roleCount": "DMDWarrior AI",
+      "theme": "system"
+    },
+    "clarify": {
+      "userText": "What about it?",
+      "text": "Could you clarify your question? For example, include the topic, exon number, treatment name or NCT number.",
+      "suggestions": 3
+    },
+    "followup": {
+      "request": {
+        "query": "Exon Skipping exon 44",
+        "locale": "en",
+        "limit": 5
+      },
+      "state": {
+        "userText": "What about exon 44?",
+        "cardCount": 5,
+        "intro": "I found the following information in DMDWarrior's published content."
+      }
+    },
+    "nct": {
+      "request": {
+        "query": "NCT04906460",
+        "locale": "en",
+        "limit": 5
+      },
+      "state": {
+        "cardCount": 2,
+        "ncts": [
+          "NCT04906460",
+          "NCT04906460",
+          "NCT05524883",
+          "NCT05670730",
+          "NCT05753462",
+          "NCT05996003",
+          "NCT06053814",
+          "NCT06280209"
+        ],
+        "firstType": "clinical_trial",
+        "firstBadge": "Clinical Trials",
+        "meta": "Sponsor: Wave Life SciencesStatus: Active, not recruiting",
+        "trialTitle": "WVE-N531 Exon 53 Skipping Trial for DMD | FORWARD-53"
+      }
+    },
+    "advice": {
+      "role": "alert",
+      "text": "We cannot recommend medicines or treatments. Below are only related published DMDWarrior pages; please consult your healthcare professional for medical decisions.",
+      "cards": 5
+    },
+    "noResults": {
+      "text": "I couldn't find enough published DMDWarrior content for that question. Could you try rephrasing it or asking about a different topic?",
+      "cards": 0,
+      "suggestions": 3
+    },
+    "error": {
+      "errorState": {
+        "role": "alert",
+        "text": "Check your internet connection and try again.",
+        "retry": "Try again"
+      },
+      "retryState": {
+        "errorGone": true,
+        "cardCount": 5
+      }
+    },
+    "newConversation": {
+      "welcomeHidden": false,
+      "conversationHidden": true,
+      "logChildren": 0,
+      "inputValue": "",
+      "focused": true,
+      "url": "/",
+      "newButtonHidden": true
+    },
+    "reload": {
+      "afterReload": {
+        "welcomeHidden": false,
+        "conversationHidden": true,
+        "logChildren": 0,
+        "msgCount": 0,
+        "url": "/"
+      },
+      "reloadContext": {
+        "text": "Could you clarify your question? For example, include the topic, exon number, treatment name or NCT number."
+      },
+      "beforeFollowupCount": 1
+    }
+  },
+  "topicCards": {
+    "clinicalTrials": {
+      "query": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
+      "body": {
+        "query": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
+        "locale": "en",
+        "limit": 5
+      },
+      "cardState": {
+        "userText": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
+        "cardCount": 3,
+        "firstType": "clinical_trial",
+        "firstBadge": "Clinical Trials",
+        "cardTypes": [
+          "clinical_trial",
+          "clinical_trial",
+          "article"
+        ]
+      }
+    },
+    "treatments": {
+      "query": "Viltolarsen RACER53-X phase 3 results",
+      "body": {
+        "query": "Viltolarsen RACER53-X phase 3 results",
+        "locale": "en",
+        "limit": 5
+      },
+      "cardState": {
+        "userText": "Viltolarsen RACER53-X phase 3 results",
+        "cardCount": 5,
+        "firstType": "article",
+        "firstBadge": "Articles & News",
+        "cardTypes": [
+          "article",
+          "clinical_trial",
+          "dictionary",
+          "dictionary",
+          "dictionary"
+        ]
+      }
+    },
+    "understand": {
+      "query": "What is exon skipping in Duchenne muscular dystrophy?",
+      "body": {
+        "query": "What is exon skipping in Duchenne muscular dystrophy?",
+        "locale": "en",
+        "limit": 5
+      },
+      "cardState": {
+        "userText": "What is exon skipping in Duchenne muscular dystrophy?",
+        "cardCount": 5,
+        "firstType": "dictionary",
+        "firstBadge": "Duchenne Dictionary",
+        "cardTypes": [
+          "dictionary",
+          "dictionary",
+          "dictionary",
+          "dictionary",
+          "dictionary"
+        ]
+      }
+    },
+    "dailyCare": {
+      "query": "my son is constipated",
+      "body": {
+        "query": "my son is constipated",
+        "locale": "en",
+        "limit": 5
+      },
+      "cardState": {
+        "userText": "my son is constipated",
+        "cardCount": 2,
+        "firstType": "article",
+        "firstBadge": "Articles & News",
+        "cardTypes": [
+          "article",
+          "article"
+        ]
+      }
+    }
+  },
+  "languageSwitch": {
+    "tr": {
+      "path": "/tr",
+      "search": "",
+      "htmlLang": "tr",
+      "h1": "Bugün size nasıl yardımcı olabilirim?",
+      "welcomeHidden": false,
+      "msgCount": 0,
+      "activeHref": "/tr"
+    }
+  },
+  "privacy": {
+    "afterConversation": {
+      "noChatData": true,
+      "localKeys": [
+        "ddw-theme"
+      ],
+      "sessionKeys": [],
+      "cookie": "",
+      "dbs": []
+    },
+    "themeStorage": {
+      "noChatData": true,
+      "localKeys": [
+        "ddw-theme"
+      ],
+      "sessionKeys": [],
+      "cookie": "",
+      "dbs": []
+    }
+  },
+  "widget": {
+    "initial": {
+      "state": "lazy",
+      "initialized": "1",
+      "launcherLabel": "Search DMDWarrior with AI",
+      "launcherDir": "ltr",
+      "launcherLang": "en",
+      "metaRobots": "noindex, nofollow, noarchive",
+      "canonical": [
+        "https://ai.dmdwarrior.com/preview/wordpress"
+      ],
+      "hreflang": [
+        {
+          "hreflang": "en",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress"
+        },
+        {
+          "hreflang": "tr",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+        },
+        {
+          "hreflang": "ar",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+        }
+      ],
+      "url": "/preview/wordpress"
+    },
+    "afterClick": {
+      "state": "ready",
+      "hasWidgetRoot": true,
+      "h1": "How can I help you today?",
+      "inputFocused": true,
+      "url": "/preview/wordpress",
+      "canonical": [
+        "https://ai.dmdwarrior.com/preview/wordpress"
+      ],
+      "hreflang": [
+        {
+          "hreflang": "en",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress"
+        },
+        {
+          "hreflang": "tr",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+        },
+        {
+          "hreflang": "ar",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+        }
+      ],
+      "theme": "system",
+      "csp": []
+    },
+    "afterResult": {
+      "url": "/preview/wordpress",
+      "cardCount": 5,
+      "firstType": "tool",
+      "firstBadge": "Exon Deletion Tool",
+      "firstTitle": "DMD Exon 44 Deletion | Out-Of-Frame, Exon 45 Skip",
+      "relatedLinks": 3,
+      "linkSafe": true,
+      "notice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional.",
+      "canonical": [
+        "https://ai.dmdwarrior.com/preview/wordpress"
+      ],
+      "hreflang": [
+        {
+          "hreflang": "en",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress"
+        },
+        {
+          "hreflang": "tr",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=tr"
+        },
+        {
+          "hreflang": "ar",
+          "href": "https://ai.dmdwarrior.com/preview/wordpress?locale=ar"
+        }
+      ]
+    },
+    "resourcesInitial": [
+      "/embed/preview.css",
+      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/embed/preview.js",
+      "/embed/loader.js",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B0KyEbbHaEcqI-fQqKjQP9FeixBc7TLLtw1mH9Nr6y_JxwZ7F4tj046NGzKoIjeNbD2eyJtTmFdrGWIFNc6aXuA/init",
+      "/embed/launcher.css",
+      "/ui/brand/favicon-32.png",
+      "/favicon.ico"
+    ],
+    "resourcesAfter": [
+      "/embed/preview.css",
+      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/embed/preview.js",
+      "/embed/loader.js",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B0KyEbbHaEcqI-fQqKjQP9FeixBc7TLLtw1mH9Nr6y_JxwZ7F4tj046NGzKoIjeNbD2eyJtTmFdrGWIFNc6aXuA/init",
+      "/embed/launcher.css",
+      "/ui/brand/favicon-32.png",
+      "/favicon.ico",
+      "/ui/app.css",
+      "/embed/widget.js",
+      "/ui/ui-app.js",
+      "/ui/ui-core.js",
+      "/ui/conversation-core.js",
+      "/ui/locales/en.json",
+      "/ui/brand/dmdwarrior-logo-light.png",
+      "/ui/brand/dmdwarrior-logo-dark.png",
+      "/ui/brand/assistant-64.png"
+    ],
+    "arabic": {
+      "label": "ابحث في DMDWarrior بالذكاء الاصطناعي",
+      "dir": "rtl",
+      "lang": "ar"
+    },
+    "arabicWidget": {
+      "dir": "rtl",
+      "lang": "ar",
+      "h1": "كيف يمكنني مساعدتك اليوم؟",
+      "csp": []
+    }
+  },
+  "performance": {
+    "welcome": {
+      "fcpMs": 56,
+      "lcpMs": 76,
+      "cls": 0,
+      "inpMs": 0,
+      "eventCount": 0,
+      "domContentLoadedMs": 14,
+      "loadMs": 19,
+      "csp": [],
+      "errors": []
+    },
+    "afterInteraction": {
+      "fcpMs": 56,
+      "lcpMs": 76,
+      "cls": 0,
+      "inpMs": 32,
+      "eventCount": 36,
+      "domContentLoadedMs": 14,
+      "loadMs": 19,
+      "csp": [],
+      "errors": []
+    },
+    "resourcesInitial": [
+      "/ui/app.css",
+      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/ui/page.js",
+      "/ui/brand/dmdwarrior-logo-light.png",
+      "/ui/brand/dmdwarrior-logo-dark.png",
+      "/ui/brand/assistant-64.png",
+      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/ui/ui-core.js",
+      "/ui/ui-app.js",
+      "/ui/conversation-core.js",
+      "/ui/locales/en.json"
+    ],
+    "resourcesAfterInteraction": [
+      "/ui/app.css",
+      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/ui/page.js",
+      "/ui/brand/dmdwarrior-logo-light.png",
+      "/ui/brand/dmdwarrior-logo-dark.png",
+      "/ui/brand/assistant-64.png",
+      "/ui/ui-core.js",
+      "/ui/ui-app.js",
+      "/ui/conversation-core.js",
+      "/ui/locales/en.json",
+      "/api/search"
+    ],
+    "initialTransferBytes": 0,
+    "assetSizes": [
+      {
+        "asset": "SSR /",
+        "type": "text/html",
+        "rawBytes": 10344,
+        "gzipBytes": 2897
+      },
+      {
+        "asset": "/ui/app.css",
+        "type": "text/css",
+        "rawBytes": 27218,
+        "gzipBytes": 5467
+      },
+      {
+        "asset": "/ui/page.js",
+        "type": "text/javascript",
+        "rawBytes": 1382,
+        "gzipBytes": 690
+      },
+      {
+        "asset": "/ui/ui-app.js",
+        "type": "text/javascript",
+        "rawBytes": 30499,
+        "gzipBytes": 7492
+      },
+      {
+        "asset": "/ui/ui-core.js",
+        "type": "text/javascript",
+        "rawBytes": 7976,
+        "gzipBytes": 2560
+      },
+      {
+        "asset": "/ui/conversation-core.js",
+        "type": "text/javascript",
+        "rawBytes": 23163,
+        "gzipBytes": 7893
+      },
+      {
+        "asset": "/ui/locales/en.json",
+        "type": "application/json",
+        "rawBytes": 5831,
+        "gzipBytes": 2213
+      },
+      {
+        "asset": "/ui/brand/dmdwarrior-logo-light.png",
+        "type": "image/png",
+        "rawBytes": 42788,
+        "gzipBytes": 42041
+      },
+      {
+        "asset": "/ui/brand/dmdwarrior-logo-dark.png",
+        "type": "image/png",
+        "rawBytes": 59748,
+        "gzipBytes": 59060
+      },
+      {
+        "asset": "/ui/brand/favicon-32.png",
+        "type": "image/png",
+        "rawBytes": 2092,
+        "gzipBytes": 2115
+      },
+      {
+        "asset": "/ui/brand/favicon-512.png",
+        "type": "image/png",
+        "rawBytes": 91469,
+        "gzipBytes": 90076
+      },
+      {
+        "asset": "/ui/brand/assistant-64.png",
+        "type": "image/png",
+        "rawBytes": 4980,
+        "gzipBytes": 5003
+      },
+      {
+        "asset": "/embed/loader.js",
+        "type": "text/javascript",
+        "rawBytes": 7383,
+        "gzipBytes": 2407
+      },
+      {
+        "asset": "/embed/launcher.css",
+        "type": "text/css",
+        "rawBytes": 2165,
+        "gzipBytes": 879
+      },
+      {
+        "asset": "/embed/widget.js",
+        "type": "text/javascript",
+        "rawBytes": 929,
+        "gzipBytes": 480
+      }
+    ],
+    "ssrHtmlRawBytes": 10344,
+    "ssrHtmlGzipBytes": 2897
+  },
+  "pageExceptions": [],
+  "summary": {
+    "checks": 88,
+    "passed": 88,
+    "failed": 0,
+    "allPass": true
+  }
+}

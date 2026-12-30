@@ -103,3 +103,95 @@ test('each locale has localized examples (not all identical to English)', async 
     assert.notDeepEqual(locales[locale].examples, enExamples, `${locale} examples should be localized`);
   }
 });
+
+test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO in all 10 languages', async () => {
+  const locales = await loadLocales();
+  const requiredStrings = [
+    'productName', 'seoTitle', 'seoDescription', 'htmlLang', 'hreflang', 'ogLocale',
+    'welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'composerLabel',
+    'sourceStatement', 'assistantIntro', 'assistantClarify', 'assistantNoResults',
+    'assistantLoading', 'sendLabel', 'newConversation', 'themeLabel', 'themeLight',
+    'themeDark', 'themeSystem', 'conversationLabel', 'sourcesHeading', 'userMessageLabel',
+    'assistantMessageLabel', 'topicsLabel', 'noscriptNotice', 'medicalNotice', 'adviceNotice',
+  ];
+  const en = locales.en;
+  assert.equal(en.welcomeTitle, 'How can I help you today?');
+  assert.equal(en.welcomeDescription, 'Explore Duchenne research, treatments, clinical trials and everyday care with DMDWarrior AI.');
+  assert.equal(en.composerPlaceholder, 'Ask me anything about Duchenne...');
+  assert.equal(en.sourceStatement, 'Powered by DMDWarrior Knowledge');
+  assert.equal(en.assistantIntro, "I found the following information in DMDWarrior's published content.");
+  assert.equal(en.newConversation, 'New conversation');
+  assert.deepEqual(en.typeLabels, {
+    article: 'Articles & News',
+    clinical_trial: 'Clinical Trials',
+    dictionary: 'Duchenne Dictionary',
+    tool: 'Exon Deletion Tool',
+  });
+  assert.deepEqual(en.topics.clinicalTrials, { title: 'Clinical Trials', description: 'Explore ongoing research.', query: en.topics.clinicalTrials.query });
+  assert.deepEqual(en.topics.treatments, { title: 'Treatments & Genetics', description: 'Discover treatment approaches.', query: en.topics.treatments.query });
+  assert.deepEqual(en.topics.understand, { title: 'Understand Duchenne', description: 'Explore medical terminology.', query: en.topics.understand.query });
+  assert.deepEqual(en.topics.dailyCare, { title: 'Daily Care', description: 'Find practical information.', query: en.topics.dailyCare.query });
+
+  const enTopicsKeys = Object.keys(en.topics).sort();
+  const enLanguageKeys = Object.keys(en.languageNames).sort();
+  for (const locale of SUPPORTED_LOCALES) {
+    const data = locales[locale];
+    for (const key of requiredStrings) {
+      assert.equal(typeof data[key], 'string', `${locale}.${key}`);
+      assert.ok(data[key].trim().length > 0, `${locale}.${key} non-empty`);
+    }
+    assert.deepEqual(Object.keys(data.topics).sort(), enTopicsKeys, `${locale} topic keys`);
+    assert.deepEqual(Object.keys(data.languageNames).sort(), enLanguageKeys, `${locale} language names`);
+    for (const key of enTopicsKeys) {
+      assert.deepEqual(Object.keys(data.topics[key]).sort(), ['description', 'query', 'title'], `${locale}.topics.${key}`);
+      for (const field of ['title', 'description', 'query']) {
+        assert.equal(typeof data.topics[key][field], 'string', `${locale}.topics.${key}.${field}`);
+        assert.ok(data.topics[key][field].trim().length > 0);
+      }
+    }
+    for (const key of enLanguageKeys) {
+      assert.equal(typeof data.languageNames[key], 'string');
+      assert.ok(data.languageNames[key].trim().length > 0);
+    }
+    if (locale !== 'en') {
+      for (const key of ['welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'sourceStatement', 'newConversation', 'assistantIntro', 'assistantNoResults']) {
+        assert.notEqual(data[key], en[key], `${locale}.${key} should be localized`);
+      }
+      assert.notDeepEqual(data.typeLabels, en.typeLabels, `${locale} source type labels localized`);
+      for (const key of enTopicsKeys) {
+        assert.notDeepEqual(data.topics[key], en.topics[key], `${locale}.topics.${key} localized`);
+      }
+    }
+  }
+});
+
+test('SEO metadata is unique per locale and HTML/hreflang tags follow the exact mapping', async () => {
+  const locales = await loadLocales();
+  const expected = {
+    en: ['en', 'en', '/'],
+    tr: ['tr', 'tr', '/tr'],
+    zh: ['zh-Hans', 'zh-Hans', '/zh'],
+    hi: ['hi', 'hi', '/hi'],
+    es: ['es', 'es', '/es'],
+    fr: ['fr', 'fr', '/fr'],
+    de: ['de', 'de', '/de'],
+    pt: ['pt-BR', 'pt-BR', '/pt'],
+    ru: ['ru', 'ru', '/ru'],
+    ar: ['ar', 'ar', '/ar'],
+  };
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const locale of SUPPORTED_LOCALES) {
+    const data = locales[locale];
+    const [htmlLang, hreflang] = expected[locale];
+    assert.equal(data.htmlLang, htmlLang, `${locale} htmlLang`);
+    assert.equal(data.hreflang, hreflang, `${locale} hreflang`);
+    assert.ok(data.ogLocale.includes('_'), `${locale} ogLocale`);
+    assert.ok(data.seoTitle.trim().length >= 20, `${locale} title not too short`);
+    assert.ok(data.seoDescription.trim().length >= 50, `${locale} description not too short`);
+    titles.add(data.seoTitle);
+    descriptions.add(data.seoDescription);
+  }
+  assert.equal(titles.size, 10, '10 unique SEO titles');
+  assert.equal(descriptions.size, 10, '10 unique meta descriptions');
+});

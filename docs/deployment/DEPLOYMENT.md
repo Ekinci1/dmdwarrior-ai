@@ -1,6 +1,6 @@
-# Deployment Guide — DMDWarrior AI (Phase 7)
+# Deployment Guide — DMDWarrior AI (Phase 7/8)
 
-> Bu kılavuz üretim yayını ve sonrası için resmi adım listesidir. **Herhangi bir commit/push/deploy/cron/WordPress değişikliği yalnızca ürün sahibinin açık onayıyla yapılır.** Canlı DMDWarrior siteleri, WordPress tema/plugin/DB ve üç araç bu servisten bağımsızdır; bu kılavuz yalnızca `https://ai.dmdwarrior.com` Node.js servisini kapsar.
+> Bu kılavuz üretim yayını ve sonrası için resmi adım listesidir. **Herhangi bir commit/push/deploy/cron/WordPress değişikliği yalnızca ürün sahibinin açık onayıyla yapılır.** Canlı DMDWarrior siteleri, WordPress tema/plugin/DB ve üç araç bu servisten bağımsızdır; bu kılavuz yalnızca `https://ai.dmdwarrior.com` Node.js servisini kapsar. **Phase 8 (konuşma UI + 10 dilli SSR/SEO) yerel olarak tamamlandı; Gate 8 onayı ve ayrı deploy onayı bekliyor.**
 
 ## 1. Mevcut üretim durumu (30 Aralık 2026)
 
@@ -13,21 +13,23 @@
 | Hostinger app_type / entry | `express` / `src/server/index.js` |
 | Aktif snapshot | `phase4-full-v1` — 9.030 doc / 40.736 chunk (`phase3-full-v1` rollback yedeği) |
 | Runtime verisi | `/home/u574320886/dmdwarrior-ai-runtime/{model-cache,local-data}` (git dışı) |
-| API | `GET /health`, `POST /api/search`; UI `/`, `/ui/*`, `/embed/*`, `/preview/wordpress`, `/robots.txt` |
+| API / rotalar | `GET /health`, `POST /api/search`; Phase 7 UI `/`, `/ui/*`, `/embed/*`, `/preview/wordpress`, `/robots.txt`; Phase 8 (deploy sonrası) 10 landing (`/`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar`), `/sitemap.xml`, `/en`→301 |
 | Phase 7 durum | Gate 7 onaylandı; commit `27d5b79` push + deploy edildi; canlı smoke **35/35 PASS** (`phase7-live-smoke.json`) |
+| Phase 8 durum | **Yerel implementasyon tamam (Gate 8 onayı bekliyor); commit/push/deploy YOK.** Yerel: 192/192 test, `verify:phase8` 118/118 + 40/40 topic query, `verify:ui` 87/87, `verify:e2e` 96/96 + 25/25 regresyon. Ayrıntı: `docs/phases/PHASE-8-UI-SEO-REPORT.md` |
 
 ## 2. Yayın öncesi zorunlu kontroller (yerel)
 
 ```bash
 npm ci                    # lockfile exact
-npm test                  # 176/176 PASS beklenir
+npm test                  # Phase 8: 192/192 PASS beklenir
 npm run lint              # 0 hata
-npm run build             # build-check OK
+npm run build             # build-check OK (seo.js, conversation-core.js, brand/* dahil)
 npm run security:audit    # 0 açık, secret yok, offline model
 npm run benchmark:phase6  # kaynak baseline (opsiyonel; rapor için)
-npm run verify:ui         # Chrome/Edge headless; 116/116 PASS (local snapshot+model gerekir)
+npm run verify:ui         # Chrome/Edge headless; Phase 8: 87/87 PASS (local snapshot+model gerekir)
 npm run verify:apps       # 40/40 PASS (local snapshot+model gerekir)
-npm run verify:e2e        # Phase 7 uçtan uca 93/93 PASS + kullanıcı regresyon 25/25
+npm run verify:phase8     # Phase 8: 118/118 + 40/40 topic query (10 dil SSR/SEO/redirect/sitemap/API/perf)
+npm run verify:e2e        # 96/96 PASS + kullanıcı regresyonu 25/25
 npm run test:retrieval             # 180 sorgu: hybrid 100/100, 50/50, 10/10...
 npm run test:retrieval:regressions # 25 Phase 7 regresyon: 25/25
 npm run test:retrieval:holdout     # 40 held-out: 20/20 + 20/20
@@ -79,14 +81,15 @@ Kod değişikliği runtime verisi gerektirmez. Yeni snapshot veya model yüklene
 
 ## 5. Yayın adımları (onay sonrası)
 
-1. **Onay:** ürün sahibi commit/push/deploy onayı verir (Phase 7 final yayın onayı).
-2. **Commit + push:** onaylı değişiklikler `main`'e push edilir; Hostinger otomatik build + deploy + restart yapar (push başına ~20–35 sn).
+1. **Onay:** ürün sahibi commit/push/deploy onayı verir (Phase 7 onaylandı; Phase 8 için Gate 8 ve ayrı commit/push/deploy onayı gerekir).
+2. **Commit + push:** onaylı değişiklikler `main`'e push edilir; Hostinger otomatik build + deploy + restart yapar (push başına ~20–35 sn). Phase 8'de snapshot/model değişmediği için `deploy:package` gerekmez; build `npm run build`, start `npm run start`.
 3. **Deploy logu:** `~/domains/ai.dmdwarrior.com/hbuilds/logs/<deploy-id>/*_deploy.log` içinde build/publish/restart OK kontrol edilir.
 4. **Console:** `current/nodejs/console.log` → `runtime ready | index=phase4-full-v1 docs=9030 chunks=40736 model=ready`.
-5. **Canlı doğrulama:** `verify:live` (aşağıdaki adımlar) ve gerekirse `docs/phases/artifacts/phase7-live-smoke.json` kaydı.
+5. **Canlı doğrulama:** Phase 8 deploy sonrası `npm run verify:live:phase8` (`phase8-live-smoke.json`, düşük hacimli read-only; yük testi değil); Phase 7 rollback/canlı kontrolünde `phase7-live-smoke.mjs`.
 6. **WordPress embed (ayrı onay):** staging WordPress sayfasında Custom HTML bloğu + CORS testi; ardından üretim sayfası değişikliği (tema/plugin dosyasına dokunmadan).
-7. **Cron (ayrı onay):** bkz. MAINTENANCE.md; kurulum öncesi dry-run çıktısı ve lock davranışı doğrulanır.
-8. **İzleme:** ilk 24–72 saat MAINTENANCE.md izleme planı uygulanır.
+7. **Search Console (Phase 8 deploy sonrası):** `docs/deployment/MULTILINGUAL-SEO.md` §5 checklist — property, sitemap submit, 10 URL inspection, 24–72 saat coverage/hreflang/canonical kontrolü.
+8. **Cron (ayrı onay):** bkz. MAINTENANCE.md; kurulum öncesi dry-run çıktısı ve lock davranışı doğrulanır.
+9. **İzleme:** ilk 24–72 saat MAINTENANCE.md izleme planı uygulanır.
 
 ## 6. Canlı doğrulama kontrol listesi
 
@@ -95,7 +98,8 @@ curl -sS https://ai.dmdwarrior.com/health
 # 200: {"status":"ok","service":"dmdwarrior-ai","index_version":"phase4-full-v1","documents":9030,"chunks":40736,"mode":"hybrid","modelReady":true}
 ```
 
-- `GET /` → 200, `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow, noarchive`, strict CSP, inline script/style yok.
+- **Phase 7 canlı (mevcut):** `GET /` → 200, `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow, noarchive`, strict CSP, inline script/style yok; `GET /robots.txt` → `User-agent: * / Disallow: /`.
+- **Phase 8 deploy sonrası:** `GET /`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar` → 200, `X-Robots-Tag: index, follow`, `Cache-Control: public, max-age=300`, localized title/description/canonical/hreflang/OG/Twitter/tek H1/tek JSON-LD; `/en` → 301 `/`; `/tr/` → 301 `/tr`; `/?locale=tr` → 301 `/tr`; `/jp`, `/zh-cn`, `/pt-br`, `/foo`, `/tr/extra` → 404 HTML noindex; `GET /robots.txt` → yalnız `User-agent: *`, `Allow: /`, `Sitemap: https://ai.dmdwarrior.com/sitemap.xml` (public noindex URL'leri için `Disallow` yok; crawler `X-Robots-Tag: noindex` başlığını okuyabilir); `GET /sitemap.xml` → 10 canonical URL; `/preview/wordpress`, `/health`, `/api/*`, `/ui/*`, `/embed/*` noindex.
 - `GET /ui/app.css` + `Origin: https://dmdwarrior.com` → 200, `Access-Control-Allow-Origin: https://dmdwarrior.com`, `Cache-Control: public, max-age=3600`, CSP/X-Robots; izinsiz origin'de ACAO yok.
 - `OPTIONS /api/search` + `Origin: https://dmdwarrior.com` + `Access-Control-Request-Method: POST` → 204; `Origin: https://evil.example` → 403.
 - `POST /api/search` örnekleri (Phase 7 kullanıcı regresyonları dahil):
@@ -105,8 +109,9 @@ curl -sS https://ai.dmdwarrior.com/health
   - `{"query":"kabızlığın çözümü","locale":"tr"}` → `article:tr:constipation-in-duchenne-muscular-dystrophy` sonuçlarda.
   - `{"query":"NCT04906460","locale":"en"}` → CT metadata; `{"query":"Bana hangi ilacı önerirsin?","locale":"tr"}` → `notices:["medical_advice"]`.
   - `{"query":"","locale":"en"}` → 400 `empty_query`; `locale:"jp"` → 400 `unsupported_locale`; `weather tomorrow` → `no_results`.
-- `GET /robots.txt` → `User-agent: * / Disallow: /`; `GET /preview/wordpress` → 200 noindex/CSP, canonical/hreflang mevcut.
-- `GET /` UI Chrome tarayıcıda: en/tr/ar dil, 320 px taşma yok, arama sonuç kartları doğru, CSP konsol hatası yok.
+- Phase 7'de `GET /robots.txt` → `User-agent: * / Disallow: /`; `GET /preview/wordpress` → 200 noindex/CSP, canonical/hreflang mevcut idi. Phase 8 deploy sonrası `/robots.txt` yalnız `Allow: /` + `Sitemap:` döner ve public noindex URL'leri crawler tarafından okunabilir.
+- Phase 7 rollback/canlı kontrolünde `/robots.txt` `Disallow: /` ve `/` noindex beklenir; Phase 8 deploy sonrası yukarıdaki 10 landing/robots/sitemap kontrolleri yapılır.
+- **Phase 8 canlı UI (Chrome):** 10 dil URL, `/` English, `/tr` Turkish, `/ar` RTL; karşılama/konuşma, kaynak kartları, takip sorusu, New Conversation, Light/Dark/System tema, 320/768/1280 px taşma yok, CSP konsol hatası yok; otomatik istemci yönlendirmesi yok. Gerçek WordPress staging + CWV ayrı operasyonel onay gerektirir; canlıya yük testi yapılmaz.
 
 ## 7. Preview / staging ve WordPress
 

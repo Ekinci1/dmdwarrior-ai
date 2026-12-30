@@ -1,6 +1,6 @@
-# WordPress Embed — DMDWarrior AI Widget (Phase 5)
+# WordPress Embed — DMDWarrior AI Widget (Phase 5/8)
 
-> **Durum:** Phase 5 Gate 5 onayıyla canlıya alındı (`https://ai.dmdwarrior.com/`, `/embed/loader.js`, `/preview/wordpress`). Bu kılavuz **staging / prototip** yerleşimi içindir; canlı WordPress tema, plugin veya sayfalarına izinsiz dokunulmaz. Gerçek WordPress sayfasına ekleme için Phase 6 güvenlik/CORS allowlist (`https://dmdwarrior.com`) ve Phase 7 kontrollü yayın gerekir.
+> **Durum:** Phase 5 widget'ı Gate 5 onayıyla canlıya alındı; Phase 8 konuşma odaklı asistan UI'ı yerel olarak hazırlanıp Gate 8 onayına sunuldu (canlıya deploy edilmedi). Bu kılavuz **staging / prototip** yerleşimi içindir; canlı WordPress tema, plugin veya sayfalarına izinsiz dokunulmaz. Gerçek WordPress sayfasına ekleme için ayrı staging sayfası + CWV/erişilebilirlik testi ve açık onay gerekir.
 
 ## 1. Yöntem: tek Custom HTML bloğu (tema/plugin değişikliği yok)
 
@@ -17,8 +17,8 @@ WordPress editöründe bir **Custom HTML** bloğu eklenir:
 ```
 
 - Tema/plugin dosyası, `functions.php`, `.htaccess` veya mevcut sayfa içeriği değiştirilmez; yalnızca sayfaya bir HTML bloğu eklenir.
-- Yüklenen script `defer` ile gelir ve **sayfa yüklenirken yalnızca küçük loader'ı** (`/embed/loader.js`, ~9,0 KB raw / ~3,1 KB gzip) indirir.
-- Görünen başlangıç düğmesi (launcher) loader içinde oluşturulur; tam widget CSS'i, JS modülleri ve seçili dil dosyası **ancak ziyaretçi düğmeye tıklayınca** yüklenir (veya `data-lazy="visible"` seçilirse widget görünür alana yaklaşınca).
+- Yüklenen script `defer` ile gelir ve **sayfa yüklenirken yalnızca küçük loader'ı** (`/embed/loader.js` ~7,4 KB raw + `/embed/launcher.css` ~2,2 KB raw + küçük orijinal favicon launcher simgesi) indirir.
+- Görünen başlangıç düğmesi (launcher) loader içinde oluşturulur; tam asistan CSS'i, JS modülleri (`ui-app.js`, `ui-core.js`, `conversation-core.js`) ve seçili dil dosyası **ancak ziyaretçi düğmeye tıklayınca** yüklenir (veya `data-lazy="visible"` seçilirse widget görünür alana yaklaşınca). Tıklama sonrası deneyim karşılama ekranı + konuşma balonları + kaynak kartları + takip composer'ı + New Conversation içerir.
 
 ## 2. Nitelikler (attributes)
 
@@ -39,7 +39,7 @@ Aynı sayfada birden fazla widget olabilir; her biri kendi diliyle bağımsız b
 - Mock WordPress sayfası: `http://127.0.0.1:3000/preview/wordpress`
 - Türkçe widget: `http://127.0.0.1:3000/preview/wordpress?locale=tr`
 - Arapça RTL widget: `http://127.0.0.1:3000/preview/wordpress?locale=ar`
-- Bağımsız arama sayfası (tüm diller + dil seçici): `http://127.0.0.1:3000/?locale=tr`
+- Bağımsız landing sayfası (tüm diller + dil seçici): `http://127.0.0.1:3000/` (English), `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar` (RTL). Eski `?locale=tr` istekleri 301 ile `/tr` adresine yönlendirilir.
 
 Yerel preview sayfasında mevcut sayfa yapısını taklit eden `<link rel="canonical">` ve `hreflang` etiketleri bilinçli olarak konur; widget yüklendikten sonra bu etiketlerin değişmediği tarayıcı testiyle doğrulanır (`scripts/verify/ui-browser-audit.mjs`).
 
@@ -54,20 +54,19 @@ Yukarıdaki maddeler tamamlanmadan canlı WordPress'e embed eklenmemelidir. Phas
 
 ## 5. SEO ve gizlilik notları
 
-- `ai.dmdwarrior.com` alt alanı tamamen `noindex` çalışır: tüm yanıtlar `X-Robots-Tag: noindex, nofollow, noarchive`, `/` sayfasında `<meta name="robots">`, `/robots.txt` → `Disallow: /`.
-- Arama `POST /api/search` ile yapılır; sonuç URL'si, arama sayfası URL'si veya query parametresi oluşturulmaz; tarayıcı geçmişi değiştirilmez.
-- Widget mevcut sayfanın canonical/hreflang etiketlerine, URL'sine veya `<head>` içindeki diğer etiketlere dokunmaz; yalnızca kendi `<style>/<link>/<script>` düğümlerini ekler.
+- **Phase 8 indeks politikası:** Yalnızca 10 dildeki landing sayfaları (`/` + `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar`) indekslenebilir (`X-Robots-Tag: index, follow`, meta `index, follow`); `/api/*`, `/health`, `/preview/wordpress`, `/embed/*`, `/ui/*`, `/robots.txt`, `/sitemap.xml` ve 404 noindex kalır. `/robots.txt` yalnız `Allow: /` + `Sitemap:\u00a0https://ai.dmdwarrior.com/sitemap.xml` içerir; public noindex URL'lerini `Disallow` ile engellemez, böylece crawler `X-Robots-Tag: noindex` başlığını okuyabilir. `sitemap.xml` tam 10 canonical URL içerir. Widget'ın eklendiği WordPress sayfası kendi SEO ayarlarını korur.
+- Arama **POST /api/search** ile yapılır; sonuç URL'si, sohbet URL'si veya query parametresi oluşturulmaz; `history.pushState` kullanılmaz.
+- Widget mevcut sayfanın canonical/hreflang etiketlerine, URL'sine veya `<head>` içindeki diğer etiketlere dokunmaz; yalnızca kendi harici `<link>/<script>` düğümlerini ekler.
 - Sonuç kartları yalnızca API'den gelen yayımlanmış DMDWarrior sayfalarını gösterir; bağlantılar `https://dmdwarrior.com/` dışına çıkamaz (istemci tarafında da doğrulanır).
-- Widget hiçbir çerez, `localStorage` veya analitik kullanmaz; sorgu metni loglanmaz. Tüm metinler `textContent` ile yazılır (HTML enjeksiyonu yok).
-- Arama sonuçları sayfa yüklendiğinde DOM'da yoktur; yalnızca kullanıcı etkileşiminden sonra istemci tarafında oluşur.
+- **Gizlilik:** Widget sohbet/sorgu/kişisel veriyi hiçbir yerde saklamaz; widget modunda `localStorage` dahi kullanılmaz. Bağımsız sayfada yalnızca onaylı `ddw-theme` (`light|dark|system`) anahtarı `localStorage`'a yazılabilir; sohbet geçmişi/bağlam yalnızca sayfa belleğindedir, New Conversation / sayfa yenileme / dil değişimi ile silinir. Çerez/analytics/sessionStorage/IndexedDB yoktur; ham sorgu loglanmaz. Tüm metinler `textContent`/DOM API ile yazılır (HTML enjeksiyonu yok).
+- Asistan yanıtları yeni üretken model kullanmaz: yalnızca API sonucundaki yayımlanmış açıklamadan kısa alıntı + en fazla 5 kaynak kartı; kaynak yetersizse açıklama ister. Tıbbi öneri/teşhis/uygunluk kararı vermez; `medical_advice` uyarısı korunur.
 
 ## 6. Erişilebilirlik ve tema
 
-- Klavye: `Tab` ile skip link'e (bağımsız sayfa), dil seçiciye, arama alanına, butona ve örnek aramalara ulaşılır; `Enter` aramayı başlatır; sonuç başlığına odaklanılır.
-- `aria-live` durum alanı yükleniyor/sonuç sayısı duyuruları; hata ve tıbbi uyarılar `role="alert"` / `role="note"`.
-- Tema: açık/koyu sistem teması + `data-theme` override; odak halkaları, 44–48px dokunma hedefleri, `prefers-reduced-motion` ve `prefers-contrast` desteği.
-- Tüm renkler DMDWarrior marka kırmızısı (`#a30000`) ve erişilebilir kontrastlı yüzeylerle tanımlanır; CSS tamamen `.ddw-*` kapsamlıdır, WordPress stilini etkilemez.
+- Klavye: `Tab` ile skip link, tema seçici, 10 dil linki, merkezi textarea, gönder oku ve 4 konu kartına ulaşılır; `Enter` gönderir, `Shift+Enter` satır sonu ekler (IME desteği); New Conversation karşılama ekranına dönüp odağı yazma alanına verir.
+- `role="log"` + `aria-live="polite"` konuşma bölgesi; yükleme `role="status"` + spinner; hata/tıbbi uyarı `role="alert"`; kalıcı kompakt tıbbi uyarı `role="note"`; görünür odak halkaları, 44–48px hedefler, `prefers-reduced-motion` ve `prefers-contrast` desteği; mobilde composer ekranın altında sabit.
+- Tema: Light/Dark/System seçici; bağımsız sayfada `ddw-theme` ile hatırlanır (izinli tek depolama), widget'ta `data-theme` / seçici bellek içinde çalışır. Orijinal DMDWarrior açık/koyu logoları tema ile değişir; favicon/asistan simgesi orijinal ekten yalnızca boyutlandırıldı. Marka ana rengi `#c10000`; CSS tamamen `.ddw-*` kapsamlıdır, WordPress stilini etkilemez.
 
 ## 7. Geri alma
 
-Custom HTML bloğunu kaldırmak yeterlidir. Tema/plugin dosyalarında değişiklik olmadığı için ek geri alma işlemi gerekmez. Acil durumda Phase 6 `KILL_SWITCH=true` API'yi kapatır (widget lokalize hata gösterir); ayrıntı: `docs/deployment/ROLLBACK.md`.
+Custom HTML bloğunu kaldırmak yeterlidir. Tema/plugin dosyalarında değişiklik olmadığı için ek geri alma işlemi gerekmez. Acil durumda `KILL_SWITCH=true` API'yi kapatır (widget lokalize hata gösterir); ayrıntı: `docs/deployment/ROLLBACK.md`. Phase 8'de `localStorage` yalnızca bağımsız sayfada `ddw-theme` için kullanılır; widget'ın kaldırılması/geri alınması ek veri temizliği gerektirmez.

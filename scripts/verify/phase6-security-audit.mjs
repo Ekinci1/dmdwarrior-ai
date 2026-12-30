@@ -113,7 +113,7 @@ async function main() {
 
   const read = (rel) => readFile(path.join(ROOT, rel), 'utf8');
   const embedder = await read('src/model/embedder.js');
-  const runtimeFiles = ['src/server/app.js', 'src/server/runtime.js', 'src/server/index.js', 'src/search/engine.js', 'src/search/lexical-index.js', 'src/search/bm25.js', 'src/model/embedder.js'];
+  const runtimeFiles = ['src/server/app.js', 'src/server/seo.js', 'src/server/runtime.js', 'src/server/index.js', 'src/search/engine.js', 'src/search/lexical-index.js', 'src/search/bm25.js', 'src/model/embedder.js'];
   const runtimeOutboundHits = [];
   for (const rel of runtimeFiles) {
     const text = await read(rel);

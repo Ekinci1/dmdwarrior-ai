@@ -1,6 +1,6 @@
 # Rollback Runbook — DMDWarrior AI (Phase 6)
 
-> Phase 6 kodu canlıda ve `KILL_SWITCH`/`MODEL_ENABLED` mekanizmaları aktiftir; canlı rollback tatbikatı henüz yapılmadı. Bu belge Phase 7 final runbook'udur; komutlar yalnızca ürün sahibi onayıyla çalıştırılır.
+> Phase 6 kodu canlıda ve `KILL_SWITCH`/`MODEL_ENABLED` mekanizmaları aktiftir; canlı rollback tatbikatı henüz yapılmadı. Bu belge Phase 7 final runbook'u + Phase 8 yayın/geri dönüş notlarıdır; komutlar yalnızca ürün sahibi onayıyla çalıştırılır. **Phase 8 henüz commit/push/deploy edilmedi** (Gate 8 bekliyor).
 
 ## 1. Hızlı karar matrisi
 
@@ -9,7 +9,8 @@
 | Arama servisi hatalı/yanıt vermiyor | `KILL_SWITCH=true` + restart (Phase 6 kodu canlıysa) | Anında API kapalı (`503 service_disabled`, `/health` `status:"disabled"`), ana site/tools etkilenmez |
 | Model/GPU bellek kaynaklı sorun | `MODEL_ENABLED=false` + restart | Lexical-only fallback (`mode:"lexical"`, `modelFallback:true`), kalite düşer (bilinen 81/100) |
 | Yeni snapshot kalite/hata sorunu | `ACTIVE.json`'u önceki snapshot'a çevir + restart | `phase3-full-v1` (9.150 doc) veya `phase2-full-v1` (9.230 doc) |
-| Yeni app sürümü hatalı | Önceki commit'e `git revert` (yeni commit) veya Hostinger panelinden önceki deploy'a dön; push otomatik deploy tetikler | Deploy ~20–35 sn + restart |
+| Yeni app sürümü hatalı (Phase 8 UI/SEO dahil) | Önceki commit'e `git revert` (yeni commit) veya Hostinger panelinden önceki deploy'a dön; Phase 8 için geri dönüş hedefi Phase 7 `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60` | Deploy ~20–35 sn + restart |
+| Phase 8 landing SEO/redirect sorunu | Phase 7 koduna dön (eski statik shell + `robots.txt Disallow: /` + global noindex geri gelir); Search Console'dan Phase 8 sitemap'ini kaldır; `phase7-live-smoke.mjs` ile doğrula | Deploy + restart; snapshot/model değişmez |
 | WordPress widget sorunlu | WordPress Custom HTML bloğunu kaldır | Tema/plugin dosyası değişmediği için ek işlem yok |
 | UI asset cache eski kaldı | Deploy sonrası Hostinger cache purge / query-string cache-busting (Phase 7) | Asset'ler 1 saat (Express) / platform cache'te 7 gün olabilir |
 
@@ -55,7 +56,7 @@ node scripts/index/verify-index.mjs
 
 ## 5. App code rollback
 
-- Commit geçmişi (canlı): Phase 7 `27d5b79`; Phase 6 `1b39006` + `c0c17e8` + docs `75f4d89`; önceki: Phase 5 `4668e16` + `2469197`; Phase 4 `df7ff27` + `c57b503`; Phase 3 `3dc8862`. Phase 7 yayını Hostinger deploy `01a2c72a-4837-75ca-98b1-65512e192c60` ile yapıldı; rollback hedefi olarak önceki commit/deploy kullanılabilir.
+- Commit geçmişi (canlı): Phase 7 `27d5b79`; Phase 6 `1b39006` + `c0c17e8` + docs `75f4d89`; önceki: Phase 5 `4668e16` + `2469197`; Phase 4 `df7ff27` + `c57b503`; Phase 3 `3dc8862`. Phase 7 yayını Hostinger deploy `01a2c72a-4837-75ca-98b1-65512e192c60` ile yapıldı; Phase 8 deploy edilirse geri dönüş hedefi bu Phase 7 commit/deploy'udur.
 - Tercih edilen yöntem: yeni bir `git revert <commit>` commit'i oluşturup `origin/main`'e push etmek (geçmişi bozmaz, Hostinger otomatik deploy eder).
 - Acil durumda Hostinger panelindeki önceki başarılı deployment/version'a dönülebilir; her deploy `current -> versions/<id>` symlink'i ile izlenir.
 - Kod rollback sonrası runtime verisi (`phase4-full-v1`) uyumludur; Phase 4 API'si Phase 5 UI olmadan da çalışır. UI/embed kapatmak için Phase 5 routes kaldırılmış önceki commit'e dönmek yeterlidir.
@@ -69,13 +70,14 @@ node scripts/index/verify-index.mjs
 
 - [ ] `/health` beklenen `status`, `index_version`, `documents`, `chunks`, `mode` değerlerini döndürüyor.
 - [ ] `POST /api/search` en az 3 dilde (tr/en/ar) doğru sonuç/uyarı veriyor; boş sorgu 400, bilinmeyen locale 400.
-- [ ] `/` UI 200, `/robots.txt` `Disallow: /`, `/preview/wordpress` 200.
+- [ ] Phase 7 rollback ise: `/` UI 200 noindex, `/robots.txt` `Disallow: /`, `/preview/wordpress` 200; Phase 8 deploy ise: 10 landing URL 200 `index, follow`, `/robots.txt` yeni politika, `/sitemap.xml` 10 canonical URL, `/en` 301 `/`, `/jp` 404.
 - [ ] Model fallback modunda `modelFallback:true` görünüyor; kill switch modunda `service_disabled` 503 dönüyor.
 - [ ] Ana DMDWarrior sitesi ve üç araç etkilenmedi (sadece AI alt alanı değişti).
-- [ ] Loglarda sorgu metni/secret yok; süreç RSS normal aralıkta (~460–600 MB).
+- [ ] Loglarda sorgu metni/secret yok; süreç RSS normal aralıkta (~460–630 MB).
 
 ## 8. Bilinen sınırlamalar
 
-- Canlıda Phase 7 kodu (`27d5b79`; CORS/CSP/kill switch/backpressure/`web/` statik sunumu + Phase 7 arama düzeltmeleri) aktiftir ve canlı smoke 35/35 PASS ile doğrulanmıştır.
+- Canlıda Phase 7 kodu (`27d5b79`; CORS/CSP/kill switch/backpressure/`web/` statik sunumu + Phase 7 arama düzeltmeleri) aktiftir ve canlı smoke 35/35 PASS ile doğrulanmıştır. Phase 8 (konuşma UI + 10 dilli SSR/SEO) yerel olarak tamamlandı ancak **commit/push/deploy edilmedi**; onaylı deploy sonrası rollback hedefi Phase 7'dir.
+- Phase 8 deploy edilmişse geri dönüşte `/robots.txt` tekrar `Disallow: /`, landing sayfaları tekrar `noindex` olur; Search Console'daki sitemap kaydı kaldırılmalıdır. Snapshot/model aynı kaldığı için veri geri dönüşü gerekmez.
 - Snapshot rollback sırasında UI/API kısa süre `503 initializing` döndürebilir (Hostinger restart + model/snapshot yükleme ~1,3 sn).
 - Hostinger platform cache nedeniyle eski statik asset'ler kısa süre önbellekten gelebilir; Phase 7'de deploy sonrası başlık/asset doğrulaması yapılır (statikler artık Express'ten `max-age=3600/600` ile sunulur).

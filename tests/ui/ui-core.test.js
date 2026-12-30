@@ -49,7 +49,10 @@ test('message interpolation replaces only known placeholders', () => {
   assert.equal(interpolate('No vars', { a: 'b' }), 'No vars');
   assert.equal(message(en, 'resultCount', { count: 5 }), 'Results: 5');
   assert.equal(message(en, 'missing_key'), '');
-  assert.equal(typeLabel(en, 'clinical_trial'), 'Clinical trial');
+  assert.equal(typeLabel(en, 'clinical_trial'), 'Clinical Trials');
+  assert.equal(typeLabel(en, 'article'), 'Articles & News');
+  assert.equal(typeLabel(en, 'dictionary'), 'Duchenne Dictionary');
+  assert.equal(typeLabel(en, 'tool'), 'Exon Deletion Tool');
   assert.equal(typeLabel(en, 'unknown'), 'unknown');
   assert.equal(trialStatusLabel(en, 'Recruiting'), 'Recruiting');
   assert.equal(trialStatusLabel(en, 'FutureStatus'), 'FutureStatus');
@@ -107,7 +110,7 @@ test('mapResults filters unsafe data and builds localized result models', () => 
   ];
   const models = mapResults(raw, 'en', en);
   assert.equal(models.length, 3);
-  assert.equal(models[0].typeLabel, 'Clinical trial');
+  assert.equal(models[0].typeLabel, 'Clinical Trials');
   assert.deepEqual(models[0].nctIds, ['NCT04906460']);
   assert.equal(models[0].trial.statusLabel, 'Active, not recruiting');
   assert.equal(models[0].trial.sponsor, 'Wave Life Sciences');

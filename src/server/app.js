@@ -2,10 +2,12 @@
  * DMDWarrior AI HTTP API + UI (Phase 3–6).
  *   POST /api/search      -> validated hybrid/lexical search over the active snapshot
  *   GET  /health          -> safe public readiness summary
- *   GET  /                -> standalone search UI (10 locales, noindex)
+ *   GET  /, /tr, /zh, ... -> SSR localized landing pages (indexable, 10 locales)
  *   GET  /ui/*            -> UI assets + locale files (served by Express; CORS for allowed origins)
  *   GET  /embed/*         -> lightweight WordPress embed loader/widget + staging preview
- *   GET  /robots.txt      -> disallow all indexing on the AI subdomain
+ *   GET  /robots.txt      -> crawl policy (Allow: / + Sitemap; public noindex routes remain
+ *                            crawlable so crawlers can read their X-Robots-Tag: noindex header)
+ *   GET  /sitemap.xml     -> exactly the 10 canonical landing URLs
  *
  * Phase 6 security: exact-origin CORS allowlist (no wildcard), strict CSP/security
  * headers, kill switch, bounded search concurrency/queue backpressure, trusted-proxy
@@ -15,6 +17,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { SUPPORTED_LOCALES, normalizeQueryInput } from '../search/text.js';
+import {
+  LOCALE_ROUTES,
+  ROUTE_LOCALES,
+  ROBOTS_TXT,
+  buildJsonLd,
+  canonicalPath,
+  cspWithScriptHash,
+  getLocaleMessages,
+  normalizeLegacyLocale,
+  renderLandingHtml,
+  renderNotFoundHtml,
+  renderSitemapXml,
+} from './seo.js';
 
 export const SERVICE_NAME = 'dmdwarrior-ai';
 const ALLOWED_BODY_KEYS = new Set(['query', 'locale', 'limit']);
@@ -282,21 +297,71 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
   function staticHeaders(res, filePath) {
     res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
     const ext = path.extname(filePath).toLowerCase();
-    if (ext === '.css' || ext === '.js') res.setHeader('Cache-Control', 'public, max-age=3600');
-    else if (ext === '.json') res.setHeader('Cache-Control', 'public, max-age=600');
+    if (ext === '.css' || ext === '.js' || ext === '.png' || ext === '.jpg' || ext === '.jpeg' || ext === '.svg' || ext === '.webp') {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (ext === '.json') res.setHeader('Cache-Control', 'public, max-age=600');
     else res.setHeader('Cache-Control', 'no-store');
   }
 
-  // ---- Phase 5 UI / WordPress embed / SEO controls ----
-  app.get('/', (req, res, next) => {
-    res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
-    res.sendFile(path.join(webDir, 'ui', 'index.html'), (err) => { if (err) next(err); });
+  // ---- Phase 8 multilingual routing: canonical locale URLs + legacy redirects ----
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const pathname = req.path;
+    const hasQuery = Object.keys(req.query || {}).length > 0;
+    const localeFromQuery = hasQuery && Object.prototype.hasOwnProperty.call(req.query, 'locale')
+      ? normalizeLegacyLocale(req.query.locale)
+      : null;
+
+    // Trailing slash variations for valid locale routes -> 301 canonical.
+    if (pathname.length > 1 && pathname.endsWith('/')) {
+      const trimmed = pathname.replace(/\/+$/, '');
+      if (trimmed === '/en') return res.redirect(301, '/');
+      if (ROUTE_LOCALES[trimmed]) return res.redirect(301, canonicalPath(ROUTE_LOCALES[trimmed]));
+      return next();
+    }
+    if (pathname === '/en') return res.redirect(301, '/');
+    if (ROUTE_LOCALES[pathname]) {
+      const pathLocale = ROUTE_LOCALES[pathname];
+      if (hasQuery) {
+        // URL path language wins for explicit locale routes; strip query params.
+        if (pathname === '/' && localeFromQuery) return res.redirect(301, canonicalPath(localeFromQuery));
+        return res.redirect(301, canonicalPath(pathLocale));
+      }
+      return next();
+    }
+    if (pathname === '/' && hasQuery) {
+      // Legacy ?locale=tr on the root -> 301 to the localized canonical URL.
+      return res.redirect(301, canonicalPath(localeFromQuery || 'en'));
+    }
+    return next();
   });
+
+  // ---- Phase 8 indexable localized landing pages (SSR, exactly 10 locales) ----
+  for (const [locale, route] of Object.entries(LOCALE_ROUTES)) {
+    app.get(route, async (req, res, next) => {
+      try {
+        const messages = await getLocaleMessages(locale);
+        const html = renderLandingHtml(locale, messages);
+        const ldJson = buildJsonLd(locale, messages);
+        res.setHeader('Cache-Control', 'public, max-age=300');
+        res.setHeader('X-Robots-Tag', 'index, follow');
+        res.setHeader('Content-Security-Policy', cspWithScriptHash(ldJson));
+        res.type('html').send(html);
+      } catch (err) {
+        next(err);
+      }
+    });
+  }
+
   app.get('/robots.txt', (req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
-    res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+    res.type('text/plain').send(ROBOTS_TXT);
+  });
+  app.get('/sitemap.xml', (req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.setHeader('X-Robots-Tag', ROBOTS_HEADER);
+    res.type('application/xml').send(renderSitemapXml());
   });
   app.get('/preview/wordpress', (req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -397,12 +462,32 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
     res.status(405).json({ status: 'error', error: 'method_not_allowed' });
   });
 
-  app.use((req, res) => res.status(404).json({ status: 'error', error: 'not_found' }));
+  app.use((req, res) => {
+    // Invalid language/page paths get a real HTML 404 (noindex); API and static
+    // asset misses keep the stable JSON 404 contract.
+    const pathname = req.path || '/';
+    const html404 = (req.method === 'GET' || req.method === 'HEAD')
+      && !pathname.startsWith('/api/')
+      && !pathname.startsWith('/ui/')
+      && !pathname.startsWith('/embed/')
+      && pathname !== '/api' && pathname !== '/ui' && pathname !== '/embed' && pathname !== '/health';
+    if (html404) {
+      return res.status(404).type('html').send(renderNotFoundHtml());
+    }
+    return res.status(404).json({ status: 'error', error: 'not_found' });
+  });
 
   // Central error handler: body-parser / unexpected errors -> stable safe codes.
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
     if (err?.status === 404 || err?.code === 'ENOENT') {
+      const pathname = req.path || '/';
+      const html404 = (req.method === 'GET' || req.method === 'HEAD')
+        && !pathname.startsWith('/api/')
+        && !pathname.startsWith('/ui/')
+        && !pathname.startsWith('/embed/')
+        && pathname !== '/api' && pathname !== '/ui' && pathname !== '/embed' && pathname !== '/health';
+      if (html404) return res.status(404).type('html').send(renderNotFoundHtml());
       return res.status(404).json({ status: 'error', error: 'not_found' });
     }
     if (err?.type === 'entity.too.large') {

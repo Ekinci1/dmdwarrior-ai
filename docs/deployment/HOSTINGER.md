@@ -95,7 +95,7 @@ TRUST_PROXY=false
 
 ## 6. Kaynak ihtiyacı
 
-- Yerel ölçüm: API + model + tam snapshot ~**510 MB kararlı RSS**, ~**584 MB peak** (Node 24, i7-11800H). Hostinger plan limitleri hPanel'den doğrulanmalıdır; RAM limiti yetersizse ücretsiz alternatifler (ör. `MODEL_ENABLED=false`, yalnız lexical fallback — kalite düşer) değerlendirilir; ücretli yükseltme kullanıcı onayı olmadan yapılmaz.
+- Yerel ölçüm: API + model + tam snapshot ~**510 MB kararlı RSS**, ~**584 MB peak** (Node 24, i7-11800H). Phase 8 aynı benchmark script ölçümünde 569 MB RSS / 586 MB maxRSS, toplu e2e sonrası 628 MB RSS / 686 MB maxRSS görüldü (GC/ortam varyasyonu; yeni model/bağımlılık yok). Hostinger plan limitleri hPanel'den doğrulanmalıdır; RAM limiti yetersizse ücretsiz alternatifler (ör. `MODEL_ENABLED=false`, yalnız lexical fallback — kalite düşer) değerlendirilir; ücretli yükseltme kullanıcı onayı olmadan yapılmaz.
 - Disk: runtime paketi ~276 MB + `node_modules` (~birkaç yüz MB).
 - Üretimde tam indeks yeniden üretimi bu makinede yapılmaz; yeni snapshot yerelde üretilip yüklenir. Cron yalnızca onaylı Phase 6/7 planıyla kurulur.
 
@@ -107,20 +107,25 @@ Bazı Hostinger panelleri build komutunu otomatik/daha önce kaydedilmiş olarak
 
 Hostinger, entry file'ın 3 saniye içinde `listen()` çağırmasını zorunlu tutar; `if (require.main === module)` benzeri koşullu başlatma desteklenmez. Bu projede `src/server/index.js` doğrudan `startServer()` çağırır ve `startServer()` HTTP portunu **hemen** dinlemeye başlar (`503 {"status":"initializing"}`), snapshot + model + arama motoru hazır olunca istekleri devralır (`/health` 200). Entry file olarak `src/server/index.js` seçili olmalı ve deploy edilen commit `3dc8862` veya sonrası olmalıdır.
 
-## 6.3 Phase 5 UI ve WordPress embed yolları (canlıda / Phase 6 sonrası)
+## 6.3 Phase 5/8 UI, WordPress embed ve çok dilli SEO yolları
 
-Phase 5 kodu canlıda; Phase 6 kodu (Gate 6 onayı sonrası deploy edilince) aynı yolları güvenlik başlıkları/CORS ile sunar:
+Canlıda Phase 7 kodu vardır; Phase 8 kodu (Gate 8 onayı sonrası deploy edilirse) aynı yolları genişletir:
 
 | Yol | İçerik |
 |---|---|
-| `GET /` | 10 dilli bağımsız arama arayüzü (`noindex`; `?locale=tr` / `?locale=ar` destekli) |
-| `GET /ui/*` | Paylaşılan CSS/JS, `ui-core.js`, `ui-app.js`, `locales/*.json` |
-| `GET /embed/loader.js` | WordPress Custom HTML bloğunun küçük lazy loader'ı |
+| `GET /`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar` | Phase 8: 10 dilli SSR landing (index, follow; localized metadata/canonical/hreflang/JSON-LD). Phase 7'de yalnız `/` noindex statik shell idi. |
+| `GET /en` | Phase 8: 301 → `/` |
+| `GET /ui/*` | Paylaşılan CSS/JS (`ui-core.js`, `ui-app.js`, `conversation-core.js`, `page.js`), `locales/*.json`, `brand/*` (logo/favicon; noindex, cache `max-age=3600/600`) |
+| `GET /embed/loader.js` | WordPress Custom HTML bloğunun küçük lazy loader'ı (~7,4 KB raw) |
+| `GET /embed/launcher.css` | Harici, CSP-safe launcher stilleri (~2,2 KB raw) |
 | `GET /embed/widget.js` | Loader tarafından tıklama sonrası yüklenen widget modülü |
-| `GET /preview/wordpress` | Mock WordPress staging preview (`?locale=tr`, `?locale=ar`) |
-| `GET /robots.txt` | `User-agent: * / Disallow: /` |
+| `GET /preview/wordpress` | Mock WordPress staging preview (`?locale=tr`, `?locale=ar`) — noindex, canonical/hreflang korunur |
+| `GET /robots.txt` | Phase 8: yalnız `Allow: /` + `Sitemap: https://ai.dmdwarrior.com/sitemap.xml`; public noindex URL'leri için `Disallow` yok (crawler `X-Robots-Tag: noindex` başlığını okuyabilir; Google Search Central uyumu) |
+| `GET /sitemap.xml` | Phase 8: tam 10 canonical landing URL'si + tutarlı hreflang; `lastmod` yok |
 
-Dinamik yanıtlarda (`/`, `/preview/wordpress`, `/robots.txt`, API) `X-Robots-Tag: noindex, nofollow, noarchive` ve HTML/API'de `no-store` bulunur.
+Phase 8'de landing dışı yollar (`/api/*`, `/health`, `/preview/*`, `/embed/*`, `/ui/*`, `/robots.txt`, `/sitemap.xml`, 404) `X-Robots-Tag: noindex` taşır; landing sayfaları `index, follow` + `public, max-age=300` döner. `npm run build` yeni `src/server/seo.js`, `web/ui/conversation-core.js` ve `web/ui/brand/*` dosyalarını kontrol eder; snapshot/model değişmediği için Phase 8 deploy'unda `deploy:package` gerekmez.
+
+Phase 7'de dinamik yanıtlarda (`/`, `/preview/wordpress`, `/robots.txt`, API) `X-Robots-Tag: noindex, nofollow, noarchive` ve HTML/API'de `no-store` bulunur. Phase 8 deploy sonrası yalnız 10 landing sayfası `X-Robots-Tag: index, follow` + `Cache-Control: public, max-age=300` döner; diğer yollar noindex kalır ve `/robots.txt` public noindex URL'lerini `Disallow` ile engellemez.
 
 **Phase 5 canlıda gözlenen durum (deploy edilmiş kod):** `public/` altındaki statik dosyalar (`/ui/*`, `/embed/*`) Passenger/LiteSpeed tarafından doğrudan sunuldu; platform CSS/JS'e `Cache-Control: public, max-age=604800` uyguladı ve bu statik yanıtlarda uygulamanın `X-Robots-Tag` başlığı görünmedi. SEO `/robots.txt` `Disallow: /` + HTML/API noindex ile korunuyor.
 

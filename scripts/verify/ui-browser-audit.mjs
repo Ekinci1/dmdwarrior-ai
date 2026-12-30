@@ -1,33 +1,39 @@
 #!/usr/bin/env node
 /**
- * Phase 5 UI browser audit (Chrome headless via built-in DevTools protocol, no extra deps).
- * Starts the real local API/UI with the active snapshot + local model, then checks:
- *  - all 10 locales render complete localized text, correct lang/dir (Arabic RTL)
- *  - no horizontal overflow at 320 / 768 / 1280 px (standalone page + WordPress preview widget)
- *  - keyboard navigation, search results, app metadata, advice notice, empty/error states
- *  - WordPress embed lazy loading: only loader.js before click; widget assets after click
- *  - canonical/hreflang tags in the mock WordPress page stay untouched
- * Writes docs/phases/artifacts/phase5-ui-browser-audit.json and preview screenshots.
+ * Phase 8 UI browser audit (Chrome/Edge headless via built-in DevTools protocol, no extra deps).
+ *
+ * Covers:
+ *  - 10 canonical locale URLs: localized SSR hydration, lang/dir, RTL, 320/768/1280 overflow
+ *  - theme selector + only-ddw-theme localStorage persistence
+ *  - grounded conversation, source cards, loading, clarification, follow-up context,
+ *    exact NCT/exon tokens, medical advice, no_results, error+retry, New Conversation,
+ *    reload clearing, all four topic cards
+ *  - language switching via real crawlable links and context reset
+ *  - WordPress preview lazy-loading, untouched canonical/hreflang, widget conversation
+ *  - LCP/CLS/INP, resources, screenshots
+ *
+ * Writes docs/phases/artifacts/phase8-ui-browser-audit.json and phase8-preview-*.png.
  */
 import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { buildRuntime } from '../../src/server/runtime.js';
-import { SUPPORTED_LOCALES, localeDirection } from '../../web/ui/ui-core.js';
+import { SUPPORTED_LOCALES, LOCALE_ROUTES, HREFLANG_BY_LOCALE, localeDirection } from '../../web/ui/ui-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ARTIFACTS = path.join(ROOT, 'docs', 'phases', 'artifacts');
-const flag = (name) => process.argv.includes(`--${name}`);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const failures = [];
 const checks = [];
 function check(name, ok, detail = null) {
-  checks.push({ name, ok: Boolean(ok), detail });
-  if (!ok) failures.push({ name, detail });
+  const entry = { name, ok: Boolean(ok), ...(detail !== null && detail !== undefined ? { detail } : {}) };
+  checks.push(entry);
+  if (!ok) failures.push(entry);
 }
 
 function freePort() {
@@ -125,7 +131,7 @@ async function waitFor(cdp, expression, timeoutMs = 15_000) {
     } catch (err) {
       lastError = err;
     }
-    await sleep(120);
+    await sleep(100);
   }
   throw new Error(`Timed out waiting for: ${expression}${lastError ? ` (${lastError.message})` : ''}`);
 }
@@ -133,6 +139,10 @@ async function waitFor(cdp, expression, timeoutMs = 15_000) {
 async function navigate(cdp, url) {
   await cdp.send('Page.navigate', { url });
   await waitFor(cdp, `document.readyState === 'complete'`, 20_000);
+}
+
+async function waitHydrated(cdp, timeoutMs = 20_000) {
+  await waitFor(cdp, `!!document.querySelector('.ddw-root[data-ddw-mounted="1"]')`, timeoutMs);
 }
 
 async function setViewport(cdp, width, height = 900) {
@@ -152,8 +162,7 @@ async function overflowReport(cdp) {
     const vw = window.innerWidth;
     const docOverflow = document.documentElement.scrollWidth > vw + 1 || document.body.scrollWidth > vw + 1;
     const offenders = [];
-    for (const el of document.querySelectorAll('.ddw-root *, .ddw-launcher *, body *')) {
-      if (el.closest('.ddw-visually-hidden')) continue;
+    for (const el of document.querySelectorAll('.ddw-root *, .ddw-launcher *')) {
       const style = getComputedStyle(el);
       if (style.display === 'none' || style.visibility === 'hidden') continue;
       const rect = el.getBoundingClientRect();
@@ -165,31 +174,122 @@ async function overflowReport(cdp) {
           left: Math.round(rect.left),
           right: Math.round(rect.right),
         });
-        if (offenders.length >= 8) break;
+        if (offenders.length >= 6) break;
       }
     }
     return { viewport: vw, scrollWidth: document.documentElement.scrollWidth, docOverflow, offenders };
   })()`);
 }
 
-async function screenshot(cdp, filename) {
-  await cdp.send('Emulation.setDeviceMetricsOverride', {
-    width: (await evaluate(cdp, 'window.innerWidth')),
-    height: 900,
-    deviceScaleFactor: 1,
-    mobile: false,
-  }).catch(() => {});
-  const metrics = await cdp.send('Page.getLayoutMetrics');
-  const width = Math.max(1, Math.ceil(metrics.cssContentSize.width));
-  const height = Math.max(1, Math.min(4000, Math.ceil(metrics.cssContentSize.height)));
-  const shot = await cdp.send('Page.captureScreenshot', {
-    format: 'png',
-    captureBeyondViewport: true,
-    clip: { x: 0, y: 0, width, height, scale: 1 },
-  });
+async function captureScreenshot(cdp, filename, { fullPage = false } = {}) {
+  const params = { format: 'png' };
+  if (fullPage) {
+    const metrics = await cdp.send('Page.getLayoutMetrics');
+    const width = Math.max(1, Math.ceil(metrics.cssContentSize.width));
+    const height = Math.max(1, Math.min(5000, Math.ceil(metrics.cssContentSize.height)));
+    params.captureBeyondViewport = true;
+    params.clip = { x: 0, y: 0, width, height, scale: 1 };
+  }
+  const shot = await cdp.send('Page.captureScreenshot', params);
+  const buffer = Buffer.from(shot.data, 'base64');
   const outPath = path.join(ARTIFACTS, filename);
-  await writeFile(outPath, Buffer.from(shot.data, 'base64'));
-  return { path: path.relative(ROOT, outPath).replaceAll('\\', '/'), bytes: Buffer.from(shot.data, 'base64').length };
+  await writeFile(outPath, buffer);
+  return { path: path.relative(ROOT, outPath).replaceAll('\\', '/'), bytes: buffer.length };
+}
+
+async function pressEnter(cdp, { shift = false } = {}) {
+  const modifiers = shift ? 8 : 0;
+  const params = {
+    type: 'keyDown',
+    key: 'Enter',
+    code: 'Enter',
+    windowsVirtualKeyCode: 13,
+    nativeVirtualKeyCode: 13,
+    modifiers,
+  };
+  if (shift) {
+    params.text = '\r';
+    params.unmodifiedText = '\r';
+  }
+  await cdp.send('Input.dispatchKeyEvent', params);
+  await cdp.send('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    key: 'Enter',
+    code: 'Enter',
+    windowsVirtualKeyCode: 13,
+    nativeVirtualKeyCode: 13,
+    modifiers,
+  });
+}
+
+async function realClick(cdp, selector) {
+  const rect = await evaluate(cdp, `(() => {
+    const el = document.querySelector(${JSON.stringify(selector)});
+    if (!el) throw new Error('click target not found');
+    el.scrollIntoView({ block: 'center', inline: 'center' });
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  })()`);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: rect.x, y: rect.y, button: 'left', clickCount: 1 });
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: rect.x, y: rect.y, button: 'left', clickCount: 1 });
+}
+
+async function fillAndSubmit(cdp, selector, text, { useEnter = true } = {}) {
+  await evaluate(cdp, `(() => {
+    const el = document.querySelector(${JSON.stringify(selector)});
+    if (!el) throw new Error('input not found: ' + ${JSON.stringify(selector)});
+    el.focus();
+    el.value = ${JSON.stringify(text)};
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  if (useEnter) {
+    await pressEnter(cdp);
+  } else {
+    await evaluate(cdp, `document.querySelector(${JSON.stringify(selector)}).closest('form').requestSubmit()`);
+  }
+}
+
+async function assistantReplyCount(cdp) {
+  return evaluate(cdp, `document.querySelectorAll('.ddw-root[data-ddw-mounted="1"] .ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)').length`);
+}
+
+async function waitForReply(cdp, previousCount, timeoutMs = 20_000) {
+  await waitFor(cdp, `(() => {
+    const root = document.querySelector('.ddw-root[data-ddw-mounted="1"]');
+    const count = document.querySelectorAll('.ddw-root[data-ddw-mounted="1"] .ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)').length;
+    return count > ${previousCount} && root && !root.hasAttribute('aria-busy') && !document.querySelector('.ddw-msg--loading');
+  })()`, timeoutMs);
+}
+
+async function storageSnapshot(cdp) {
+  return evaluate(cdp, `(async () => {
+    let dbs = [];
+    try { dbs = indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name) : []; } catch { dbs = []; }
+    const local = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      local[k] = localStorage.getItem(k);
+    }
+    const session = {};
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const k = sessionStorage.key(i);
+      session[k] = sessionStorage.getItem(k);
+    }
+    return { local, session, cookie: document.cookie, dbs };
+  })()`);
+}
+
+function storageOnlyThemePolicy(store) {
+  const localKeys = Object.keys(store.local);
+  const sessionKeys = Object.keys(store.session);
+  const localOk = localKeys.every((k) => k === 'ddw-theme' && ['light', 'dark', 'system'].includes(store.local[k]));
+  return {
+    noChatData: localOk && sessionKeys.length === 0 && store.cookie === '' && store.dbs.length === 0,
+    localKeys,
+    sessionKeys,
+    cookie: store.cookie,
+    dbs: store.dbs,
+  };
 }
 
 async function main() {
@@ -202,14 +302,22 @@ async function main() {
   }
 
   const runtime = await buildRuntime({
-    env: { ...process.env, DATA_DIR: path.join(ROOT, 'local-data'), MODEL_DIR: path.join(ROOT, 'model-cache'), MODEL_ENABLED: 'true', SEARCH_MODE: 'hybrid', RATE_LIMIT_MAX: '1000' },
+    env: {
+      ...process.env,
+      DATA_DIR: path.join(ROOT, 'local-data'),
+      MODEL_DIR: path.join(ROOT, 'model-cache'),
+      MODEL_ENABLED: 'true',
+      SEARCH_MODE: 'hybrid',
+      RATE_LIMIT_MAX: '1000',
+      ALLOWED_ORIGINS: 'https://dmdwarrior.com',
+      KILL_SWITCH: 'false',
+    },
     rootDir: ROOT,
   });
   const server = await new Promise((resolve) => {
     const s = http.createServer(runtime.app).listen(0, '127.0.0.1', () => resolve(s));
   });
-  const appPort = server.address().port;
-  const baseUrl = `http://127.0.0.1:${appPort}`;
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
   const chromePort = await freePort();
   const profileDir = await mkdtemp(path.join(os.tmpdir(), 'ddw-chrome-'));
   const chrome = spawn(chromePath, [
@@ -230,18 +338,24 @@ async function main() {
 
   let cdp = null;
   const screenshots = [];
+  const apiRequests = [];
+  const pageExceptions = [];
   const report = {
     generatedAt: new Date().toISOString(),
     browser: path.basename(chromePath),
     baseUrl,
     modelReady: Boolean(runtime.embedder),
     indexVersion: runtime.snapshot.index_version,
-    locales: {},
-    interactions: {},
-    widget: {},
-    screenshots,
     checks,
     failures,
+    screenshots,
+    locales: {},
+    conversation: {},
+    topicCards: {},
+    languageSwitch: {},
+    privacy: {},
+    widget: {},
+    performance: {},
   };
 
   try {
@@ -261,12 +375,35 @@ async function main() {
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Network.enable');
+    cdp.on('Network.requestWillBeSent', (params) => {
+      const url = params.request?.url || '';
+      if (/\/api\/search(?:$|\?)/.test(url)) {
+        apiRequests.push({
+          url,
+          method: params.request?.method || null,
+          postData: params.request?.postData || null,
+          pageUrl: params.documentURL || null,
+          ts: Date.now(),
+        });
+      }
+    });
+    cdp.on('Runtime.exceptionThrown', (params) => {
+      pageExceptions.push({
+        text: params.exceptionDetails?.text || '',
+        description: params.exceptionDetails?.exception?.description || '',
+      });
+    });
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
       source: `(() => {
-        window.__ddwVitals = { lcp: 0, cls: 0 };
-        window.__ddwCsp = [];
+        window.__ddwVitals = { lcp: 0, cls: 0, events: [], csp: [], errors: [] };
+        window.addEventListener('error', (e) => window.__ddwVitals.errors.push({ message: String(e.message || ''), source: String(e.filename || '') }));
+        window.addEventListener('unhandledrejection', (e) => window.__ddwVitals.errors.push({ message: String(e.reason || '') }));
         document.addEventListener('securitypolicyviolation', (e) => {
-          window.__ddwCsp.push({ directive: e.violatedDirective, blocked: e.blockedURI });
+          const blocked = String(e.blockedURI || '');
+          // Ignore unrelated browser/AV extension injections; page violations
+          // (inline scripts/styles, self-origin, data,) are always recorded.
+          if (/kaspersky-labs\\.com|chrome-extension:/i.test(blocked)) return;
+          window.__ddwVitals.csp.push({ directive: e.violatedDirective, blocked });
         });
         try {
           new PerformanceObserver((list) => {
@@ -277,413 +414,764 @@ async function main() {
               if (!entry.hadRecentInput) window.__ddwVitals.cls += entry.value;
             }
           }).observe({ type: 'layout-shift', buffered: true });
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) window.__ddwVitals.events.push({ name: entry.name, duration: entry.duration, interactionId: entry.interactionId || 0 });
+          }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
         } catch (err) { /* observers unavailable */ }
       })();`,
     });
-    const readVitals = () => evaluate(cdp, `(() => {
+
+    const clearRequests = () => { apiRequests.length = 0; };
+    const vitals = () => evaluate(cdp, `(() => {
       const nav = performance.getEntriesByType('navigation')[0] || {};
       const paints = performance.getEntriesByType('paint');
       const fcp = paints.find((p) => p.name === 'first-contentful-paint');
       const lcpEntries = performance.getEntriesByType('largest-contentful-paint');
       const lcp = window.__ddwVitals?.lcp || (lcpEntries.length ? lcpEntries[lcpEntries.length - 1].startTime : 0);
+      const eventDurations = (window.__ddwVitals?.events || []).map((e) => e.duration).filter((n) => Number.isFinite(n));
       return {
         fcpMs: Math.round(fcp?.startTime || 0),
         lcpMs: Math.round(lcp),
         cls: Number((window.__ddwVitals?.cls || 0).toFixed(4)),
+        inpMs: Math.round(eventDurations.length ? Math.max(...eventDurations) : 0),
+        eventCount: eventDurations.length,
         domContentLoadedMs: Math.round(nav.domContentLoadedEventEnd || 0),
         loadMs: Math.round(nav.loadEventEnd || 0),
+        csp: window.__ddwVitals?.csp || [],
+        errors: window.__ddwVitals?.errors || [],
       };
     })()`);
+    const resourceSummary = () => evaluate(cdp, `(() => performance.getEntriesByType('resource').map((r) => {
+      const u = new URL(r.name);
+      return {
+        path: u.pathname,
+        origin: u.origin,
+        type: r.initiatorType,
+        transferSize: r.transferSize || 0,
+        encodedBodySize: r.encodedBodySize || 0,
+        durationMs: Math.round(r.duration || 0),
+      };
+    }))()`);
 
-    // ---- 1) All 10 locales: direction, complete visible strings, no overflow at 320/768/1280 ----
+    // ---- 1) 10 canonical locale pages: localized content, RTL, responsive overflow ----
     for (const locale of SUPPORTED_LOCALES) {
       const messages = localeData[locale];
+      const route = LOCALE_ROUTES[locale];
       await setViewport(cdp, 1280, 900);
-      await navigate(cdp, `${baseUrl}/?locale=${locale}`);
-      await waitFor(cdp, `!!document.querySelector('.ddw-root.ddw-mode-page .ddw-hero__title')`);
-      const strings = await evaluate(cdp, `(() => {
-        const q = (s) => document.querySelector(s)?.textContent?.trim() || '';
-        const root = document.querySelector('.ddw-root');
+      await navigate(cdp, `${baseUrl}${route}`);
+      await waitHydrated(cdp);
+      const state = await evaluate(cdp, `(() => {
+        const q = (s) => document.querySelector(s);
+        const root = q('.ddw-root');
         return {
-          lang: document.documentElement.lang,
-          dir: document.documentElement.dir,
-          rootLang: root.getAttribute('lang'),
-          rootDir: root.getAttribute('dir'),
-          title: document.title,
-          heroTitle: q('.ddw-hero__title'),
-          heroSubtitle: q('.ddw-hero__subtitle'),
-          tagline: q('.ddw-brand__tagline'),
-          medicalNotice: q('.ddw-notice__text'),
-          label: q('.ddw-label'),
-          button: q('.ddw-button'),
-          hint: q('.ddw-hint'),
-          examplesLabel: q('.ddw-examples__label'),
-          examples: [...document.querySelectorAll('.ddw-chip')].map((el) => el.textContent.trim()),
-          placeholder: document.querySelector('.ddw-input')?.getAttribute('placeholder') || '',
-          footer: q('.ddw-footer__disclaimer'),
-          dataNote: q('.ddw-footer__note'),
-          expectedLocaleOptions: [...document.querySelectorAll('.ddw-locale__select option')].map((o) => o.value),
-          visibleBodyText: document.body.innerText,
+          path: location.pathname,
+          search: location.search,
+          hash: location.hash,
+          htmlLang: document.documentElement.lang,
+          htmlDir: document.documentElement.dir,
+          rootLang: root?.getAttribute('lang'),
+          rootDir: root?.getAttribute('dir'),
+          h1Count: document.querySelectorAll('h1').length,
+          h1: q('.ddw-welcome__title')?.textContent?.trim() || '',
+          description: q('.ddw-welcome__description')?.textContent?.trim() || '',
+          product: q('.ddw-welcome__product')?.textContent?.trim() || '',
+          placeholder: q('.ddw-composer--welcome .ddw-composer__input')?.getAttribute('placeholder') || '',
+          sourceStatement: q('.ddw-source-statement')?.textContent?.trim() || '',
+          notice: q('.ddw-notice__text')?.textContent?.trim() || '',
+          topics: [...document.querySelectorAll('.ddw-topic')].map((el) => ({
+            key: el.getAttribute('data-topic-key'),
+            title: el.querySelector('.ddw-topic__title')?.textContent?.trim() || '',
+            desc: el.querySelector('.ddw-topic__desc')?.textContent?.trim() || '',
+            query: el.getAttribute('data-topic-query') || '',
+          })),
+          languageLinks: [...document.querySelectorAll('.ddw-lang a')].map((a) => ({
+            href: a.getAttribute('href'),
+            hreflang: a.getAttribute('hreflang'),
+            lang: a.getAttribute('lang'),
+            current: a.getAttribute('aria-current'),
+            text: a.textContent.trim(),
+          })),
+          theme: root?.getAttribute('data-theme') || '',
+          themeOptions: [...document.querySelectorAll('.ddw-theme-select option')].map((o) => ({ value: o.value, text: o.textContent.trim() })),
+          themeValue: q('.ddw-theme-select')?.value || '',
+          welcomeHidden: q('.ddw-welcome')?.hidden ?? null,
+          conversationHidden: q('.ddw-conversation')?.hidden ?? null,
+          direction: getComputedStyle(root).direction,
+          visibleText: document.body.innerText,
+          csp: window.__ddwVitals.csp,
+          errors: window.__ddwVitals.errors,
+          mounted: root?.getAttribute('data-ddw-mounted'),
         };
       })()`);
-      const expectedDir = localeDirection(locale);
-      const allStrings = {
-        heroTitle: messages.heroTitle,
-        heroSubtitle: messages.heroSubtitle,
-        tagline: messages.brandTagline,
-        medicalNotice: messages.medicalNotice,
-        label: messages.searchLabel,
-        button: messages.searchButton,
-        hint: messages.queryHint,
-        examplesLabel: messages.examplesLabel,
-        placeholder: messages.searchPlaceholder,
-        footer: messages.footerDisclaimer,
-        dataNote: messages.footerDataNote,
-      };
-      const mismatches = Object.entries(allStrings).filter(([key, expected]) => strings[key] !== expected).map(([key]) => key);
-      const examplesOk = JSON.stringify(strings.examples) === JSON.stringify(messages.examples);
-      const rawKeyLeak = /\b(heroTitle|heroSubtitle|medicalNotice|searchButton|resultsTitle|noResultsTitle|errorTitle|launcherLabel)\b/.test(strings.visibleBodyText);
-      const titleOk = strings.title === messages.pageTitle;
-      const localeChecks = {
-        lang: strings.lang === locale && strings.rootLang === locale,
-        dir: strings.dir === expectedDir && strings.rootDir === expectedDir,
-        title: titleOk,
-        stringsComplete: mismatches.length === 0 && examplesOk && strings.heroTitle.trim().length > 0,
-        noKeyLeak: !rawKeyLeak,
-        localeOptions: strings.expectedLocaleOptions.length === 10,
-      };
-      const widths = {};
-      for (const width of [320, 768, 1280]) {
-        await setViewport(cdp, width, width === 320 ? 720 : 900);
-        const overflow = await overflowReport(cdp);
-        widths[String(width)] = overflow;
-        check(`locale:${locale}:width:${width}:no-horizontal-overflow`, !overflow.docOverflow && overflow.offenders.length === 0, overflow);
+
+      const topicsOk = state.topics.length === 4 && ['clinicalTrials', 'treatments', 'understand', 'dailyCare'].every((key, index) => {
+        const actual = state.topics[index];
+        const expected = messages.topics[key];
+        return actual.key === key && actual.title === expected.title && actual.desc === expected.description && actual.query === expected.query && actual.query.length > 0;
+      });
+      const langLinksExact = state.languageLinks.length === 10 && state.languageLinks.every((link) => {
+        const code = SUPPORTED_LOCALES.find((l) => LOCALE_ROUTES[l] === link.href);
+        if (!code) return false;
+        const target = localeData[code];
+        return link.hreflang === HREFLANG_BY_LOCALE[code]
+          && link.lang === target.htmlLang
+          && link.text === target.languageName
+          && (code === locale ? link.current === 'page' : link.current === null);
+      });
+      const themeOk = state.theme === 'system'
+        && state.themeValue === 'system'
+        && state.themeOptions.length === 3
+        && state.themeOptions[0].text === messages.themeLight
+        && state.themeOptions[1].text === messages.themeDark
+        && state.themeOptions[2].text === messages.themeSystem;
+      const rawKeyLeak = /\b(welcomeTitle|welcomeDescription|composerPlaceholder|sourceStatement|medicalNotice|assistantIntro|assistantNoResults|topicsLabel)\b/.test(state.visibleText);
+      const localizedOk = state.htmlLang === messages.htmlLang
+        && state.htmlDir === (locale === 'ar' ? 'rtl' : 'ltr')
+        && state.rootLang === messages.htmlLang
+        && state.rootDir === (locale === 'ar' ? 'rtl' : 'ltr')
+        && state.direction === localeDirection(locale)
+        && state.h1Count === 1
+        && state.h1 === messages.welcomeTitle
+        && state.description === messages.welcomeDescription
+        && state.product === messages.productName
+        && state.placeholder === messages.composerPlaceholder
+        && state.sourceStatement === messages.sourceStatement
+        && state.notice === messages.medicalNotice
+        && state.path === route && state.search === '' && state.hash === ''
+        && state.welcomeHidden === false && state.conversationHidden === true
+        && state.mounted === '1';
+      check(`locale:${locale}:localized-hydrated`, localizedOk && topicsOk && themeOk && langLinksExact && !rawKeyLeak, {
+        h1: state.h1, htmlLang: state.htmlLang, dir: state.htmlDir, topicsOk, langLinksExact, themeOk, rawKeyLeak,
+      });
+      check(`locale:${locale}:no-csp-or-js-errors`, state.csp.length === 0 && state.errors.length === 0, { csp: state.csp, errors: state.errors });
+
+      const overflow = {};
+      for (const width of [1280, 768, 320]) {
+        await setViewport(cdp, width, 900);
+        const o = await overflowReport(cdp);
+        overflow[width] = o;
+        check(`locale:${locale}:no-overflow-${width}`, o.docOverflow === false && o.offenders.length === 0, o);
       }
-      for (const [name, ok] of Object.entries(localeChecks)) check(`locale:${locale}:${name}`, ok);
       report.locales[locale] = {
-        dir: strings.dir,
-        lang: strings.lang,
-        mismatches,
-        examplesOk,
-        noKeyLeak: !rawKeyLeak,
-        widths,
-        pass: Object.values(localeChecks).every(Boolean) && [320, 768, 1280].every((w) => !widths[String(w)].docOverflow && widths[String(w)].offenders.length === 0),
+        path: route,
+        htmlLang: state.htmlLang,
+        dir: state.htmlDir,
+        h1: state.h1,
+        topics: state.topics.length,
+        languageLinks: state.languageLinks.length,
+        overflow,
       };
+      if (locale === 'zh' || locale === 'ar') {
+        await setViewport(cdp, 1280, 900);
+      }
     }
 
-    // ---- 2) Standalone page interaction checks ----
+    // ---- 2) Theme selector, localStorage theme exception, logo switching ----
+    await setViewport(cdp, 1280, 900);
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    const initialStorage = await storageSnapshot(cdp);
+    check('theme:initial-storage-clean', Object.keys(initialStorage.local).length === 0 && Object.keys(initialStorage.session).length === 0 && initialStorage.cookie === '' && initialStorage.dbs.length === 0, initialStorage);
+    const themeChange = await evaluate(cdp, `(() => {
+      const sel = document.querySelector('.ddw-theme-select');
+      sel.value = 'dark';
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      const root = document.querySelector('.ddw-root');
+      const light = getComputedStyle(document.querySelector('.ddw-logo--light')).display;
+      const dark = getComputedStyle(document.querySelector('.ddw-logo--dark')).display;
+      return { theme: root.getAttribute('data-theme'), stored: localStorage.getItem('ddw-theme'), keys: Object.keys(localStorage), light, dark };
+    })()`);
+    const themeDarkStore = await storageSnapshot(cdp);
+    check('theme:dark-switches-logo-and-saves-only-theme', themeChange.theme === 'dark' && themeChange.stored === 'dark' && themeChange.keys.length === 1 && themeChange.light === 'none' && themeChange.dark !== 'none' && storageOnlyThemePolicy(themeDarkStore).noChatData, { themeChange, themeDarkStore });
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    const persisted = await evaluate(cdp, `({ theme: document.querySelector('.ddw-root').getAttribute('data-theme'), select: document.querySelector('.ddw-theme-select').value, stored: localStorage.getItem('ddw-theme') })`);
+    check('theme:persists-across-reload', persisted.theme === 'dark' && persisted.select === 'dark' && persisted.stored === 'dark', persisted);
+    const themeLight = await evaluate(cdp, `(() => {
+      const sel = document.querySelector('.ddw-theme-select');
+      sel.value = 'light';
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      return {
+        theme: document.querySelector('.ddw-root').getAttribute('data-theme'),
+        stored: localStorage.getItem('ddw-theme'),
+        light: getComputedStyle(document.querySelector('.ddw-logo--light')).display,
+        dark: getComputedStyle(document.querySelector('.ddw-logo--dark')).display,
+        keys: Object.keys(localStorage),
+      };
+    })()`);
+    check('theme:light-switches-logo', themeLight.theme === 'light' && themeLight.stored === 'light' && themeLight.light !== 'none' && themeLight.dark === 'none' && themeLight.keys.length === 1, themeLight);
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    const themeSystem = await evaluate(cdp, `(() => {
+      const sel = document.querySelector('.ddw-theme-select');
+      sel.value = 'system';
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      return { theme: document.querySelector('.ddw-root').getAttribute('data-theme'), stored: localStorage.getItem('ddw-theme'), keys: Object.keys(localStorage) };
+    })()`);
+    check('theme:system-restored', themeSystem.theme === 'system' && themeSystem.stored === 'system' && themeSystem.keys.length === 1, themeSystem);
+
+    // ---- 3) Conversation: keyboard Enter/Shift+Enter, loading, grounded reply, sources ----
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
     const en = localeData.en;
-    const tr = localeData.tr;
-    const ar = localeData.ar;
-    await setViewport(cdp, 1280, 900);
-    await navigate(cdp, `${baseUrl}/?locale=en`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-root .ddw-input')`);
-
-    // Keyboard: first Tab focuses the skip link and makes it visible.
-    await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-    const firstTab = await evaluate(cdp, `(() => {
-      const el = document.activeElement;
-      const rect = el?.getBoundingClientRect();
-      return { cls: el?.className || '', tag: el?.tagName || '', top: rect ? Math.round(rect.top) : null, text: el?.textContent?.trim() || '' };
+    await evaluate(cdp, `(() => {
+      const el = document.querySelector('.ddw-composer--welcome .ddw-composer__input');
+      el.focus();
+      el.value = 'line one';
+      el.dispatchEvent(new Event('input', { bubbles: true }));
     })()`);
-    check('keyboard:first-tab-focuses-visible-skip-link', firstTab.cls.includes('ddw-skip-link') && firstTab.top >= 0 && firstTab.text === en.skipToContent, firstTab);
-    report.interactions.keyboardFirstTab = firstTab;
+    clearRequests();
+    await pressEnter(cdp, { shift: true });
+    await sleep(200);
+    const shiftEnter = await evaluate(cdp, `({ value: document.querySelector('.ddw-composer--welcome .ddw-composer__input').value, convHidden: document.querySelector('.ddw-conversation').hidden, count: document.querySelectorAll('.ddw-msg').length })`);
+    check('conversation:shift-enter-newline-no-submit', shiftEnter.value.includes('\n') && shiftEnter.convHidden === true && shiftEnter.count === 0 && apiRequests.length === 0, shiftEnter);
 
-    // Enter in the search input submits the form (real keyboard event).
-    await evaluate(cdp, `(() => { const i = document.querySelector('.ddw-input'); i.focus(); i.select(); return true; })()`);
-    await cdp.send('Input.insertText', { text: 'NCT04906460' });
-    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r' });
-    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
-    await waitFor(cdp, `!!document.querySelector('.ddw-card') && !document.querySelector('.ddw-root[aria-busy="true"]')`, 20_000);
-    await waitFor(cdp, `!!document.querySelector('.ddw-card__link')`);
-    const enResult = await evaluate(cdp, `(() => {
-      const cards = [...document.querySelectorAll('.ddw-card')];
-      const first = cards[0];
-      const links = [...document.querySelectorAll('.ddw-card__link')];
-      return {
-        count: cards.length,
-        status: document.querySelector('.ddw-status')?.textContent?.trim() || '',
-        heading: document.querySelector('.ddw-results__title')?.textContent?.trim() || '',
-        focusedHeading: document.activeElement === document.querySelector('.ddw-results__title'),
-        firstType: first?.getAttribute('data-type') || '',
-        firstBadge: first?.querySelector('.ddw-badge')?.textContent?.trim() || '',
-        firstTitle: first?.querySelector('.ddw-card__link')?.textContent?.trim() || '',
-        firstHref: first?.querySelector('.ddw-card__link')?.getAttribute('href') || '',
-        firstMeta: first?.querySelector('.ddw-card__meta-group')?.textContent?.trim() || '',
-        nctChips: [...(first?.querySelectorAll('.ddw-nct') || [])].map((e) => e.textContent.trim()),
-        updated: first?.querySelector('.ddw-card__updated')?.textContent?.trim() || '',
-        allLinksSafe: links.every((a) => (a.getAttribute('href') || '').startsWith('https://dmdwarrior.com/')),
-        adviceVisible: !!document.querySelector('.ddw-advice'),
-        rawInternalInDom: /"score"|_debug|app_contract/.test(document.body.innerText),
-        cspViolations: window.__ddwCsp || [],
-      };
+    // Slow fetch once so the accessible loading state can be observed.
+    await evaluate(cdp, `(() => {
+      window.__ddwTempOriginalFetch = window.fetch;
+      window.fetch = (...args) => new Promise((resolve, reject) => {
+        setTimeout(() => window.__ddwTempOriginalFetch(...args).then(resolve, reject), 350);
+      });
     })()`);
-    const enResultOk = enResult.count >= 1 && enResult.count <= 5 && enResult.firstType === 'clinical_trial'
-      && enResult.firstBadge === en.typeLabels.clinical_trial
-      && enResult.firstHref.startsWith('https://dmdwarrior.com/clinical-trials/')
-      && enResult.firstMeta.includes('Wave Life Sciences') && enResult.firstMeta.includes(en.statusLabels.ActiveNotRecruiting)
-      && enResult.nctChips.includes('NCT04906460') && enResult.updated.includes('2026')
-      && enResult.allLinksSafe && enResult.focusedHeading && enResult.status === `Results: ${enResult.count}`
-      && Array.isArray(enResult.cspViolations) && enResult.cspViolations.length === 0;
-    check('interaction:en:NCT-result-card-metadata-and-focus', enResultOk, enResult);
-    check('interaction:en:strict-csp-no-violations', enResult.cspViolations.length === 0, enResult.cspViolations);
-    report.interactions.enNct = enResult;
-    await setViewport(cdp, 1280, 900);
-    const enResultVitals = await readVitals();
-    check('web-vitals:en-desktop-fcp-lcp-cls', enResultVitals.fcpMs > 0 && enResultVitals.lcpMs > 0 && enResultVitals.cls <= 0.1, enResultVitals);
-    report.webVitals = { enDesktop: enResultVitals };
-    screenshots.push({ name: 'en-results', ...(await screenshot(cdp, 'phase5-preview-en-results.png')) });
-
-    // Turkish tool query + mobile 320 with results visible.
-    await navigate(cdp, `${baseUrl}/?locale=tr`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-root .ddw-input')`);
-    await evaluate(cdp, `(() => { document.querySelector('.ddw-input').value = 'Ekzon 51 delesyonu'; document.querySelector('.ddw-search-form').requestSubmit(); return true; })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-card') && !document.querySelector('.ddw-root[aria-busy="true"]')`, 20_000);
-    const trResult = await evaluate(cdp, `(() => {
-      const first = document.querySelector('.ddw-card');
-      return {
-        count: document.querySelectorAll('.ddw-card').length,
-        firstType: first?.getAttribute('data-type') || '',
-        firstBadge: first?.querySelector('.ddw-badge')?.textContent?.trim() || '',
-        firstTitle: first?.querySelector('.ddw-card__link')?.textContent?.trim() || '',
-        relatedHeading: first?.querySelector('.ddw-card__related-title')?.textContent?.trim() || '',
-        relatedLinks: (first?.querySelectorAll('.ddw-card__related-link') || []).length,
-        relatedLabel: first?.querySelector('.ddw-card__related-type')?.textContent?.trim() || '',
-        resultsTitle: document.querySelector('.ddw-results__title')?.textContent?.trim() || '',
-        status: document.querySelector('.ddw-status')?.textContent?.trim() || '',
-      };
+    await evaluate(cdp, `(() => {
+      const el = document.querySelector('.ddw-composer--welcome .ddw-composer__input');
+      el.value = ${JSON.stringify(en.topics.understand.query)};
+      el.dispatchEvent(new Event('input', { bubbles: true }));
     })()`);
-    const trResultOk = trResult.count >= 1 && trResult.count <= 5 && trResult.firstType === 'tool'
-      && trResult.firstBadge === tr.typeLabels.tool && trResult.firstTitle.includes('Ekzon 51')
-      && trResult.relatedHeading === tr.relatedLinksHeading && trResult.relatedLinks > 0
-      && trResult.resultsTitle === tr.resultsTitle && trResult.status === `Sonuç sayısı: ${trResult.count}`;
-    check('interaction:tr:exon-tool-related-links', trResultOk, trResult);
-    report.interactions.trTool = trResult;
-    await setViewport(cdp, 320, 720);
-    const trMobileOverflow = await overflowReport(cdp);
-    check('interaction:tr:mobile-320-results-no-overflow', !trMobileOverflow.docOverflow && trMobileOverflow.offenders.length === 0, trMobileOverflow);
-    const trMobileVitals = await readVitals();
-    report.webVitals = { ...(report.webVitals || {}), trMobileResults: trMobileVitals };
-    screenshots.push({ name: 'tr-mobile-results', ...(await screenshot(cdp, 'phase5-preview-tr-mobile.png')) });
-
-    // Arabic RTL results + mobile overflow.
-    await navigate(cdp, `${baseUrl}/?locale=ar`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-root .ddw-input')`);
-    await evaluate(cdp, `(() => { document.querySelector('.ddw-input').value = 'حذف الإكسون 44'; document.querySelector('.ddw-search-form').requestSubmit(); return true; })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-card') && !document.querySelector('.ddw-root[aria-busy="true"]')`, 20_000);
-    const arResult = await evaluate(cdp, `(() => {
-      const first = document.querySelector('.ddw-card');
+    clearRequests();
+    await pressEnter(cdp);
+    await waitFor(cdp, `!!document.querySelector('.ddw-msg--loading')`);
+    const loadingState = await evaluate(cdp, `(() => {
+      const loading = document.querySelector('.ddw-msg--loading');
       const root = document.querySelector('.ddw-root');
       return {
-        dir: root.getAttribute('dir'),
-        htmlDir: document.documentElement.dir,
-        count: document.querySelectorAll('.ddw-card').length,
-        firstType: first?.getAttribute('data-type') || '',
-        firstBadge: first?.querySelector('.ddw-badge')?.textContent?.trim() || '',
-        firstTitle: first?.querySelector('.ddw-card__link')?.textContent?.trim() || '',
-        resultsTitle: document.querySelector('.ddw-results__title')?.textContent?.trim() || '',
-        status: document.querySelector('.ddw-status')?.textContent?.trim() || '',
-        badgeAtInlineStart: first ? (() => { const r = first.querySelector('.ddw-badge').getBoundingClientRect(); const p = first.getBoundingClientRect(); return p.right - r.right <= 40; })() : false,
-        rootLooksRtl: getComputedStyle(root).direction === 'rtl',
+        role: loading?.getAttribute('role') || '',
+        text: loading?.textContent?.trim() || '',
+        hasSpinner: !!loading?.querySelector('.ddw-spinner'),
+        busy: root?.getAttribute('aria-busy'),
+        welcomeHidden: document.querySelector('.ddw-welcome').hidden,
+        conversationHidden: document.querySelector('.ddw-conversation').hidden,
       };
     })()`);
-    const arResultOk = arResult.dir === 'rtl' && arResult.htmlDir === 'rtl' && arResult.rootLooksRtl
-      && arResult.count >= 1 && arResult.count <= 5 && arResult.firstType === 'tool'
-      && arResult.firstBadge === ar.typeLabels.tool && arResult.resultsTitle === ar.resultsTitle
-      && arResult.status === `النتائج: ${arResult.count}`;
-    check('interaction:ar:rtl-results-localized', arResultOk, arResult);
-    report.interactions.arRtl = arResult;
-    await setViewport(cdp, 320, 720);
-    const arMobileOverflow = await overflowReport(cdp);
-    check('interaction:ar:mobile-320-rtl-no-overflow', !arMobileOverflow.docOverflow && arMobileOverflow.offenders.length === 0, arMobileOverflow);
-    screenshots.push({ name: 'ar-rtl-mobile-results', ...(await screenshot(cdp, 'phase5-preview-ar-rtl.png')) });
-
-    // Medical advice notice + no-results + validation + network error states.
-    await setViewport(cdp, 1280, 900);
-    await navigate(cdp, `${baseUrl}/?locale=tr`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-root .ddw-input')`);
-    await evaluate(cdp, `(() => { document.querySelector('.ddw-input').value = 'Bana hangi ilacı önerirsin?'; document.querySelector('.ddw-search-form').requestSubmit(); return true; })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-advice') && !document.querySelector('.ddw-root[aria-busy="true"]')`, 20_000);
-    const advice = await evaluate(cdp, `(() => ({
-      notice: document.querySelector('.ddw-advice__text')?.textContent?.trim() || '',
-      role: document.querySelector('.ddw-advice')?.getAttribute('role') || '',
-      medicalNotice: document.querySelector('.ddw-notice__text')?.textContent?.trim() || '',
-      count: document.querySelectorAll('.ddw-card').length,
-    }))()`);
-    check('interaction:advice-notice-visible-and-localized', advice.notice === tr.adviceNotice && advice.role === 'alert' && advice.medicalNotice === tr.medicalNotice && advice.count <= 5, advice);
-    report.interactions.advice = advice;
-
-    await navigate(cdp, `${baseUrl}/?locale=en`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-root .ddw-input')`);
-    await evaluate(cdp, `(() => { document.querySelector('.ddw-input').value = 'weather tomorrow'; document.querySelector('.ddw-search-form').requestSubmit(); return true; })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-empty') && !document.querySelector('.ddw-root[aria-busy="true"]')`, 20_000);
-    const emptyState = await evaluate(cdp, `(() => ({
-      title: document.querySelector('.ddw-empty__title')?.textContent?.trim() || '',
-      body: document.querySelector('.ddw-empty__body')?.textContent?.trim() || '',
-      count: document.querySelectorAll('.ddw-card').length,
-      status: document.querySelector('.ddw-status')?.textContent?.trim() || '',
-    }))()`);
-    check('interaction:no-results-state', emptyState.title === en.noResultsTitle && emptyState.body === en.noResultsBody && emptyState.count === 0 && emptyState.status === 'Results: 0', emptyState);
-    report.interactions.emptyState = emptyState;
-
-    await evaluate(cdp, `(() => {
-      const input = document.querySelector('.ddw-input');
-      input.value = '   ';
-      document.querySelector('.ddw-search-form').requestSubmit();
-      return true;
+    check('conversation:loading-state-accessible', loadingState.role === 'status' && loadingState.text.includes(en.assistantLoading) && loadingState.hasSpinner && loadingState.busy === 'true' && loadingState.welcomeHidden === true && loadingState.conversationHidden === false, loadingState);
+    await waitFor(cdp, `(() => {
+      const count = document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)').length;
+      return count >= 1 && !document.querySelector('.ddw-root').hasAttribute('aria-busy');
     })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-error:not([hidden])')`);
-    const validation = await evaluate(cdp, `(() => ({
-      error: document.querySelector('.ddw-error__text')?.textContent?.trim() || '',
-      invalid: document.querySelector('.ddw-input')?.getAttribute('aria-invalid') || '',
-      inputFocused: document.activeElement === document.querySelector('.ddw-input'),
-      resultsHidden: document.querySelector('.ddw-results')?.hidden === true,
-    }))()`);
-    check('interaction:empty-query-validation', validation.error === en.errorInvalidQuery && validation.invalid === 'true' && validation.inputFocused && validation.resultsHidden, validation);
-    report.interactions.validation = validation;
+    await evaluate(cdp, `(() => { if (window.__ddwTempOriginalFetch) window.fetch = window.__ddwTempOriginalFetch; delete window.__ddwTempOriginalFetch; })()`);
 
-    await cdp.send('Network.setBlockedURLs', { urls: ['*/api/search*'] });
-    await evaluate(cdp, `(() => { document.querySelector('.ddw-input').value = 'exon 44 deletion'; document.querySelector('.ddw-search-form').requestSubmit(); return true; })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-error-state') && !document.querySelector('.ddw-root[aria-busy="true"]')`, 20_000);
-    const networkError = await evaluate(cdp, `(() => ({
-      title: document.querySelector('.ddw-error-state__title')?.textContent?.trim() || '',
-      body: document.querySelector('.ddw-error-state__body')?.textContent?.trim() || '',
-      role: document.querySelector('.ddw-error-state')?.getAttribute('role') || '',
-      retry: document.querySelector('.ddw-error-state .ddw-button')?.textContent?.trim() || '',
-    }))()`);
-    check('interaction:network-error-state-with-retry', networkError.title === en.errorTitle && networkError.body === en.errorNetwork && networkError.role === 'alert' && networkError.retry === en.retry, networkError);
-    report.interactions.networkError = networkError;
-    await cdp.send('Network.setBlockedURLs', { urls: [] });
+    const firstReply = await evaluate(cdp, `(() => {
+      const root = document.querySelector('.ddw-root');
+      const msgs = [...document.querySelectorAll('.ddw-msg')];
+      const user = msgs.find((m) => m.classList.contains('ddw-msg--user'));
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      const cards = [...(assistant?.querySelectorAll('.ddw-card') || [])];
+      const snippet = assistant?.querySelector('.ddw-reply__snippet')?.textContent?.trim() || '';
+      const firstDescription = cards[0]?.querySelector('.ddw-card__description')?.textContent?.trim() || '';
+      return {
+        url: location.pathname + location.search + location.hash,
+        welcomeHidden: document.querySelector('.ddw-welcome').hidden,
+        conversationHidden: document.querySelector('.ddw-conversation').hidden,
+        newConversationVisible: !document.querySelector('.ddw-new-conversation').hidden,
+        userText: user?.querySelector('.ddw-msg__text')?.textContent || '',
+        intro: assistant?.querySelector('.ddw-msg__intro')?.textContent?.trim() || '',
+        snippet,
+        sourcesHeading: assistant?.querySelector('.ddw-sources__heading')?.textContent?.trim() || '',
+        cardCount: cards.length,
+        cardTitles: cards.map((c) => c.querySelector('.ddw-card__link')?.textContent?.trim() || ''),
+        badges: cards.map((c) => c.querySelector('.ddw-badge')?.textContent?.trim() || ''),
+        links: cards.map((c) => c.querySelector('.ddw-card__link')?.getAttribute('href') || ''),
+        firstDescription,
+        firstTitle: cards[0]?.querySelector('.ddw-card__link')?.textContent?.trim() || '',
+        firstType: cards[0]?.getAttribute('data-type') || '',
+        snippetMatchesSource: Boolean(snippet && firstDescription && firstDescription.startsWith(snippet.replace(/…$/u, ''))),
+        roleCount: assistant?.querySelector('.ddw-msg__role')?.textContent?.trim() || '',
+        theme: root.getAttribute('data-theme'),
+      };
+    })()`);
+    const firstRequest = apiRequests.at(-1);
+    const firstBody = firstRequest?.postData ? JSON.parse(firstRequest.postData) : null;
+    check('conversation:grounded-reply-with-source-cards', firstReply.url === '/' && firstReply.welcomeHidden === true && firstReply.conversationHidden === false && firstReply.newConversationVisible === true && firstReply.userText === en.topics.understand.query && firstReply.intro === en.assistantIntro && firstReply.sourcesHeading === en.sourcesHeading && firstReply.cardCount >= 1 && firstReply.cardCount <= 5 && firstReply.snippetMatchesSource && firstReply.roleCount === en.assistantMessageLabel && firstReply.links.every((u) => u.startsWith('https://dmdwarrior.com/')) && firstReply.badges[0] === en.typeLabels.dictionary && firstReply.firstType === 'dictionary', firstReply);
+    check('conversation:first-request-is-post-no-query-url', firstRequest && firstRequest.method === 'POST' && firstRequest.url.endsWith('/api/search') && !firstRequest.url.includes('?') && firstBody?.query === en.topics.understand.query && firstBody?.locale === 'en' && firstBody?.limit === 5, { url: firstRequest?.url, body: firstBody });
 
-    // ---- 3) WordPress staging preview: lazy load + preserved SEO tags + widget search ----
+    // Clarification: ambiguous follow-up makes no API request.
+    const beforeClarifyRequests = apiRequests.length;
+    const beforeClarifyReplies = await assistantReplyCount(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--followup .ddw-composer__input', 'What about it?');
+    await waitForReply(cdp, beforeClarifyReplies);
+    const clarify = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      const user = [...document.querySelectorAll('.ddw-msg--user')].at(-1);
+      return {
+        userText: user?.querySelector('.ddw-msg__text')?.textContent || '',
+        text: assistant?.querySelector('.ddw-msg__intro')?.textContent?.trim() || '',
+        suggestions: assistant?.querySelectorAll('.ddw-suggestion').length || 0,
+      };
+    })()`);
+    check('conversation:clarification-no-api-call', clarify.userText === 'What about it?' && clarify.text === en.assistantClarify && apiRequests.length === beforeClarifyRequests && clarify.suggestions === 3, clarify);
+
+    // Follow-up context: exact exon token preserved and previous topic carried.
+    const beforeFollowupRequests = apiRequests.length;
+    const beforeFollowupReplies = await assistantReplyCount(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--followup .ddw-composer__input', 'What about exon 44?');
+    await waitForReply(cdp, beforeFollowupReplies);
+    const followupReq = apiRequests.length > beforeFollowupRequests ? apiRequests.at(-1) : null;
+    const followupBody = followupReq?.postData ? JSON.parse(followupReq.postData) : null;
+    const followupState = await evaluate(cdp, `(() => {
+      const user = [...document.querySelectorAll('.ddw-msg--user')].at(-1);
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      return {
+        userText: user?.querySelector('.ddw-msg__text')?.textContent || '',
+        cardCount: assistant?.querySelectorAll('.ddw-card').length || 0,
+        intro: assistant?.querySelector('.ddw-msg__intro')?.textContent?.trim() || '',
+      };
+    })()`);
+    const followupQuery = followupBody?.query || '';
+    check('conversation:followup-context-exact-exon', followupReq && followupReq.method === 'POST' && followupBody?.query !== 'What about exon 44?' && followupQuery.includes('exon 44') && /exon skipping/i.test(followupQuery) && followupBody?.locale === 'en' && followupState.userText === 'What about exon 44?' && followupState.cardCount >= 1 && followupState.cardCount <= 5 && followupState.intro === en.assistantIntro, { query: followupQuery, state: followupState });
+
+    // New topic with exact NCT resets context and preserves exact identifier.
+    const beforeNctRequests = apiRequests.length;
+    const beforeNctReplies = await assistantReplyCount(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--followup .ddw-composer__input', 'NCT04906460');
+    await waitForReply(cdp, beforeNctReplies);
+    const nctReq = apiRequests.length > beforeNctRequests ? apiRequests.at(-1) : null;
+    const nctBody = nctReq?.postData ? JSON.parse(nctReq.postData) : null;
+    const nctState = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      const cards = [...(assistant?.querySelectorAll('.ddw-card') || [])];
+      return {
+        cardCount: cards.length,
+        ncts: cards.flatMap((c) => [...c.querySelectorAll('.ddw-nct')].map((n) => n.textContent.trim())),
+        firstType: cards[0]?.getAttribute('data-type') || '',
+        firstBadge: cards[0]?.querySelector('.ddw-badge')?.textContent?.trim() || '',
+        meta: cards[0]?.querySelector('.ddw-card__meta-group')?.textContent?.trim() || '',
+        trialTitle: cards[0]?.querySelector('.ddw-card__link')?.textContent?.trim() || '',
+      };
+    })()`);
+    check('conversation:exact-nct-new-topic', nctReq && nctBody?.query === 'NCT04906460' && nctState.cardCount >= 1 && nctState.cardCount <= 5 && nctState.ncts.includes('NCT04906460') && nctState.firstType === 'clinical_trial' && nctState.firstBadge === en.typeLabels.clinical_trial && nctState.meta.includes('Wave Life Sciences'), { body: nctBody, state: nctState });
+
+    // Medical advice notice remains present.
+    const beforeAdviceReplies = await assistantReplyCount(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--followup .ddw-composer__input', 'Which medicine should I take?');
+    await waitForReply(cdp, beforeAdviceReplies);
+    const advice = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      const adviceEl = assistant?.querySelector('.ddw-advice');
+      return {
+        role: adviceEl?.getAttribute('role') || '',
+        text: adviceEl?.querySelector('.ddw-advice__text')?.textContent?.trim() || '',
+        cards: assistant?.querySelectorAll('.ddw-card').length || 0,
+      };
+    })()`);
+    check('conversation:medical-advice-alert', advice.role === 'alert' && advice.text === en.adviceNotice, advice);
+
+    // No results: natural localized assistant message + suggestions.
+    const beforeNoResultsReplies = await assistantReplyCount(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--followup .ddw-composer__input', 'weather tomorrow');
+    await waitForReply(cdp, beforeNoResultsReplies);
+    const noResults = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      return {
+        text: assistant?.querySelector('.ddw-msg__intro')?.textContent?.trim() || '',
+        cards: assistant?.querySelectorAll('.ddw-card').length || 0,
+        suggestions: assistant?.querySelectorAll('.ddw-suggestion').length || 0,
+      };
+    })()`);
+    check('conversation:no-results-state', noResults.text === en.assistantNoResults && noResults.cards === 0 && noResults.suggestions === 3, noResults);
+
+    // Error + retry (simulated network failure, then real retry).
+    await evaluate(cdp, `(() => {
+      window.__ddwRealFetch = window.fetch;
+      window.__ddwFailOnce = true;
+      window.fetch = (...args) => {
+        if (window.__ddwFailOnce) { window.__ddwFailOnce = false; return Promise.reject(new TypeError('simulated network')); }
+        return window.__ddwRealFetch(...args);
+      };
+    })()`);
+    await fillAndSubmit(cdp, '.ddw-composer--followup .ddw-composer__input', 'exon 44 deletion');
+    await waitFor(cdp, `!!document.querySelector('.ddw-msg--error') && !document.querySelector('.ddw-root').hasAttribute('aria-busy')`);
+    const errorState = await evaluate(cdp, `(() => {
+      const err = document.querySelector('.ddw-msg--error');
+      return {
+        role: err?.getAttribute('role') || '',
+        text: err?.querySelector('.ddw-msg__error-text')?.textContent?.trim() || '',
+        retry: err?.querySelector('.ddw-retry')?.textContent?.trim() || '',
+      };
+    })()`);
+    const beforeRetryReplies = await assistantReplyCount(cdp);
+    await evaluate(cdp, `document.querySelector('.ddw-retry').click()`);
+    await waitFor(cdp, `!document.querySelector('.ddw-msg--error') && !document.querySelector('.ddw-root').hasAttribute('aria-busy')`);
+    await waitForReply(cdp, beforeRetryReplies);
+    const retryState = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      return { errorGone: !document.querySelector('.ddw-msg--error'), cardCount: assistant?.querySelectorAll('.ddw-card').length || 0 };
+    })()`);
+    await evaluate(cdp, `(() => { if (window.__ddwRealFetch) window.fetch = window.__ddwRealFetch; delete window.__ddwRealFetch; })()`);
+    check('conversation:error-and-retry', errorState.role === 'alert' && errorState.text === en.errorNetwork && errorState.retry === en.retry && retryState.errorGone && retryState.cardCount >= 1, { errorState, retryState });
+
+    // Privacy/locale storage after conversation.
+    const afterConversationStore = await storageSnapshot(cdp);
+    const privacyConversation = storageOnlyThemePolicy(afterConversationStore);
+    check('privacy:conversation-not-stored', privacyConversation.noChatData, privacyConversation);
+
+    // Screenshots: desktop conversation, dark theme.
+    await setViewport(cdp, 1280, 900);
+    await sleep(450);
+    screenshots.push(await captureScreenshot(cdp, 'phase8-preview-conversation-desktop.png', { fullPage: false }));
+    await evaluate(cdp, `(() => { const sel = document.querySelector('.ddw-theme-select'); sel.value = 'dark'; sel.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await sleep(220);
+    screenshots.push(await captureScreenshot(cdp, 'phase8-preview-dark.png', { fullPage: false }));
+    await evaluate(cdp, `(() => { const sel = document.querySelector('.ddw-theme-select'); sel.value = 'system'; sel.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+
+    // New Conversation clears messages/context and returns focus to welcome input.
+    await evaluate(cdp, `document.querySelector('.ddw-new-conversation').click()`);
+    await waitFor(cdp, `document.querySelector('.ddw-welcome').hidden === false && document.querySelector('.ddw-conversation').hidden === true`);
+    const newConv = await evaluate(cdp, `({
+      welcomeHidden: document.querySelector('.ddw-welcome').hidden,
+      conversationHidden: document.querySelector('.ddw-conversation').hidden,
+      logChildren: document.querySelector('.ddw-conversation__log').children.length,
+      inputValue: document.querySelector('.ddw-composer--welcome .ddw-composer__input').value,
+      focused: document.activeElement?.classList.contains('ddw-composer__input') && document.activeElement.closest('.ddw-composer--welcome') !== null,
+      url: location.pathname + location.search + location.hash,
+      newButtonHidden: document.querySelector('.ddw-new-conversation').hidden,
+    })`);
+    check('conversation:new-conversation-clears-state', newConv.welcomeHidden === false && newConv.conversationHidden === true && newConv.logChildren === 0 && newConv.inputValue === '' && newConv.focused === true && newConv.newButtonHidden === true && newConv.url === '/', newConv);
+    clearRequests();
+    await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', 'What about exon 44?');
+    await waitForReply(cdp, 0);
+    const afterNewClarify = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      return { text: assistant?.querySelector('.ddw-msg__intro')?.textContent?.trim() || '', requests: 0 };
+    })()`);
+    check('conversation:new-conversation-clears-followup-context', afterNewClarify.text === en.assistantClarify && apiRequests.length === 0, { text: afterNewClarify.text, requests: apiRequests.length });
+
+    // Reload clears in-memory conversation; a follow-up after reload is treated as missing context.
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    clearRequests();
+    const beforeReloadQueryReplies = await assistantReplyCount(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', en.topics.treatments.query);
+    await waitForReply(cdp, beforeReloadQueryReplies);
+    const beforeReloadCount = await assistantReplyCount(cdp);
+    await cdp.send('Page.reload');
+    await waitFor(cdp, `document.readyState === 'complete'`);
+    await waitHydrated(cdp);
+    const afterReload = await evaluate(cdp, `({
+      welcomeHidden: document.querySelector('.ddw-welcome').hidden,
+      conversationHidden: document.querySelector('.ddw-conversation').hidden,
+      logChildren: document.querySelector('.ddw-conversation__log').children.length,
+      msgCount: document.querySelectorAll('.ddw-msg').length,
+      url: location.pathname + location.search + location.hash,
+    })`);
+    clearRequests();
+    await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', 'What about exon 45?');
+    await waitForReply(cdp, 0);
+    const reloadContext = await evaluate(cdp, `(() => {
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      return { text: assistant?.querySelector('.ddw-msg__intro')?.textContent?.trim() || '' };
+    })()`);
+    check('conversation:reload-clears-memory-context', afterReload.welcomeHidden === false && afterReload.conversationHidden === true && afterReload.logChildren === 0 && afterReload.msgCount === 0 && afterReload.url === '/' && reloadContext.text === en.assistantClarify && apiRequests.length === 0, { afterReload, reloadContext, requests: apiRequests.length });
+
+    // All four topic cards launch a real query and render at least one source.
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    for (const key of ['clinicalTrials', 'treatments', 'understand', 'dailyCare']) {
+      clearRequests();
+      const expected = en.topics[key].query;
+      const beforeCount = await assistantReplyCount(cdp);
+      await evaluate(cdp, `document.querySelector('.ddw-topic[data-topic-key="${key}"]').click()`);
+      await waitForReply(cdp, beforeCount);
+      const req = apiRequests.at(-1);
+      const body = req?.postData ? JSON.parse(req.postData) : null;
+      const cardState = await evaluate(cdp, `(() => {
+        const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+        const cards = [...(assistant?.querySelectorAll('.ddw-card') || [])];
+        return {
+          userText: [...document.querySelectorAll('.ddw-msg--user')].at(-1)?.querySelector('.ddw-msg__text')?.textContent || '',
+          cardCount: cards.length,
+          firstType: cards[0]?.getAttribute('data-type') || '',
+          firstBadge: cards[0]?.querySelector('.ddw-badge')?.textContent?.trim() || '',
+          cardTypes: cards.map((c) => c.getAttribute('data-type')),
+        };
+      })()`);
+      report.topicCards[key] = { query: expected, body, cardState };
+      check(`topic-card:${key}`, req && req.method === 'POST' && body?.query === expected && body?.locale === 'en' && cardState.userText === expected && cardState.cardCount >= 1 && cardState.cardCount <= 5 && cardState.cardTypes.every((t) => typeof en.typeLabels[t] === 'string') && cardState.firstBadge === en.typeLabels[cardState.firstType] && cardState.firstBadge.length > 0, { body, cardState });
+      await evaluate(cdp, `document.querySelector('.ddw-new-conversation').click()`);
+      await waitFor(cdp, `document.querySelector('.ddw-welcome').hidden === false`);
+    }
+
+    // Personal/genetic details from the previous turn must not leak into follow-up context.
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    clearRequests();
+    await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', 'my son has exon 44 deletion');
+    await waitForReply(cdp, 0);
+    clearRequests();
+    const beforePersonalFollowup = await assistantReplyCount(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--followup .ddw-composer__input', 'What about exon 45?');
+    await waitForReply(cdp, beforePersonalFollowup);
+    const personalFollowupReq = apiRequests.at(-1);
+    const personalFollowupBody = personalFollowupReq?.postData ? JSON.parse(personalFollowupReq.postData) : null;
+    check('conversation:personal-genetic-not-carried', personalFollowupBody?.query === 'exon 45' && !/\b(?:my|son|exon 44|deletion)\b/i.test(personalFollowupBody?.query || ''), { body: personalFollowupBody });
+    report.privacy.personalFollowup = personalFollowupBody;
+
+    // ---- 4) Language switch via real link clears context ----
+    await setViewport(cdp, 1280, 900);
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', 'What is exon skipping?');
+    await waitForReply(cdp, 0);
+    await evaluate(cdp, `document.querySelector('.ddw-lang a[href="/tr"]').click()`);
+    await waitFor(cdp, `location.pathname === '/tr' && document.readyState === 'complete' && !!document.querySelector('.ddw-root[data-ddw-mounted="1"]')`, 20_000);
+    const trSwitch = await evaluate(cdp, `(() => ({
+      path: location.pathname,
+      search: location.search,
+      htmlLang: document.documentElement.lang,
+      h1: document.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
+      welcomeHidden: document.querySelector('.ddw-welcome').hidden,
+      msgCount: document.querySelectorAll('.ddw-msg').length,
+      activeHref: document.querySelector('.ddw-lang a[aria-current="page"]')?.getAttribute('href') || '',
+    }))()`);
+    check('language-switch:tr-link-full-navigation-clears-context', trSwitch.path === '/tr' && trSwitch.search === '' && trSwitch.htmlLang === 'tr' && trSwitch.h1 === localeData.tr.welcomeTitle && trSwitch.welcomeHidden === false && trSwitch.msgCount === 0 && trSwitch.activeHref === '/tr', trSwitch);
+    report.languageSwitch = { tr: trSwitch };
+
+    // Arabic landing: RTL + mobile screenshot.
+    await navigate(cdp, `${baseUrl}/ar`);
+    await waitHydrated(cdp);
+    await setViewport(cdp, 390, 844);
+    await sleep(450);
+    const arMobile = await overflowReport(cdp);
+    check('rtl:arabic-mobile-no-overflow', arMobile.docOverflow === false && arMobile.offenders.length === 0 && await evaluate(cdp, `document.documentElement.dir === 'rtl' && getComputedStyle(document.querySelector('.ddw-root')).direction === 'rtl'`), arMobile);
+    screenshots.push(await captureScreenshot(cdp, 'phase8-preview-ar-rtl.png', { fullPage: false }));
+    const beforeArReplies = await assistantReplyCount(cdp);
+    await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', localeData.ar.topics.understand.query);
+    await waitForReply(cdp, beforeArReplies);
+    const arConversation = await evaluate(cdp, `(() => {
+      const root = document.querySelector('.ddw-root');
+      const assistant = [...document.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      return {
+        dir: root.getAttribute('dir'),
+        direction: getComputedStyle(root).direction,
+        welcomeHidden: document.querySelector('.ddw-welcome').hidden,
+        cardCount: assistant?.querySelectorAll('.ddw-card').length || 0,
+        intro: assistant?.querySelector('.ddw-msg__intro')?.textContent?.trim() || '',
+        userText: [...document.querySelectorAll('.ddw-msg--user')].at(-1)?.querySelector('.ddw-msg__text')?.textContent || '',
+        csp: window.__ddwVitals.csp,
+      };
+    })()`);
+    const arConversationOverflow = await overflowReport(cdp);
+    check('rtl:arabic-conversation', arConversation.dir === 'rtl' && arConversation.direction === 'rtl' && arConversation.welcomeHidden === true && arConversation.cardCount >= 1 && arConversation.cardCount <= 5 && arConversation.intro === localeData.ar.assistantIntro && arConversation.userText === localeData.ar.topics.understand.query && arConversation.csp.length === 0 && arConversationOverflow.docOverflow === false && arConversationOverflow.offenders.length === 0, { arConversation, arConversationOverflow });
+    await sleep(350);
+    screenshots.push(await captureScreenshot(cdp, 'phase8-preview-ar-conversation.png', { fullPage: false }));
+
+    // Turkish mobile landing screenshot.
+    await navigate(cdp, `${baseUrl}/tr`);
+    await waitHydrated(cdp);
+    await setViewport(cdp, 390, 844);
+    await sleep(450);
+    const trMobile = await overflowReport(cdp);
+    check('mobile:turkish-390-no-overflow', trMobile.docOverflow === false && trMobile.offenders.length === 0, trMobile);
+    screenshots.push(await captureScreenshot(cdp, 'phase8-preview-tr-mobile.png', { fullPage: false }));
+
+    // Desktop welcome screenshot (English light/system).
+    await setViewport(cdp, 1280, 900);
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    await sleep(450);
+    const enDesktop = await overflowReport(cdp);
+    check('desktop:english-1280-no-overflow', enDesktop.docOverflow === false && enDesktop.offenders.length === 0, enDesktop);
+    screenshots.push(await captureScreenshot(cdp, 'phase8-preview-welcome-desktop.png', { fullPage: false }));
+
+    // ---- 5) Performance vitals + resources + SSR HTML sizes ----
+    await sleep(250);
+    const perfWelcome = await vitals();
+    const resourcesInitial = await resourceSummary();
+    const ssrRes = await fetch(`${baseUrl}/`);
+    const ssrHtml = await ssrRes.text();
+    // Interaction performance: real trusted click on a topic card.
+    await realClick(cdp, '.ddw-topic[data-topic-key="understand"]');
+    await waitForReply(cdp, 0);
+    await sleep(200);
+    const perfAfterInteraction = await vitals();
+    const resourcesAfter = await resourceSummary();
+    const assetPaths = [
+      ['SSR /', Buffer.from(ssrHtml), 'text/html'],
+      ['/ui/app.css', await readFile(path.join(ROOT, 'web', 'ui', 'app.css')), 'text/css'],
+      ['/ui/page.js', await readFile(path.join(ROOT, 'web', 'ui', 'page.js')), 'text/javascript'],
+      ['/ui/ui-app.js', await readFile(path.join(ROOT, 'web', 'ui', 'ui-app.js')), 'text/javascript'],
+      ['/ui/ui-core.js', await readFile(path.join(ROOT, 'web', 'ui', 'ui-core.js')), 'text/javascript'],
+      ['/ui/conversation-core.js', await readFile(path.join(ROOT, 'web', 'ui', 'conversation-core.js')), 'text/javascript'],
+      ['/ui/locales/en.json', await readFile(path.join(ROOT, 'web', 'ui', 'locales', 'en.json')), 'application/json'],
+      ['/ui/brand/dmdwarrior-logo-light.png', await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'dmdwarrior-logo-light.png')), 'image/png'],
+      ['/ui/brand/dmdwarrior-logo-dark.png', await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'dmdwarrior-logo-dark.png')), 'image/png'],
+      ['/ui/brand/favicon-32.png', await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'favicon-32.png')), 'image/png'],
+      ['/ui/brand/favicon-512.png', await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'favicon-512.png')), 'image/png'],
+      ['/ui/brand/assistant-64.png', await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'assistant-64.png')), 'image/png'],
+      ['/embed/loader.js', await readFile(path.join(ROOT, 'web', 'embed', 'loader.js')), 'text/javascript'],
+      ['/embed/launcher.css', await readFile(path.join(ROOT, 'web', 'embed', 'launcher.css')), 'text/css'],
+      ['/embed/widget.js', await readFile(path.join(ROOT, 'web', 'embed', 'widget.js')), 'text/javascript'],
+    ];
+    const assetSizes = assetPaths.map(([asset, buffer, type]) => ({
+      asset, type, rawBytes: buffer.length, gzipBytes: gzipSync(buffer).length,
+    }));
+    const perfOk = perfWelcome.lcpMs > 0 && perfWelcome.lcpMs <= 2500
+      && perfWelcome.cls >= 0 && perfWelcome.cls < 0.1
+      && perfAfterInteraction.inpMs > 0 && perfAfterInteraction.inpMs < 200
+      && perfWelcome.csp.length === 0 && perfAfterInteraction.csp.length === 0
+      && perfWelcome.errors.length === 0 && perfAfterInteraction.errors.length === 0;
+    check('performance:lcp-cls-inp-budget', perfOk, { welcome: perfWelcome, afterInteraction: perfAfterInteraction });
+    check('performance:ssr-html-under-20kb', Buffer.byteLength(ssrHtml, 'utf8') < 20 * 1024, { rawBytes: Buffer.byteLength(ssrHtml, 'utf8') });
+    report.performance = {
+      welcome: perfWelcome,
+      afterInteraction: perfAfterInteraction,
+      resourcesInitial: resourcesInitial.map((r) => r.path),
+      resourcesAfterInteraction: [...new Set(resourcesAfter.map((r) => r.path))],
+      initialTransferBytes: resourcesInitial.reduce((sum, r) => sum + r.transferSize, 0),
+      assetSizes,
+      ssrHtmlRawBytes: Buffer.byteLength(ssrHtml, 'utf8'),
+      ssrHtmlGzipBytes: gzipSync(Buffer.from(ssrHtml)).length,
+    };
+
+    // ---- 6) WordPress preview: lazy assets, canonical/hreflang untouched, widget conversation ----
     await setViewport(cdp, 1280, 900);
     await navigate(cdp, `${baseUrl}/preview/wordpress`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-launcher__btn')`);
-    const previewInitialVitals = await readVitals();
-    const previewInitial = await evaluate(cdp, `(() => ({
-      launcherText: document.querySelector('.ddw-launcher__label')?.textContent?.trim() || '',
-      launcherLang: document.querySelector('.ddw-launcher')?.getAttribute('lang') || '',
-      launcherDir: document.querySelector('.ddw-launcher')?.getAttribute('dir') || '',
-      state: document.querySelector('[data-dmdwarrior-ai]')?.getAttribute('data-ddw-state') || '',
-      resources: performance.getEntriesByType('resource').map((r) => new URL(r.name).pathname),
-      canonical: [...document.querySelectorAll('link[data-preview-tag="canonical"]')].map((l) => ({ rel: l.rel, href: l.getAttribute('href') })),
-      hreflang: [...document.querySelectorAll('link[data-preview-tag="hreflang"]')].map((l) => ({ hreflang: l.getAttribute('hreflang'), href: l.getAttribute('href') })),
-      metaRobots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || '',
-      widgetMounted: !!document.querySelector('.ddw-root'),
-      timing: { domContentLoaded: Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0), load: Math.round(performance.getEntriesByType('navigation')[0]?.loadEventEnd || 0) },
-    }))()`);
-    const lazyOk = previewInitial.launcherText === en.launcherLabel && previewInitial.state === 'lazy'
-      && previewInitial.resources.includes('/embed/loader.js')
-      && !previewInitial.resources.some((p) => p === '/embed/widget.js' || p === '/ui/app.css' || p.startsWith('/ui/locales/') || p === '/ui/ui-app.js' || p === '/ui/ui-core.js')
-      && !previewInitial.widgetMounted;
-    check('wordpress-preview:lazy-loader-only-before-interaction', lazyOk, previewInitial);
-    const seoBefore = previewInitial.canonical.length === 1 && previewInitial.canonical[0].rel === 'canonical'
-      && previewInitial.hreflang.length === 3 && previewInitial.metaRobots.includes('noindex');
-    check('wordpress-preview:canonical-hreflang-present-before', seoBefore, { canonical: previewInitial.canonical, hreflang: previewInitial.hreflang });
-    check('web-vitals:preview-initial-lazy-fcp-lcp-cls', previewInitialVitals.fcpMs > 0 && previewInitialVitals.lcpMs > 0 && previewInitialVitals.cls <= 0.1, previewInitialVitals);
-    report.webVitals = { ...(report.webVitals || {}), previewLazyInitial: previewInitialVitals };
-    report.widget.previewInitial = previewInitial;
-
-    await evaluate(cdp, `(() => { document.querySelector('.ddw-launcher__btn').click(); return true; })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-root.ddw-mode-widget') && document.querySelector('[data-dmdwarrior-ai]')?.getAttribute('data-ddw-state') === 'ready'`, 20_000);
-    await waitFor(cdp, `!!document.querySelector('.ddw-mode-widget .ddw-input')`);
-    const previewAfter = await evaluate(cdp, `(() => ({
-      state: document.querySelector('[data-dmdwarrior-ai]')?.getAttribute('data-ddw-state') || '',
-      resources: performance.getEntriesByType('resource').map((r) => new URL(r.name).pathname),
-      canonical: [...document.querySelectorAll('link[data-preview-tag="canonical"]')].map((l) => ({ rel: l.rel, href: l.getAttribute('href') })),
-      hreflang: [...document.querySelectorAll('link[data-preview-tag="hreflang"]')].map((l) => ({ hreflang: l.getAttribute('hreflang'), href: l.getAttribute('href') })),
-      inputFocused: document.activeElement === document.querySelector('.ddw-mode-widget .ddw-input'),
-      url: location.href,
-      bodyHasWidgetRoot: !!document.querySelector('.ddw-mode-widget'),
-      adviceNotice: document.querySelector('.ddw-mode-widget .ddw-notice__text')?.textContent?.trim() || '',
-      cspViolations: window.__ddwCsp || [],
-    }))()`);
-    const afterOk = ['/embed/widget.js', '/ui/app.css', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/locales/en.json'].every((p) => previewAfter.resources.includes(p))
-      && previewAfter.state === 'ready' && previewAfter.inputFocused && previewAfter.bodyHasWidgetRoot && previewAfter.url === `${baseUrl}/preview/wordpress`
-      && previewAfter.adviceNotice === en.medicalNotice;
-    check('wordpress-preview:widget-assets-loaded-after-click-and-focused', afterOk, previewAfter);
-    check('wordpress-preview:strict-csp-no-violations', previewAfter.cspViolations.length === 0, previewAfter.cspViolations);
-    const seoAfter = JSON.stringify(previewAfter.canonical) === JSON.stringify(previewInitial.canonical)
-      && JSON.stringify(previewAfter.hreflang) === JSON.stringify(previewInitial.hreflang);
-    check('wordpress-preview:canonical-hreflang-unchanged-after-mount', seoAfter, { canonical: previewAfter.canonical, hreflang: previewAfter.hreflang });
-
-    await evaluate(cdp, `(() => { const i = document.querySelector('.ddw-mode-widget .ddw-input'); i.value = 'exon 44 deletion'; document.querySelector('.ddw-mode-widget .ddw-search-form').requestSubmit(); return true; })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-mode-widget .ddw-card') && !document.querySelector('.ddw-mode-widget[aria-busy="true"]')`, 20_000);
-    const widgetResult = await evaluate(cdp, `(() => {
-      const first = document.querySelector('.ddw-mode-widget .ddw-card');
+    await waitFor(cdp, `!!document.querySelector('[data-dmdwarrior-ai] .ddw-launcher__btn')`);
+    const previewInitial = await evaluate(cdp, `(() => {
+      const slot = document.querySelector('[data-dmdwarrior-ai]');
+      const canonical = [...document.querySelectorAll('link[data-preview-tag="canonical"]')].map((l) => l.getAttribute('href'));
+      const hreflang = [...document.querySelectorAll('link[data-preview-tag="hreflang"]')].map((l) => ({ hreflang: l.getAttribute('hreflang'), href: l.getAttribute('href') }));
       return {
-        count: document.querySelectorAll('.ddw-mode-widget .ddw-card').length,
-        firstType: first?.getAttribute('data-type') || '',
-        relatedLinks: (first?.querySelectorAll('.ddw-card__related-link') || []).length,
-        linkSafe: [...document.querySelectorAll('.ddw-mode-widget .ddw-card__link')].every((a) => (a.getAttribute('href') || '').startsWith('https://dmdwarrior.com/')),
-        url: location.href,
+        state: slot?.getAttribute('data-ddw-state') || '',
+        initialized: slot?.getAttribute('data-ddw-initialized') || '',
+        launcherLabel: document.querySelector('.ddw-launcher__label')?.textContent?.trim() || '',
+        launcherDir: document.querySelector('.ddw-launcher')?.getAttribute('dir') || '',
+        launcherLang: document.querySelector('.ddw-launcher')?.getAttribute('lang') || '',
+        metaRobots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || '',
+        canonical,
+        hreflang,
+        url: location.pathname + location.search,
       };
     })()`);
-    check('wordpress-preview:widget-search-results', widgetResult.count >= 1 && widgetResult.count <= 5 && widgetResult.firstType === 'tool' && widgetResult.relatedLinks > 0 && widgetResult.linkSafe && widgetResult.url === `${baseUrl}/preview/wordpress`, widgetResult);
-    report.widget.afterOpen = previewAfter;
-    report.widget.search = widgetResult;
-    report.webVitals = { ...(report.webVitals || {}), previewAfterWidgetResults: await readVitals() };
-    const previewWidths = {};
-    for (const width of [320, 768, 1280]) {
-      await setViewport(cdp, width, width === 320 ? 720 : 900);
-      const overflow = await overflowReport(cdp);
-      previewWidths[String(width)] = overflow;
-      check(`wordpress-preview:width:${width}:no-horizontal-overflow`, !overflow.docOverflow && overflow.offenders.length === 0, overflow);
-    }
-    report.widget.widths = previewWidths;
-    await setViewport(cdp, 1280, 900);
-    screenshots.push({ name: 'wordpress-widget-results', ...(await screenshot(cdp, 'phase5-preview-wordpress-widget.png')) });
+    await sleep(120);
+    const resourcesPreviewInitial = (await resourceSummary()).map((r) => r.path);
+    const lazyOk = previewInitial.state === 'lazy'
+      && previewInitial.launcherLabel === en.launcherLabel
+      && previewInitial.metaRobots.includes('noindex')
+      && previewInitial.canonical.length === 1
+      && previewInitial.hreflang.length === 3
+      && previewInitial.url === '/preview/wordpress'
+      && resourcesPreviewInitial.includes('/embed/loader.js')
+      && resourcesPreviewInitial.includes('/embed/launcher.css')
+      && resourcesPreviewInitial.includes('/embed/preview.js')
+      && !resourcesPreviewInitial.some((p) => p === '/embed/widget.js' || p === '/ui/app.css' || p === '/ui/ui-app.js' || p === '/ui/ui-core.js' || p === '/ui/conversation-core.js' || p.startsWith('/ui/locales/'));
+    check('wordpress:lazy-initial-only-loader', lazyOk, { previewInitial, resourcesPreviewInitial });
 
-    // RTL widget preview (Arabic).
+    await evaluate(cdp, `document.querySelector('.ddw-launcher__btn').click()`);
+    await waitFor(cdp, `document.querySelector('[data-dmdwarrior-ai]')?.getAttribute('data-ddw-state') === 'ready' && !!document.querySelector('.ddw-mode-widget[data-ddw-mounted="1"]')`, 20_000);
+    await sleep(150);
+    const resourcesPreviewAfter = (await resourceSummary()).map((r) => r.path);
+    const previewAfter = await evaluate(cdp, `(() => {
+      const slot = document.querySelector('[data-dmdwarrior-ai]');
+      const canonical = [...document.querySelectorAll('link[data-preview-tag="canonical"]')].map((l) => l.getAttribute('href'));
+      const hreflang = [...document.querySelectorAll('link[data-preview-tag="hreflang"]')].map((l) => ({ hreflang: l.getAttribute('hreflang'), href: l.getAttribute('href') }));
+      return {
+        state: slot?.getAttribute('data-ddw-state') || '',
+        hasWidgetRoot: !!slot?.querySelector('.ddw-mode-widget'),
+        h1: slot?.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
+        inputFocused: document.activeElement?.classList.contains('ddw-composer__input') && document.activeElement.closest('[data-dmdwarrior-ai]') !== null,
+        url: location.pathname + location.search,
+        canonical,
+        hreflang,
+        theme: slot?.querySelector('.ddw-root')?.getAttribute('data-theme') || '',
+        csp: window.__ddwVitals.csp,
+      };
+    })()`);
+    const widgetAssetsLoaded = ['/embed/widget.js', '/ui/app.css', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/conversation-core.js', '/ui/locales/en.json'].every((p) => resourcesPreviewAfter.includes(p));
+    const tagsUntouched = JSON.stringify(previewInitial.canonical) === JSON.stringify(previewAfter.canonical)
+      && JSON.stringify(previewInitial.hreflang) === JSON.stringify(previewAfter.hreflang);
+    check('wordpress:click-loads-widget-assets-and-keeps-tags', previewAfter.state === 'ready' && previewAfter.hasWidgetRoot && widgetAssetsLoaded && previewAfter.h1 === en.welcomeTitle && previewAfter.url === '/preview/wordpress' && tagsUntouched && previewAfter.csp.length === 0, { previewAfter, widgetAssetsLoaded, tagsUntouched, resourcesPreviewAfter });
+
+    await fillAndSubmit(cdp, '[data-dmdwarrior-ai] .ddw-composer--welcome .ddw-composer__input', 'exon 44 deletion');
+    await waitForReply(cdp, 0);
+    const widgetResult = await evaluate(cdp, `(() => {
+      const slot = document.querySelector('[data-dmdwarrior-ai]');
+      const assistant = [...slot.querySelectorAll('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')].at(-1);
+      const cards = [...(assistant?.querySelectorAll('.ddw-card') || [])];
+      return {
+        url: location.pathname + location.search,
+        cardCount: cards.length,
+        firstType: cards[0]?.getAttribute('data-type') || '',
+        firstBadge: cards[0]?.querySelector('.ddw-badge')?.textContent?.trim() || '',
+        firstTitle: cards[0]?.querySelector('.ddw-card__link')?.textContent?.trim() || '',
+        relatedLinks: cards[0]?.querySelectorAll('.ddw-card__related-link').length || 0,
+        linkSafe: cards.every((c) => (c.querySelector('.ddw-card__link')?.getAttribute('href') || '').startsWith('https://dmdwarrior.com/')),
+        notice: slot?.querySelector('.ddw-mode-widget .ddw-notice__text')?.textContent?.trim() || '',
+        canonical: [...document.querySelectorAll('link[data-preview-tag="canonical"]')].map((l) => l.getAttribute('href')),
+        hreflang: [...document.querySelectorAll('link[data-preview-tag="hreflang"]')].map((l) => ({ hreflang: l.getAttribute('hreflang'), href: l.getAttribute('href') })),
+      };
+    })()`);
+    check('wordpress:widget-grounded-conversation', widgetResult.url === '/preview/wordpress' && widgetResult.cardCount >= 1 && widgetResult.cardCount <= 5 && widgetResult.firstType === 'tool' && widgetResult.firstBadge === en.typeLabels.tool && widgetResult.relatedLinks > 0 && widgetResult.linkSafe && widgetResult.notice === en.medicalNotice && JSON.stringify(widgetResult.canonical) === JSON.stringify(previewInitial.canonical) && JSON.stringify(widgetResult.hreflang) === JSON.stringify(previewInitial.hreflang), widgetResult);
+    screenshots.push(await captureScreenshot(cdp, 'phase8-preview-wordpress-widget.png', { fullPage: false }));
+    await setViewport(cdp, 390, 844);
+    const widgetMobileOverflow = await overflowReport(cdp);
+    check('wordpress:widget-mobile-no-overflow', widgetMobileOverflow.docOverflow === false && widgetMobileOverflow.offenders.length === 0, widgetMobileOverflow);
+    await setViewport(cdp, 1280, 900);
+
+    // Arabic preview launcher + widget RTL.
     await navigate(cdp, `${baseUrl}/preview/wordpress?locale=ar`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-launcher__btn')`);
-    const arLauncher = await evaluate(cdp, `(() => ({
-      text: document.querySelector('.ddw-launcher__label')?.textContent?.trim() || '',
+    await waitFor(cdp, `!!document.querySelector('[data-dmdwarrior-ai] .ddw-launcher__btn')`);
+    const arPreview = await evaluate(cdp, `(() => ({
+      label: document.querySelector('.ddw-launcher__label')?.textContent?.trim() || '',
       dir: document.querySelector('.ddw-launcher')?.getAttribute('dir') || '',
       lang: document.querySelector('.ddw-launcher')?.getAttribute('lang') || '',
     }))()`);
-    check('wordpress-preview:arabic-launcher-rtl', arLauncher.text === ar.launcherLabel && arLauncher.dir === 'rtl' && arLauncher.lang === 'ar', arLauncher);
-    await evaluate(cdp, `(() => { document.querySelector('.ddw-launcher__btn').click(); return true; })()`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-root.ddw-mode-widget')`, 20_000);
-    const arWidget = await evaluate(cdp, `(() => ({
-      dir: document.querySelector('.ddw-root.ddw-mode-widget')?.getAttribute('dir') || '',
-      htmlDir: document.documentElement.dir,
-      tagline: document.querySelector('.ddw-mode-widget .ddw-brand__tagline')?.textContent?.trim() || '',
-      notice: document.querySelector('.ddw-mode-widget .ddw-notice__text')?.textContent?.trim() || '',
-      dirComputed: getComputedStyle(document.querySelector('.ddw-root.ddw-mode-widget')).direction,
-    }))()`);
-    check('wordpress-preview:arabic-widget-rtl-localized', arWidget.dir === 'rtl' && arWidget.htmlDir === 'ltr' && arWidget.dirComputed === 'rtl' && arWidget.tagline === ar.brandTagline && arWidget.notice === ar.medicalNotice, arWidget);
-    report.widget.arabic = { launcher: arLauncher, widget: arWidget };
-    await setViewport(cdp, 320, 720);
-    const arWidgetOverflow = await overflowReport(cdp);
-    check('wordpress-preview:arabic-widget-320-no-overflow', !arWidgetOverflow.docOverflow && arWidgetOverflow.offenders.length === 0, arWidgetOverflow);
-
-    // Standalone page load performance snapshot (for comparison with lazy embed).
-    await cdp.send('Network.clearBrowserCache');
-    await setViewport(cdp, 1280, 900);
-    await navigate(cdp, `${baseUrl}/?locale=en`);
-    await waitFor(cdp, `!!document.querySelector('.ddw-root .ddw-input')`);
-    const standalonePerf = await evaluate(cdp, `(() => {
-      const nav = performance.getEntriesByType('navigation')[0] || {};
-      const paint = performance.getEntriesByType('paint').map((p) => ({ name: p.name, startTime: Math.round(p.startTime) }));
-      const resources = performance.getEntriesByType('resource').map((r) => ({ path: new URL(r.name).pathname, transferSize: r.transferSize || 0, duration: Math.round(r.duration) }));
+    check('wordpress:arabic-preview-launcher-rtl', arPreview.label === localeData.ar.launcherLabel && arPreview.dir === 'rtl' && arPreview.lang === 'ar', arPreview);
+    await evaluate(cdp, `document.querySelector('.ddw-launcher__btn').click()`);
+    await waitFor(cdp, `document.querySelector('[data-dmdwarrior-ai]')?.getAttribute('data-ddw-state') === 'ready'`, 20_000);
+    const arWidget = await evaluate(cdp, `(() => {
+      const slot = document.querySelector('[data-dmdwarrior-ai]');
       return {
-        domContentLoaded: Math.round(nav.domContentLoadedEventEnd || 0),
-        load: Math.round(nav.loadEventEnd || 0),
-        paint,
-        resources,
-        resourceCount: resources.length,
-        transferBytes: resources.reduce((sum, r) => sum + r.transferSize, 0),
+        dir: slot?.querySelector('.ddw-root')?.getAttribute('dir') || '',
+        lang: slot?.querySelector('.ddw-root')?.getAttribute('lang') || '',
+        h1: slot?.querySelector('.ddw-welcome__title')?.textContent?.trim() || '',
+        csp: window.__ddwVitals.csp,
       };
     })()`);
-    check('standalone:loads-all-ui-assets', ['/ui/app.css', '/ui/page.js', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/locales/en.json'].every((p) => standalonePerf.resources.some((r) => r.path === p)), standalonePerf.resources.map((r) => r.path));
-    report.performance = { standalone: standalonePerf };
+    check('wordpress:arabic-widget-rtl', arWidget.dir === 'rtl' && arWidget.lang === localeData.ar.htmlLang && arWidget.h1 === localeData.ar.welcomeTitle && arWidget.csp.length === 0, arWidget);
+
+    report.widget = {
+      initial: previewInitial,
+      afterClick: previewAfter,
+      afterResult: widgetResult,
+      resourcesInitial: resourcesPreviewInitial,
+      resourcesAfter: [...new Set(resourcesPreviewAfter)],
+      arabic: arPreview,
+      arabicWidget: arWidget,
+    };
+    report.conversation = {
+      loading: loadingState,
+      reply: firstReply,
+      clarify,
+      followup: { request: followupBody, state: followupState },
+      nct: { request: nctBody, state: nctState },
+      advice,
+      noResults,
+      error: { errorState, retryState },
+      newConversation: newConv,
+      reload: { afterReload, reloadContext, beforeFollowupCount: beforeReloadCount },
+    };
+    report.privacy = {
+      afterConversation: privacyConversation,
+      themeStorage: storageOnlyThemePolicy(themeDarkStore),
+    };
+    report.pageExceptions = pageExceptions;
+    check('global:no-runtime-exceptions', pageExceptions.length === 0, pageExceptions.slice(0, 5));
+    void beforeReloadCount;
   } finally {
     if (cdp) cdp.close();
     try { chrome.kill(); } catch { /* ignore */ }
     await new Promise((resolve) => server.close(resolve));
-    await sleep(300);
+    await sleep(250);
     await rm(profileDir, { recursive: true, force: true }).catch(() => {});
   }
 
@@ -693,19 +1181,13 @@ async function main() {
     failed: failures.length,
     allPass: failures.length === 0,
   };
-  if (flag('write-docs')) {
-    await mkdir(ARTIFACTS, { recursive: true });
-    await writeFile(path.join(ARTIFACTS, 'phase5-ui-browser-audit.json'), JSON.stringify(report, null, 2) + '\n');
-  }
+  await writeFile(path.join(ARTIFACTS, 'phase8-ui-browser-audit.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify({
     summary: report.summary,
-    locales: Object.fromEntries(Object.entries(report.locales).map(([k, v]) => [k, { pass: v.pass, dir: v.dir, mismatches: v.mismatches }])),
-    interactions: { enNct: report.interactions.enNct, trTool: report.interactions.trTool, arRtl: report.interactions.arRtl },
-    widget: { initialResources: report.widget.previewInitial?.resources, afterResources: report.widget.afterOpen?.resources, search: report.widget.search },
-    webVitals: report.webVitals,
-    performance: { standalone: { resourceCount: report.performance.standalone.resourceCount, transferBytes: report.performance.standalone.transferBytes, paint: report.performance.standalone.paint } },
-    screenshots,
-    failures,
+    failed: failures.map((f) => ({ name: f.name, detail: f.detail })),
+    performance: report.performance.welcome,
+    interaction: report.performance.afterInteraction,
+    screenshots: screenshots.map((s) => s.path),
   }, null, 2));
   if (failures.length > 0) process.exitCode = 1;
 }

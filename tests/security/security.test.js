@@ -151,17 +151,19 @@ test('CORS headers are applied to static UI/locale assets served by Express for 
   }
 });
 
-test('strict security headers and CSP are present on HTML, API and static responses', async () => {
+test('strict security headers and CSP are present on landing, preview, API and static responses', async () => {
   const srv = await listen(makeApp({ config: { trustProxy: 1 } }));
   try {
-    for (const [pathName, init] of [
-      ['/', {}],
+    const nonLanding = [
       ['/preview/wordpress', {}],
       ['/health', {}],
       ['/ui/app.css', {}],
+      ['/robots.txt', {}],
+      ['/sitemap.xml', {}],
       ['/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: 'exon 44', locale: 'en' }) }],
-      ['/', { headers: { 'X-Forwarded-Proto': 'https' } }],
-    ]) {
+      ['/does-not-exist', {}],
+    ];
+    for (const [pathName, init] of nonLanding) {
       const res = await fetch(`${srv.base}${pathName}`, init);
       assert.equal(res.headers.get('x-content-type-options'), 'nosniff', pathName);
       assert.equal(res.headers.get('x-frame-options'), 'DENY', pathName);
@@ -175,6 +177,28 @@ test('strict security headers and CSP are present on HTML, API and static respon
       assert.match(csp, /script-src 'self'/);
       assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*/);
       assert.match(res.headers.get('permissions-policy') || '', /camera=\(\)/, pathName);
+    }
+
+    for (const [pathName, init] of [
+      ['/', {}],
+      ['/tr', {}],
+      ['/', { headers: { 'X-Forwarded-Proto': 'https' } }],
+    ]) {
+      const res = await fetch(`${srv.base}${pathName}`, init);
+      assert.equal(res.headers.get('x-content-type-options'), 'nosniff', pathName);
+      assert.equal(res.headers.get('x-frame-options'), 'DENY', pathName);
+      assert.equal(res.headers.get('referrer-policy'), 'no-referrer', pathName);
+      assert.equal(res.headers.get('x-robots-tag'), 'index, follow', pathName);
+      assert.equal(res.headers.get('x-powered-by'), null, pathName);
+      const csp = res.headers.get('content-security-policy') || '';
+      assert.notEqual(csp, CSP_HEADER, pathName);
+      assert.match(csp, /^default-src 'none'; script-src 'self' 'sha256-[A-Za-z0-9+/=]+'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'$/, pathName);
+      assert.match(csp, /default-src 'none'/);
+      assert.match(csp, /frame-ancestors 'none'/);
+      assert.match(csp, /script-src 'self'/);
+      assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*/);
+      assert.match(res.headers.get('permissions-policy') || '', /camera=\(\)/, pathName);
+      await res.text();
       if (init.headers?.['X-Forwarded-Proto'] === 'https') {
         assert.match(res.headers.get('strict-transport-security') || '', /max-age=15552000/);
       } else {
@@ -190,10 +214,21 @@ test('UI documents contain no inline script or inline style under the strict CSP
   const srv = await listen(makeApp());
   try {
     for (const route of ['/', '/preview/wordpress']) {
-      const text = await (await fetch(`${srv.base}${route}`)).text();
-      assert.doesNotMatch(text, /<script(?![^>]*\bsrc=)[^>]*>/i, route);
+      const res = await fetch(`${srv.base}${route}`);
+      const text = await res.text();
+      assert.doesNotMatch(text, /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/i, route);
       assert.doesNotMatch(text, /<style\b/i, route);
       assert.doesNotMatch(text, /\son\w+\s*=/i, route);
+      if (route === '/') {
+        const ldMatch = text.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+        assert.ok(ldMatch, 'landing page has one JSON-LD data block');
+        assert.doesNotThrow(() => JSON.parse(ldMatch[1]));
+        const csp = res.headers.get('content-security-policy') || '';
+        assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*/);
+        assert.match(csp, /'sha256-[A-Za-z0-9+/=]+'/);
+      } else {
+        assert.doesNotMatch(text, /application\/ld\+json/);
+      }
     }
   } finally {
     await srv.close();

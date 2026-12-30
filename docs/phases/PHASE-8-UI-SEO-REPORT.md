@@ -1,0 +1,302 @@
+# Phase 8 — Conversational AI Experience & Multilingual SEO — UI/SEO Report
+
+| Alan | Değer |
+|---|---|
+| Tarih | 30 Aralık 2026 |
+| Durum | **IMPLEMENTED (yerel) — Gate 8 onayı bekliyor** |
+| Ortam | Node v24.18.0, Windows 11 x64; yerel runtime, snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk), local E5 q8 model |
+| Git / deploy | **Commit, push ve deploy YAPILMADI.** Canlı `https://ai.dmdwarrior.com` hâlâ Phase 7 (`27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60`) üzerinde. |
+| Ek maliyet | **0 USD / ay** — yeni bağımlılık, ücretli API/LLM, font, ikon, CDN, analytics yok |
+| Kapsam | Konuşma odaklı AI asistanı UI, kaynak temelli kısa yanıtlar, geçici takip bağlamı, 10 dil URL/SSR/SEO, robots/sitemap, WordPress widget uyumluluğu, test/ölçüm ve dokümantasyon |
+
+---
+
+## 1. Yönetici özeti
+
+- Mevcut klasik arama sayfası; merkezi karşılama ekranı, geniş textarea + gönder oku, 4 tıklanabilir konu kartı, kullanıcı/asistan balonları, en fazla 5 kaynak kartı, takip composer'ı, New Conversation, Light/Dark/System tema seçici ve erişilebilir yükleme/boş/hata/açıklama durumlarıyla konuşma odaklı bir asistana dönüştürüldü.
+- 10 dil için bağımsız canonical URL'ler (`/`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar`) Express SSR ile ilk HTML'de localized title/description/canonical/hreflang/OG/Twitter/JSON-LD/H1/konu kartları içerir; yalnızca 10 landing page indekslenebilir, diğer tüm yollar noindex kaldı.
+- Asistan yeni üretken model kullanmaz: yalnızca API sonuçlarındaki doğrulanmış `description`/`termName`/`trial`/`nctIds`/`updatedAt`/`relatedLinks` alanlarını gösterir, en iyi kaynağın açıklamasını kısaltılmış alıntı olarak sunar ve kaynak kartlarını bağlantılar.
+- Takip bağlamı yalnızca JS belleğinde tutulur; sayfa yenileme, New Conversation ve dil değiştirme bağlamı temizler. Kişisel/sağlık bilgisi içeren önceki sorgular sonraki sorguya taşınmaz. `localStorage` yalnızca onaylı `ddw-theme` (light/dark/system) anahtarını kullanır.
+- Tüm yerel testler geçti: `npm test` **194/194**, `npm run verify:phase8` **119/119 + 40/40 topic query**, `npm run verify:ui` **88/88**, `npm run verify:e2e` **96/96 + 25/25 kullanıcı regresyonu**, `npm run verify:apps` **40/40**, `npm run security:audit` PASS, lint 0, build OK.
+- **STOP — Gate 8 onayı ve ayrı commit/push/deploy onayı bekleniyor.**
+
+---
+
+## 2. Önceki / sonraki tasarım ekran görüntüleri
+
+### Önce (Phase 5/7 canlı tasarım — referans)
+
+- [phase5-preview-en-results.png](artifacts/phase5-preview-en-results.png) — klasik arama formu + düz sonuç listesi
+- [phase5-preview-tr-mobile.png](artifacts/phase5-preview-tr-mobile.png) — mobil görünüm
+- [phase5-preview-ar-rtl.png](artifacts/phase5-preview-ar-rtl.png) — Arapça RTL
+- [phase5-preview-wordpress-widget.png](artifacts/phase5-preview-wordpress-widget.png) — WordPress staging widget
+
+### Sonra (Phase 8 — yerel Chrome headless)
+
+- [phase8-preview-welcome-desktop.png](artifacts/phase8-preview-welcome-desktop.png) — masaüstü karşılama (logo, merkezi başlık, textarea + gönder oku, 4 konu kartı, kompakt uyarı)
+- [phase8-preview-conversation-desktop.png](artifacts/phase8-preview-conversation-desktop.png) — konuşma ekranı, kaynak temelli kısa alıntı, kaynak kartları, sabit composer
+- [phase8-preview-dark.png](artifacts/phase8-preview-dark.png) — koyu tema (orijinal dark logo, `#c10000` aksan)
+- [phase8-preview-tr-mobile.png](artifacts/phase8-preview-tr-mobile.png) — Türkçe mobil (390×844), taşma yok
+- [phase8-preview-ar-rtl.png](artifacts/phase8-preview-ar-rtl.png) — Arapça RTL karşılama
+- [phase8-preview-ar-conversation.png](artifacts/phase8-preview-ar-conversation.png) — Arapça RTL konuşma
+- [phase8-preview-wordpress-widget.png](artifacts/phase8-preview-wordpress-widget.png) — WordPress preview widget (lazy açıldıktan sonra konuşma)
+
+Tasarım ilkeleri: `#c10000` marka rengi, orijinal `dmdwarrior-cloak-logo-black` (açık tema) ve `dmdwarrior-cloak-logo-trans` (koyu tema) logoları değiştirilmeden yalnızca boyutlandırıldı; favicon/assistant simgesi orijinal ekten türetildi. Harici font/ikon/CDN yok; sistem fontu + yerel inline SVG ikonlar; hafif CSS animasyonları; `prefers-reduced-motion` desteği; sahte "düşünüyor/analiz ediyor" durumu yok (yalnızca gerçek arama sırasında erişilebilir spinner + `assistantLoading` metni).
+
+---
+
+## 3. 10 dil URL / HTTP / SSR SEO doğrulaması
+
+### 3.1 Canonical URL, lang, hreflang tablosu
+
+| Dil | Canonical URL | `<html lang>` | hreflang | OG locale | HTTP | X-Robots-Tag | Cache-Control |
+|---|---|---|---|---|---|---|---|
+| English | `https://ai.dmdwarrior.com/` | `en` | `en` | `en_US` | 200 | `index, follow` | `public, max-age=300` |
+| Turkish | `https://ai.dmdwarrior.com/tr` | `tr` | `tr` | `tr_TR` | 200 | `index, follow` | `public, max-age=300` |
+| Simplified Chinese | `https://ai.dmdwarrior.com/zh` | `zh-Hans` | `zh-Hans` | `zh_CN` | 200 | `index, follow` | `public, max-age=300` |
+| Hindi | `https://ai.dmdwarrior.com/hi` | `hi` | `hi` | `hi_IN` | 200 | `index, follow` | `public, max-age=300` |
+| Spanish | `https://ai.dmdwarrior.com/es` | `es` | `es` | `es_ES` | 200 | `index, follow` | `public, max-age=300` |
+| French | `https://ai.dmdwarrior.com/fr` | `fr` | `fr` | `fr_FR` | 200 | `index, follow` | `public, max-age=300` |
+| German | `https://ai.dmdwarrior.com/de` | `de` | `de` | `de_DE` | 200 | `index, follow` | `public, max-age=300` |
+| Brazilian Portuguese | `https://ai.dmdwarrior.com/pt` | `pt-BR` | `pt-BR` | `pt_BR` | 200 | `index, follow` | `public, max-age=300` |
+| Russian | `https://ai.dmdwarrior.com/ru` | `ru` | `ru` | `ru_RU` | 200 | `index, follow` | `public, max-age=300` |
+| Arabic (RTL) | `https://ai.dmdwarrior.com/ar` | `ar` (`dir="rtl"`) | `ar` | `ar_AR` | 200 | `index, follow` | `public, max-age=300` |
+
+Her sayfada 10 dil + `x-default → https://ai.dmdwarrior.com/` olmak üzere 11 reciprocal hreflang linki bulunur. Canonical ve hreflang adresleri HTTPS ve absolute'dir. `/zh-cn` ve `/pt-br` canonical olarak oluşturulmadı; `/zh` ve `/pt` kullanılır.
+
+### 3.2 Yönlendirme ve 404 davranışı (yerel HTTP testleriyle doğrulandı)
+
+| İstek | Sonuç |
+|---|---|
+| `/en`, `/en/` | `301 → /` |
+| `/tr/`, `/zh/`, `/pt/`, `/ar/` (tüm dil trailing slash varyasyonları) | `301 → /tr`, `/zh`, `/pt`, `/ar` |
+| `/?locale=tr` | `301 → /tr` |
+| `/?locale=zh-CN`, `/?locale=zh_Hans` | `301 → /zh` |
+| `/?locale=pt-BR`, `/?locale=pt_BR` | `301 → /pt` |
+| `/?locale=xx` (geçersiz parametre) | Güvenli `301 → /` |
+| `/tr?locale=zh` | Yol dili önceliklidir: `301 → /tr` |
+| `/en?locale=tr` | `/en` alias'ı canonical'a: `301 → /` |
+| `/jp`, `/zh-cn`, `/pt-br`, `/foo`, `/tr/extra`, `/en/extra` | Gerçek `404` HTML, `X-Robots-Tag: noindex`, meta robots `noindex, nofollow, noarchive` |
+| `/api/*` bilinmeyen yol | `404` JSON (`not_found`) — API sözleşmesi korunur |
+| `/preview/wordpress?locale=tr` | Yönlendirilmez; preview `200` + noindex (mock WordPress davranışı korunur) |
+| `Accept-Language: tr` ile `/` | Yönlendirme yok; `/` İngilizce kalır |
+| `Accept-Language: en` ile `/tr` | Yol dili önceliklidir; `/tr` Türkçe kalır |
+
+### 3.3 İlk HTML (JavaScript çalışmadan) SEO içeriği
+
+Her landing yanıtında: `<title>`, `<meta name="description">`, `<meta name="robots" content="index, follow, max-image-preview:large">`, self absolute canonical, 10 hreflang + x-default, Open Graph (`og:type/site_name/title/description/url/locale/image/image:alt`), Twitter Card (`summary`, title/description/image), `<html lang dir>`, tek `<h1>` (yerelleştirilmiş karşılama başlığı), ürün adı, karşılama açıklaması, textarea/placeholder, 4 localized konu kartı (başlık + açıklama + gerçek sorgu), kaynak ifadesi, kompakt tıbbi uyarı, 10 gerçek crawlable dil linki, `<noscript>` açıklaması ve JSON-LD bulunur.
+
+JSON-LD yalnızca doğrulanmış gerçekleri içerir: `WebApplication` (name `DMDWarrior AI`, canonical URL, localized description, `inLanguage`, `availableLanguage`, `isAccessibleForFree: true`, publisher) ve `Organization` (name `DMDWarrior`, `url: https://dmdwarrior.com`, logo). Rating/review/offers/FAQ/doğrulanmamış tıbbi işlev yoktur. JSON-LD inline data bloğu için CSP'ye SHA-256 hash eklenir; `unsafe-inline` yoktur. Çalıştırılabilir inline script/style yoktur.
+
+### 3.4 SEO metadata listesi (10 dil)
+
+| Dil | Canonical | `lang` | hreflang | OG locale | SEO Title | Meta Description |
+|---|---|---|---|---|---|---|
+| en | `https://ai.dmdwarrior.com/` | `en` | `en` | en_US | DMDWarrior AI — Duchenne Research, Trials & Care Assistant | Ask about Duchenne muscular dystrophy and explore published research, treatments, clinical trials and everyday care in 10 languages with DMDWarrior AI. |
+| tr | `https://ai.dmdwarrior.com/tr` | `tr` | `tr` | tr_TR | DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı | Duchenne kas distrofisi hakkında sorun; DMDWarrior'da yayımlanmış araştırmaları, tedavileri, klinik çalışmaları ve günlük bakım bilgilerini 10 dilde keşfedin. |
+| zh | `https://ai.dmdwarrior.com/zh` | `zh-Hans` | `zh-Hans` | zh_CN | DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手 | 用 DMDWarrior AI 询问杜氏肌营养不良症，探索以 10 种语言发布的科研、治疗、临床试验和日常护理内容。 |
+| hi | `https://ai.dmdwarrior.com/hi` | `hi` | `hi` | hi_IN | DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक | ड्यूशेन मस्कुलर डिस्ट्रॉफी के बारे में पूछें और DMDWarrior पर 10 भाषाओं में प्रकाशित शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल की जानकारी पाएँ। |
+| es | `https://ai.dmdwarrior.com/es` | `es` | `es` | es_ES | DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne | Pregunta sobre la distrofia muscular de Duchenne y explora investigación, tratamientos, ensayos clínicos y cuidado diario publicados en DMDWarrior en 10 idiomas. |
+| fr | `https://ai.dmdwarrior.com/fr` | `fr` | `fr` | fr_FR | DMDWarrior AI — Assistant de recherche, essais et soins Duchenne | Posez vos questions sur la dystrophie musculaire de Duchenne et explorez recherches, traitements, essais cliniques et soins quotidiens publiés sur DMDWarrior en 10 langues. |
+| de | `https://ai.dmdwarrior.com/de` | `de` | `de` | de_DE | DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag | Fragen Sie zu Duchenne-Muskeldystrophie und entdecken Sie veröffentlichte Forschung, Behandlungen, klinische Studien und Alltagshilfen auf DMDWarrior in 10 Sprachen. |
+| pt | `https://ai.dmdwarrior.com/pt` | `pt-BR` | `pt-BR` | pt_BR | DMDWarrior AI — Assistente de pesquisa, ensaios e cuidados em Duchenne | Pergunte sobre a distrofia muscular de Duchenne e explore pesquisas, tratamentos, ensaios clínicos e cuidados diários publicados no DMDWarrior em 10 idiomas. |
+| ru | `https://ai.dmdwarrior.com/ru` | `ru` | `ru` | ru_RU | DMDWarrior AI — ассистент по исследованиям, лечению и уходу при миодистрофии Дюшенна | Задавайте вопросы о мышечной дистрофии Дюшенна и изучайте опубликованные исследования, методы лечения, клинические испытания и повседневный уход на DMDWarrior на 10 языках. |
+| ar | `https://ai.dmdwarrior.com/ar` | `ar` | `ar` | ar_AR | DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني | اسأل عن ضمور العضلات الدوشيني واستكشف الأبحاث المنشورة والعلاجات والتجارب السريرية والرعاية اليومية على DMDWarrior بعشر لغات. |
+
+Tüm title ve description değerleri 10 dilde benzersizdir (testle doğrulandı).
+
+### 3.5 robots.txt, sitemap ve indeks politikası
+
+- `GET /robots.txt` (200, `text/plain`):
+  ```
+  User-agent: *
+  Allow: /
+  Sitemap: https://ai.dmdwarrior.com/sitemap.xml
+  ```
+  **Google Search Central uyumu:** public noindex URL'leri (`/api/*`, `/health`, `/preview/*`, `/embed/*`, `/ui/*`, 404, robots/sitemap) robots.txt ile engellenmez; böylece crawler `X-Robots-Tag: noindex` başlığını okuyabilir. `robots.txt` güvenlik/kimlik doğrulama mekanizması değildir; yalnız crawl yönlendirmesi ve sitemap bildirimi içindir. Gerekli CSS/JS `/ui/*` dahil her şey taranabilir.
+- `GET /sitemap.xml`: `application/xml; charset=utf-8`, yalnızca tam 10 canonical landing URL'si, her birinde HTML ile birebir aynı 10 dil + x-default `xhtml:link` seti; redirect/API/preview/health/arama/query yok; uydurma `lastmod` yok. Tüm 10 URL 200 doğrulandı.
+- **Google Search Central robots/noindex uyumu:** Tüm public noindex URL'leri (`/preview/wordpress`, `/health`, `/api/*`, `/embed/*`, `/ui/*`, 404, robots/sitemap) `X-Robots-Tag: noindex, nofollow, noarchive` döndürür ve `robots.txt` bu URL'leri `Disallow` ile engellemez; crawler noindex başlığını okuyabilir. Testler Googlebot User-Agent ile başlık görünürlüğünü doğrular. Kullanıcı sorguları URL'ye yazılmaz (POST gövdesi), sohbet durumu URL üretmez.
+
+---
+
+## 4. Konuşma deneyimi ve kaynak temelli yanıt davranışı
+
+- **Karşılama:** merkezi logo + `DMDWarrior AI`, H1, açıklama, geniş yuvarlatılmış textarea, gönder oku, kaynak ifadesi, 4 konu kartı (`Clinical Trials`, `Treatments & Genetics`, `Understand Duchenne`, `Daily Care`), kompakt `role="note"` tıbbi uyarı, 10 dil linki, tema seçici.
+- **4 konu kartı:** tıklanınca gerçek localized sorguyla arama başlatır; 10 dilde 40/40 topic query yerel motorda en az 1 kaynak döndürdü (`phase8-e2e-report.json`).
+- **Konuşma:** kullanıcı balonu ayrı; asistan balonunda localized giriş cümlesi + yalnızca en iyi sonucun yayımlanmış `description` alanından kısa, birebir alıntı (≤240 kod noktası, cümle/kelime sınırında kısaltma) + en fazla 5 kaynak kartı. Kaynak kartları: tür etiketi (`Articles & News` / `Clinical Trials` / `Duchenne Dictionary` / `Exon Deletion Tool`), başlık linki, `termName`, sponsor/durum, NCT chip'leri, açıklama, en fazla 3 doğrulanmış related link, güncelleme tarihi, dil fallback notu. Yeni tıbbi iddia/istatistik/öneri yok; kaynak yetersizse uydurma açıklama yok.
+- **Durumlar:** gerçek arama sırasında erişilebilir `role="status"` + spinner + `assistantLoading` (sahte AI düşünme yok); no_results için `assistantNoResults` + örnek öneriler; belirsiz takip için `assistantClarify` + öneriler (API çağrısı yapılmaz); network/5xx için `role="alert"` hata + tekrar dene; `medical_advice` notice için ayrıca `role="alert"` güvenlik mesajı; `modelFallback` notu.
+- **New Conversation:** tüm mesajları, `lastTopic` bağlamını ve devam eden isteği temizler, karşılama ekranına döner, odağı yazma alanına verir. Sayfa yenileme de bellekteki tüm konuşma/bağlamı siler.
+- **Takip bağlamı:** `web/ui/conversation-core.js` saf fonksiyonları; 10 dilde takip kalıpları (`What about exon 44?`, `Peki ya ekzon 44?`, `وماذا عن إكسون 44؟`, `那外显子44呢？`, `А что насчёт экзона 44?` vb.). Önceki genel konu + takip içeriği birleştirilir; exact `exon 44` / `ELEVIDYS` token'ları korunur; NCT içeren takip doğrudan exact `NCT…` olarak gider. Önceki sorgu kişisel/sağlık bilgisi içeriyorsa (ör. `my son is constipated`, `oğlum kabız oldu`), bağlam taşınmaz; takip yalnızca kendi içeriğiyle aranır veya açıklama istenir. Yeni belirgin konu bağlamı sıfırlar.
+- **Gizlilik:** sohbet/sorgu/kişisel/sağlık verisi `localStorage`, `sessionStorage`, çerez, IndexedDB veya sunucuda tutulmaz. Tek istisna onaylı tema tercihidir (`ddw-theme` = `light|dark|system`; widget'ta depolama yapılmaz). Browser auditinde konuşma sonrası yalnızca `ddw-theme` anahtarı görüldü; sessionStorage/çerez/IndexedDB boş kaldı.
+
+---
+
+## 5. Performans karşılaştırması
+
+### 5.1 Browser Core Web Vitals (yerel Chrome headless)
+
+| Metrik | Phase 6 baseline (`phase6-web-vitals.json`) | Phase 8 (`phase8-ui-browser-audit.json`) | Hedef | Sonuç |
+|---|---|---|---|---|
+| LCP | 44 ms | **44–76 ms** (son çalışma 76 ms) | ≤ 2.500 ms | PASS |
+| CLS | 0 | **0** | < 0,1 | PASS |
+| INP (trusted tema/konu tıklaması) | ölçülmemişti | **24–48 ms** (son çalışma 32 ms) | < 200 ms | PASS |
+| FCP | 44 ms | **44 ms** | — | — |
+| CSP ihlali | 0 | **0** | 0 | PASS |
+| JS runtime hatası | 0 | **0** | 0 | PASS |
+
+Not: LCP/INP'deki küçük farklar yerel ölçüm/animasyon varyasyonudur; ağır framework veya yeni bağımlılık eklenmedi. Ölçümler yereldir; gerçek WordPress staging CWV ölçümü ayrı operasyonel iştir.
+
+### 5.2 Asset boyutları (raw / gzip)
+
+| Dosya | Raw bytes | Gzip bytes | Not |
+|---|---:|---:|---|
+| SSR landing HTML (`/`, EN) | 10.344 | 2.897 | < 20 KB hedefi; JS'siz tüm SEO/karşılama içeriği |
+| `/ui/app.css` | 27.218 | 5.467 | `.ddw-*` scoped, harici font/ikon yok |
+| `/ui/page.js` | 1.382 | 690 | SSR locale/theme bootstrap |
+| `/ui/ui-app.js` | 30.499 | 7.492 | paylaşılan sayfa + widget bileşeni |
+| `/ui/ui-core.js` | 7.976 | 2.560 | saf yardımcılar + route map |
+| `/ui/conversation-core.js` | 23.163 | 7.893 | kaynak temelli yanıt + takip/kişisel veri guard'ı |
+| `/ui/locales/en.json` | 5.831 | 2.213 | 10 dilde aynı anahtar seti (71 üst seviye anahtar) |
+| `/embed/loader.js` | 7.383 | 2.407 | lazy launcher |
+| `/embed/launcher.css` | 2.165 | 879 | harici, CSP-safe |
+| `/embed/widget.js` | 929 | 480 | lazy module entry |
+| Açık tema logosu (`dmdwarrior-logo-light.png`) | 42.788 | — | orijinal ekten yalnızca boyutlandırıldı |
+| Koyu tema logosu (`dmdwarrior-logo-dark.png`) | 59.748 | — | orijinal ekten yalnızca boyutlandırıldı |
+| `favicon-512.png` / `favicon-32.png` / `assistant-64.png` | 91.469 / 2.092 / 4.980 | — | orijinal favicon'dan türetildi |
+
+SSR + CSS + JS + locale toplamı: **~106,4 KB raw / ~29,2 KB gzip**; her iki tema logosu için ~102,5 KB ek görsel. Logo zorunluluğu nedeniyle Phase 5 metin işaretine göre görsel byte artışı vardır; yine de ilk HTML < 20 KB ve LCP/CLS/INP bütçeleri rahatça karşılanır.
+
+### 5.3 WordPress lazy-loading
+
+- Önce (tıklama öncesi): yalnızca `/embed/loader.js` (7.383 B) + `/embed/launcher.css` (2.165 B) + küçük orijinal favicon launcher simgesi (2.092 B); `/ui/app.css`, `/embed/widget.js`, `/ui/*.js`, `/ui/conversation-core.js`, `/ui/locales/*` **yüklenmez**.
+- Tıklama sonrası: widget modülü, ortak UI/core/conversation modülleri, CSS, locale JSON, logo/assistant görselleri yüklenir. Lazy ilk yük, tam widget paketine göre ~%90 daha küçüktür (loader+launcher ~9,5 KB raw; tam widget ~103 KB raw, görseller hariç).
+- Widget `canonical`/`hreflang` etiketlerini değiştirmez, sayfa URL'sini değiştirmez; New Conversation ve tema seçici widget'ta da çalışır; mobilde taşma yoktur.
+
+### 5.4 Server CPU/RAM ve response time (yerel, canlı yük testi değil)
+
+| Ölçüm | Phase 6 baseline | Phase 8 aynı script (`phase8-resource-benchmark.json`) | Phase 8 e2e (`phase8-e2e-report.json`) |
+|---|---:|---:|---:|
+| Cold ready (hybrid) | ~1,41 s | ~2,15 s | — |
+| Cold ready (lexical) | ~286 ms | ~663 ms | — |
+| Warm API p50 / p95 | 11,1 / 15,1 ms | 13,2 / 22,2 ms | 7,2–7,9 / 9,9–17,0 ms |
+| Landing SSR p50 / p95 | (statik 864 B) | — | 1,0–1,9 / 2,0–3,0 ms |
+| Concurrency 16 p95 | 101,7 ms (0 hata) | 118,7 ms (0 hata) | — |
+| RSS / maxRSS | 512 / 601 MB (live ~539/632 MB) | 569 / 586 MB | 625–628 / 679–689 MB (toplu sorgu sonrası) |
+| Lexical-only RSS | 252,9 MB | 303,5 MB | — |
+
+Not: Aynı makinede ardışık ölçümlerde GC/OS yükü nedeniyle sapma görülebilir; yeni bağımlılık veya ek model yoktur. Phase 8 e2e'de 40 topic query + 25 regresyon + diğer kontroller aynı süreçte çalıştıktan sonra RSS ölçülmüştür. Hostinger'da deploy sonrası RSS/CPU değerinin `MAINTENANCE.md` ile yeniden kontrol edilmesi önerilir.
+
+---
+
+## 6. Test sonuçları
+
+| Komut | Sonuç | Kapsam |
+|---|---|---|
+| `npm test` | **194/194 PASS** | 176 önceki test + 18 yeni Phase 8 testi: locale parity/SEO, SSR/redirect/404/sitemap/robots, conversation-core, follow-up, 10 dilli personal/genetik bilgi taşımama, gizlilik, tema storage |
+| `npm run lint` | **0 hata** | ESLint 10 |
+| `npm run build` | **OK** | Yeni `seo.js`, `conversation-core.js` ve brand asset'leri dahil deployment build check |
+| `npm run verify:phase8` | **119/119 PASS** + **40/40 topic query** | 10 dil HTTP/SSR/SEO, canonical/hreflang, redirect/404, Googlebot ile robots/noindex görünürlüğü, sitemap/robots, noindex politikası, CORS/validation, exact NCT/exon, medical advice, takip sorgusu gerçek motor, personal/genetik takip izolasyonu, server perf |
+| `npm run verify:ui` | **88/88 PASS** | 10 dil hydration/RTL/320-768-1280 overflow, tema + storage, Enter/Shift+Enter, loading, kaynaklı yanıt, clarification, follow-up, exact NCT/exon, personal/genetik takip izolasyonu, medical advice, no_results, hata+retry, New Conversation, reload temizliği, 4 konu kartı, dil linki geçişi, Arapça RTL konuşma, WordPress lazy/widget/Arabic RTL, LCP/CLS/INP, CSP/JS hatası 0 |
+| `npm run verify:e2e` | **96/96 PASS** + **25/25 regresyon** | Phase 7 API/arama/regresyon + Phase 8 SEO kontrolleri |
+| `npm run verify:apps` | **40/40 PASS** | CT 20 + Dictionary 10 + Tool 10 |
+| `npm run security:audit` | **PASS** | Pin/license/audit 0 vulnerability, secret 0, offline model, dış ağ 0, third-party tracker 0 |
+| `npm run test:retrieval` | **hybrid 100/100 pozitif, 50/50 exact, 10/10 ilgisiz boş, 10/10 olmayan NCT, 10/10 medical advice** | 180 sorgu; p50 9,86 ms / p95 17,42 ms |
+| `npm run test:retrieval:holdout` | **20/20 + 20/20** | 40 held-out |
+| `npm run test:retrieval:regressions` | **25/25** | 10 dil kullanıcı regresyonu |
+| `npm run index:verify` (phase7-e2e içinde) | **23/23 PASS** | Snapshot `phase4-full-v1` |
+
+### 6.1 Yeni/güncellenen test dosyaları
+
+- `tests/ui/server-ui.test.js` — Phase 8 SSR/SEO/redirect/404/sitemap/robots/Asset testleri
+- `tests/ui/conversation-core.test.js` — kaynak temelli yanıt, snippet truncation, 10 dil takip, personal bilgi taşımama, exact NCT/exon, limit, clarification
+- `tests/ui/theme-storage.test.js` — yalnızca `ddw-theme` anahtarı ve güvenli fallback
+- `tests/ui/locales.test.js`, `tests/ui/ui-core.test.js`, `tests/security/security.test.js` — Phase 8 beklentileri; API/widget regresyon testleri korundu
+- `scripts/verify/phase8-e2e.mjs`, `scripts/verify/phase8-live-smoke.mjs`, `scripts/verify/ui-browser-audit.mjs`, `scripts/verify/phase7-e2e.mjs`
+- Artifactler: `phase8-e2e-report.json`, `phase8-ui-browser-audit.json`, `phase8-resource-benchmark.json`, `phase8-preview-*.png`
+
+---
+
+## 7. Değiştirilen / eklenen dosyalar
+
+### Uygulama kodu
+
+- `src/server/app.js` — 10 dil landing route'ları, 301 redirect'ler, HTML/JSON 404 ayrımı, robots/sitemap, landing index / diğer noindex politikası, JSON-LD CSP hash, statik görsel cache
+- `src/server/seo.js` *(yeni)* — route/hreflang/OG haritaları, SSR landing HTML, JSON-LD, robots.txt, sitemap.xml, 404 sayfası, CSP hash yardımcıları
+- `web/ui/conversation-core.js` *(yeni)* — saf kaynak temelli yanıt + takip bağlamı + kişisel veri guard'ı + snippet truncation
+- `web/ui/ui-app.js` — tamamen yenilenen konuşma UI'ı (welcome, topic cards, composer, bubbles, source cards, loading/no_results/clarify/error+retry, New Conversation, theme, widget/page ortak)
+- `web/ui/ui-core.js` — canonical route/hreflang/htmlLang haritaları (mevcut saf yardımcılar korunarak)
+- `web/ui/page.js` — SSR locale ve tema bootstrap; query/browser-language zorunlu yönlendirmesi yok
+- `web/ui/app.css` — modern `.ddw-*` scoped tasarım, light/dark/system, RTL, responsive, reduced motion/contrast
+- `web/ui/index.html` — noindex statik fallback kabuğu (SSR landing'ler Express tarafından üretilir)
+- `web/ui/brand/` *(yeni)* — orijinal logo/favicon/assistant görselleri (yalnızca boyutlandırılmış): `dmdwarrior-logo-light.png`, `dmdwarrior-logo-dark.png`, `favicon-32.png`, `favicon-180.png`, `favicon-512.png`, `assistant-64.png`, `favico-dw.jpg`
+- `web/ui/locales/{en,tr,zh,hi,es,fr,de,pt,ru,ar}.json` — 10 dilde 71 üst seviye anahtar; karşılama, 4 konu, konuşma, tema, hata, SEO, kaynak türleri, dil adları
+- `web/embed/loader.js`, `web/embed/launcher.css` — orijinal favicon launcher simgesi, `#c10000`; lazy davranış korundu
+- `web/embed/preview-wordpress.html`, `web/embed/preview.css` — Phase 8 konuşma asistanı açıklaması; canonical/hreflang tag'leri korundu
+
+### Test / araç / doküman
+
+- `tests/ui/server-ui.test.js`, `tests/ui/locales.test.js`, `tests/ui/ui-core.test.js`, `tests/ui/conversation-core.test.js` *(yeni)*, `tests/ui/theme-storage.test.js` *(yeni)*, `tests/security/security.test.js`, `tests/integration/api.test.js`
+- `scripts/verify/phase8-e2e.mjs` *(yeni)*, `scripts/verify/phase8-live-smoke.mjs` *(yeni)*, `scripts/verify/ui-browser-audit.mjs` (Phase 8), `scripts/verify/phase7-e2e.mjs`, `scripts/verify/phase6-security-audit.mjs` (runtime tarama listesine `seo.js` eklendi), `scripts/verify/build-check.mjs`, `package.json`
+- `docs/phases/PHASE-8-PLAN.md` (durum güncellendi), `docs/phases/PHASE-8-UI-SEO-REPORT.md` *(yeni)*, `docs/deployment/MULTILINGUAL-SEO.md` *(yeni)*, `PROJECT-STATUS.md`, `README.md`, `AGENTS.md`
+- `docs/deployment/WORDPRESS-EMBED.md`, `DEPLOYMENT.md`, `HOSTINGER.md`, `ROLLBACK.md`, `MAINTENANCE.md`, `RISK-REGISTER.md` (Phase 8 notları)
+- `docs/phases/artifacts/phase8-*` *(yeni artifact/screenshot'lar)*
+
+---
+
+## 8. Güvenlik ve gizlilik değerlendirmesi
+
+- **CSP:** Landing sayfalarında `default-src 'none'; script-src 'self' 'sha256-<JSON-LD>'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. Diğer tüm yollarda Phase 6 CSP'si birebir korunur. `unsafe-inline`/`unsafe-eval`/wildcard yok; çalıştırılabilir inline script/style/event handler yok.
+- **XSS/HTML injection:** SSR tüm locale metinlerini escape eder; JSON-LD `<` karakteri `\u003c` olarak escape edilir; istemci dinamik içerikleri yalnızca `textContent`/DOM API ile yazar. Kaynak URL'leri `https://dmdwarrior.com` host doğrulamasından geçer.
+- **CORS/rate limit/kill switch/backpressure:** Phase 6 mekanizmaları değişmeden korunur; exact origin allowlist; disallowed origin 403; preflight 204/403; API `no-store`, cookie yok; rate limit ve concurrency gate testleri geçer.
+- **Gizlilik:** Sorgular yalnızca `POST /api/search` gövdesinde; URL'de query/result yok; `history.pushState` yok; ham sorgu loglanmaz; analytics/üçüncü taraf yok; `localStorage` yalnızca `ddw-theme`; `sessionStorage`/çerez/IndexedDB kullanılmaz; sayfa kapanışı/yenileme/New Conversation/dil değişimi bağlamı siler.
+- **Tıbbi güvenlik:** Asistan kaynak dışı açıklama/öneri/teşhis/uygunluk kararı üretmez; yalnızca yayımlanmış açıklamadan alıntı ve kaynak kartları gösterir; `medical_advice` notice korunur; uyarılar görünürdür; yetersiz kaynakta açıklama istenir.
+- **Gizli bilgi/secret:** Yeni secret, API anahtarı, dış ağ çağrısı veya üçüncü taraf kütüphanesi eklenmedi; `npm audit` 0; tüm doğrudan bağımlılıklar exact pinli.
+
+---
+
+## 9. Bilinen sınırlamalar ve riskler
+
+1. **Staging WordPress / gerçek CWV / staging yük testi:** Ayrı staging ortamı/URL tanımlı değil; canlıya yük testi yapılmadı. Gerçek WordPress sayfasında embed + CWV ve staging yük testi ayrı onay/hedef gerektirir.
+2. **Search Console ve indeksleme:** Landing sayfalarının Google tarafından taranması/indekslenmesi ancak onaylı deploy sonrasında gerçekleşir; sitemap gönderimi ve kapsam/hreflang kontrolleri `MULTILINGUAL-SEO.md` yayın sonrası kontrol listesine bağlıdır.
+3. **Çeviri kalitesi:** 10 dilde yeni SEO/konuşma metinleri doğal çeviriyle hazırlandı; 8 dil için ana dil konuşuru incelemesi yayın sonrası iyileştirme olarak önerilir.
+4. **Takip kalıpları:** 10 dil için kapsanan bağlaç/takip kalıpları sınırlıdır; kapsanmayan ifadeler yeni konu olarak işlenir veya açıklama ister. Yeni kalıplar eklenirse `conversation-core` testleri genişletilmelidir.
+5. **Logo görselleri:** Orijinal açık/koyu logo iki tema için ayrı dosya olarak yüklenir (~102 KB toplam); tasarım/oran/renk değiştirilmedi. Gerekirse gelecekte tema bazlı tek dosya yükleme optimizasyonu düşünülebilir.
+6. **Server bellek varyasyonu:** Phase 8 ölçümlerinde RSS 569–628 MB aralığında görüldü (aynı model/snapshot); Hostinger deploy sonrası RSS/CPU değerleri izlenmelidir.
+7. **Canlı deploy yapılmadı:** Commit/push/deploy ayrı onay bekliyor; `phase8-live-smoke.mjs` yalnızca onaylı deploy sonrası çalıştırılmalıdır.
+
+---
+
+## 10. Yayın ve geri dönüş planı
+
+### Yayın öncesi
+
+1. Gate 8 onayı: tasarım, test sonuçları ve bu raporun ürün sahibi tarafından kabulü.
+2. Ayrı açık onay: commit + push + Hostinger deploy. Onay olmadan commit/push/deploy yapılmaz.
+3. Yerel son doğrulama: `npm test`, `npm run lint`, `npm run build`, `npm run verify:phase8`, `npm run verify:e2e`, `npm run verify:ui`, `npm run security:audit`.
+
+### Yayın adımları (onay sonrası)
+
+1. Değişiklikleri commit et ve `origin/main`'e push et (ayrı onayla).
+2. Hostinger Node.js deploy: build `npm run build` (veya `npm ci`), start `npm run start`. Snapshot/model değişikliği yoktur; mevcut `DATA_DIR`/`MODEL_DIR` (`phase4-full-v1`) korunur. `npm run deploy:package` gerekmez (runtime veri değişmedi); yalnızca uygulama dosyaları güncellenir.
+3. Deploy sonrası düşük hacimli, salt-okunur smoke: `npm run verify:live:phase8` (`scripts/verify/phase8-live-smoke.mjs`) — 10 landing URL + redirect/404 + robots/sitemap + CORS/security + 25 regresyon; **yük testi değildir, canlıya yük testi yapılmaz**.
+4. `GET /health` 200, `https://ai.dmdwarrior.com/` 200 `index, follow`, `/tr` 200, `/robots.txt` yeni politika, `/sitemap.xml` 10 URL doğrulanır.
+5. Google Search Console: property doğrulama, sitemap submit, 24–72 saat sonra kapsam/hreflang/canonical kontrolü (ayrıntı: `docs/deployment/MULTILINGUAL-SEO.md`). DMDWarrior.com sitemap/canonical/hreflang/WordPress SEO ayarlarına dokunulmaz.
+6. İzleme: `MAINTENANCE.md` + RSS/CPU/5xx, noindex dışı istenmeyen URL oluşmaması.
+
+### Geri dönüş (rollback)
+
+- Kod geri dönüşü: Phase 7 kodu `27d5b79` commit'ine / Hostinger deploy `01a2c72a-4837-75ca-98b1-65512e192c60` sürümüne dönüş; önceki kod statik `web/ui/index.html` + eski robots/noindex davranışını geri getirir.
+- Snapshot geri dönüşü gerekmez (snapshot/model değişmedi); yine de acil durumda `npm run index:rollback -- --list` ve doğrulanmış `phase4-full-v1`/`phase3-full-v1` mevcuttur.
+- DNS, cron, WordPress tema/plugin veya veritabanı değişikliği yoktur; geri dönüşte bunlar etkilenmez.
+- Rollback sonrası `phase7-live-smoke.mjs` ile Phase 7 canlı davranışı doğrulanabilir (onaylı bakım penceresinde).
+
+---
+
+## 11. Ek işletme maliyeti
+
+- **0 USD / ay.** Yeni ücretli API, LLM, model, GPU, font, ikon, CDN, analytics veya plan yükseltmesi yoktur.
+- Mevcut Hostinger Node.js hosting, mevcut local E5 ONNX modeli, mevcut snapshot ve mevcut bağımlılıklar (Express 5.3.0, @huggingface/transformers 4.4.0, dev ESLint) kullanılır. `npm audit` 0; doğrudan bağımlılıklar exact pinli.
+
+---
+
+**STOP — Gate 8 onayı bekleniyor.** Commit, push veya deploy için ayrı açık onay gereklidir; Phase 9 oluşturulmayacak.

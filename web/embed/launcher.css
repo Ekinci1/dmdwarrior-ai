@@ -4,7 +4,7 @@
   --ddw-l-text: #17212b;
   --ddw-l-muted: #4b5866;
   --ddw-l-border: #d4dce5;
-  --ddw-l-primary: #a30000;
+  --ddw-l-primary: #c10000;
   --ddw-l-focus: #0b63ce;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
   line-height: 1.4;
@@ -35,11 +35,15 @@
   flex: 0 0 38px;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  background: var(--ddw-l-primary);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 1.05rem;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.ddw-launcher__mark img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: contain;
 }
 .ddw-launcher__text { display: flex; flex-direction: column; min-width: 0; }
 .ddw-launcher__brand { font-size: .78rem; font-weight: 700; color: var(--ddw-l-muted); }
@@ -51,7 +55,7 @@
     --ddw-l-text: #f3f5f7;
     --ddw-l-muted: #b6c2cf;
     --ddw-l-border: #334150;
-    --ddw-l-primary: #c91212;
+    --ddw-l-primary: #c10000;
     --ddw-l-focus: #7cc4ff;
   }
 }
@@ -60,7 +64,7 @@
   --ddw-l-text: #f3f5f7;
   --ddw-l-muted: #b6c2cf;
   --ddw-l-border: #334150;
-  --ddw-l-primary: #c91212;
+  --ddw-l-primary: #c10000;
   --ddw-l-focus: #7cc4ff;
 }
 @media (prefers-reduced-motion: reduce) {

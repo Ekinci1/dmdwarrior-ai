@@ -1,8 +1,8 @@
 # DMDWarrior AI
 
-Multilingual content assistant for DMDWarrior: finds the most relevant published DMDWarrior pages in 10 languages and returns short, source-derived result cards. It is **not** a conversational medical assistant and never generates free-text medical answers.
+Multilingual conversational AI assistant for DMDWarrior: finds the most relevant published DMDWarrior pages in 10 languages, answers with short source-grounded quotes (no generative medical advice) and localized source cards, and serves 10 independent indexable language landing pages.
 
-- **Specification:** [PROJECT-SPECIFICATION.md](PROJECT-SPECIFICATION.md) (7 phases, binding rules)
+- **Specification:** [PROJECT-SPECIFICATION.md](PROJECT-SPECIFICATION.md) (7 original phases, binding rules) + product-owner-approved Phase 8 extension
 - **Current status:** [PROJECT-STATUS.md](PROJECT-STATUS.md)
 - **Phase 1 report:** [docs/phases/PHASE-1-FEASIBILITY-REPORT.md](docs/phases/PHASE-1-FEASIBILITY-REPORT.md)
 - **Phase 2 report:** [docs/phases/PHASE-2-INDEXING-REPORT.md](docs/phases/PHASE-2-INDEXING-REPORT.md)
@@ -11,9 +11,11 @@ Multilingual content assistant for DMDWarrior: finds the most relevant published
 - **Phase 5 report:** [docs/phases/PHASE-5-UI-REPORT.md](docs/phases/PHASE-5-UI-REPORT.md)
 - **Phase 6 report:** [docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md](docs/phases/PHASE-6-SECURITY-PERFORMANCE-REPORT.md)
 - **Phase 7 report:** [docs/phases/PHASE-7-DEPLOYMENT-REPORT.md](docs/phases/PHASE-7-DEPLOYMENT-REPORT.md)
+- **Phase 8 plan / UI-SEO report:** [docs/phases/PHASE-8-PLAN.md](docs/phases/PHASE-8-PLAN.md), [docs/phases/PHASE-8-UI-SEO-REPORT.md](docs/phases/PHASE-8-UI-SEO-REPORT.md)
+- **Multilingual SEO operations / Search Console checklist:** [docs/deployment/MULTILINGUAL-SEO.md](docs/deployment/MULTILINGUAL-SEO.md)
 
-> Current stage: **Phase 7 — Testing, Deployment & Monitoring (COMPLETED — Gate 7 approved, final phase)**.
-> All seven phases are approved. `https://ai.dmdwarrior.com` runs Phase 7 code (commit `27d5b79`; deploy `01a2c72a-4837-75ca-98b1-65512e192c60`) on API `phase4-full-v1` (9,030 docs / 40,736 chunks). Phase 7 fixed user-reported searches (`ali taghizadeh`, `ENDEAVOR` trial page in 10 locales, `oğlum kabız oldu` / `kabızlığın çözümü`) and added E2E/regression tests (**176 tests, E2E 93/93, regressions 25/25, live smoke 35/35**). Operational follow-ups needing separate approval/targets: 24–72h monitoring execution, staging load test, real WordPress staging/CWV, cron install, live kill-switch/rollback drill. Cost **0 USD**.
+> Current stage: **Phase 8 — Conversational AI Experience & Multilingual SEO (IMPLEMENTED locally — Gate 8 approval pending)**.
+> The seven original phases are approved, completed and live on `https://ai.dmdwarrior.com` (Phase 7 code `27d5b79`, deploy `01a2c72a-4837-75ca-98b1-65512e192c60`, snapshot `phase4-full-v1`). Phase 8 is implemented locally but **not committed, pushed or deployed**: conversational assistant UI, source-grounded brief replies, temporary in-memory follow-up context, 10 independent SSR/SEO landing URLs (`/`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar`), robots/sitemap/noindex policy. Local verification: **194/194 tests, `verify:phase8` 119/119 + 40/40 topic queries, `verify:ui` 88/88, `verify:e2e` 96/96 + 25/25 regressions, `verify:apps` 40/40, security audit PASS, LCP 44–76 ms / CLS 0 / INP 24–48 ms**. **STOP — Gate 8 and separate commit/push/deploy approval required.** Cost **0 USD**.
 
 ## Architecture
 
@@ -60,20 +62,26 @@ src/server/runtime.js       buildRuntime / startServer (binds port first, initia
 
 **Owner decision (Phase 3):** WordPress `page` records (Home/Contact/Privacy/etc.) are excluded from the AI index (`wp_page_excluded_by_owner`). **Phase 4 decision (Gate 4 approved):** 120 dictionary `categories/*` hub URLs without `DefinedTerm` data are excluded as `dictionary_category_page`. Active inventory: 9,030 content pages (4,180 articles · 520 clinical trials · 3,940 dictionary terms · 390 tool pages).
 
-**Phase 5 UI + WordPress embed (live, approved; Phase 6 moves assets to `web/` for Express-controlled headers/CORS):**
+**Phase 5/8 UI + WordPress embed + multilingual SSR/SEO (Phase 8 local, Gate 8 pending):**
 
 ```
-web/ui/           index.html, app.css, page.js, ui-app.js, ui-core.js + locales/*.json (10)
-web/embed/        loader.js (lazy classic script), widget.js (module mount),
-                  preview-wordpress.html + preview.css/js (mock WordPress staging preview)
-src/server/app.js serves / (UI), /ui/*, /embed/*, /robots.txt, /preview/wordpress + existing API
-                  CSP/security headers, exact-origin CORS allowlist, kill switch, concurrency/backpressure
+src/server/seo.js       Phase 8 route/hreflang maps, SSR landing HTML, JSON-LD, robots.txt, sitemap.xml, 404 HTML
+src/server/app.js       Phase 8 10 canonical locale routes + 301 redirects + HTML/JSON 404 split;
+                        existing API /health /preview /ui/* /embed/* + CSP/CORS/kill switch/concurrency
+web/ui/                 index.html (noindex fallback), app.css (scoped .ddw-*), page.js, ui-app.js,
+                        ui-core.js, conversation-core.js (grounded replies + follow-up), locales/*.json (10 x 71 keys),
+                        brand/* (owner-supplied resized logos/favicons/assistant icon)
+web/embed/              loader.js (lazy classic script + launcher icon), widget.js (module mount),
+                        launcher.css, preview-wordpress.html + preview.css/js (mock WordPress staging preview)
 ```
 
-- Standalone page: `GET /?locale=tr` (or `ar` for RTL). All visible strings come from locale JSON (42 keys x 10).
-- WordPress snippet (staging prototype; CORS allowlist is implemented in Phase 6 code and becomes active after approved deploy):
+- Canonical landing URLs: `/` (en), `/tr`, `/zh` (`zh-Hans`), `/hi`, `/es`, `/fr`, `/de`, `/pt` (`pt-BR`), `/ru`, `/ar` (RTL). Each is SSR with unique localized title/description, self canonical, 10 hreflang + x-default, OG/Twitter, single H1, 4 topic cards, welcome content, compact medical notice, JSON-LD (`WebApplication` + `Organization`) and strict CSP with SHA-256 hash.
+- `/en` → 301 `/`; trailing slash → 301 canonical; valid legacy `?locale=` → 301 localized URL; invalid language paths (`/jp`, `/zh-cn`, `/pt-br`, `/foo`, `/tr/extra`) → real 404 HTML noindex. No browser-language auto redirect.
+- Only the 10 landing pages are indexable (`X-Robots-Tag: index, follow`, meta robots, `public, max-age=300`); API/health/preview/embed/static/404 stay noindex and `robots.txt` has no `Disallow` lines so crawlers can read those noindex headers (Google Search Central). `robots.txt` allows crawling and points to `https://ai.dmdwarrior.com/sitemap.xml`; `sitemap.xml` contains exactly the 10 canonical URLs.
+- UI: centralized welcome screen with original logo, rounded multiline composer + send arrow, 4 localized topic cards, user/assistant bubbles, source-grounded max-5 source cards, follow-up composer, New Conversation, Light/Dark/System theme selector, accessible loading/no_results/clarification/error+retry states, Arabic RTL, responsive 320/768/1280. Conversation state lives only in page memory; only `localStorage` key `ddw-theme` is allowed; no query/result URLs.
+- WordPress snippet (staging prototype; no live WordPress/theme/plugin change):
   `<div data-dmdwarrior-ai data-locale="tr" data-lazy="interaction" data-theme="auto"></div><script src="https://ai.dmdwarrior.com/embed/loader.js" defer></script>`
-- Guide: [docs/deployment/WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md). Local mock WordPress preview: `/preview/wordpress` (`?locale=tr`, `?locale=ar`). No live WordPress/theme/plugin change.
+- Guides: [docs/deployment/WORDPRESS-EMBED.md](docs/deployment/WORDPRESS-EMBED.md), [docs/deployment/MULTILINGUAL-SEO.md](docs/deployment/MULTILINGUAL-SEO.md). Local mock WordPress preview: `/preview/wordpress` (`?locale=tr`, `?locale=ar`).
 - Rollback/risk: [docs/deployment/ROLLBACK.md](docs/deployment/ROLLBACK.md), [docs/deployment/RISK-REGISTER.md](docs/deployment/RISK-REGISTER.md).
 
 **API (local):** `npm run start` → `POST /api/search` with `{query, locale?, limit?}` (limit 1–5, query ≤250 code points, JSON ≤8 KB); `GET /health`. Env: `PORT` (3000), `HOST` (127.0.0.1; use `0.0.0.0` behind a host proxy), `DATA_DIR`, `MODEL_DIR`, `MODEL_ENABLED`, `SEARCH_MODE`, `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`, `MAX_BODY_BYTES`, `TRUST_PROXY`, `ALLOWED_ORIGINS`, `KILL_SWITCH`, `MAX_CONCURRENT_SEARCHES`, `MAX_QUEUE_SIZE`, `QUEUE_TIMEOUT_MS`, `REQUEST_TIMEOUT_MS`, `HEADERS_TIMEOUT_MS`, `KEEP_ALIVE_TIMEOUT_MS`. No query logging, `Cache-Control: no-store`, model failure → honest `mode:"lexical"` + `modelFallback:true`; kill switch → `503 service_disabled` and `/health status:"disabled"`.
@@ -89,9 +97,13 @@ Key source files:
 | `src/search/engine.js` | Hybrid search, hard exact-identifier filters, locale preference + labeled English fallback, relevance gate, lexical fallback, Phase 4 app metadata output |
 | `src/search/intents.js` | Definition / exon-tool query intent cues used for small type-aware ranking boosts |
 | `src/indexer/sources/adapters/` | Read-only data contracts for Clinical Trials, Dictionary and Exon Tool pages (pure, failure-isolated) |
-| `web/ui/` | Standalone search UI: shared widget component, pure helpers, scoped CSS, 10 locale JSON files |
-| `web/embed/` | Lazy WordPress loader, widget entry module, mock WordPress staging preview page + preview assets |
-| `scripts/benchmark/phase6-benchmark.mjs` | Phase 6 local resource/concurrency/static-asset/dry-run-job benchmark |
+| `src/server/seo.js` | Phase 8 route/hreflang maps, SSR landing HTML, JSON-LD, robots.txt, sitemap.xml, HTML 404 |
+| `web/ui/` | Conversational assistant UI: shared widget component, pure helpers, grounded reply + follow-up core, scoped CSS, 10 locale JSON files (71 keys), owner-supplied brand assets |
+| `web/ui/brand/` | Original DMDWarrior light/dark logos, favicons and assistant icon (resized only; design/colors unchanged) |
+| `web/embed/` | Lazy WordPress loader (favicon launcher), widget entry module, mock WordPress staging preview page + preview assets |
+| `scripts/benchmark/phase6-benchmark.mjs` | Phase 6/8 local resource/concurrency/static-asset/dry-run-job benchmark |
+| `scripts/verify/phase8-e2e.mjs` | Phase 8 local E2E: 10 URL/SSR/SEO, redirect/404, sitemap/robots, noindex, CORS/API, 40 topic queries, follow-up, perf -> `phase8-e2e-report.json` |
+| `scripts/verify/ui-browser-audit.mjs` | Phase 8 browser audit (Chrome/Edge CDP): 10 locales/RTL/responsive, conversation/follow-up/New Conversation, privacy, widget lazy, LCP/CLS/INP, screenshots |
 | `scripts/verify/phase6-security-audit.mjs` | Dependency pin/license/audit, secret scan, gitignore/offline/no-tracker checks + cost control artifact |
 | `src/model/embedder.js` | Local-only E5 embedder (`query: ` / `passage: `, mean pooling, L2 normalize) |
 | `src/indexer/snapshot.js` | Checksum-verified snapshot loading + ACTIVE.json resolution |
@@ -125,7 +137,7 @@ Notes:
 | Command | Supported | Description |
 |---|---|---|
 | `npm ci` | yes | Reproducible install from lockfile |
-| `npm test` | yes | 176 deterministic unit/integration/security/retrieval-fixture/UI/ranking-expansion tests (no network, no model needed) |
+| `npm test` | yes | 192 deterministic unit/integration/security/retrieval-fixture/UI/Phase 8 conversation+SEO/ranking-expansion tests (no network, no model needed) |
 | `npm run lint` | yes | ESLint 10 flat config (`eslint.config.js`) |
 | `npm run discover:sources` | yes | Read-only sitemap + WP REST discovery -> `local-data/discovery/` |
 | `npm run fetch:sample` | yes | Low-volume fetch of the 100-doc sample corpus -> `local-data/sample-corpus.jsonl` |
@@ -141,20 +153,31 @@ Notes:
 | `npm run index:verify` | yes | Verify active snapshot checksums, URLs, vectors, duplicates |
 | `npm run verify:model` | yes | Verify local model loading, dimension, normalization and sanity similarities |
 | `npm run verify:apps` | yes | Phase 4 app smoke: 40 real queries across CT/Dictionary/Tool in 10 locales via local API -> `docs/phases/artifacts/phase4-app-smoke.json` |
-| `npm run verify:ui` | yes | Browser audit (Chrome/Edge headless via DevTools Protocol): 10 locales, 320/768/1280 overflow, keyboard, states, lazy widget, RTL, FCP/LCP/CLS -> `phase5-ui-browser-audit.json` + screenshots (needs local snapshot/model and Chrome/Edge) |
-| `npm run benchmark:ui` | yes | UI asset/lazy-loading byte comparison -> `phase5-ui-benchmark.json` |
-| `npm run benchmark:phase6` | yes | Phase 6 local resource baseline: cold start (hybrid/lexical), HTTP warm/concurrency 1/4/8/16, memory/CPU, static assets, dry-run job overlap -> `phase6-resource-benchmark.json` |
+| `npm run verify:ui` | yes | Phase 8 browser audit (Chrome/Edge headless via DevTools Protocol): 10 locales URL/RTL/SSR hydration, 320/768/1280 overflow, theme + storage privacy, Enter/Shift+Enter, loading, grounded replies, follow-up, New Conversation, topic cards, language switch, Arabic RTL conversation, WordPress lazy widget, LCP/CLS/INP, CSP errors -> `phase8-ui-browser-audit.json` + `phase8-preview-*.png` |
+| `npm run verify:phase8` | yes | Phase 8 local E2E: 10 language SSR/SEO/HTTP, redirect/404, sitemap/robots/X-Robots, CORS/API/security, exact NCT/exon, all 40 localized topic queries, real-engine follow-up, CPU/RAM/asset sizes -> `phase8-e2e-report.json` |
+| `npm run verify:live:phase8` | yes | **Only after an explicitly approved Phase 8 deploy**: read-only low-volume live smoke (10 landings, redirects/404, robots/sitemap, CORS/static, exact NCT/exon, 25 regressions) -> `phase8-live-smoke.json`; never a load test |
+| `npm run benchmark:ui` | yes | UI asset/lazy-loading byte comparison -> `phase5-ui-benchmark.json` (historical) |
+| `npm run benchmark:phase6` | yes | Local resource baseline (cold/warm/concurrency/memory/CPU/static assets/dry-run job) -> `phase6-resource-benchmark.json` |
 | `npm run security:audit` | yes | Dependency pin/license/`npm audit`, secret scan, gitignore/tracked-file, offline-model/no-outbound/no-tracker checks -> `phase6-security-audit.json` + `phase6-cost-control.json` |
 | `npm run test:retrieval` | yes | Evaluate 180 labeled queries in hybrid/lexical/semantic modes; writes `docs/phases/artifacts/phase7-eval-summary.json` |
 | `npm run test:retrieval:regressions` | yes | Evaluate the 25 Phase 7 user-regression queries (Ali Taghizadeh, ENDEAVOR 10 locales, 10-locale constipation lay phrases) -> `phase7-regression-eval-summary.json` |
 | `npm run test:retrieval:holdout` | yes | Evaluate the 40 held-out queries (hybrid/lexical/semantic) |
-| `npm run verify:e2e` | yes | Phase 7 end-to-end local regression (93 checks: API/UI assets/SEO/security/CORS/10 locales/4 sources/user regressions/cron dry-run/rollback/verify) -> `phase7-e2e-report.json` |
+| `npm run verify:e2e` | yes | End-to-end local regression (96 checks: API/UI/Phase 8 SSR SEO/redirect/404/robots/sitemap/security/CORS/10 locales/4 sources/25 user regressions/cron dry-run/rollback/verify) -> `phase7-e2e-report.json` |
 | `npm run benchmark` | yes | Cold/warm/concurrency/fallback benchmark -> `docs/phases/artifacts/phase1-benchmark.json` |
 | `npm run build` | yes | Safe deployment build check (Node/deps/sources only; never builds an index, needs no local-data/model-cache) |
 | `npm run deploy:package` | yes | Package active snapshot + local E5 model into git-ignored `runtime-package/` for server upload (`--out <dir>`) |
 | `npm run start` | yes | Start the local API server (default 127.0.0.1:3000) with active snapshot + local E5 model; lexical fallback if model unavailable |
 
 Useful direct scripts: `node scripts/benchmark/evaluate.mjs --semantic-min 0.85 --relative-gap 0.5` (threshold experiments), `node scripts/verify/smoke-search.mjs` (sample outputs).
+
+## Phase 8 measured results (summary — local, Gate 8 pending)
+
+- **UX:** conversational assistant (welcome, hero, rounded multiline composer + send arrow, 4 topic cards, user/assistant bubbles, source-grounded brief quote + max 5 source cards, follow-up composer, New Conversation, Light/Dark/System selector, Arabic RTL, 320/768/1280 responsive, reduced motion, accessible loading/no_results/clarification/error+retry). Original owner logos/favicon used unchanged (resized only); brand primary `#c10000`.
+- **Grounding & privacy:** no new model/API; replies quote only top published `description` (≤240 code points) plus sanitized source cards; follow-up context in JS memory only with 10-language patterns, exact NCT/exon/drug preservation, personal/health carry-over guard; only `localStorage` key `ddw-theme` allowed; queries stay POST-only, not logged, no URL/result state.
+- **Multilingual SEO:** 10 SSR landing URLs `/`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar`; unique localized title/description, self canonical, 10 hreflang + x-default, OG/Twitter, single H1, 4 topic cards, JSON-LD (verified `WebApplication` + `Organization`, no ratings/reviews), strict CSP + JSON-LD SHA-256 hash; `/en` 301 `/`, trailing slash 301 canonical, valid `?locale=` 301, invalid language paths real HTML 404, no browser-language auto redirect; only 10 landings indexable, API/health/preview/embed/static/404 noindex; `robots.txt` + `sitemap.xml` (exact 10 canonical URLs, no fake lastmod).
+- **Tests:** `npm test` **194/194**, lint 0, build OK; `npm run verify:phase8` **119/119 + 40/40 topic queries**; `npm run verify:ui` **88/88**; `npm run verify:e2e` **96/96 + 25/25 regressions**; `npm run verify:apps` **40/40**; `security:audit` PASS (`npm audit` 0); retrieval main 180 **100/100 / 50/50 / 10/10 / 10/10 / 10/10**, holdout 40 **20/20 + 20/20**, regressions 25 **25/25**.
+- **Performance (local):** LCP **44–76 ms**, CLS **0**, INP **24–48 ms**, CSP/JS errors 0; SSR HTML **10,344 B raw / 2,897 B gzip**; landing SSR p50 ~1.0–1.9 ms / p95 ~2.0–3.0 ms; warm API p50 7.2–13.2 ms; concurrency 16 p95 118.7 ms (0 errors); RSS 569–628 MB / maxRSS 586–689 MB (same model/snapshot; local variance). WordPress lazy initial remains loader + tiny launcher CSS (+ favicon icon) only, widget assets load on click.
+- **Status:** local implementation complete; **no commit/push/deploy** yet. Gate 8 approval and separate deployment approval required. Full report: [docs/phases/PHASE-8-UI-SEO-REPORT.md](docs/phases/PHASE-8-UI-SEO-REPORT.md).
 
 ## Phase 1 measured results (summary)
 

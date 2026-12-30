@@ -1,8 +1,8 @@
 {
   "languageName": "हिन्दी",
   "dir": "ltr",
-  "pageTitle": "DMDWarrior AI — प्रकाशित DMD सामग्री खोजें",
-  "metaDescription": "DMDWarrior पर प्रकाशित लेख, क्लिनिकल ट्रायल, शब्दकोश शब्द और एक्सॉन टूल 10 भाषाओं में खोजें।",
+  "pageTitle": "DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक",
+  "metaDescription": "ड्यूशेन मस्कुलर डिस्ट्रॉफी के बारे में पूछें और DMDWarrior पर 10 भाषाओं में प्रकाशित शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल की जानकारी पाएँ।",
   "skipToContent": "मुख्य सामग्री पर जाएँ",
   "brandTagline": "10 भाषाओं में DMDWarrior की प्रकाशित सामग्री खोजें",
   "heroTitle": "भरोसेमंद DMDWarrior सामग्री तेज़ी से पाएँ",
@@ -33,10 +33,10 @@
   "errorTooLong": "खोज पाठ अधिकतम 250 अक्षरों का हो सकता है।",
   "retry": "फिर प्रयास करें",
   "typeLabels": {
-    "article": "लेख",
+    "article": "लेख और समाचार",
     "clinical_trial": "क्लिनिकल ट्रायल",
-    "dictionary": "शब्दकोश शब्द",
-    "tool": "एक्सॉन टूल"
+    "dictionary": "ड्यूशेन शब्दकोश",
+    "tool": "एक्सॉन डिलीशन टूल"
   },
   "statusLabels": {
     "ActiveNotRecruiting": "सक्रिय, भर्ती बंद",
@@ -56,5 +56,66 @@
   "languageSelectorLabel": "भाषा",
   "footerDisclaimer": "केवल जानकारी के लिए। DMDWarrior AI पेशेवर चिकित्सीय सलाह का विकल्प नहीं है।",
   "footerDataNote": "परिणाम केवल DMDWarrior पर प्रकाशित पृष्ठों से आते हैं।",
-  "launcherLabel": "AI से DMDWarrior खोजें"
+  "launcherLabel": "AI से DMDWarrior खोजें",
+  "htmlLang": "hi",
+  "hreflang": "hi",
+  "ogLocale": "hi_IN",
+  "seoTitle": "DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक",
+  "seoDescription": "ड्यूशेन मस्कुलर डिस्ट्रॉफी के बारे में पूछें और DMDWarrior पर 10 भाषाओं में प्रकाशित शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल की जानकारी पाएँ।",
+  "welcomeTitle": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+  "welcomeDescription": "DMDWarrior AI के साथ ड्यूशेन शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल खोजें।",
+  "composerPlaceholder": "ड्यूशेन के बारे में कुछ भी पूछें...",
+  "sourceStatement": "DMDWarrior ज्ञान के साथ संचालित",
+  "assistantIntro": "मुझे DMDWarrior की प्रकाशित सामग्री में यह जानकारी मिली।",
+  "assistantClarify": "क्या आप अपना प्रश्न स्पष्ट कर सकते हैं? उदाहरण के लिए विषय, एक्सॉन संख्या, उपचार का नाम या NCT संख्या बताएँ।",
+  "assistantNoResults": "इस प्रश्न के लिए मुझे पर्याप्त प्रकाशित DMDWarrior सामग्री नहीं मिली। कृपया प्रश्न को दूसरे शब्दों में पूछें या किसी अन्य विषय के बारे में पूछें।",
+  "assistantLoading": "DMDWarrior सामग्री खोजी जा रही है…",
+  "sendLabel": "संदेश भेजें",
+  "newConversation": "नई बातचीत",
+  "themeLabel": "थीम",
+  "themeLight": "हल्का",
+  "themeDark": "गहरा",
+  "themeSystem": "सिस्टम",
+  "conversationLabel": "बातचीत",
+  "sourcesHeading": "स्रोत",
+  "userMessageLabel": "आप",
+  "assistantMessageLabel": "DMDWarrior AI",
+  "topics": {
+    "clinicalTrials": {
+      "title": "क्लिनिकल ट्रायल",
+      "description": "चल रहे शोध को जानें।",
+      "query": "WVE-N531 FORWARD-53 एक्सॉन 53 स्किपिंग ट्रायल कैसे काम करता है?"
+    },
+    "treatments": {
+      "title": "उपचार और आनुवंशिकी",
+      "description": "उपचार के तरीकों को जानें।",
+      "query": "Viltolarsen RACER53-X चरण 3 परिणाम"
+    },
+    "understand": {
+      "title": "ड्यूशेन को समझें",
+      "description": "चिकित्सीय शब्दावली जानें।",
+      "query": "ड्यूशेन मस्कुलर डिस्ट्रॉफी में एक्सॉन स्किपिंग क्या है?"
+    },
+    "dailyCare": {
+      "title": "दैनिक देखभाल",
+      "description": "व्यावहारिक जानकारी पाएँ।",
+      "query": "मेरा बेटा कब्ज से पीड़ित है"
+    }
+  },
+  "productName": "DMDWarrior AI",
+  "composerLabel": "प्रश्न पूछें",
+  "topicsLabel": "सुझाए गए विषय",
+  "noscriptNotice": "DMDWarrior सामग्री खोजने के लिए JavaScript आवश्यक है। नीचे दिए गए भाषा लिंक और विषय कार्ड उपलब्ध रहेंगे।",
+  "languageNames": {
+    "en": "English",
+    "tr": "Türkçe",
+    "zh": "中文",
+    "hi": "हिन्दी",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "ru": "Русский",
+    "ar": "العربية"
+  }
 }

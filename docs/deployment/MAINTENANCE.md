@@ -1,12 +1,13 @@
-# Maintenance & Monitoring Guide — DMDWarrior AI (Phase 7)
+# Maintenance & Monitoring Guide — DMDWarrior AI (Phase 7/8)
 
-> Bu belge bakım, izleme ve acil müdahale planını tanımlar. Ücretli servis/APM/analitik kullanılmaz (0 USD hedefi). Ham kullanıcı sorguları hiçbir yerde loglanmaz/saklanmaz.
+> Bu belge bakım, izleme ve acil müdahale planını tanımlar. Ücretli servis/APM/analitik kullanılmaz (0 USD hedefi). Ham kullanıcı sorguları hiçbir yerde loglanmaz/saklanmaz. Phase 8 yerel olarak tamamlandı (Gate 8 bekliyor); deploy sonrası Phase 8 kontrolleri `docs/deployment/MULTILINGUAL-SEO.md` ve `verify:live:phase8` ile yapılır.
 
 ## 1. Günlük / haftalık bakım özeti
 
 | Sıklık | İş | Komut / yöntem |
 |---|---|---|
-| Her deploy sonrası | Sağlık + örnek aramalar + CORS/CSP + UI smoke | `docs/deployment/DEPLOYMENT.md` §6; `node scripts/verify/phase7-live-smoke.mjs` (onaylı deploy sonrası eklenecek) veya curl |
+| Her deploy sonrası | Sağlık + örnek aramalar + CORS/CSP + UI smoke + SEO/sitemap | `docs/deployment/DEPLOYMENT.md` §6; Phase 8 deploy sonrası `npm run verify:live:phase8` (read-only, yük testi değil) → `phase8-live-smoke.json`; Phase 7 rollback kontrolünde `phase7-live-smoke.mjs` |
+| Phase 8 deploy sonrası 24–72 saat | Search Console indeks/kapsam/hreflang/canonical + sitemap | `docs/deployment/MULTILINGUAL-SEO.md` §5 checklist (property, sitemap submit, 10 URL inspection, coverage/hreflang) |
 | Haftalık (yerel) | Bağımlılık ve secret denetimi | `npm audit --json`, `npm run security:audit` |
 | Aylık / içerik değişiminde | Sitemap envanteri + incremental job (dry-run → onaylı çalıştırma) | `npm run inventory` (onay/gerekli ağ erişimi ile), `node scripts/index/run-job.mjs --mode incremental --dry-run --cached-sitemaps`, sonra onaylı `--mode incremental` |
 | İçerik değişiminde | CT/sözlük/tool metadata zenginleştirme | `npm run enrich:apps -- --dry-run`, sonra `npm run enrich:apps` |
@@ -36,11 +37,12 @@
 | `/health` erişilebilirliği | Harici basit HTTP kontrolü (ücretsiz seçenek veya manuel) | 5xx/503 yok; `/health` 200 `status:"ok"` |
 | İstek sayısı ve hata oranı | Hostinger erişim logu (URL/status; body yok) | HTTP 5xx < %1; 429 oranı anormal artışta incele |
 | /api/search p50/p95 | Erişim logu süreleri / kontrollü sentetik testler | p95 ≤ 200 ms (Hostinger dahil), yavaşlama trendi yok |
-| Süreç RSS / CPU | hPanel kaynak grafikleri / SSH `ps` | RSS ≤ 650 MB, peak ≤ 700 MB; CPU sürekli doygun değil |
+| Süreç RSS / CPU | hPanel kaynak grafikleri / SSH `ps` | RSS ≤ 700 MB, peak ≤ 750 MB (Phase 8 yerel ölçümü 569–628 MB RSS / 586–686 MB maxRSS); CPU sürekli doygun değil |
 | Soğuk başlangıç / idle restart | console.log (`listening... initializing` → `runtime ready`) | ~1–2 sn; Hostinger idle kapanmalarında ilk istek 503 init sonrası 200 |
 | No-result oranı (yalnız toplam sayı) | Uygulama sayacı yok; sentetik sorgu örneklemi ve/veya toplam | Ani artışta içerik/indeks kontrolü; sorgu içeriği kaydedilmez |
 | Cron/job durumu (kurulduysa) | job özet JSON/log | exit 0, `failed=0`, lock çakışması yok |
-| Güvenlik başlıkları / CORS | Günlük curl/otomatik basit script | CSP/CORS/cache başlıkları korunuyor; `noindex` kaybolmadı |
+| Güvenlik başlıkları / CORS | Günlük curl/otomatik basit script | CSP/CORS/cache başlıkları korunuyor; Phase 8'de yalnız 10 landing `index, follow`, API/preview/embed/static/404 noindex; `/en`→301, `/robots.txt` yalnız `Allow: /` + `Sitemap:` (public noindex URL'leri `Disallow` ile engellenmez, böylece `X-Robots-Tag: noindex` crawler tarafından okunabilir) |
+| Phase 8 indeksleme (deploy sonrası) | Google Search Console | 10 landing URL keşfedilmiş/indekslenmiş; `/zh-cn`, `/pt-br` gibi yollar 404; hreflang hatası yok; sitemap başarılı |
 
 **Plan:**
 - **0–2 saat:** Deploy sonrası smoke (health, UI 3 dil, API örnekleri, CORS preflight, preview widget, log kontrolü); hata varsa geri dönüş kriteri: 5xx > %1, `/health` 503, kritik güvenlik/CSP/CORS regresyonu, arama tamamen bozuk.
@@ -57,7 +59,7 @@
 ## 4. Gizlilik ve log politikası
 
 - Uygulama sorgu metnini/body'yi loglamaz; `console.log` yalnız dinleme/runtime hazır mesajları ve generic hata sınıfı içerir.
-- API/HTML `Cache-Control: no-store`; çerez/analitik/üçüncü taraf font/CDN yok.
+- API/HTML `Cache-Control: no-store`; Phase 8 landing sayfaları `Cache-Control: public, max-age=300`; çerez/analitik/üçüncü taraf font/CDN yok. Sohbet/sorgu/kişisel veri hiçbir tarayıcı deposunda veya sunucuda tutulmaz; yalnızca bağımsız sayfada onaylı `localStorage` anahtarı `ddw-theme` (`light|dark|system`) bulunabilir. Widget depolama kullanmaz.
 - Erişim logları (Hostinger) URL/status/IP içerebilir; sorgu POST body'si loglanmaz. Log saklama süresi hosting politikasına tabidir.
 - `local-data/`, `model-cache/`, `.env`, `runtime-package/` git dışıdır; secret'lar sohbete/dokümana yazılmaz.
 

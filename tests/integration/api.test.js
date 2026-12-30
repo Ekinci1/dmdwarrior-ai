@@ -269,9 +269,13 @@ test('GET /health is safe, whitelisted and reports readiness/mode; methods and u
     assert.equal(wrongHealth.status, 405);
     assert.equal(wrongHealth.headers.get('allow'), 'GET');
     assert.equal((await whatMethod(srv, 'GET', '/api/search')).status, 405);
-    const missing = await srv.get('/nope');
-    assert.equal(missing.status, 404);
-    assert.deepEqual(await missing.json(), { status: 'error', error: 'not_found' });
+    const missingPage = await srv.get('/nope');
+    assert.equal(missingPage.status, 404);
+    assert.match(missingPage.headers.get('content-type') || '', /text\/html/);
+    assert.match(await missingPage.text(), /Page not found/);
+    const missingApi = await srv.get('/api/nope');
+    assert.equal(missingApi.status, 404);
+    assert.deepEqual(await missingApi.json(), { status: 'error', error: 'not_found' });
   } finally {
     await srv.close();
   }
