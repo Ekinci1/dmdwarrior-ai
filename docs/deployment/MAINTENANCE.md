@@ -1,6 +1,6 @@
 # Maintenance & Monitoring Guide — DMDWarrior AI (Phase 7/8/9)
 
-> Bu belge bakım, izleme ve acil müdahale planını tanımlar. Ücretli servis/APM/analitik kullanılmaz (0 USD hedefi). Ham kullanıcı sorguları hiçbir yerde loglanmaz/saklanmaz. **Canlı (30 Aralık 2026):** Phase 9 kodu `f6e36c9`; ürün sahibi `/health` doğrulaması 200 / `modelReady:true` / hybrid / snapshot `live-20261230T183009Z`. **Availability fix durumu:** `service_unavailable` cold-start sorunu için tek app + readiness + UI hazırlanıyor düzeltmesi yerel tamamlandı (`npm test` 229/229, `verify:ui` 125/125); commit/push/deploy onayı bekliyor (rapor §20). Gateway/cron izleme için `docs/deployment/AUTOMATED-INDEXING.md` ve `PHASE-9-LIVE-ROLLOUT.md`.
+> Bu belge bakım, izleme ve acil müdahale planını tanımlar. Ücretli servis/APM/analitik kullanılmaz (0 USD hedefi). Ham kullanıcı sorguları hiçbir yerde loglanmaz/saklanmaz. **Canlı (30 Aralık 2026):** Phase 9 kodu `f6e36c9`; ürün sahibi `/health` doğrulaması 200 / `modelReady:true` / hybrid / snapshot `live-20261230T183009Z`. **Availability fix durumu:** `service_unavailable` cold-start sorunu için tek app + readiness + UI hazırlanıyor düzeltmesi `d7fb578` ile canlıda ve doğrulandı (`npm test` 231/231, `verify:ui` 125/125; rapor §20). Dry-run cache fix `ba1a958` canlıda; `sync-live --dry-run` 27.737 dosya hash karşılaştırmasında 0 fark. Gateway/cron izleme için `docs/deployment/AUTOMATED-INDEXING.md` ve `PHASE-9-LIVE-ROLLOUT.md`.
 
 ## 1. Günlük / haftalık bakım özeti
 
