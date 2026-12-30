@@ -4,7 +4,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createApp, createMemoryRateLimiter, validateSearchBody } from '../../src/server/app.js';
-import { buildRuntime } from '../../src/server/index.js';
+import { buildRuntime } from '../../src/server/runtime.js';
 import { writeSnapshot } from '../../src/indexer/snapshot-writer.js';
 import { buildLexicalIndex } from '../../src/search/lexical-index.js';
 
