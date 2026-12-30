@@ -264,6 +264,10 @@ async function main() {
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
       source: `(() => {
         window.__ddwVitals = { lcp: 0, cls: 0 };
+        window.__ddwCsp = [];
+        document.addEventListener('securitypolicyviolation', (e) => {
+          window.__ddwCsp.push({ directive: e.violatedDirective, blocked: e.blockedURI });
+        });
         try {
           new PerformanceObserver((list) => {
             for (const entry of list.getEntries()) window.__ddwVitals.lcp = entry.startTime;
@@ -412,6 +416,7 @@ async function main() {
         allLinksSafe: links.every((a) => (a.getAttribute('href') || '').startsWith('https://dmdwarrior.com/')),
         adviceVisible: !!document.querySelector('.ddw-advice'),
         rawInternalInDom: /"score"|_debug|app_contract/.test(document.body.innerText),
+        cspViolations: window.__ddwCsp || [],
       };
     })()`);
     const enResultOk = enResult.count >= 1 && enResult.count <= 5 && enResult.firstType === 'clinical_trial'
@@ -419,8 +424,10 @@ async function main() {
       && enResult.firstHref.startsWith('https://dmdwarrior.com/clinical-trials/')
       && enResult.firstMeta.includes('Wave Life Sciences') && enResult.firstMeta.includes(en.statusLabels.ActiveNotRecruiting)
       && enResult.nctChips.includes('NCT04906460') && enResult.updated.includes('2026')
-      && enResult.allLinksSafe && enResult.focusedHeading && enResult.status === `Results: ${enResult.count}`;
+      && enResult.allLinksSafe && enResult.focusedHeading && enResult.status === `Results: ${enResult.count}`
+      && Array.isArray(enResult.cspViolations) && enResult.cspViolations.length === 0;
     check('interaction:en:NCT-result-card-metadata-and-focus', enResultOk, enResult);
+    check('interaction:en:strict-csp-no-violations', enResult.cspViolations.length === 0, enResult.cspViolations);
     report.interactions.enNct = enResult;
     await setViewport(cdp, 1280, 900);
     const enResultVitals = await readVitals();
@@ -590,11 +597,13 @@ async function main() {
       url: location.href,
       bodyHasWidgetRoot: !!document.querySelector('.ddw-mode-widget'),
       adviceNotice: document.querySelector('.ddw-mode-widget .ddw-notice__text')?.textContent?.trim() || '',
+      cspViolations: window.__ddwCsp || [],
     }))()`);
     const afterOk = ['/embed/widget.js', '/ui/app.css', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/locales/en.json'].every((p) => previewAfter.resources.includes(p))
       && previewAfter.state === 'ready' && previewAfter.inputFocused && previewAfter.bodyHasWidgetRoot && previewAfter.url === `${baseUrl}/preview/wordpress`
       && previewAfter.adviceNotice === en.medicalNotice;
     check('wordpress-preview:widget-assets-loaded-after-click-and-focused', afterOk, previewAfter);
+    check('wordpress-preview:strict-csp-no-violations', previewAfter.cspViolations.length === 0, previewAfter.cspViolations);
     const seoAfter = JSON.stringify(previewAfter.canonical) === JSON.stringify(previewInitial.canonical)
       && JSON.stringify(previewAfter.hreflang) === JSON.stringify(previewInitial.hreflang);
     check('wordpress-preview:canonical-hreflang-unchanged-after-mount', seoAfter, { canonical: previewAfter.canonical, hreflang: previewAfter.hreflang });

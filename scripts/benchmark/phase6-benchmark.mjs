@@ -175,7 +175,7 @@ async function main() {
     };
 
     // Static UI assets served through Express (now under web/, not Passenger public/).
-    const assets = ['/', '/ui/app.css', '/ui/page.js', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/locales/en.json', '/embed/loader.js', '/preview/wordpress'];
+    const assets = ['/', '/ui/app.css', '/ui/page.js', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/locales/en.json', '/embed/loader.js', '/embed/launcher.css', '/preview/wordpress'];
     api.staticAssets = [];
     for (const asset of assets) {
       const t0 = performance.now();

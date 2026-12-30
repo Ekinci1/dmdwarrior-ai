@@ -40,6 +40,7 @@ async function main() {
     'web/ui/ui-app.js',
     'web/ui/ui-core.js',
     'web/embed/loader.js',
+    'web/embed/launcher.css',
     'web/embed/widget.js',
     'web/embed/preview-wordpress.html',
     'web/embed/preview.css',

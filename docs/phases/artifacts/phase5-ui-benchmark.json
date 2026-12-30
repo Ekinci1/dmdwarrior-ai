@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-30T12:48:44.803Z",
+  "generatedAt": "2026-12-30T12:58:15.780Z",
   "notes": [
     "Standalone page: HTML + CSS + page/app/core JS + one locale JSON.",
-    "WordPress embed lazy mode: only loader.js is fetched on page load; launcher styles are inline in loader.js.",
+    "WordPress embed lazy mode: only loader.js + tiny launcher.css (external, CSP-safe) are fetched on page load.",
     "Widget assets (CSS, module JS, shared core/app JS, locale JSON) load only after click/Enter or for data-lazy=\"visible\" when near viewport.",
     "gzip_bytes are zlib estimates; Hostinger/LiteSpeed may serve gzip or brotli."
   ],
@@ -45,9 +45,15 @@
     },
     "embed/loader.js": {
       "path": "/embed/loader.js",
-      "bytes": 9017,
-      "gzip_bytes": 3091,
-      "sha256": "6007b6758de0a5a6f73cee26916414375c3a80a0bcfd90e757104819a484cc11"
+      "bytes": 7204,
+      "gzip_bytes": 2349,
+      "sha256": "71f9a75f9006fe42553fa5f37790bea7f6798f3d10bb8f8c7b82e00a9e86fb63"
+    },
+    "embed/launcher.css": {
+      "path": "/embed/launcher.css",
+      "bytes": 2120,
+      "gzip_bytes": 865,
+      "sha256": "e9ff6bfef2ca0b00e05a42349e047ffac7d50ebedb29a5ba292f8ccbb96418f2"
     },
     "embed/widget.js": {
       "path": "/embed/widget.js",
@@ -76,17 +82,19 @@
       ]
     },
     "embed_lazy_initial": {
-      "raw_bytes": 9017,
-      "gzip_bytes": 3091,
+      "raw_bytes": 9324,
+      "gzip_bytes": 3214,
       "files": [
-        "/embed/loader.js"
+        "/embed/loader.js",
+        "/embed/launcher.css"
       ]
     },
     "embed_after_open": {
-      "raw_bytes": 60833,
-      "gzip_bytes": 16510,
+      "raw_bytes": 61140,
+      "gzip_bytes": 16633,
       "files": [
         "/embed/loader.js",
+        "/embed/launcher.css",
         "/ui/app.css",
         "/embed/widget.js",
         "/ui/ui-app.js",
@@ -97,11 +105,12 @@
   },
   "comparison": {
     "lazy_initial_vs_full_widget_raw_saving_bytes": 51816,
-    "lazy_initial_vs_full_widget_raw_saving_percent": 85.2,
-    "lazy_initial_vs_standalone_raw_saving_bytes": 43940,
-    "lazy_initial_vs_standalone_raw_saving_percent": 83,
-    "lazy_initial_requests": 1,
-    "full_widget_requests": 5,
+    "lazy_initial_vs_full_widget_raw_saving_percent": 84.7,
+    "lazy_initial_vs_standalone_raw_saving_bytes": 43633,
+    "lazy_initial_vs_standalone_raw_saving_percent": 82.4,
+    "lazy_initial_requests": 2,
+    "additional_requests_after_open": 5,
+    "full_widget_total_requests": 7,
     "standalone_requests": 6
   }
 }

@@ -137,8 +137,12 @@ test('loader renders localized launcher buttons without loading widget assets', 
   assert.equal(en.children[0].getAttribute('dir'), 'ltr');
   assert.equal(custom.children[0].getAttribute('data-theme'), 'dark');
 
-  // Only the tiny launcher style is injected; full CSS, widget JS and locale files stay lazy.
-  assert.ok(doc.querySelector('style[data-ddw-launcher-css="1"]'));
+  // Only the tiny external launcher CSS is injected (no inline style under strict CSP);
+  // full widget CSS, widget JS and locale files stay lazy.
+  const launcherCss = doc.querySelector('link[data-ddw-launcher-css="1"]');
+  assert.ok(launcherCss);
+  assert.equal(launcherCss.href, 'https://ai.dmdwarrior.com/embed/launcher.css');
+  assert.equal(doc.head.queryAll((el) => el.tagName === 'STYLE').length, 0);
   assert.equal(doc.querySelector('link[data-ddw-css="1"]'), null);
   assert.equal(doc.querySelector('script[data-ddw-js="1"]'), null);
 });

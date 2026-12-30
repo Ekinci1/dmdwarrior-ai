@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T12:48:07.229Z",
+  "generatedAt": "2026-12-30T12:58:05.218Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:53562",
+  "baseUrl": "http://127.0.0.1:63729",
   "modelReady": true,
   "indexVersion": "phase4-full-v1",
   "locales": {
@@ -309,7 +309,8 @@
       "updated": "Updated: Dec 17, 2026",
       "allLinksSafe": true,
       "adviceVisible": false,
-      "rawInternalInDom": false
+      "rawInternalInDom": false,
+      "cspViolations": []
     },
     "trTool": {
       "count": 5,
@@ -366,11 +367,12 @@
       "launcherDir": "ltr",
       "state": "lazy",
       "resources": [
-        "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
         "/embed/preview.css",
+        "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
         "/embed/preview.js",
         "/embed/loader.js",
-        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BL0ICzBuuiPTjxMQ6tSlA2R8xCoTci6IKuhs976ISVDf0Xg3uDmQ39ZJ0qeVVszu7ICxJ7S-JKhGAA4usBGIKtQ/init",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BlVkaEP_hB1lzJBRpCPWpISw3Na4qXYcwAmFe_vmugJJ1vr0RjwCoK6CptYofeQ7pCVXQHkM6NXaqsMZlugzTbw/init",
+        "/embed/launcher.css",
         "/favicon.ico"
       ],
       "canonical": [
@@ -396,18 +398,19 @@
       "metaRobots": "noindex, nofollow, noarchive",
       "widgetMounted": false,
       "timing": {
-        "domContentLoaded": 47,
-        "load": 48
+        "domContentLoaded": 49,
+        "load": 59
       }
     },
     "afterOpen": {
       "state": "ready",
       "resources": [
-        "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
         "/embed/preview.css",
+        "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
         "/embed/preview.js",
         "/embed/loader.js",
-        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BL0ICzBuuiPTjxMQ6tSlA2R8xCoTci6IKuhs976ISVDf0Xg3uDmQ39ZJ0qeVVszu7ICxJ7S-JKhGAA4usBGIKtQ/init",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BlVkaEP_hB1lzJBRpCPWpISw3Na4qXYcwAmFe_vmugJJ1vr0RjwCoK6CptYofeQ7pCVXQHkM6NXaqsMZlugzTbw/init",
+        "/embed/launcher.css",
         "/favicon.ico",
         "/ui/app.css",
         "/embed/widget.js",
@@ -436,16 +439,17 @@
         }
       ],
       "inputFocused": true,
-      "url": "http://127.0.0.1:53562/preview/wordpress",
+      "url": "http://127.0.0.1:63729/preview/wordpress",
       "bodyHasWidgetRoot": true,
-      "adviceNotice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional."
+      "adviceNotice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional.",
+      "cspViolations": []
     },
     "search": {
       "count": 5,
       "firstType": "tool",
       "relatedLinks": 3,
       "linkSafe": true,
-      "url": "http://127.0.0.1:53562/preview/wordpress"
+      "url": "http://127.0.0.1:63729/preview/wordpress"
     },
     "widths": {
       "320": {
@@ -1134,8 +1138,14 @@
         "updated": "Updated: Dec 17, 2026",
         "allLinksSafe": true,
         "adviceVisible": false,
-        "rawInternalInDom": false
+        "rawInternalInDom": false,
+        "cspViolations": []
       }
+    },
+    {
+      "name": "interaction:en:strict-csp-no-violations",
+      "ok": true,
+      "detail": []
     },
     {
       "name": "web-vitals:en-desktop-fcp-lcp-cls",
@@ -1248,11 +1258,12 @@
         "launcherDir": "ltr",
         "state": "lazy",
         "resources": [
-          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.css",
+          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BL0ICzBuuiPTjxMQ6tSlA2R8xCoTci6IKuhs976ISVDf0Xg3uDmQ39ZJ0qeVVszu7ICxJ7S-JKhGAA4usBGIKtQ/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BlVkaEP_hB1lzJBRpCPWpISw3Na4qXYcwAmFe_vmugJJ1vr0RjwCoK6CptYofeQ7pCVXQHkM6NXaqsMZlugzTbw/init",
+          "/embed/launcher.css",
           "/favicon.ico"
         ],
         "canonical": [
@@ -1278,8 +1289,8 @@
         "metaRobots": "noindex, nofollow, noarchive",
         "widgetMounted": false,
         "timing": {
-          "domContentLoaded": 47,
-          "load": 48
+          "domContentLoaded": 49,
+          "load": 59
         }
       }
     },
@@ -1313,11 +1324,11 @@
       "name": "web-vitals:preview-initial-lazy-fcp-lcp-cls",
       "ok": true,
       "detail": {
-        "fcpMs": 56,
-        "lcpMs": 56,
-        "cls": 0.0107,
-        "domContentLoadedMs": 47,
-        "loadMs": 48
+        "fcpMs": 52,
+        "lcpMs": 52,
+        "cls": 0.0199,
+        "domContentLoadedMs": 49,
+        "loadMs": 59
       }
     },
     {
@@ -1326,11 +1337,12 @@
       "detail": {
         "state": "ready",
         "resources": [
-          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.css",
+          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BL0ICzBuuiPTjxMQ6tSlA2R8xCoTci6IKuhs976ISVDf0Xg3uDmQ39ZJ0qeVVszu7ICxJ7S-JKhGAA4usBGIKtQ/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BlVkaEP_hB1lzJBRpCPWpISw3Na4qXYcwAmFe_vmugJJ1vr0RjwCoK6CptYofeQ7pCVXQHkM6NXaqsMZlugzTbw/init",
+          "/embed/launcher.css",
           "/favicon.ico",
           "/ui/app.css",
           "/embed/widget.js",
@@ -1359,10 +1371,16 @@
           }
         ],
         "inputFocused": true,
-        "url": "http://127.0.0.1:53562/preview/wordpress",
+        "url": "http://127.0.0.1:63729/preview/wordpress",
         "bodyHasWidgetRoot": true,
-        "adviceNotice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional."
+        "adviceNotice": "This tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional.",
+        "cspViolations": []
       }
+    },
+    {
+      "name": "wordpress-preview:strict-csp-no-violations",
+      "ok": true,
+      "detail": []
     },
     {
       "name": "wordpress-preview:canonical-hreflang-unchanged-after-mount",
@@ -1398,7 +1416,7 @@
         "firstType": "tool",
         "relatedLinks": 3,
         "linkSafe": true,
-        "url": "http://127.0.0.1:53562/preview/wordpress"
+        "url": "http://127.0.0.1:63729/preview/wordpress"
       }
     },
     {
@@ -1468,7 +1486,7 @@
         "/ui/app.css",
         "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
         "/ui/page.js",
-        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BGrJy1IGWwNufZsU6KAinKp0UPvqbVw59GLvYU5hkZF7v39Z7tXz4GVxz1BhftGuSDbrrSNKBMARjrj-rGGofoA/init",
+        "/7D8B79A2-8974-4D7B-A76A-F4F29624C06Bxx35DcTqRrUYKGZ0_q0SeA7SjJjuoffTv7fjbwrn8qiVNp3fu9kWeiBBf-fJaSqD604_HHwPd_O1WKj3-nmOyg/init",
         "/ui/ui-core.js",
         "/ui/ui-app.js",
         "/ui/locales/en.json"
@@ -1489,21 +1507,21 @@
       "lcpMs": 44,
       "cls": 0.0247,
       "domContentLoadedMs": 28,
-      "loadMs": 29
+      "loadMs": 28
     },
     "previewLazyInitial": {
-      "fcpMs": 56,
-      "lcpMs": 56,
-      "cls": 0.0107,
-      "domContentLoadedMs": 47,
-      "loadMs": 48
+      "fcpMs": 52,
+      "lcpMs": 52,
+      "cls": 0.0199,
+      "domContentLoadedMs": 49,
+      "loadMs": 59
     },
     "previewAfterWidgetResults": {
-      "fcpMs": 56,
-      "lcpMs": 56,
-      "cls": 0.0892,
-      "domContentLoadedMs": 47,
-      "loadMs": 48
+      "fcpMs": 52,
+      "lcpMs": 52,
+      "cls": 0.0938,
+      "domContentLoadedMs": 49,
+      "loadMs": 59
     }
   },
   "performance": {
@@ -1524,7 +1542,7 @@
         {
           "path": "/ui/app.css",
           "transferSize": 18238,
-          "duration": 8
+          "duration": 6
         },
         {
           "path": "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
@@ -1534,22 +1552,22 @@
         {
           "path": "/ui/page.js",
           "transferSize": 1506,
-          "duration": 7
+          "duration": 6
         },
         {
-          "path": "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BGrJy1IGWwNufZsU6KAinKp0UPvqbVw59GLvYU5hkZF7v39Z7tXz4GVxz1BhftGuSDbrrSNKBMARjrj-rGGofoA/init",
+          "path": "/7D8B79A2-8974-4D7B-A76A-F4F29624C06Bxx35DcTqRrUYKGZ0_q0SeA7SjJjuoffTv7fjbwrn8qiVNp3fu9kWeiBBf-fJaSqD604_HHwPd_O1WKj3-nmOyg/init",
           "transferSize": 0,
           "duration": 3
         },
         {
           "path": "/ui/ui-core.js",
           "transferSize": 7463,
-          "duration": 6
+          "duration": 8
         },
         {
           "path": "/ui/ui-app.js",
           "transferSize": 22926,
-          "duration": 7
+          "duration": 8
         },
         {
           "path": "/ui/locales/en.json",
@@ -1562,8 +1580,8 @@
     }
   },
   "summary": {
-    "checks": 114,
-    "passed": 114,
+    "checks": 116,
+    "passed": 116,
     "failed": 0,
     "allPass": true
   }

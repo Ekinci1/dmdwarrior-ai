@@ -21,6 +21,7 @@ const FILES = {
   'ui/ui-core.js': 'ui/ui-core.js',
   'ui/locales/en.json': 'ui/locales/en.json',
   'embed/loader.js': 'embed/loader.js',
+  'embed/launcher.css': 'embed/launcher.css',
   'embed/widget.js': 'embed/widget.js',
   'embed/preview-wordpress.html': 'embed/preview-wordpress.html',
 };
@@ -53,9 +54,9 @@ async function main() {
     files['ui/index.html'], files['ui/app.css'], files['ui/page.js'],
     files['ui/ui-app.js'], files['ui/ui-core.js'], files['ui/locales/en.json'],
   ]);
-  const embedLazyInitial = total([files['embed/loader.js']]);
+  const embedLazyInitial = total([files['embed/loader.js'], files['embed/launcher.css']]);
   const embedAfterOpen = total([
-    files['embed/loader.js'], files['ui/app.css'], files['embed/widget.js'],
+    files['embed/loader.js'], files['embed/launcher.css'], files['ui/app.css'], files['embed/widget.js'],
     files['ui/ui-app.js'], files['ui/ui-core.js'], files['ui/locales/en.json'],
   ]);
   const saved = embedAfterOpen.raw_bytes - embedLazyInitial.raw_bytes;
@@ -63,7 +64,7 @@ async function main() {
     generatedAt: new Date().toISOString(),
     notes: [
       'Standalone page: HTML + CSS + page/app/core JS + one locale JSON.',
-      'WordPress embed lazy mode: only loader.js is fetched on page load; launcher styles are inline in loader.js.',
+      'WordPress embed lazy mode: only loader.js + tiny launcher.css (external, CSP-safe) are fetched on page load.',
       'Widget assets (CSS, module JS, shared core/app JS, locale JSON) load only after click/Enter or for data-lazy="visible" when near viewport.',
       'gzip_bytes are zlib estimates; Hostinger/LiteSpeed may serve gzip or brotli.',
     ],
@@ -78,8 +79,9 @@ async function main() {
       lazy_initial_vs_full_widget_raw_saving_percent: Number(((saved / embedAfterOpen.raw_bytes) * 100).toFixed(1)),
       lazy_initial_vs_standalone_raw_saving_bytes: standaloneInitial.raw_bytes - embedLazyInitial.raw_bytes,
       lazy_initial_vs_standalone_raw_saving_percent: Number((((standaloneInitial.raw_bytes - embedLazyInitial.raw_bytes) / standaloneInitial.raw_bytes) * 100).toFixed(1)),
-      lazy_initial_requests: 1,
-      full_widget_requests: 5,
+      lazy_initial_requests: 2,
+      additional_requests_after_open: 5,
+      full_widget_total_requests: 7,
       standalone_requests: 6,
     },
   };

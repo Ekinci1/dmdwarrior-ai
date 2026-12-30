@@ -1,0 +1,68 @@
+/* Tiny launcher styles injected as an external stylesheet by loader.js (CSP-safe, no inline style). */
+.ddw-launcher {
+  --ddw-l-bg: #ffffff;
+  --ddw-l-text: #17212b;
+  --ddw-l-muted: #4b5866;
+  --ddw-l-border: #d4dce5;
+  --ddw-l-primary: #a30000;
+  --ddw-l-focus: #0b63ce;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
+  line-height: 1.4;
+}
+.ddw-launcher * { box-sizing: border-box; }
+.ddw-launcher__btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid var(--ddw-l-border);
+  border-radius: 14px;
+  background: var(--ddw-l-bg);
+  color: var(--ddw-l-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, .07);
+}
+.ddw-launcher__btn:hover { border-color: var(--ddw-l-primary); }
+.ddw-launcher__btn:focus-visible { outline: 3px solid var(--ddw-l-focus); outline-offset: 2px; }
+.ddw-launcher__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--ddw-l-primary);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.ddw-launcher__text { display: flex; flex-direction: column; min-width: 0; }
+.ddw-launcher__brand { font-size: .78rem; font-weight: 700; color: var(--ddw-l-muted); }
+.ddw-launcher__label { font-size: .95rem; font-weight: 700; overflow-wrap: anywhere; }
+.ddw-launcher__icon { margin-inline-start: auto; color: var(--ddw-l-muted); font-size: 1.1rem; }
+@media (prefers-color-scheme: dark) {
+  .ddw-launcher:not([data-theme="light"]) {
+    --ddw-l-bg: #151d26;
+    --ddw-l-text: #f3f5f7;
+    --ddw-l-muted: #b6c2cf;
+    --ddw-l-border: #334150;
+    --ddw-l-primary: #c91212;
+    --ddw-l-focus: #7cc4ff;
+  }
+}
+.ddw-launcher[data-theme="dark"] {
+  --ddw-l-bg: #151d26;
+  --ddw-l-text: #f3f5f7;
+  --ddw-l-muted: #b6c2cf;
+  --ddw-l-border: #334150;
+  --ddw-l-primary: #c91212;
+  --ddw-l-focus: #7cc4ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ddw-launcher__btn { transition: none; }
+}
