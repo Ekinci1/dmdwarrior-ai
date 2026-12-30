@@ -4,6 +4,7 @@
   "private": true,
   "description": "DMDWarrior AI — multilingual content assistant (local hybrid search API, offline E5 embeddings)",
   "type": "module",
+  "main": "src/server/index.js",
   "engines": {
     "node": ">=24.0.0"
   },
