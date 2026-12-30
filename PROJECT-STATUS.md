@@ -3,11 +3,11 @@
 - **Son güncelleme:** 30 Aralık 2026
 - **Belge sürümü:** PROJECT-SPECIFICATION.md v1.0 + ürün sahibinin onayladığı Phase 8 eki (7 faz sonrası; Phase 9 yok)
 - **Son faz:** Phase 8 — Conversational AI Experience & Multilingual SEO (ürün sahibi onaylı ek faz)
-- **Güncel durum:** **LIVE — Gate 8 koşullu onayı sonrası canlıya deploy edildi ve doğrulandı**; `https://ai.dmdwarrior.com` Phase 8 (commit `b0b73db`, snapshot `phase4-full-v1`) çalışıyor.
-- **Onay durumu:** Gate 1–7 tamamlandı ve canlıda; Gate 8 koşullu onayı (robots/noindex Google Search Central uyumu, personal/genetik takip izolasyonu, son regression/security/build/SEO testleri, Phase 7 rollback) yerine getirildi; commit `b0b73db` push edildi, Hostinger otomatik deploy tamamlandı.
+- **Güncel durum:** **LIVE — Gate 8 koşullu onayı + Header & Brand Consistency Refinement canlıda ve doğrulandı**; `https://ai.dmdwarrior.com` Phase 8 son kod commit `f733a0f` (snapshot `phase4-full-v1`) çalışıyor.
+- **Onay durumu:** Gate 1–7 tamamlandı ve canlıda; Gate 8 koşullu onayı ve Header & Brand Consistency Refinement onayı sonrası son commit `f733a0f` push edildi, Hostinger otomatik deploy tamamlandı.
 - **Maliyet:** 0 USD ek aylık maliyet (yeni bağımlılık/servis/font/ikon/API/LLM/analytics yok; doğrudan bağımlılıklar exact pinli)
-- **Git / deploy:** **Canlı:** commit `b0b73db` (Phase 8) `origin/main`'e push edildi; Hostinger otomatik deploy tamamlandı (canlı geçiş 30 Aralık 2026 ~15:04 UTC'de doğrulandı). Snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk), canlı smoke **67/67 PASS**, 10 dil canlı SEO kontrolü **10/10 PASS**. Phase 7 `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60` geri dönüş hedefi olarak korunuyor.
-- **Yerel iyileştirme (onay bekliyor):** **Header & Brand Consistency Refinement** (Exon Deletion Tool referanslı header düzeni, 10 dilli dil seçici, lokalize nav linkleri, Light/Dark tema switch) yerel çalışma ağacında uygulandı ve test edildi; **commit/push/deploy yapılmadı, canlıdaki sürüm değişmedi.**
+- **Git / deploy:** **Canlı:** son kod commit **`f733a0f`** (Header & Brand Consistency Refinement; önceki Phase 8 `b0b73db` + docs `5ff4f15`) `origin/main`'e push edildi; Hostinger otomatik deploy tamamlandı (canlı header geçişi 30 Aralık 2026 ~15:39 UTC). Snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk), canlı smoke **67/67 PASS**, 10 dil canlı SEO **10/10 PASS**, canlı header **10/10 PASS**. Phase 7 `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60` geri dönüş hedefi olarak korunuyor.
+- **Header & Brand Consistency Refinement:** Referans Exon Deletion Tool header düzeni, 10 dilli yuvarlak dil seçici, lokalize 5 nav linki ve Light/Dark tema switch canlıda; commit `f733a0f`.
 
 ---
 
@@ -40,21 +40,21 @@ Phase 8 kapsamı tamamlandı, Gate 8 koşulları doğrulandı, canlıya deploy e
 
 ### Phase 8 canlı doğrulama sonuçları (30 Aralık 2026)
 
-- **Deploy:** Commit `b0b73db` push edildi; Hostinger otomatik deploy tamamlandı; canlı `https://ai.dmdwarrior.com/health` 200 (`phase4-full-v1`, 9030 doc / 40736 chunk, hybrid, modelReady true).
+- **Deploy:** Son commit `f733a0f` (Header & Brand Consistency Refinement; önceki `b0b73db`) push edildi; Hostinger otomatik deploy tamamlandı; canlı `https://ai.dmdwarrior.com/health` 200 (`phase4-full-v1`, 9030 doc / 40736 chunk, hybrid, modelReady true).
 - **Live smoke (`phase8-live-smoke.json`):** **67/67 PASS** — 10 dil URL'si, canonical/hreflang, redirect/404, robots.txt, sitemap.xml, preview noindex/canonical etiketleri, CORS/static, exact NCT/exon, medical advice, no_results, 25 regresyon.
 - **Canlı SEO (`phase8-live-seo-report.json`):** **allOk=true**, 10/10 landing HTTP 200 `index, follow`, doğru `lang`/`dir`, self canonical, 11 hreflang, 10 unique title/description, robots.txt yalnız `Allow: /` + `Sitemap:`, sitemap 10 canonical URL.
 - **Canlı yanıt süreleri (düşük hacimli, yük testi değil):** 15 istekte min **71,3 ms**, medyan **88,5 ms**, max **364,7 ms** (ilk cold istek); landing'ler ilk istek sonrası ~79–102 ms.
 - **Hostinger CPU/RAM:** HTTP endpoint'lerinde yayınlanmıyor ve bu çalışma ortamında hPanel/SSH/API erişimi yok; hPanel kaynak grafiklerinden manuel kontrol bekliyor. Yerel ölçüm: RSS 569–628 MB / maxRSS 586–689 MB.
 - **Googlebot UA edge notu:** Hostinger/LiteSpeed edge, doğrulanmamış IP'lerden spoofed Googlebot/Bingbot UA'larına 403 döndürdü; uygulama seviyesi Googlebot UA testi yerel olarak geçer, normal UA ile public noindex başlıkları canlıda görünür. Gerçek Googlebot erişimi Search Console URL Inspection ile doğrulanmalı.
 
-### Header & Brand Consistency Refinement (Phase 8 görsel iyileştirmesi — yerel, onay bekliyor)
+### Header & Brand Consistency Refinement (Phase 8 görsel iyileştirmesi — canlıda)
 
 - **Kapsam:** Referans `https://dmdwarrior.com/duchenne-exon-deletion-tool/` header/tool-hero tasarımı. Header sırası: orijinal logo (`300px` max-w-full) → `<h1>DMDWarrior AI</h1>` → localized açıklama → yuvarlatılmış 10 dilli dil seçici (`EN — TR — ZH — HI — ES — FR — DE — PT — RU — AR`, aktif `#c10000`) → nav menüleri + Light/Dark switch. Tüm header bileşenleri desktop/tablet/mobilde yatay ortalanır; tek H1 korunur; `How can I help you today?` H2 olarak kalır.
 - **Navigasyon (10 dile lokalize, 40/40 URL canlıda 200 + self canonical doğrulandı):** Home → AI localized home; Clinical Trials/Duchenne Dictionary/Exon Deletion Tool → DMDWarrior.com localized URL'ler; WhatsApp Channel → doğrulanmış kanal linki. Logo → localized DMDWarrior.com home. Harici linkler `target="_blank" rel="noopener noreferrer"` + external/WhatsApp ikonları.
 - **Tema:** Referans `theme-switch` (64×40, `#c10000` thumb, sun/moon, `role="switch"`, nav sonunda); `ddw-theme` (`light|dark`) localStorage exception korunur; eski select kaldırıldı. New Conversation başlıktan konuşma ekranı araç çubuğuna taşındı.
 - **Korunanlar:** Orijinal logo asset'leri; Arapça RTL; sohbet/composer; model/Hybrid Search/snapshot; `sitemap.xml`/canonical/hreflang/SSR/robots/metadata; WordPress lazy widget; yeni bağımlılık yok (0 USD).
 - **Yerel doğrulama:** `npm test` **195/195 PASS**, lint 0, build OK, `verify:phase8` **119/119 + 40/40**, `verify:ui` **118/118**, `verify:e2e` **96/96 + 25/25**, `security:audit` PASS; LCP 56 ms, CLS 0, INP 24 ms; SSR HTML 13.911 B raw / 3.946 B gzip. Önce/sonra ekran görüntüleri: `docs/phases/artifacts/phase8-header-before-*.png` ve `phase8-header-after-*.png`; ayrıntı `docs/phases/PHASE-8-UI-SEO-REPORT.md` §12.
-- **STOP:** Commit/push/deploy için ürün sahibi onayı bekleniyor; canlı site değişmedi.
+- **Canlı doğrulama (30 Aralık 2026):** Commit `f733a0f` push + Hostinger otomatik deploy; `phase8-live-smoke.json` **67/67 PASS**, `phase8-live-header-report.json` **10/10 PASS**, `phase8-live-seo-report.json` allOk=true; canlı yanıt medyanı 82,7 ms (min 72,2 / max 281,6 ms, düşük hacimli; yük testi değil).
 
 ### Bekleyen / sıradaki güvenli adım
 

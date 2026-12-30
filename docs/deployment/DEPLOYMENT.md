@@ -15,7 +15,7 @@
 | Runtime verisi | `/home/u574320886/dmdwarrior-ai-runtime/{model-cache,local-data}` (git dışı) |
 | API / rotalar | `GET /health`, `POST /api/search`; Phase 7 UI `/`, `/ui/*`, `/embed/*`, `/preview/wordpress`, `/robots.txt`; Phase 8 (deploy sonrası) 10 landing (`/`, `/tr`, `/zh`, `/hi`, `/es`, `/fr`, `/de`, `/pt`, `/ru`, `/ar`), `/sitemap.xml`, `/en`→301 |
 | Phase 7 durum | Gate 7 onaylandı; commit `27d5b79` push + deploy edildi; canlı smoke **35/35 PASS** (`phase7-live-smoke.json`) |
-| Phase 8 durum | **LIVE — Gate 8 koşullu onayı sonrası commit `b0b73db` push + Hostinger otomatik deploy edildi (30 Aralık 2026 ~15:04 UTC).** Canlı smoke **67/67 PASS**; 10 dil canlı SEO kontrolü **10/10 PASS**; yanıt medyanı 88,5 ms. Kalan operasyonel işler: Search Console, hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV, ayrı staging yük testi. Ayrıntı: `docs/phases/PHASE-8-UI-SEO-REPORT.md` |
+| Phase 8 durum | **LIVE — Gate 8 koşullu onayı + Header & Brand Consistency Refinement sonrası son commit `f733a0f` push + Hostinger otomatik deploy edildi (30 Aralık 2026; header canlı geçişi ~15:39 UTC).** Canlı smoke **67/67 PASS**; 10 dil canlı SEO **10/10 PASS**; canlı header **10/10 PASS**; yanıt medyanı 82,7 ms. Kalan operasyonel işler: Search Console, hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV, ayrı staging yük testi. Ayrıntı: `docs/phases/PHASE-8-UI-SEO-REPORT.md` |
 
 ## 2. Yayın öncesi zorunlu kontroller (yerel)
 

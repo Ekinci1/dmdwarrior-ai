@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T15:06:10.697Z",
+  "generatedAt": "2026-12-30T15:40:42.999Z",
   "baseUrl": "https://ai.dmdwarrior.com",
   "allOk": true,
   "uniqueTitles": 10,
@@ -9,7 +9,7 @@
       "locale": "en",
       "route": "/",
       "status": 200,
-      "ms": 364.7,
+      "ms": 281.6,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "en",
@@ -20,14 +20,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — Duchenne Research, Trials &amp; Care Assistant",
       "description": "Ask about Duchenne muscular dystrophy and explore published research, treatments, clinical trials and everyday care in 10 languages with DMDWarrior AI.",
-      "h1": "How can I help you today?",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "tr",
       "route": "/tr",
       "status": 200,
-      "ms": 94.6,
+      "ms": 89.2,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "tr",
@@ -38,14 +38,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı",
       "description": "Duchenne kas distrofisi hakkında sorun; DMDWarrior&#39;da yayımlanmış araştırmaları, tedavileri, klinik çalışmaları ve günlük bakım bilgilerini 10 dilde keşfedin.",
-      "h1": "Bugün size nasıl yardımcı olabilirim?",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "zh",
       "route": "/zh",
       "status": 200,
-      "ms": 84.6,
+      "ms": 78.1,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "zh-Hans",
@@ -56,14 +56,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手",
       "description": "用 DMDWarrior AI 询问杜氏肌营养不良症，探索以 10 种语言发布的科研、治疗、临床试验和日常护理内容。",
-      "h1": "今天我能为您提供什么帮助？",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "hi",
       "route": "/hi",
       "status": 200,
-      "ms": 84.1,
+      "ms": 84.8,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "hi",
@@ -74,14 +74,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक",
       "description": "ड्यूशेन मस्कुलर डिस्ट्रॉफी के बारे में पूछें और DMDWarrior पर 10 भाषाओं में प्रकाशित शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल की जानकारी पाएँ।",
-      "h1": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "es",
       "route": "/es",
       "status": 200,
-      "ms": 84.1,
+      "ms": 82.7,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "es",
@@ -92,14 +92,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne",
       "description": "Pregunta sobre la distrofia muscular de Duchenne y explora investigación, tratamientos, ensayos clínicos y cuidado diario publicados en DMDWarrior en 10 idiomas.",
-      "h1": "¿Cómo puedo ayudarte hoy?",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "fr",
       "route": "/fr",
       "status": 200,
-      "ms": 92.6,
+      "ms": 76.4,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "fr",
@@ -110,14 +110,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — Assistant de recherche, essais et soins Duchenne",
       "description": "Posez vos questions sur la dystrophie musculaire de Duchenne et explorez recherches, traitements, essais cliniques et soins quotidiens publiés sur DMDWarrior en 10 langues.",
-      "h1": "Comment puis-je vous aider aujourd&#39;hui ?",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "de",
       "route": "/de",
       "status": 200,
-      "ms": 79,
+      "ms": 78.3,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "de",
@@ -128,14 +128,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag",
       "description": "Fragen Sie zu Duchenne-Muskeldystrophie und entdecken Sie veröffentlichte Forschung, Behandlungen, klinische Studien und Alltagshilfen auf DMDWarrior in 10 Sprachen.",
-      "h1": "Wie kann ich Ihnen heute helfen?",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "pt",
       "route": "/pt",
       "status": 200,
-      "ms": 102.2,
+      "ms": 74,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "pt-BR",
@@ -146,14 +146,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — Assistente de pesquisa, ensaios e cuidados em Duchenne",
       "description": "Pergunte sobre a distrofia muscular de Duchenne e explore pesquisas, tratamentos, ensaios clínicos e cuidados diários publicados no DMDWarrior em 10 idiomas.",
-      "h1": "Como posso ajudar você hoje?",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "ru",
       "route": "/ru",
       "status": 200,
-      "ms": 98,
+      "ms": 87.4,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "ru",
@@ -164,14 +164,14 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — ассистент по исследованиям, лечению и уходу при миодистрофии Дюшенна",
       "description": "Задавайте вопросы о мышечной дистрофии Дюшенна и изучайте опубликованные исследования, методы лечения, клинические испытания и повседневный уход на DMDWarrior на 10 языках.",
-      "h1": "Чем я могу помочь вам сегодня?",
+      "h1": "DMDWarrior AI",
       "ok": true
     },
     {
       "locale": "ar",
       "route": "/ar",
       "status": 200,
-      "ms": 80.6,
+      "ms": 87.2,
       "robots": "index, follow",
       "cache": "public, max-age=300",
       "lang": "ar",
@@ -182,19 +182,19 @@
       "hreflangOk": true,
       "title": "DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني",
       "description": "اسأل عن ضمور العضلات الدوشيني واستكشف الأبحاث المنشورة والعلاجات والتجارب السريرية والرعاية اليومية على DMDWarrior بعشر لغات.",
-      "h1": "كيف يمكنني مساعدتك اليوم؟",
+      "h1": "DMDWarrior AI",
       "ok": true
     }
   ],
   "robots": {
     "status": 200,
-    "ms": 97.2,
+    "ms": 72.2,
     "text": "User-agent: *\nAllow: /\nSitemap: https://ai.dmdwarrior.com/sitemap.xml\n",
     "ok": true
   },
   "sitemap": {
     "status": 200,
-    "ms": 224.2,
+    "ms": 211.8,
     "urlCount": 10,
     "locs": [
       "https://ai.dmdwarrior.com/",
@@ -212,12 +212,12 @@
   },
   "preview": {
     "status": 200,
-    "ms": 81.1,
+    "ms": 83.8,
     "ok": true
   },
   "health": {
     "status": 200,
-    "ms": 71.3,
+    "ms": 74.7,
     "ok": true,
     "body": {
       "status": "ok",
@@ -231,15 +231,15 @@
   },
   "api": {
     "status": 200,
-    "ms": 88.5,
+    "ms": 79.5,
     "ok": true,
     "top": "clinical_trial:en:wve-n531-forward-53-phase-1b-2"
   },
   "responseTimesMs": {
     "samples": 15,
-    "min": 71.3,
-    "median": 88.5,
-    "max": 364.7
+    "min": 72.2,
+    "median": 82.7,
+    "max": 281.6
   },
   "hostingerRuntimeMetrics": {
     "cpu": "not exposed by HTTP endpoint; manual hPanel check required",

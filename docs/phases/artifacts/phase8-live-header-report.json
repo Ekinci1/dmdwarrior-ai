@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-12-30T15:40:32.870Z",
+  "baseUrl": "https://ai.dmdwarrior.com",
+  "allOk": true,
+  "locales": [
+    {
+      "locale": "en",
+      "route": "/",
+      "status": 200,
+      "ms": 268.8,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "Home",
+        "Clinical Trials",
+        "Duchenne Dictionary",
+        "Exon Deletion Tool",
+        "WhatsApp Channel"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "tr",
+      "route": "/tr",
+      "status": 200,
+      "ms": 89.3,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "Ana Sayfa",
+        "Klinik Çalışmalar",
+        "Duchenne Sözlüğü",
+        "Ekzon Delesyon Aracı",
+        "WhatsApp Kanalı"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "zh",
+      "route": "/zh",
+      "status": 200,
+      "ms": 71.3,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "首页",
+        "临床试验",
+        "Duchenne 词典",
+        "外显子缺失工具",
+        "WhatsApp 频道"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "hi",
+      "route": "/hi",
+      "status": 200,
+      "ms": 81.4,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "होम",
+        "क्लिनिकल ट्रायल",
+        "ड्यूशेन शब्दकोश",
+        "एक्सॉन डिलीशन टूल",
+        "WhatsApp चैनल"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "es",
+      "route": "/es",
+      "status": 200,
+      "ms": 71.1,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "Inicio",
+        "Ensayos clínicos",
+        "Diccionario de Duchenne",
+        "Herramienta de deleción de exones",
+        "Canal de WhatsApp"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "fr",
+      "route": "/fr",
+      "status": 200,
+      "ms": 81.3,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "Accueil",
+        "Essais cliniques",
+        "Dictionnaire Duchenne",
+        "Outil de délétion d'exons",
+        "Chaîne WhatsApp"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "de",
+      "route": "/de",
+      "status": 200,
+      "ms": 73.8,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "Startseite",
+        "Klinische Studien",
+        "Duchenne-Wörterbuch",
+        "Exon-Deletions-Tool",
+        "WhatsApp-Kanal"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "pt",
+      "route": "/pt",
+      "status": 200,
+      "ms": 76.4,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "Início",
+        "Ensaios clínicos",
+        "Dicionário Duchenne",
+        "Ferramenta de deleção de éxons",
+        "Canal WhatsApp"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "ru",
+      "route": "/ru",
+      "status": 200,
+      "ms": 82.5,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "Главная",
+        "Клинические исследования",
+        "Словарь Дюшенна",
+        "Инструмент делеций экзонов",
+        "Канал WhatsApp"
+      ],
+      "ok": true
+    },
+    {
+      "locale": "ar",
+      "route": "/ar",
+      "status": 200,
+      "ms": 70.1,
+      "orderOk": true,
+      "langOrderOk": true,
+      "navOk": true,
+      "themeSwitchOk": true,
+      "oneH1": true,
+      "h1": "DMDWarrior AI",
+      "navLabels": [
+        "الرئيسية",
+        "التجارب السريرية",
+        "قاموس دوشين",
+        "أداة حذف الإكسونات",
+        "قناة واتساب"
+      ],
+      "ok": true
+    }
+  ]
+}

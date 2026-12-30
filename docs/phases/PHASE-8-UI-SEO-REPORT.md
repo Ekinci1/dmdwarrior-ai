@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Tarih | 30 Aralık 2026 |
-| Durum | **LIVE — Gate 8 koşullu onayı sonrası canlıya deploy edildi ve doğrulandı** (Commit `b0b73db`; `verify:live:phase8` **67/67 PASS**). **Yerel iyileştirme:** Header & Brand Consistency Refinement uygulandı, onay bekliyor (commit/push/deploy yapılmadı; canlıdaki sürüm değişmedi). |
+| Durum | **LIVE — Gate 8 koşullu onayı + Header & Brand Consistency Refinement deploy edildi ve doğrulandı** (son kod commit `f733a0f`; `verify:live:phase8` **67/67 PASS**; canlı header 10/10 PASS) |
 | Ortam | Node v24.18.0, Windows 11 x64; yerel runtime + canlı `https://ai.dmdwarrior.com`; snapshot `phase4-full-v1` (9.030 doc / 40.736 chunk), local E5 q8 model |
-| Git / deploy | **Commit `b0b73db` `origin/main`'e push edildi; Hostinger otomatik deploy ile canlıya alındı** (canlı geçiş 30 Aralık 2026 ~15:04 UTC'de doğrulandı). Önceki Phase 7 canlı sürümü `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60` rollback hedefi olarak korunuyor. |
+| Git / deploy | **Son kod commit `f733a0f` (Header & Brand Consistency Refinement) `origin/main`'e push edildi; Hostinger otomatik deploy ile canlıya alındı** (canlı header geçişi 30 Aralık 2026 ~15:39 UTC'de doğrulandı; ilk Phase 8 commit `b0b73db` + docs `5ff4f15`). Önceki Phase 7 canlı sürümü `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60` rollback hedefi olarak korunuyor. |
 | Ek maliyet | **0 USD / ay** — yeni bağımlılık, ücretli API/LLM, font, ikon, CDN, analytics yok |
 | Kapsam | Konuşma odaklı AI asistanı UI, kaynak temelli kısa yanıtlar, geçici takip bağlamı, 10 dil URL/SSR/SEO, robots/sitemap, WordPress widget uyumluluğu, test/ölçüm, canlı doğrulama ve dokümantasyon |
 
@@ -311,9 +311,9 @@ Not: Aynı makinede ardışık ölçümlerde GC/OS yükü nedeniyle sapma görü
 
 ---
 
-## 12. Header & Brand Consistency Refinement (Phase 8 görsel iyileştirmesi — yerel, onay bekliyor)
+## 12. Header & Brand Consistency Refinement (Phase 8 görsel iyileştirmesi — canlıda)
 
-> **Durum:** Uygulandı ve yerel testler tamamlandı; **commit/push/deploy yapılmadı** (ürün sahibi onayı bekleniyor). Canlı `https://ai.dmdwarrior.com` hâlâ önceki Phase 8 sürümünü (`b0b73db` / docs `5ff4f15`) sunuyor.
+> **Durum:** Uygulandı, test edildi, commit/push edildi ve Hostinger otomatik deploy ile canlıya alındı (son kod commit `f733a0f`; canlı header geçişi 30 Aralık 2026 ~15:39 UTC). Canlı `https://ai.dmdwarrior.com` yeni referans uyumlu header'ı sunuyor.
 
 ### 12.1 Referans ve uygulanan değişiklikler
 
@@ -363,8 +363,16 @@ Güncel tam audit ekran görüntüleri ayrıca `phase8-preview-*.png` olarak gü
 | `npm run security:audit` | PASS (0 açık, secret yok, offline model, dış ağ yok) |
 | Yerel browser metriği (son çalışma) | LCP 56 ms, CLS 0, INP 24 ms; SSR HTML 13.911 B raw / 3.946 B gzip (< 20 KB); CSP/JS hatası 0 |
 
-**STOP — Header & Brand Consistency Refinement onayı bekleniyor.** Bu değişiklikler yerel çalışma ağacındadır; onayınız olmadan commit, push veya deploy yapılmayacaktır. Phase 9 oluşturulmadı.
+### 12.4 Canlı yayın doğrulaması (30 Aralık 2026)
+
+- **Deploy:** Commit `f733a0f` push edildi; Hostinger otomatik deploy tamamlandı; canlı header geçişi ~15:39 UTC'de doğrulandı.
+- **Live header kontrolü (`phase8-live-header-report.json`):** **10/10 PASS** — her dilde header sırası `logo → H1 DMDWarrior AI → açıklama → ddw-lang → ddw-nav`, dil kodu sırası `EN TR ZH HI ES FR DE PT RU AR`, lokalize nav etiketleri/linkleri, tema switch nav sonunda, tek H1.
+- **Live smoke (`phase8-live-smoke.json`):** **67/67 PASS** — 10 dil URL, canonical/hreflang, robots/sitemap, redirect/404, CORS/static, exact NCT/exon, medical advice/no_results, 25 regresyon.
+- **Canlı SEO (`phase8-live-seo-report.json`):** allOk=true; 15 düşük hacimli istekte yanıt süresi min 72,2 ms / medyan 82,7 ms / max 281,6 ms (ilk cold istek); yük testi değildir.
+- **Kalan operasyonel işler:** Search Console sitemap/index/hreflang, Hostinger hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV, ayrı staging yük testi.
+
+**Header & Brand Consistency Refinement canlıda ve doğrulandı.** Phase 9 oluşturulmadı; mevcut DMDWarrior.com SEO ayarlarına ve diğer uygulamalara dokunulmadı. Ek maliyet 0 USD.
 
 ---
 
-**Yayın tamamlandı — Gate 8 koşullu onayı yerine getirildi.** Commit `b0b73db` push edildi, Hostinger otomatik deploy ile canlıya alındı, `verify:live:phase8` **67/67 PASS** ve 10 dil canlı SEO kontrolü **10/10 PASS** tamamlandı. Phase 9 oluşturulmadı; kalan işler Search Console, hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV ve ayrı staging yük testidir.
+**Yayın tamamlandı — Gate 8 koşullu onayı ve Header & Brand Consistency Refinement yerine getirildi.** Commit `f733a0f` push edildi, Hostinger otomatik deploy ile canlıya alındı, `verify:live:phase8` **67/67 PASS**, canlı 10 dil SEO **10/10 PASS** ve canlı header **10/10 PASS** tamamlandı. Phase 9 oluşturulmadı; kalan işler Search Console, hPanel CPU/RAM manuel kontrolü, gerçek WordPress staging/CWV ve ayrı staging yük testidir.

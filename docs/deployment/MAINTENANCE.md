@@ -1,6 +1,6 @@
 # Maintenance & Monitoring Guide — DMDWarrior AI (Phase 7/8)
 
-> Bu belge bakım, izleme ve acil müdahale planını tanımlar. Ücretli servis/APM/analitik kullanılmaz (0 USD hedefi). Ham kullanıcı sorguları hiçbir yerde loglanmaz/saklanmaz. **Phase 8 canlıda (commit `b0b73db`, 30 Aralık 2026):** `phase8-live-smoke.json` 67/67 PASS, canlı yanıt medyanı 88,5 ms; kalan izleme adımları Search Console (`MULTILINGUAL-SEO.md`), Hostinger hPanel CPU/RAM manuel kontrolü ve 24–72 saat RSS/CPU/5xx takibidir.
+> Bu belge bakım, izleme ve acil müdahale planını tanımlar. Ücretli servis/APM/analitik kullanılmaz (0 USD hedefi). Ham kullanıcı sorguları hiçbir yerde loglanmaz/saklanmaz. **Phase 8 canlıda (son commit `f733a0f`, 30 Aralık 2026):** `phase8-live-smoke.json` 67/67 PASS, canlı header 10/10 PASS, canlı yanıt medyanı 82,7 ms; kalan izleme adımları Search Console (`MULTILINGUAL-SEO.md`), Hostinger hPanel CPU/RAM manuel kontrolü ve 24–72 saat RSS/CPU/5xx takibidir.
 
 ## 1. Günlük / haftalık bakım özeti
 

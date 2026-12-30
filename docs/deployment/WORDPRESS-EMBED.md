@@ -1,6 +1,6 @@
 # WordPress Embed — DMDWarrior AI Widget (Phase 5/8)
 
-> **Durum:** Phase 5 widget'ı Gate 5 onayıyla canlıya alındı; Phase 8 konuşma odaklı asistan UI'ı Gate 8 koşullu onayı sonrası canlıya deploy edildi (commit `b0b73db`, Hostinger otomatik deploy, 30 Aralık 2026; canlı smoke 67/67 PASS). Bu kılavuz **staging / prototip** yerleşimi içindir; canlı WordPress tema, plugin veya sayfalarına izinsiz dokunulmaz. Gerçek WordPress sayfasına ekleme için ayrı staging sayfası + CWV/erişilebilirlik testi ve açık onay gerekir.
+> **Durum:** Phase 5 widget'ı Gate 5 onayıyla canlıya alındı; Phase 8 konuşma odaklı asistan UI'ı ve Header & Brand Consistency Refinement Gate 8 koşullu onayı sonrası canlıya deploy edildi (son commit `f733a0f`, Hostinger otomatik deploy, 30 Aralık 2026; canlı smoke 67/67 PASS, canlı header 10/10 PASS). Bu kılavuz **staging / prototip** yerleşimi içindir; canlı WordPress tema, plugin veya sayfalarına izinsiz dokunulmaz. Gerçek WordPress sayfasına ekleme için ayrı staging sayfası + CWV/erişilebilirlik testi ve açık onay gerekir.
 
 ## 1. Yöntem: tek Custom HTML bloğu (tema/plugin değişikliği yok)
 

@@ -4,7 +4,7 @@
 > `local-data/sample-corpus.jsonl`, `model-cache/` ve index snapshot'ları bilinçli olarak `.gitignore` içindedir
 > (spec §7: repo'ya büyük model dosyaları / gerçek runtime index / local data commit edilmez).
 > Üretim API'si 100 dokümanlık örnek korpusu değil, yerel aktif snapshot'ı kullanır.
-> **30 Aralık 2026 durumu:** canlı ortam Phase 8 kodu (commit `b0b73db`; Hostinger otomatik deploy) + `phase4-full-v1` (9.030 doc / 40.736 chunk) sunuyor; `phase3-full-v1` rollback için korunuyor. Canlı smoke 67/67 PASS; Phase 7 rollback hedefi `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60`.
+> **30 Aralık 2026 durumu:** canlı ortam Phase 8 kodu (son commit `f733a0f`, Header & Brand Consistency Refinement; önceki `b0b73db`; Hostinger otomatik deploy) + `phase4-full-v1` (9.030 doc / 40.736 chunk) sunuyor; `phase3-full-v1` rollback için korunuyor. Canlı smoke 67/67 PASS, canlı header 10/10 PASS; Phase 7 rollback hedefi `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60`.
 > Runtime paketi her zaman `npm run deploy:package` ile o anki aktif snapshot'tan üretilir (aşağıdaki örneklerdeki snapshot adı aktif snapshot ile değişir).
 
 ## 1. Neden `npm run index:sample` başarısız oldu?

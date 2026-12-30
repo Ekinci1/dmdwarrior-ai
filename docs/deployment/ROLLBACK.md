@@ -1,6 +1,6 @@
 # Rollback Runbook — DMDWarrior AI (Phase 6)
 
-> Phase 6 kodu canlıda ve `KILL_SWITCH`/`MODEL_ENABLED` mekanizmaları aktiftir; canlı rollback tatbikatı henüz yapılmadı. Bu belge Phase 7 final runbook'u + Phase 8 yayın/geri dönüş notlarıdır; komutlar yalnızca ürün sahibi onayıyla çalıştırılır. **Phase 8 canlıda: commit `b0b73db` (Hostinger otomatik deploy, 30 Aralık 2026); geri dönüş hedefi Phase 7 `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60`.**
+> Phase 6 kodu canlıda ve `KILL_SWITCH`/`MODEL_ENABLED` mekanizmaları aktiftir; canlı rollback tatbikatı henüz yapılmadı. Bu belge Phase 7 final runbook'u + Phase 8 yayın/geri dönüş notlarıdır; komutlar yalnızca ürün sahibi onayıyla çalıştırılır. **Phase 8 canlıda: son commit `f733a0f` (Header & Brand Consistency Refinement; önceki `b0b73db`; Hostinger otomatik deploy, 30 Aralık 2026); geri dönüş hedefi Phase 7 `27d5b79` / deploy `01a2c72a-4837-75ca-98b1-65512e192c60`.**
 
 ## 1. Hızlı karar matrisi
 
@@ -77,7 +77,7 @@ node scripts/index/verify-index.mjs
 
 ## 8. Bilinen sınırlamalar
 
-- Canlıda Phase 8 kodu (commit `b0b73db`, Hostinger otomatik deploy, 30 Aralık 2026) aktiftir; `phase8-live-smoke.json` **67/67 PASS** ve `phase8-live-seo-report.json` allOk=true ile doğrulanmıştır. Phase 7 (`27d5b79`; CORS/CSP/kill switch/backpressure/`web/` statik sunumu + Phase 7 arama düzeltmeleri) rollback hedefidir.
+- Canlıda Phase 8 kodu (son commit `f733a0f`, Header & Brand Consistency Refinement; Hostinger otomatik deploy, 30 Aralık 2026) aktiftir; `phase8-live-smoke.json` **67/67 PASS**, `phase8-live-seo-report.json` allOk=true ve `phase8-live-header-report.json` **10/10 PASS** ile doğrulanmıştır. Phase 7 (`27d5b79`; CORS/CSP/kill switch/backpressure/`web/` statik sunumu + Phase 7 arama düzeltmeleri) rollback hedefidir.
 - Phase 8'den geri dönüşte `/robots.txt` tekrar `Disallow: /`, landing sayfaları tekrar `noindex` olur; Search Console'daki sitemap kaydı kaldırılmalıdır. Snapshot/model aynı kaldığı için veri geri dönüşü gerekmez.
 - Snapshot rollback sırasında UI/API kısa süre `503 initializing` döndürebilir (Hostinger restart + model/snapshot yükleme ~1,3 sn).
 - Hostinger platform cache nedeniyle eski statik asset'ler kısa süre önbellekten gelebilir; Phase 7'de deploy sonrası başlık/asset doğrulaması yapılır (statikler artık Express'ten `max-age=3600/600` ile sunulur).
