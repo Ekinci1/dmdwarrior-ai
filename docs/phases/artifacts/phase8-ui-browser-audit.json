@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T18:41:21.203Z",
+  "generatedAt": "2026-12-31T19:12:30.556Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:55851",
+  "baseUrl": "http://127.0.0.1:52770",
   "modelReady": true,
   "indexVersion": "phase9-relevance-local-v1",
   "checks": [
@@ -1850,7 +1850,7 @@
       "name": "conversation:first-request-is-post-no-query-url",
       "ok": true,
       "detail": {
-        "url": "http://127.0.0.1:55851/api/search",
+        "url": "http://127.0.0.1:52770/api/search",
         "body": {
           "query": "What is exon skipping in Duchenne muscular dystrophy?",
           "locale": "en",
@@ -2266,7 +2266,7 @@
         "search": "",
         "htmlLang": "tr",
         "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
-        "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
+        "welcomeTitle": "Size nasıl yardımcı olabilirim?",
         "welcomeHidden": false,
         "msgCount": 0,
         "activeHref": "/tr"
@@ -2328,24 +2328,24 @@
       "ok": true,
       "detail": {
         "welcome": {
-          "fcpMs": 40,
-          "lcpMs": 52,
+          "fcpMs": 68,
+          "lcpMs": 88,
           "cls": 0,
           "inpMs": 0,
           "eventCount": 0,
-          "domContentLoadedMs": 15,
-          "loadMs": 17,
+          "domContentLoadedMs": 28,
+          "loadMs": 32,
           "csp": [],
           "errors": []
         },
         "afterInteraction": {
-          "fcpMs": 40,
-          "lcpMs": 52,
+          "fcpMs": 68,
+          "lcpMs": 88,
           "cls": 0,
           "inpMs": 24,
           "eventCount": 34,
-          "domContentLoadedMs": 15,
-          "loadMs": 17,
+          "domContentLoadedMs": 28,
+          "loadMs": 32,
           "csp": [],
           "errors": []
         }
@@ -2355,7 +2355,7 @@
       "name": "performance:ssr-html-under-20kb",
       "ok": true,
       "detail": {
-        "rawBytes": 14383
+        "rawBytes": 14377
       }
     },
     {
@@ -2393,7 +2393,7 @@
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B75VJD-7gpgNvz7MVUUPV95iNYHdk5a1hgUJZ9RY_X3yQgqDrSzgY62ag5X4ThNe0NqznHFOyP4KRG6SLgfVfTw/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BB2KTY7-XjnUscI_G7IiZr6KzrQIuzuClDx29V54YMdgcsLjkL3ujt-Kv8-5qffZHgGAimeviIF5jrIIsvNtwzA/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico"
@@ -2408,7 +2408,7 @@
           "state": "ready",
           "hasWidgetRoot": true,
           "h1": "AI-Powered Duchenne Information Assistant",
-          "welcomeH2": "How can I help you today?",
+          "welcomeH2": "How can I help you?",
           "inputFocused": true,
           "url": "/preview/wordpress",
           "canonical": [
@@ -2438,7 +2438,7 @@
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B75VJD-7gpgNvz7MVUUPV95iNYHdk5a1hgUJZ9RY_X3yQgqDrSzgY62ag5X4ThNe0NqznHFOyP4KRG6SLgfVfTw/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BB2KTY7-XjnUscI_G7IiZr6KzrQIuzuClDx29V54YMdgcsLjkL3ujt-Kv8-5qffZHgGAimeviIF5jrIIsvNtwzA/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico",
@@ -2511,7 +2511,7 @@
         "dir": "rtl",
         "lang": "ar",
         "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
-        "welcomeH2": "كيف يمكنني مساعدتك اليوم؟",
+        "welcomeH2": "كيف يمكنني مساعدتك؟",
         "csp": []
       }
     },
@@ -2539,31 +2539,31 @@
   "screenshots": [
     {
       "path": "docs/phases/artifacts/phase8-preview-conversation-desktop.png",
-      "bytes": 179623
+      "bytes": 179627
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-dark.png",
-      "bytes": 218090
+      "bytes": 218122
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-ar-rtl.png",
-      "bytes": 109521
+      "bytes": 109050
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-ar-conversation.png",
-      "bytes": 95679
+      "bytes": 95670
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-tr-mobile.png",
-      "bytes": 105933
+      "bytes": 107166
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-welcome-desktop.png",
-      "bytes": 196780
+      "bytes": 195627
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-wordpress-widget.png",
-      "bytes": 145386
+      "bytes": 145382
     }
   ],
   "locales": {
@@ -2572,7 +2572,7 @@
       "htmlLang": "en",
       "dir": "ltr",
       "h1": "AI-Powered Duchenne Information Assistant",
-      "welcomeTitle": "How can I help you today?",
+      "welcomeTitle": "How can I help you?",
       "navLabels": [
         "Home",
         "Clinical Trials",
@@ -2635,7 +2635,7 @@
       "htmlLang": "tr",
       "dir": "ltr",
       "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
-      "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
+      "welcomeTitle": "Size nasıl yardımcı olabilirim?",
       "navLabels": [
         "Ana Sayfa",
         "Klinik Çalışmalar",
@@ -2698,7 +2698,7 @@
       "htmlLang": "zh-Hans",
       "dir": "ltr",
       "h1": "AI 驱动的杜氏肌营养不良信息助手",
-      "welcomeTitle": "今天我能为您提供什么帮助？",
+      "welcomeTitle": "我能为您提供什么帮助？",
       "navLabels": [
         "首页",
         "临床试验",
@@ -2761,7 +2761,7 @@
       "htmlLang": "hi",
       "dir": "ltr",
       "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
-      "welcomeTitle": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+      "welcomeTitle": "मैं आपकी कैसे मदद कर सकता हूँ?",
       "navLabels": [
         "होम",
         "क्लिनिकल ट्रायल",
@@ -2824,7 +2824,7 @@
       "htmlLang": "es",
       "dir": "ltr",
       "h1": "Asistente de información sobre Duchenne impulsado por IA",
-      "welcomeTitle": "¿Cómo puedo ayudarte hoy?",
+      "welcomeTitle": "¿Cómo puedo ayudarte?",
       "navLabels": [
         "Inicio",
         "Ensayos clínicos",
@@ -2887,7 +2887,7 @@
       "htmlLang": "fr",
       "dir": "ltr",
       "h1": "Assistant d'information sur Duchenne propulsé par l'IA",
-      "welcomeTitle": "Comment puis-je vous aider aujourd'hui ?",
+      "welcomeTitle": "Comment puis-je vous aider ?",
       "navLabels": [
         "Accueil",
         "Essais cliniques",
@@ -2950,7 +2950,7 @@
       "htmlLang": "de",
       "dir": "ltr",
       "h1": "KI-gestützter Duchenne-Informationsassistent",
-      "welcomeTitle": "Wie kann ich Ihnen heute helfen?",
+      "welcomeTitle": "Wie kann ich Ihnen helfen?",
       "navLabels": [
         "Startseite",
         "Klinische Studien",
@@ -3013,7 +3013,7 @@
       "htmlLang": "pt-BR",
       "dir": "ltr",
       "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
-      "welcomeTitle": "Como posso ajudar você hoje?",
+      "welcomeTitle": "Como posso ajudar você?",
       "navLabels": [
         "Início",
         "Ensaios clínicos",
@@ -3076,7 +3076,7 @@
       "htmlLang": "ru",
       "dir": "ltr",
       "h1": "ИИ-ассистент по информации о Дюшенне",
-      "welcomeTitle": "Чем я могу помочь вам сегодня?",
+      "welcomeTitle": "Чем я могу помочь вам?",
       "navLabels": [
         "Главная",
         "Клинические исследования",
@@ -3139,7 +3139,7 @@
       "htmlLang": "ar",
       "dir": "rtl",
       "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
-      "welcomeTitle": "كيف يمكنني مساعدتك اليوم؟",
+      "welcomeTitle": "كيف يمكنني مساعدتك؟",
       "navLabels": [
         "الرئيسية",
         "التجارب السريرية",
@@ -3393,7 +3393,7 @@
       "search": "",
       "htmlLang": "tr",
       "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
-      "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?",
+      "welcomeTitle": "Size nasıl yardımcı olabilirim?",
       "welcomeHidden": false,
       "msgCount": 0,
       "activeHref": "/tr"
@@ -3458,7 +3458,7 @@
       "state": "ready",
       "hasWidgetRoot": true,
       "h1": "AI-Powered Duchenne Information Assistant",
-      "welcomeH2": "How can I help you today?",
+      "welcomeH2": "How can I help you?",
       "inputFocused": true,
       "url": "/preview/wordpress",
       "canonical": [
@@ -3513,7 +3513,7 @@
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B75VJD-7gpgNvz7MVUUPV95iNYHdk5a1hgUJZ9RY_X3yQgqDrSzgY62ag5X4ThNe0NqznHFOyP4KRG6SLgfVfTw/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BB2KTY7-XjnUscI_G7IiZr6KzrQIuzuClDx29V54YMdgcsLjkL3ujt-Kv8-5qffZHgGAimeviIF5jrIIsvNtwzA/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico"
@@ -3523,7 +3523,7 @@
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06B75VJD-7gpgNvz7MVUUPV95iNYHdk5a1hgUJZ9RY_X3yQgqDrSzgY62ag5X4ThNe0NqznHFOyP4KRG6SLgfVfTw/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BB2KTY7-XjnUscI_G7IiZr6KzrQIuzuClDx29V54YMdgcsLjkL3ujt-Kv8-5qffZHgGAimeviIF5jrIIsvNtwzA/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico",
@@ -3546,30 +3546,30 @@
       "dir": "rtl",
       "lang": "ar",
       "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
-      "welcomeH2": "كيف يمكنني مساعدتك اليوم؟",
+      "welcomeH2": "كيف يمكنني مساعدتك؟",
       "csp": []
     }
   },
   "performance": {
     "welcome": {
-      "fcpMs": 40,
-      "lcpMs": 52,
+      "fcpMs": 68,
+      "lcpMs": 88,
       "cls": 0,
       "inpMs": 0,
       "eventCount": 0,
-      "domContentLoadedMs": 15,
-      "loadMs": 17,
+      "domContentLoadedMs": 28,
+      "loadMs": 32,
       "csp": [],
       "errors": []
     },
     "afterInteraction": {
-      "fcpMs": 40,
-      "lcpMs": 52,
+      "fcpMs": 68,
+      "lcpMs": 88,
       "cls": 0,
       "inpMs": 24,
       "eventCount": 34,
-      "domContentLoadedMs": 15,
-      "loadMs": 17,
+      "domContentLoadedMs": 28,
+      "loadMs": 32,
       "csp": [],
       "errors": []
     },
@@ -3610,8 +3610,8 @@
       {
         "asset": "SSR /",
         "type": "text/html",
-        "rawBytes": 14383,
-        "gzipBytes": 4095
+        "rawBytes": 14377,
+        "gzipBytes": 4091
       },
       {
         "asset": "/ui/app.css",
@@ -3652,8 +3652,8 @@
       {
         "asset": "/ui/locales/en.json",
         "type": "application/json",
-        "rawBytes": 7783,
-        "gzipBytes": 2832
+        "rawBytes": 7777,
+        "gzipBytes": 2828
       },
       {
         "asset": "/ui/brand/dmdwarrior-logo-light.png",
@@ -3716,8 +3716,8 @@
         "gzipBytes": 480
       }
     ],
-    "ssrHtmlRawBytes": 14383,
-    "ssrHtmlGzipBytes": 4095
+    "ssrHtmlRawBytes": 14377,
+    "ssrHtmlGzipBytes": 4091
   },
   "phase9": {
     "filterResult": {

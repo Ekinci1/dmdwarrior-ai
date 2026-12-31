@@ -1321,3 +1321,20 @@ Bu bölüm, `https://ai.dmdwarrior.com/` için ortak DMDWarrior GA4 property'sin
 - **Canlı read-only deploy doğrulaması (düşük hacimli, yük testi yok):** `/health` **200** `live-20261231T063806Z` / 9030 / 40736 / hybrid / modelReady true; `/` **200** ve landing CSP'sinde tam GA origin'leri var, `unsafe-inline`/`unsafe-eval`/`*` yok; `/ui/analytics.js` **200** ve `ddw-analytics-consent` + `cookie_domain:'none'` içeriyor (`storage:'none'` yok); `GET /api/analytics-consent` **200** `{load:true, measurementId:"G-K8M49QXNXQ"}`, `Cache-Control: no-store`, `Set-Cookie` yok; aynı uç nokta `Sec-GPC: 1` ile `{load:false}` döndürdü.
 - **Rollback / korunan durum:** Kod rollback hedefi önceki canlı commit `d7082eb` (`64bab7c` Mini Warrior AI 3.1); snapshot/veri değişmediği için veri rollback gerekmez. Mevcut backup'lar korunuyor.
 - **Ayrı onay bekleyen doğrulama:** Tam canlı browser/gerçek GA hit smoke'u (düşük hacimli, read-only; sentetik bir `page_view` üretebilir) ve GA4 Admin Enhanced Measurement/Google signals/Ads/remarketing ayar kontrolü ayrı onay gerektirir. Bu görev için commit/push/production deploy tamamlandı; başka işlem yapılmadı.
+
+## 33. Karşılama Başlığı Metni Güncellemesi (31 Aralık 2026 — yerel; commit/push/deploy onayı bekliyor)
+
+- **Değişiklik:** Ana sayfa karşılama başlığı (`welcomeTitle`, `<h2 class="ddw-welcome__title">`) 10 dilde "today / bugün / 今天 / आज / hoy / aujourd'hui / heute / hoje / сегодня / اليوم" ifadesi kaldırılarak sadeleştirildi:
+  - `en`: `How can I help you?`
+  - `tr`: `Size nasıl yardımcı olabilirim?`
+  - `zh`: `我能为您提供什么帮助？`
+  - `hi`: `मैं आपकी कैसे मदद कर सकता हूँ?`
+  - `es`: `¿Cómo puedo ayudarte?`
+  - `fr`: `Comment puis-je vous aider ?`
+  - `de`: `Wie kann ich Ihnen helfen?`
+  - `pt`: `Como posso ajudar você?`
+  - `ru`: `Чем я могу помочь вам?`
+  - `ar`: `كيف يمكنني مساعدتك؟`
+- **Dosyalar:** `web/ui/locales/{en,tr,zh,hi,es,fr,de,pt,ru,ar}.json` (yalnız `welcomeTitle`), `tests/ui/locales.test.js` (EN sabit beklenti güncellendi), `docs/phases/artifacts/phase8-ui-browser-audit.json` / `phase9-mini-warrior.json` (doğrulama artifact'ları), bu rapor §33 ve `PROJECT-STATUS.md`. Başka metin, SEO başlığı/açıklaması, H1, hero/avatar, analytics, arama motoru, snapshot veya altyapı değişmedi.
+- **Doğrulama:** `npm test` **309/309 PASS**; `npm run lint` 0; `npm run build` OK; `npm run verify:ui` **126/126 PASS** (LCP 88 ms, CLS 0, INP 24 ms); `npm run verify:mini-warrior` **88/88 PASS** (CLS 0, LCP 112 ms; 10 dil/RTL, responsive, animasyon/piksel korunuyor).
+- **Durum / STOP:** Değişiklikler yalnız yerel çalışma ağacındadır; commit, push ve production deploy yapılmadı. Canlı runtime `fba06c8` / snapshot `live-20261231T063806Z` değişmedi. Ek maliyet 0 USD; Gate 9 açık; Phase 10/11 başlatılmadı. Commit/push/deploy için ayrı onay bekleniyor.

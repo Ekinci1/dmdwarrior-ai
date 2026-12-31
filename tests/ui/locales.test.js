@@ -118,7 +118,7 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
   const en = locales.en;
   assert.equal(en.productName, 'DMDWarrior AI');
   assert.equal(en.headerHeadline, 'AI-Powered Duchenne Information Assistant');
-  assert.equal(en.welcomeTitle, 'How can I help you today?');
+  assert.equal(en.welcomeTitle, 'How can I help you?');
   assert.equal(en.welcomeDescription, 'Explore Duchenne research, treatments, clinical trials and everyday care with DMDWarrior AI.');
   assert.equal(en.composerPlaceholder, 'Ask me anything about Duchenne...');
   assert.equal(en.sourceStatement, 'Powered by DMDWarrior Knowledge');
