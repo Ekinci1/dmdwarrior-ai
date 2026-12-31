@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T14:07:25.276Z",
+  "generatedAt": "2026-12-31T15:07:46.405Z",
   "baseUrl": "https://ai.dmdwarrior.com",
   "summary": {
     "checks": 67,
@@ -12,7 +12,7 @@
       "query_id": "p7-ali-en-lower",
       "locale": "en",
       "http": 200,
-      "ms": 221.1,
+      "ms": 188.1,
       "hit": true,
       "count": 1,
       "top": "article:en:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
@@ -22,7 +22,7 @@
       "query_id": "p7-ali-en-title",
       "locale": "en",
       "http": 200,
-      "ms": 182.6,
+      "ms": 199.9,
       "hit": true,
       "count": 1,
       "top": "article:en:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
@@ -32,7 +32,7 @@
       "query_id": "p7-ali-tr",
       "locale": "tr",
       "http": 200,
-      "ms": 310.1,
+      "ms": 209,
       "hit": true,
       "count": 1,
       "top": "article:tr:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
@@ -42,7 +42,7 @@
       "query_id": "p7-endeavor-en",
       "locale": "en",
       "http": 200,
-      "ms": 113.6,
+      "ms": 203.2,
       "hit": true,
       "count": 2,
       "top": "article:en:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -52,7 +52,7 @@
       "query_id": "p7-endeavor-tr",
       "locale": "tr",
       "http": 200,
-      "ms": 164.6,
+      "ms": 202.6,
       "hit": true,
       "count": 2,
       "top": "article:tr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -62,7 +62,7 @@
       "query_id": "p7-endeavor-tr-sentence",
       "locale": "tr",
       "http": 200,
-      "ms": 200.9,
+      "ms": 176.5,
       "hit": true,
       "count": 1,
       "top": "clinical_trial:tr:elevidys-endeavor-phase-1-clinical-trial",
@@ -72,7 +72,7 @@
       "query_id": "p7-endeavor-zh",
       "locale": "zh",
       "http": 200,
-      "ms": 213.1,
+      "ms": 295.8,
       "hit": true,
       "count": 2,
       "top": "article:zh:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -82,7 +82,7 @@
       "query_id": "p7-endeavor-hi",
       "locale": "hi",
       "http": 200,
-      "ms": 190.8,
+      "ms": 117.4,
       "hit": true,
       "count": 1,
       "top": "clinical_trial:hi:elevidys-endeavor-phase-1-clinical-trial",
@@ -92,7 +92,7 @@
       "query_id": "p7-endeavor-es",
       "locale": "es",
       "http": 200,
-      "ms": 204.5,
+      "ms": 215.6,
       "hit": true,
       "count": 2,
       "top": "article:es:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -102,7 +102,7 @@
       "query_id": "p7-endeavor-fr",
       "locale": "fr",
       "http": 200,
-      "ms": 215.9,
+      "ms": 192,
       "hit": true,
       "count": 2,
       "top": "article:fr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -112,7 +112,7 @@
       "query_id": "p7-endeavor-de",
       "locale": "de",
       "http": 200,
-      "ms": 204.7,
+      "ms": 204,
       "hit": true,
       "count": 2,
       "top": "article:de:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -122,7 +122,7 @@
       "query_id": "p7-endeavor-pt",
       "locale": "pt",
       "http": 200,
-      "ms": 178.1,
+      "ms": 201.1,
       "hit": true,
       "count": 2,
       "top": "article:pt:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -132,7 +132,7 @@
       "query_id": "p7-endeavor-ru",
       "locale": "ru",
       "http": 200,
-      "ms": 202.9,
+      "ms": 210.9,
       "hit": true,
       "count": 2,
       "top": "article:ru:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -142,7 +142,7 @@
       "query_id": "p7-endeavor-ar",
       "locale": "ar",
       "http": 200,
-      "ms": 202.1,
+      "ms": 170.6,
       "hit": true,
       "count": 2,
       "top": "article:ar:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
@@ -152,7 +152,7 @@
       "query_id": "p7-constipation-tr-son",
       "locale": "tr",
       "http": 200,
-      "ms": 221.3,
+      "ms": 424.6,
       "hit": true,
       "count": 1,
       "top": "article:tr:constipation-in-duchenne-muscular-dystrophy",
@@ -162,7 +162,7 @@
       "query_id": "p7-constipation-tr-solution",
       "locale": "tr",
       "http": 200,
-      "ms": 258.3,
+      "ms": 173.8,
       "hit": true,
       "count": 1,
       "top": "article:tr:constipation-in-duchenne-muscular-dystrophy",
@@ -172,7 +172,7 @@
       "query_id": "p7-constipation-en",
       "locale": "en",
       "http": 200,
-      "ms": 327.5,
+      "ms": 453.2,
       "hit": true,
       "count": 1,
       "top": "article:en:constipation-in-duchenne-muscular-dystrophy",
@@ -182,7 +182,7 @@
       "query_id": "p7-constipation-zh",
       "locale": "zh",
       "http": 200,
-      "ms": 171.4,
+      "ms": 149,
       "hit": true,
       "count": 1,
       "top": "article:zh:constipation-in-duchenne-muscular-dystrophy",
@@ -192,7 +192,7 @@
       "query_id": "p7-constipation-hi",
       "locale": "hi",
       "http": 200,
-      "ms": 330.7,
+      "ms": 190.7,
       "hit": true,
       "count": 1,
       "top": "article:hi:constipation-in-duchenne-muscular-dystrophy",
@@ -202,7 +202,7 @@
       "query_id": "p7-constipation-es",
       "locale": "es",
       "http": 200,
-      "ms": 208.9,
+      "ms": 244,
       "hit": true,
       "count": 1,
       "top": "article:es:constipation-in-duchenne-muscular-dystrophy",
@@ -212,7 +212,7 @@
       "query_id": "p7-constipation-fr",
       "locale": "fr",
       "http": 200,
-      "ms": 283.3,
+      "ms": 269.8,
       "hit": true,
       "count": 1,
       "top": "article:fr:constipation-in-duchenne-muscular-dystrophy",
@@ -222,7 +222,7 @@
       "query_id": "p7-constipation-de",
       "locale": "de",
       "http": 200,
-      "ms": 183,
+      "ms": 194.8,
       "hit": true,
       "count": 1,
       "top": "article:de:constipation-in-duchenne-muscular-dystrophy",
@@ -232,7 +232,7 @@
       "query_id": "p7-constipation-pt",
       "locale": "pt",
       "http": 200,
-      "ms": 240.6,
+      "ms": 303.7,
       "hit": true,
       "count": 1,
       "top": "article:pt:constipation-in-duchenne-muscular-dystrophy",
@@ -242,7 +242,7 @@
       "query_id": "p7-constipation-ru",
       "locale": "ru",
       "http": 200,
-      "ms": 180,
+      "ms": 202.4,
       "hit": true,
       "count": 1,
       "top": "article:ru:constipation-in-duchenne-muscular-dystrophy",
@@ -252,7 +252,7 @@
       "query_id": "p7-constipation-ar",
       "locale": "ar",
       "http": 200,
-      "ms": 193.8,
+      "ms": 381.3,
       "hit": true,
       "count": 1,
       "top": "article:ar:constipation-in-duchenne-muscular-dystrophy",
@@ -553,7 +553,7 @@
         "ids": [
           "article:en:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye"
         ],
-        "ms": 221.1
+        "ms": 188.1
       }
     },
     {
@@ -565,7 +565,7 @@
         "ids": [
           "article:en:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye"
         ],
-        "ms": 182.6
+        "ms": 199.9
       }
     },
     {
@@ -577,7 +577,7 @@
         "ids": [
           "article:tr:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye"
         ],
-        "ms": 310.1
+        "ms": 209
       }
     },
     {
@@ -590,7 +590,7 @@
           "article:en:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:en:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 113.6
+        "ms": 203.2
       }
     },
     {
@@ -603,7 +603,7 @@
           "article:tr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:tr:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 164.6
+        "ms": 202.6
       }
     },
     {
@@ -615,7 +615,7 @@
         "ids": [
           "clinical_trial:tr:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 200.9
+        "ms": 176.5
       }
     },
     {
@@ -628,7 +628,7 @@
           "article:zh:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:zh:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 213.1
+        "ms": 295.8
       }
     },
     {
@@ -640,7 +640,7 @@
         "ids": [
           "clinical_trial:hi:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 190.8
+        "ms": 117.4
       }
     },
     {
@@ -653,7 +653,7 @@
           "article:es:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:es:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 204.5
+        "ms": 215.6
       }
     },
     {
@@ -666,7 +666,7 @@
           "article:fr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:fr:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 215.9
+        "ms": 192
       }
     },
     {
@@ -679,7 +679,7 @@
           "article:de:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:de:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 204.7
+        "ms": 204
       }
     },
     {
@@ -692,7 +692,7 @@
           "article:pt:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:pt:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 178.1
+        "ms": 201.1
       }
     },
     {
@@ -705,7 +705,7 @@
           "article:ru:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:ru:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 202.9
+        "ms": 210.9
       }
     },
     {
@@ -718,7 +718,7 @@
           "article:ar:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
           "clinical_trial:ar:elevidys-endeavor-phase-1-clinical-trial"
         ],
-        "ms": 202.1
+        "ms": 170.6
       }
     },
     {
@@ -730,7 +730,7 @@
         "ids": [
           "article:tr:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 221.3
+        "ms": 424.6
       }
     },
     {
@@ -742,7 +742,7 @@
         "ids": [
           "article:tr:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 258.3
+        "ms": 173.8
       }
     },
     {
@@ -754,7 +754,7 @@
         "ids": [
           "article:en:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 327.5
+        "ms": 453.2
       }
     },
     {
@@ -766,7 +766,7 @@
         "ids": [
           "article:zh:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 171.4
+        "ms": 149
       }
     },
     {
@@ -778,7 +778,7 @@
         "ids": [
           "article:hi:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 330.7
+        "ms": 190.7
       }
     },
     {
@@ -790,7 +790,7 @@
         "ids": [
           "article:es:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 208.9
+        "ms": 244
       }
     },
     {
@@ -802,7 +802,7 @@
         "ids": [
           "article:fr:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 283.3
+        "ms": 269.8
       }
     },
     {
@@ -814,7 +814,7 @@
         "ids": [
           "article:de:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 183
+        "ms": 194.8
       }
     },
     {
@@ -826,7 +826,7 @@
         "ids": [
           "article:pt:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 240.6
+        "ms": 303.7
       }
     },
     {
@@ -838,7 +838,7 @@
         "ids": [
           "article:ru:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 180
+        "ms": 202.4
       }
     },
     {
@@ -850,7 +850,7 @@
         "ids": [
           "article:ar:constipation-in-duchenne-muscular-dystrophy"
         ],
-        "ms": 193.8
+        "ms": 381.3
       }
     },
     {

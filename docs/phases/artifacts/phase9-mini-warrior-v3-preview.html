@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Warrior AI 3.0 — Expressive Character Preview</title>
+<link rel="stylesheet" href="../../../web/ui/app.css">
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  body { background: #eef2f7; }
+  .preview-root { min-height: 100vh; padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 32px) 40px; }
+  .preview-root .ddw-mini-avatar__eyes,
+  .preview-root .ddw-mini-avatar__eyes-gaze-left,
+  .preview-root .ddw-mini-avatar__eyes-gaze-right,
+  .preview-root .ddw-mini-avatar__eyes-squint { background-image: url("../../../web/ui/brand/mini-warrior-ai-eyes-sprite.png") !important; }
+  .preview-root .ddw-mini-avatar__brows,
+  .preview-root .ddw-mini-avatar__brows-both,
+  .preview-root .ddw-mini-avatar__brows-one { background-image: url("../../../web/ui/brand/mini-warrior-ai-eyebrows-sprite.png") !important; }
+  .preview-root .ddw-mini-avatar__mouth,
+  .preview-root .ddw-mini-avatar__mouth-wide,
+  .preview-root .ddw-mini-avatar__mouth-thinking { background-image: url("../../../web/ui/brand/mini-warrior-ai-mouth-sprite.png") !important; }
+  .preview-shell { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+  .preview-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--ddw-border); }
+  .preview-top h1 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.5rem); line-height: 1.2; }
+  .preview-top p { margin: 4px 0 0; color: var(--ddw-muted); font-size: .8rem; }
+  .preview-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .preview-btn { min-height: 38px; padding: 0 13px; border: 1px solid var(--ddw-border); border-radius: 999px; background: var(--ddw-surface); color: var(--ddw-text); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; box-shadow: var(--ddw-shadow-xs); }
+  .preview-btn:hover { border-color: var(--ddw-primary); color: var(--ddw-brand-accent); background: var(--ddw-surface-subtle); }
+  .preview-card { padding: clamp(14px, 2.6vw, 24px); border: 1px solid var(--ddw-border); border-radius: 20px; background: var(--ddw-surface); box-shadow: var(--ddw-shadow-sm); }
+  .preview-card h2 { margin: 0 0 4px; font-size: 1rem; }
+  .preview-card > p { margin: 0 0 16px; color: var(--ddw-muted); font-size: .8rem; line-height: 1.45; }
+  .preview-stage { padding: 22px 14px 18px; border: 1px dashed var(--ddw-border-strong); border-radius: 16px; background: var(--ddw-bg); overflow: hidden; }
+  .preview-stage .ddw-welcome__hero { margin-inline: auto; }
+  .preview-stage-note { margin: 12px 0 0; text-align: center; color: var(--ddw-muted); font-size: .74rem; }
+  .preview-close { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ddw-border); }
+  .preview-close-zoom { flex: 0 0 auto; display: grid; place-items: center; width: 260px; height: 260px; border-radius: 18px; background: radial-gradient(circle at 50% 45%, var(--ddw-surface-subtle), var(--ddw-bg)); overflow: hidden; }
+  .preview-close-copy { flex: 1 1 240px; min-width: 200px; color: var(--ddw-muted); font-size: .82rem; line-height: 1.55; }
+  .preview-close-copy strong { display: block; margin-bottom: 6px; color: var(--ddw-text); font-size: .9rem; }
+  .preview-size-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(16px, 4vw, 38px); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ddw-border); }
+  .preview-size-row .preview-size { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ddw-muted); font-size: .72rem; font-weight: 700; }
+  .preview-expr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .preview-expr-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--ddw-border); border-radius: 16px; background: var(--ddw-bg); }
+  .preview-expr-zoom { flex: 0 0 auto; width: 166px; height: 166px; display: grid; place-items: center; border-radius: 14px; background: radial-gradient(circle at 50% 45%, var(--ddw-surface-subtle), var(--ddw-bg)); overflow: hidden; }
+  .preview-expr-zoom .ddw-hero-avatar { --ddw-avatar-size: 154px !important; }
+  .preview-expr-meta { flex: 1 1 120px; min-width: 110px; display: flex; flex-direction: column; gap: 4px; }
+  .preview-expr-meta strong { font-size: .82rem; }
+  .preview-expr-meta > span { color: var(--ddw-muted); font-size: .72rem; line-height: 1.4; }
+  .preview-expr-sizes { display: flex; align-items: flex-end; gap: 14px; margin-top: 8px; }
+  .preview-expr-size { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ddw-muted); font-size: .62rem; font-weight: 700; }
+  .preview-snapshot .ddw-hero-avatar,
+  .preview-snapshot .ddw-mini-avatar,
+  .preview-snapshot .ddw-mini-avatar__body,
+  .preview-snapshot .ddw-mini-avatar__glow,
+  .preview-snapshot .ddw-mini-avatar__orbit,
+  .preview-snapshot .ddw-mini-avatar__glow::after,
+  .preview-snapshot .ddw-mini-avatar__face-layer { animation: none !important; }
+  .preview-snapshot .ddw-mini-avatar__orbit { opacity: 0 !important; }
+  .preview-snapshot .ddw-mini-avatar__glow { opacity: .34 !important; transform: none !important; }
+  .preview-snapshot .ddw-mini-avatar__eyes-gaze-left,
+  .preview-snapshot .ddw-mini-avatar__eyes-gaze-right,
+  .preview-snapshot .ddw-mini-avatar__eyes-squint,
+  .preview-snapshot .ddw-mini-avatar__brows-both,
+  .preview-snapshot .ddw-mini-avatar__brows-one,
+  .preview-snapshot .ddw-mini-avatar__mouth-wide,
+  .preview-snapshot .ddw-mini-avatar__mouth-thinking { opacity: 0 !important; }
+  .preview-snapshot .ddw-mini-avatar__eyes { background-position: 0% 0 !important; }
+  .preview-snapshot .preview-expr--smile .ddw-mini-avatar__mouth-wide { opacity: 1 !important; }
+  .preview-snapshot .preview-expr--smile .ddw-mini-avatar__eyes-squint { opacity: .48 !important; }
+  .preview-snapshot .preview-expr--blink .ddw-mini-avatar__eyes { background-position: 40% 0 !important; }
+  .preview-snapshot .preview-expr--brows-smile .ddw-mini-avatar__mouth-wide { opacity: 1 !important; }
+  .preview-snapshot .preview-expr--brows-smile .ddw-mini-avatar__brows-both { opacity: 1 !important; }
+  .preview-snapshot .preview-expr--brows-smile .ddw-mini-avatar__eyes-squint { opacity: .9 !important; }
+  .preview-snapshot .preview-expr--thinking .ddw-mini-avatar__mouth-thinking { opacity: 1 !important; }
+  .preview-snapshot .preview-expr--thinking .ddw-mini-avatar__brows-one { opacity: 1 !important; }
+  .preview-snapshot .preview-expr--thinking .ddw-mini-avatar__eyes-gaze-left { opacity: .8 !important; }
+  .preview-snapshot .preview-expr--ready .ddw-mini-avatar__mouth-wide { opacity: 1 !important; }
+  .preview-snapshot .preview-expr--ready .ddw-mini-avatar__brows-both { opacity: .9 !important; }
+  .preview-snapshot .preview-expr--ready .ddw-mini-avatar__eyes-squint { opacity: .72 !important; }
+  .preview-snapshot .preview-expr--ready .ddw-mini-avatar__glow { opacity: .72 !important; }
+  .preview-snapshot .preview-expr--gaze-left .ddw-mini-avatar__eyes-gaze-left { opacity: 1 !important; }
+  .preview-snapshot .preview-expr--gaze-right .ddw-mini-avatar__eyes-gaze-right { opacity: 1 !important; }
+  .preview-live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .preview-live-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px; border: 1px solid var(--ddw-border); border-radius: 14px; background: var(--ddw-bg); }
+  .preview-live-avatar { flex: 0 0 auto; display: grid; place-items: center; min-width: 70px; min-height: 70px; }
+  .preview-live-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: .78rem; }
+  .preview-live-copy span { color: var(--ddw-muted); font-size: .7rem; line-height: 1.35; }
+  .preview-conversation { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+  .preview-msg { display: flex; gap: 10px; align-items: flex-start; }
+  .preview-msg-body { padding: 10px 14px; border: 1px solid var(--ddw-border); border-radius: 14px; background: var(--ddw-bg); font-size: .8rem; line-height: 1.45; }
+  .preview-msg-body small { display: block; margin-bottom: 3px; color: var(--ddw-muted); font-weight: 700; }
+  .preview-mini-toolbar { display: flex; justify-content: flex-end; margin-bottom: -4px; }
+  .preview-mini-toolbar .ddw-new-conversation { min-height: 38px; font-size: .76rem; }
+  .preview-foot { color: var(--ddw-muted); font-size: .72rem; line-height: 1.5; text-align: center; }
+  @media (max-width: 560px) {
+    .preview-close-zoom { width: 220px; height: 220px; }
+    .preview-close-zoom .ddw-hero-avatar { --ddw-avatar-size: 206px !important; }
+    .preview-expr-grid { grid-template-columns: 1fr; }
+    .preview-expr-zoom { width: 150px; height: 150px; }
+    .preview-expr-zoom .ddw-hero-avatar { --ddw-avatar-size: 140px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="ddw-root preview-root" data-theme="light" dir="ltr" lang="en">
+  <div class="preview-shell">
+    <header class="preview-top">
+      <div>
+        <h1>Mini Warrior AI 3.0 — Expressive Character Preview</h1>
+        <p>Local visual review only · actual production CSS + sprites · click the character or press Enter/Space on it to pause/resume motion</p>
+      </div>
+      <div class="preview-controls">
+        <button class="preview-btn" type="button" id="preview-theme">Theme: Light</button>
+        <button class="preview-btn" type="button" id="preview-blink">Play blink now</button>
+        <button class="preview-btn" type="button" id="preview-replay">Replay one-shot states</button>
+      </div>
+    </header>
+
+    <section class="preview-card">
+      <h2>1 · Homepage hero — continuous expressive character</h2>
+      <p>Floating (-7px), breathing/sway (±1.3°), natural blinking, gentle gaze shifts, warm smile + both brows raising + slight eye squint, blue eye light, red/blue energy orbit. No separate pause button; the character itself is the accessible pause/resume control.</p>
+      <div class="preview-stage">
+        <div class="ddw-welcome__hero">
+          <div class="ddw-welcome__avatar-wrap">
+            <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character " data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+          </div>
+          <h2 class="ddw-welcome__title">How can I help you today?</h2>
+        </div>
+        <p class="preview-stage-note">Responsive layout: character + title centered together; stacks above title at ≤680px. Click the character to pause/resume all motion.</p>
+        <div class="preview-size-row">
+          <div class="preview-size"><button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character " data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:96px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>Desktop · 96px</div>
+          <div class="preview-size"><button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character " data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:84px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>Tablet · 84px</div>
+          <div class="preview-size"><button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character " data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:72px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>Mobile · 72px</div>
+        </div>
+      </div>
+      <div class="preview-close">
+        <div class="preview-close-zoom">
+          <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character " data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:244px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+        </div>
+        <div class="preview-close-copy">
+          <strong>Close-up (review magnification, not a production size)</strong>
+          The eye, eyebrow and mouth sprites are independent layers inside the same transformed body. Blink frames stay synchronized; brows can raise both or one side; the mouth crossfades smoothly between normal, warm wider smile and calm neutral — never lip-sync, never exaggerated laughter. Use “Play blink now” to trigger the real three-frame blink immediately.
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-card">
+      <h2>2 · Facial expressions — enlarged and real usage sizes</h2>
+      <p>Static snapshots for visual inspection of each expression layer combination (actual hero 96px and chat 48px art; widget preview uses the real sprite layers at enlarged size).</p>
+      <div class="preview-expr-grid">
+        <article class="preview-expr-card preview-snapshot">
+      <div class="preview-expr-zoom">
+        <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character " data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+      </div>
+      <div class="preview-expr-meta">
+        <strong>Normal face</strong>
+        <span>Base slight smile, relaxed brows, open eyes</span>
+        <div class="preview-expr-sizes">
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:48px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Chat 48</small></span>
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:40px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Mobile 40</small></span>
+        </div>
+      </div>
+    </article>
+<article class="preview-expr-card preview-snapshot">
+      <div class="preview-expr-zoom">
+        <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character preview-expr--smile" data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+      </div>
+      <div class="preview-expr-meta">
+        <strong>Warm smile</strong>
+        <span>Mouth widens smoothly; eyes soften/squint</span>
+        <div class="preview-expr-sizes">
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--smile preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:48px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Chat 48</small></span>
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--smile preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:40px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Mobile 40</small></span>
+        </div>
+      </div>
+    </article>
+<article class="preview-expr-card preview-snapshot">
+      <div class="preview-expr-zoom">
+        <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character preview-expr--blink" data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+      </div>
+      <div class="preview-expr-meta">
+        <strong>Natural blink</strong>
+        <span>Open → half → closed → half → open (240 ms)</span>
+        <div class="preview-expr-sizes">
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--blink preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:48px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Chat 48</small></span>
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--blink preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:40px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Mobile 40</small></span>
+        </div>
+      </div>
+    </article>
+<article class="preview-expr-card preview-snapshot">
+      <div class="preview-expr-zoom">
+        <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character preview-expr--brows-smile" data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+      </div>
+      <div class="preview-expr-meta">
+        <strong>Raised-brow smile</strong>
+        <span>Both brows lift with the wider warm smile + squint</span>
+        <div class="preview-expr-sizes">
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--brows-smile preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:48px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Chat 48</small></span>
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--brows-smile preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:40px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Mobile 40</small></span>
+        </div>
+      </div>
+    </article>
+<article class="preview-expr-card preview-snapshot">
+      <div class="preview-expr-zoom">
+        <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character preview-expr--thinking" data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+      </div>
+      <div class="preview-expr-meta">
+        <strong>Thinking</strong>
+        <span>Calm neutral mouth, one brow raised, soft side glance</span>
+        <div class="preview-expr-sizes">
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--thinking preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:48px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Chat 48</small></span>
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--thinking preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:40px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Mobile 40</small></span>
+        </div>
+      </div>
+    </article>
+<article class="preview-expr-card preview-snapshot">
+      <div class="preview-expr-zoom">
+        <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character preview-expr--ready" data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+      </div>
+      <div class="preview-expr-meta">
+        <strong>Answer ready</strong>
+        <span>1500 ms warm revival: smile + brows + squint</span>
+        <div class="preview-expr-sizes">
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--ready preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:48px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Chat 48</small></span>
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--ready preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:40px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Mobile 40</small></span>
+        </div>
+      </div>
+    </article>
+<article class="preview-expr-card preview-snapshot">
+      <div class="preview-expr-zoom">
+        <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character preview-expr--gaze-left" data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+      </div>
+      <div class="preview-expr-meta">
+        <strong>Gaze left</strong>
+        <span>Independent subtle eye look left</span>
+        <div class="preview-expr-sizes">
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--gaze-left preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:48px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Chat 48</small></span>
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--gaze-left preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:40px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Mobile 40</small></span>
+        </div>
+      </div>
+    </article>
+<article class="preview-expr-card preview-snapshot">
+      <div class="preview-expr-zoom">
+        <button type="button" class="ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active preview-character preview-expr--gaze-right" data-avatar="mini-warrior-ai" data-state="idle" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </button>
+      </div>
+      <div class="preview-expr-meta">
+        <strong>Gaze right</strong>
+        <span>Independent subtle eye look right</span>
+        <div class="preview-expr-sizes">
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--gaze-right preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:48px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Chat 48</small></span>
+          <span class="preview-expr-size"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active preview-expr--gaze-right preview-snapshot-avatar" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false" style="--ddw-avatar-size:40px">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span><small>Mobile 40</small></span>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="preview-card">
+      <h2>3 · Continuous conversation avatars &amp; states</h2>
+      <p>All visible answer avatars remain alive. The current answer is more expressive; previous answers gently blink, smile and float with calmer motion. Phases are deterministic CSS offsets (0–11) so avatars never blink in sync. Error/disabled stays static so technical failure never looks like ongoing research.</p>
+      <div class="preview-live-grid">
+        <article class="preview-live-card">
+          <div class="preview-live-avatar"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="0" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span></div>
+          <div class="preview-live-copy"><strong>Current answer · active idle</strong><span>More visible float, smile cycle, blink, gaze, blue light. Click character to pause/resume.</span></div>
+        </article>
+        <article class="preview-live-card">
+          <div class="preview-live-avatar"><span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--calm" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="4" aria-hidden="true">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span></div>
+          <div class="preview-live-copy"><strong>Previous answer · calm idle</strong><span>Calmer, slower blink/smile/float; still moving while visible.</span></div>
+        </article>
+        <article class="preview-live-card">
+          <div class="preview-live-avatar"><span class="ddw-mini-avatar ddw-mini-avatar--no-results ddw-mini-avatar--calm" data-state="no-results" data-avatar="mini-warrior-ai" data-avatar-phase="7" aria-hidden="true">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span></div>
+          <div class="preview-live-copy"><strong>Previous no-results · calm motion</strong><span>Gentle tilt already settled; calm blinking/smile/float continues.</span></div>
+        </article>
+        <article class="preview-live-card">
+          <div class="preview-live-avatar"><span class="ddw-mini-avatar ddw-mini-avatar--processing ddw-mini-avatar--active" data-state="processing" data-avatar="mini-warrior-ai" data-avatar-phase="2" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span></div>
+          <div class="preview-live-copy"><strong>Processing · thinking face</strong><span>Neutral mouth, one brow raised, soft gaze; energy ring + particles.</span></div>
+        </article>
+        <article class="preview-live-card">
+          <div class="preview-live-avatar"><span class="ddw-mini-avatar ddw-mini-avatar--ready ddw-mini-avatar--active preview-replay-ready" data-state="ready" data-avatar="mini-warrior-ai" data-avatar-phase="5" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span></div>
+          <div class="preview-live-copy"><strong>Ready · 1500 ms revival</strong><span>Warm smile + raised brows + squint, then continuous idle (production JS transitions to idle).</span></div>
+        </article>
+        <article class="preview-live-card">
+          <div class="preview-live-avatar"><span class="ddw-mini-avatar ddw-mini-avatar--initializing ddw-mini-avatar--active" data-state="initializing" data-avatar="mini-warrior-ai" data-avatar-phase="9" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span></div>
+          <div class="preview-live-copy"><strong>Initializing · slow rhythmic energy</strong><span>Calm face + slow blinking while cold-start retry runs.</span></div>
+        </article>
+        <article class="preview-live-card">
+          <div class="preview-live-avatar"><span class="ddw-mini-avatar ddw-mini-avatar--error ddw-mini-avatar--static" data-state="error" data-avatar="mini-warrior-ai" data-avatar-phase="10" aria-hidden="true">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span></div>
+          <div class="preview-live-copy"><strong>Error · static</strong><span>No motion, calm normal face; never implies ongoing research.</span></div>
+        </article>
+      </div>
+      <div class="preview-conversation">
+        <div class="preview-mini-toolbar"><button class="ddw-new-conversation" type="button">New conversation</button></div>
+        <div class="preview-msg">
+          <span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--calm" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="1" aria-hidden="true">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span>
+          <div class="preview-msg-body"><small>DMDWarrior AI · previous answer (calm but alive)</small>This older avatar breathes gently, blinks and occasionally smiles on its own phase.</div>
+        </div>
+        <div class="preview-msg">
+          <span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--calm" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="6" aria-hidden="true">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span>
+          <div class="preview-msg-body"><small>DMDWarrior AI · previous answer (different phase)</small>Because phases differ, the two previous avatars do not blink together.</div>
+        </div>
+        <div class="preview-msg">
+          <span class="ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active" data-state="idle" data-avatar="mini-warrior-ai" data-avatar-phase="3" role="button" tabindex="0" aria-label="Pause animations" aria-pressed="false">
+      <span class="ddw-mini-avatar__glow" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__orbit" aria-hidden="true"></span>
+      <span class="ddw-mini-avatar__body">
+        <img class="ddw-mini-avatar__image" src="../../../web/ui/brand/mini-warrior-ai-512.png" alt="" width="512" height="512">
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-left" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-gaze-right" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__eyes-squint" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-both" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__brows-one" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-wide" aria-hidden="true"></span>
+        <span class="ddw-mini-avatar__face-layer ddw-mini-avatar__mouth-thinking" aria-hidden="true"></span>
+      </span>
+    </span>
+          <div class="preview-msg-body"><small>DMDWarrior AI · current answer (active)</small>Only this current active character is more expressive and focusable as the pause/resume control.</div>
+        </div>
+      </div>
+    </section>
+
+    <p class="preview-foot">No separate Pause Animations button: the character itself is keyboard/screen-reader accessible (aria-label + aria-pressed); offscreen avatars and hidden tabs pause automatically; prefers-reduced-motion shows a completely static normal face. No external libraries or network requests.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.querySelector('.preview-root');
+  var themeBtn = document.getElementById('preview-theme');
+  var blinkBtn = document.getElementById('preview-blink');
+  var replayBtn = document.getElementById('preview-replay');
+  themeBtn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    themeBtn.textContent = dark ? 'Theme: Light' : 'Theme: Dark';
+  });
+  var paused = false;
+  function label() { return paused ? 'Resume animations' : 'Pause animations'; }
+  function setPaused(next) {
+    paused = next;
+    root.classList.toggle('ddw-motion-paused', paused);
+    root.querySelectorAll('.preview-character, .ddw-mini-avatar--active').forEach(function (el) {
+      el.setAttribute('aria-label', label());
+      el.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    });
+  }
+  root.addEventListener('click', function (event) {
+    var character = event.target.closest && event.target.closest('.preview-character, .ddw-mini-avatar--active');
+    if (!character || character.closest('.preview-snapshot')) return;
+    setPaused(!paused);
+  });
+  root.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var character = event.target.closest && event.target.closest('.preview-character, .ddw-mini-avatar--active');
+    if (!character || character.closest('.preview-snapshot')) return;
+    event.preventDefault();
+    setPaused(!paused);
+  });
+  blinkBtn.addEventListener('click', function () {
+    root.querySelectorAll('.ddw-mini-avatar__eyes').forEach(function (eyes) {
+      eyes.getAnimations().forEach(function (anim) {
+        if (anim.animationName === 'ddw-avatar-blink' || anim.animationName === 'ddw-avatar-blink-calm') {
+          anim.currentTime = 2235;
+        }
+      });
+    });
+  });
+  replayBtn.addEventListener('click', function () {
+    root.querySelectorAll('.preview-replay-ready').forEach(function (avatar) {
+      var cls = avatar.className;
+      avatar.className = cls.replace('ddw-mini-avatar--ready', '');
+      void avatar.offsetWidth;
+      avatar.className = cls;
+    });
+  });
+})();
+</script>
+</body>
+</html>

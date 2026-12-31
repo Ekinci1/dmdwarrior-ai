@@ -57,6 +57,8 @@ async function main() {
     'web/ui/brand/assistant-64.png',
     'web/ui/brand/mini-warrior-ai-512.png',
     'web/ui/brand/mini-warrior-ai-eyes-sprite.png',
+    'web/ui/brand/mini-warrior-ai-eyebrows-sprite.png',
+    'web/ui/brand/mini-warrior-ai-mouth-sprite.png',
     'web/embed/loader.js',
     'web/embed/launcher.css',
     'web/embed/widget.js',

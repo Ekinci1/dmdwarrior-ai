@@ -685,71 +685,6 @@ body.ddw-standalone {
   line-height: 1.3;
 }
 
-.ddw-motion-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 36px;
-  margin: 0;
-  padding: 0 12px;
-  border: 1px solid var(--ddw-border);
-  border-radius: 999px;
-  background: var(--ddw-surface);
-  color: var(--ddw-text);
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-  box-shadow: var(--ddw-shadow-xs);
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.ddw-motion-toggle:hover {
-  border-color: var(--ddw-primary);
-  color: var(--ddw-brand-accent);
-  background: var(--ddw-surface-subtle);
-}
-
-.ddw-motion-toggle:focus-visible {
-  outline: 2px solid var(--ddw-focus);
-  outline-offset: 2px;
-}
-
-.ddw-motion-toggle__icon {
-  flex: 0 0 auto;
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ddw-motion-toggle__icon--play {
-  display: none;
-}
-
-.ddw-motion-toggle[aria-pressed="true"] .ddw-motion-toggle__icon--pause {
-  display: none;
-}
-
-.ddw-motion-toggle[aria-pressed="true"] .ddw-motion-toggle__icon--play {
-  display: inline-block;
-}
-
-.ddw-motion-toggle--toolbar {
-  width: 44px;
-  min-height: 44px;
-  padding: 0;
-}
-
-.ddw-welcome > .ddw-motion-toggle {
-  margin-top: 10px;
-}
-
 .ddw-composer {
   width: 100%;
   max-width: 780px;
@@ -949,7 +884,6 @@ body.ddw-standalone {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
   width: 100%;
   max-width: 880px;
   margin-inline: auto;
@@ -983,14 +917,16 @@ body.ddw-standalone {
   align-items: flex-start;
 }
 
-/* Mini Warrior AI avatar (Phase 9 visual intelligence, v2 living character).
+/* Mini Warrior AI avatar (Phase 9 visual intelligence, v3 expressive character).
    Fixed size reserves layout (no CLS); transparent PNG is shown uncropped
-   with object-fit: contain and no card frame/background. Only the current
-   active assistant avatar animates; history avatars use --static.
-   The homepage hero is a separate .ddw-hero-avatar wrapper so it never
-   interferes with conversation avatar counts or lifecycle. */
+   with object-fit: contain and no card frame/background. Eye, eyebrow and
+   mouth sprite layers live inside the same transformed body so all facial
+   features stay pixel-aligned at every size. Previous answers keep calm
+   looping motion; the current active answer is more expressive; error and
+   disabled states stay static. */
 .ddw-mini-avatar {
   --ddw-avatar-size: 48px;
+  --ddw-avatar-phase: 0s;
   --ddw-avatar-glow: rgba(193, 0, 0, 0.22);
   --ddw-avatar-glow-strong: rgba(193, 0, 0, 0.44);
   --ddw-avatar-eye: rgba(125, 231, 255, 0.78);
@@ -1016,8 +952,14 @@ body.ddw-standalone {
   isolation: isolate;
 }
 
+.ddw-mini-avatar--active {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 .ddw-hero-avatar {
   --ddw-avatar-size: 96px;
+  --ddw-avatar-phase: 0s;
   --ddw-avatar-glow: rgba(82, 210, 255, 0.22);
   --ddw-avatar-glow-strong: rgba(193, 0, 0, 0.34);
   --ddw-avatar-eye: rgba(125, 231, 255, 0.95);
@@ -1037,11 +979,25 @@ body.ddw-standalone {
   background: transparent;
   box-shadow: none;
   overflow: visible;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   user-select: none;
+  font: inherit;
+  line-height: 1;
+  color: inherit;
+  text-align: initial;
+  -webkit-appearance: none;
+  appearance: none;
   transform-origin: 50% 62%;
   isolation: isolate;
   animation: ddw-hero-float 4.6s ease-in-out infinite;
+}
+
+.ddw-hero-avatar:focus-visible,
+.ddw-mini-avatar--active:focus-visible {
+  outline: 3px solid var(--ddw-focus);
+  outline-offset: 4px;
+  border-radius: 16px;
 }
 
 .ddw-root[data-theme="dark"] .ddw-mini-avatar {
@@ -1074,6 +1030,21 @@ body.ddw-standalone {
   }
 }
 
+/* Per-avatar deterministic phase offsets keep many conversation avatars from
+   blinking or smiling in lockstep without timers or inline styles. */
+.ddw-mini-avatar[data-avatar-phase="0"] { --ddw-avatar-phase: 0s; }
+.ddw-mini-avatar[data-avatar-phase="1"] { --ddw-avatar-phase: -1.3s; }
+.ddw-mini-avatar[data-avatar-phase="2"] { --ddw-avatar-phase: -2.6s; }
+.ddw-mini-avatar[data-avatar-phase="3"] { --ddw-avatar-phase: -3.9s; }
+.ddw-mini-avatar[data-avatar-phase="4"] { --ddw-avatar-phase: -5.2s; }
+.ddw-mini-avatar[data-avatar-phase="5"] { --ddw-avatar-phase: -6.5s; }
+.ddw-mini-avatar[data-avatar-phase="6"] { --ddw-avatar-phase: -7.8s; }
+.ddw-mini-avatar[data-avatar-phase="7"] { --ddw-avatar-phase: -9.1s; }
+.ddw-mini-avatar[data-avatar-phase="8"] { --ddw-avatar-phase: -10.4s; }
+.ddw-mini-avatar[data-avatar-phase="9"] { --ddw-avatar-phase: -11.7s; }
+.ddw-mini-avatar[data-avatar-phase="10"] { --ddw-avatar-phase: -13.0s; }
+.ddw-mini-avatar[data-avatar-phase="11"] { --ddw-avatar-phase: -14.3s; }
+
 .ddw-mini-avatar__body {
   position: relative;
   z-index: 2;
@@ -1100,16 +1071,89 @@ body.ddw-standalone {
   pointer-events: none;
 }
 
-.ddw-mini-avatar__eyes {
+.ddw-mini-avatar__face-layer {
   position: absolute;
   inset: 0;
-  z-index: 2;
   display: block;
   pointer-events: none;
-  background-image: url("/ui/brand/mini-warrior-ai-eyes-sprite.png");
   background-repeat: no-repeat;
-  background-size: 300% 100%;
+}
+
+.ddw-mini-avatar__eyes,
+.ddw-mini-avatar__eyes-gaze-left,
+.ddw-mini-avatar__eyes-gaze-right,
+.ddw-mini-avatar__eyes-squint {
+  background-image: url("/ui/brand/mini-warrior-ai-eyes-sprite.png");
+  background-size: 600% 100%;
+}
+
+.ddw-mini-avatar__eyes {
+  z-index: 5;
   background-position: 0% 0;
+}
+
+.ddw-mini-avatar__eyes-gaze-left {
+  z-index: 2;
+  background-position: 60% 0;
+  opacity: 0;
+}
+
+.ddw-mini-avatar__eyes-gaze-right {
+  z-index: 2;
+  background-position: 80% 0;
+  opacity: 0;
+}
+
+.ddw-mini-avatar__eyes-squint {
+  z-index: 3;
+  background-position: 100% 0;
+  opacity: 0;
+}
+
+.ddw-mini-avatar__brows,
+.ddw-mini-avatar__brows-both,
+.ddw-mini-avatar__brows-one {
+  z-index: 4;
+  background-image: url("/ui/brand/mini-warrior-ai-eyebrows-sprite.png");
+  background-size: 300% 100%;
+}
+
+.ddw-mini-avatar__brows {
+  background-position: 0% 0;
+  opacity: 1;
+}
+
+.ddw-mini-avatar__brows-both {
+  background-position: 50% 0;
+  opacity: 0;
+}
+
+.ddw-mini-avatar__brows-one {
+  background-position: 100% 0;
+  opacity: 0;
+}
+
+.ddw-mini-avatar__mouth,
+.ddw-mini-avatar__mouth-wide,
+.ddw-mini-avatar__mouth-thinking {
+  z-index: 3;
+  background-image: url("/ui/brand/mini-warrior-ai-mouth-sprite.png");
+  background-size: 300% 100%;
+}
+
+.ddw-mini-avatar__mouth {
+  background-position: 0% 0;
+  opacity: 1;
+}
+
+.ddw-mini-avatar__mouth-wide {
+  background-position: 50% 0;
+  opacity: 0;
+}
+
+.ddw-mini-avatar__mouth-thinking {
+  background-position: 100% 0;
+  opacity: 0;
 }
 
 .ddw-mini-avatar__glow {
@@ -1158,17 +1202,37 @@ body.ddw-standalone {
   box-shadow: 0 0 6px rgba(255, 59, 59, 0.85);
 }
 
-/* ---- Homepage hero character: living idle loop ---- */
+/* ---- Homepage hero character: continuous living loop ---- */
 .ddw-hero-avatar .ddw-mini-avatar__body {
   animation: ddw-hero-sway 6.4s ease-in-out infinite;
 }
 
 .ddw-hero-avatar .ddw-mini-avatar__image {
-  filter: var(--ddw-avatar-shadow) drop-shadow(0 0 8px rgba(82, 220, 255, 0.18));
+  animation: ddw-avatar-light-hero 4.4s ease-in-out infinite;
 }
 
 .ddw-hero-avatar .ddw-mini-avatar__eyes {
   animation: ddw-avatar-blink 15s step-end infinite;
+}
+
+.ddw-hero-avatar .ddw-mini-avatar__eyes-gaze-left {
+  animation: ddw-avatar-gaze-left 13s ease-in-out infinite;
+}
+
+.ddw-hero-avatar .ddw-mini-avatar__eyes-gaze-right {
+  animation: ddw-avatar-gaze-right 13s ease-in-out infinite;
+}
+
+.ddw-hero-avatar .ddw-mini-avatar__eyes-squint {
+  animation: ddw-face-squint 15s ease-in-out infinite;
+}
+
+.ddw-hero-avatar .ddw-mini-avatar__brows-both {
+  animation: ddw-face-brows-both 15s ease-in-out infinite;
+}
+
+.ddw-hero-avatar .ddw-mini-avatar__mouth-wide {
+  animation: ddw-face-smile-wide 15s ease-in-out infinite;
 }
 
 .ddw-hero-avatar .ddw-mini-avatar__glow {
@@ -1203,90 +1267,215 @@ body.ddw-standalone {
   block-size: 6px;
 }
 
-/* ---- Conversation avatar states ---- */
-.ddw-mini-avatar--idle:not(.ddw-mini-avatar--static) .ddw-mini-avatar__body {
-  animation: ddw-avatar-idle 4.8s ease-in-out infinite;
+/* ---- Current answer: prominent living idle loop ---- */
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__body {
+  animation: ddw-avatar-idle 4.8s ease-in-out var(--ddw-avatar-phase) infinite;
 }
 
-.ddw-mini-avatar--idle:not(.ddw-mini-avatar--static) .ddw-mini-avatar__glow {
-  animation: ddw-avatar-idle-glow 4.8s ease-in-out infinite;
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__glow {
+  animation: ddw-avatar-idle-glow 4.8s ease-in-out var(--ddw-avatar-phase) infinite;
 }
 
-.ddw-mini-avatar--idle:not(.ddw-mini-avatar--static) .ddw-mini-avatar__eyes {
-  animation: ddw-avatar-blink 15s step-end infinite;
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__image {
+  animation: ddw-avatar-light 4.8s ease-in-out var(--ddw-avatar-phase) infinite;
 }
 
-.ddw-mini-avatar--processing:not(.ddw-mini-avatar--static) .ddw-mini-avatar__body {
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__eyes {
+  animation: ddw-avatar-blink 15s step-end var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__eyes-gaze-left {
+  animation: ddw-avatar-gaze-left 13s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__eyes-gaze-right {
+  animation: ddw-avatar-gaze-right 13s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__eyes-squint {
+  animation: ddw-face-squint 15s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__brows-both {
+  animation: ddw-face-brows-both 15s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--idle.ddw-mini-avatar--active .ddw-mini-avatar__mouth-wide {
+  animation: ddw-face-smile-wide 15s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+/* ---- Calm history avatars and no-results / initializing face loops ---- */
+.ddw-mini-avatar--calm .ddw-mini-avatar__body,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__body {
+  animation: ddw-avatar-calm-float 6.8s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--calm .ddw-mini-avatar__glow,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__glow {
+  animation: ddw-avatar-calm-glow 6.8s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--calm .ddw-mini-avatar__image,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__image {
+  animation: ddw-avatar-light-calm 6.8s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--calm .ddw-mini-avatar__eyes,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__eyes {
+  animation: ddw-avatar-blink-calm 17s step-end var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--calm .ddw-mini-avatar__eyes-gaze-left,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__eyes-gaze-left {
+  animation: ddw-avatar-gaze-left-calm 19s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--calm .ddw-mini-avatar__eyes-gaze-right,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__eyes-gaze-right {
+  animation: ddw-avatar-gaze-right-calm 19s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--calm .ddw-mini-avatar__eyes-squint,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__eyes-squint {
+  animation: ddw-face-squint-calm 21s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--calm .ddw-mini-avatar__brows-both,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__brows-both {
+  animation: ddw-face-brows-both-calm 21s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--calm .ddw-mini-avatar__mouth-wide,
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__mouth-wide {
+  animation: ddw-face-smile-wide-calm 21s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__eyes {
+  animation: ddw-avatar-blink-calm 19s step-end var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__eyes-gaze-left {
+  animation: ddw-avatar-gaze-left-calm 22s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__eyes-gaze-right {
+  animation: ddw-avatar-gaze-right-calm 22s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__eyes-squint {
+  animation: ddw-face-squint-calm 24s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__brows-both {
+  animation: ddw-face-brows-both-calm 24s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__mouth-wide {
+  animation: ddw-face-smile-wide-calm 24s ease-in-out var(--ddw-avatar-phase) infinite;
+}
+
+/* ---- Processing / thinking: calm neutral mouth, one brow raised, gentle glances ---- */
+.ddw-mini-avatar--processing.ddw-mini-avatar--active .ddw-mini-avatar__body {
   animation: ddw-avatar-think 2.4s ease-in-out infinite;
 }
 
-.ddw-mini-avatar--processing:not(.ddw-mini-avatar--static) .ddw-mini-avatar__image {
+.ddw-mini-avatar--processing.ddw-mini-avatar--active .ddw-mini-avatar__image {
   filter: var(--ddw-avatar-shadow) drop-shadow(0 0 6px rgba(125, 231, 255, 0.85));
   animation: ddw-avatar-eye-pulse 1.5s ease-in-out infinite;
 }
 
-.ddw-mini-avatar--processing:not(.ddw-mini-avatar--static) .ddw-mini-avatar__glow {
+.ddw-mini-avatar--processing.ddw-mini-avatar--active .ddw-mini-avatar__glow {
   opacity: 0.62;
   animation: ddw-avatar-pulse 1.5s ease-in-out infinite;
 }
 
-.ddw-mini-avatar--processing:not(.ddw-mini-avatar--static) .ddw-mini-avatar__orbit {
+.ddw-mini-avatar--processing.ddw-mini-avatar--active .ddw-mini-avatar__orbit {
   opacity: 1;
   border-color: rgba(125, 231, 255, 0.58);
   box-shadow: 0 0 8px rgba(82, 220, 255, 0.44), inset 0 0 5px rgba(193, 0, 0, 0.28);
   animation: ddw-avatar-orbit 2.6s linear infinite;
 }
 
-.ddw-mini-avatar--ready:not(.ddw-mini-avatar--static) {
+.ddw-mini-avatar--processing.ddw-mini-avatar--active .ddw-mini-avatar__mouth-thinking {
+  opacity: 1;
+  animation: ddw-face-enter 480ms ease both;
+}
+
+.ddw-mini-avatar--processing.ddw-mini-avatar--active .ddw-mini-avatar__brows-one {
+  opacity: 1;
+  animation: ddw-face-enter 480ms ease both;
+}
+
+.ddw-mini-avatar--processing.ddw-mini-avatar--active .ddw-mini-avatar__eyes-gaze-left {
+  animation: ddw-gaze-think-left 5.2s ease-in-out infinite;
+}
+
+.ddw-mini-avatar--processing.ddw-mini-avatar--active .ddw-mini-avatar__eyes-gaze-right {
+  animation: ddw-gaze-think-right 5.2s ease-in-out infinite;
+}
+
+/* ---- Ready: 1500 ms warm revival with smile, raised brows and slight squint ---- */
+.ddw-mini-avatar--ready.ddw-mini-avatar--active {
   animation: ddw-avatar-ready 1500ms cubic-bezier(0.22, 0.8, 0.26, 1) 1 both;
 }
 
-.ddw-mini-avatar--ready:not(.ddw-mini-avatar--static) .ddw-mini-avatar__glow {
+.ddw-mini-avatar--ready.ddw-mini-avatar--active .ddw-mini-avatar__glow {
   animation: ddw-avatar-ready-glow 1500ms ease-out 1 both;
 }
 
-.ddw-mini-avatar--ready:not(.ddw-mini-avatar--static) .ddw-mini-avatar__orbit {
+.ddw-mini-avatar--ready.ddw-mini-avatar--active .ddw-mini-avatar__orbit {
   opacity: 1;
   border-color: rgba(125, 231, 255, 0.55);
   animation: ddw-avatar-ready-ring 1500ms ease-out 1 both;
 }
 
-.ddw-mini-avatar--no-results:not(.ddw-mini-avatar--static) {
+.ddw-mini-avatar--ready.ddw-mini-avatar--active .ddw-mini-avatar__mouth-wide {
+  animation: ddw-face-ready-wide 1500ms ease both;
+}
+
+.ddw-mini-avatar--ready.ddw-mini-avatar--active .ddw-mini-avatar__brows-both {
+  animation: ddw-face-ready-brows 1500ms ease both;
+}
+
+.ddw-mini-avatar--ready.ddw-mini-avatar--active .ddw-mini-avatar__eyes-squint {
+  animation: ddw-face-ready-squint 1500ms ease both;
+}
+
+/* ---- No results: gentle one-shot tilt, then calm continuous motion ---- */
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active {
   animation: ddw-avatar-no-results 900ms ease-out 1 both;
 }
 
-.ddw-mini-avatar--no-results:not(.ddw-mini-avatar--static) .ddw-mini-avatar__glow {
-  animation: ddw-avatar-no-results-glow 900ms ease-out 1 both;
+.ddw-mini-avatar--no-results.ddw-mini-avatar--active .ddw-mini-avatar__glow {
+  opacity: 0.28;
 }
 
-.ddw-mini-avatar--initializing:not(.ddw-mini-avatar--static) .ddw-mini-avatar__body {
+.ddw-mini-avatar--no-results .ddw-mini-avatar__image {
+  filter: var(--ddw-avatar-shadow) saturate(0.96) brightness(0.98);
+}
+
+/* ---- Initializing: slow rhythmic energy + calm face ---- */
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__body {
   animation: ddw-avatar-init 3.8s ease-in-out infinite;
 }
 
-.ddw-mini-avatar--initializing:not(.ddw-mini-avatar--static) .ddw-mini-avatar__image {
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__image {
   filter: var(--ddw-avatar-shadow) drop-shadow(0 0 5px rgba(125, 231, 255, 0.85));
   animation: ddw-avatar-eye-pulse 3.8s ease-in-out infinite;
 }
 
-.ddw-mini-avatar--initializing:not(.ddw-mini-avatar--static) .ddw-mini-avatar__glow {
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__glow {
   opacity: 0.5;
   animation: ddw-avatar-init-glow 3.8s ease-in-out infinite;
 }
 
-.ddw-mini-avatar--initializing:not(.ddw-mini-avatar--static) .ddw-mini-avatar__orbit {
+.ddw-mini-avatar--initializing.ddw-mini-avatar--active .ddw-mini-avatar__orbit {
   opacity: 0.62;
   border-color: rgba(125, 231, 255, 0.38);
   animation: ddw-avatar-orbit 9s linear infinite;
 }
 
-.ddw-mini-avatar--no-results.ddw-mini-avatar--static .ddw-mini-avatar__glow {
-  opacity: 0.22;
-}
-
-.ddw-mini-avatar--no-results .ddw-mini-avatar__image {
-  filter: var(--ddw-avatar-shadow) saturate(0.95) brightness(0.98);
-}
-
+/* ---- Static error / disabled: no ongoing-research impression ---- */
 .ddw-mini-avatar--error .ddw-mini-avatar__glow,
 .ddw-mini-avatar--disabled .ddw-mini-avatar__glow {
   opacity: 0.16;
@@ -1308,7 +1497,6 @@ body.ddw-standalone {
 }
 
 .ddw-mini-avatar--static .ddw-mini-avatar__eyes {
-  animation: none !important;
   background-position: 0% 0;
 }
 
@@ -1326,8 +1514,22 @@ body.ddw-standalone {
   display: none;
 }
 
-.ddw-mini-avatar--fallback .ddw-mini-avatar__eyes,
-.ddw-hero-avatar--fallback .ddw-mini-avatar__eyes {
+.ddw-mini-avatar--error .ddw-mini-avatar__brows-both,
+.ddw-mini-avatar--error .ddw-mini-avatar__brows-one,
+.ddw-mini-avatar--error .ddw-mini-avatar__mouth-wide,
+.ddw-mini-avatar--error .ddw-mini-avatar__mouth-thinking,
+.ddw-mini-avatar--disabled .ddw-mini-avatar__brows-both,
+.ddw-mini-avatar--disabled .ddw-mini-avatar__brows-one,
+.ddw-mini-avatar--disabled .ddw-mini-avatar__mouth-wide,
+.ddw-mini-avatar--disabled .ddw-mini-avatar__mouth-thinking {
+  opacity: 0;
+}
+
+/* ---- Fallback: hide face sprite overlays and energy orbit ---- */
+.ddw-mini-avatar--fallback .ddw-mini-avatar__face-layer,
+.ddw-mini-avatar--unavailable .ddw-mini-avatar__face-layer,
+.ddw-hero-avatar--fallback .ddw-mini-avatar__face-layer,
+.ddw-hero-avatar--unavailable .ddw-mini-avatar__face-layer {
   display: none;
 }
 
@@ -1339,11 +1541,6 @@ body.ddw-standalone {
 .ddw-mini-avatar--unavailable .ddw-mini-avatar__image,
 .ddw-hero-avatar--unavailable .ddw-mini-avatar__image {
   visibility: hidden;
-}
-
-.ddw-mini-avatar--unavailable .ddw-mini-avatar__eyes,
-.ddw-hero-avatar--unavailable .ddw-mini-avatar__eyes {
-  display: none;
 }
 
 /* Pause control / visibility / tab-hidden pausing (no timers, no network). */
@@ -2104,23 +2301,152 @@ body.ddw-standalone {
   50% { opacity: 0.78; transform: scale(1.06); }
 }
 
-/* Three-frame synchronized eye blink (open -> half -> closed -> half -> open).
-   Blinks occur at ~2.24s, 6.94s and 11.24s in a 15s cycle: variable 4.7s,
-   4.3s and 6.0s gaps, 240ms per blink. Frame 0 is transparent (open). */
+@keyframes ddw-avatar-light-hero {
+  0%, 100% { filter: var(--ddw-avatar-shadow) drop-shadow(0 0 5px rgba(82, 220, 255, 0.16)); }
+  50% { filter: var(--ddw-avatar-shadow) drop-shadow(0 0 11px rgba(82, 220, 255, 0.42)); }
+}
+
+@keyframes ddw-avatar-light {
+  0%, 100% { filter: var(--ddw-avatar-shadow) drop-shadow(0 0 2px rgba(82, 220, 255, 0.16)); }
+  50% { filter: var(--ddw-avatar-shadow) drop-shadow(0 0 6px rgba(82, 220, 255, 0.46)); }
+}
+
+@keyframes ddw-avatar-light-calm {
+  0%, 100% { filter: var(--ddw-avatar-shadow) drop-shadow(0 0 2px rgba(82, 220, 255, 0.10)); }
+  50% { filter: var(--ddw-avatar-shadow) drop-shadow(0 0 5px rgba(82, 220, 255, 0.30)); }
+}
+
+/* Synchronized blink frames in the 6-frame eye sprite: open 0%, half 20%,
+   closed 40% (the remaining frames are gaze-left 60%, gaze-right 80% and
+   squint 100%). 240ms blink, three variable blinks per 15s cycle. */
 @keyframes ddw-avatar-blink {
   0%, 14.93% { background-position: 0% 0; }
-  14.94%, 15.33% { background-position: 50% 0; }
-  15.34%, 15.86% { background-position: 100% 0; }
-  15.87%, 16.26% { background-position: 50% 0; }
+  14.94%, 15.33% { background-position: 20% 0; }
+  15.34%, 15.86% { background-position: 40% 0; }
+  15.87%, 16.26% { background-position: 20% 0; }
   16.27%, 46.26% { background-position: 0% 0; }
-  46.27%, 46.66% { background-position: 50% 0; }
-  46.67%, 47.19% { background-position: 100% 0; }
-  47.2%, 47.59% { background-position: 50% 0; }
+  46.27%, 46.66% { background-position: 20% 0; }
+  46.67%, 47.19% { background-position: 40% 0; }
+  47.2%, 47.59% { background-position: 20% 0; }
   47.6%, 74.93% { background-position: 0% 0; }
-  74.94%, 75.33% { background-position: 50% 0; }
-  75.34%, 75.86% { background-position: 100% 0; }
-  75.87%, 76.26% { background-position: 50% 0; }
+  74.94%, 75.33% { background-position: 20% 0; }
+  75.34%, 75.86% { background-position: 40% 0; }
+  75.87%, 76.26% { background-position: 20% 0; }
   76.27%, 100% { background-position: 0% 0; }
+}
+
+@keyframes ddw-avatar-blink-calm {
+  0%, 14.93% { background-position: 0% 0; }
+  14.94%, 15.33% { background-position: 20% 0; }
+  15.34%, 15.86% { background-position: 40% 0; }
+  15.87%, 16.26% { background-position: 20% 0; }
+  16.27%, 46.26% { background-position: 0% 0; }
+  46.27%, 46.66% { background-position: 20% 0; }
+  46.67%, 47.19% { background-position: 40% 0; }
+  47.2%, 47.59% { background-position: 20% 0; }
+  47.6%, 74.93% { background-position: 0% 0; }
+  74.94%, 75.33% { background-position: 20% 0; }
+  75.34%, 75.86% { background-position: 40% 0; }
+  75.87%, 76.26% { background-position: 20% 0; }
+  76.27%, 100% { background-position: 0% 0; }
+}
+
+@keyframes ddw-avatar-gaze-left {
+  0%, 9% { opacity: 0; }
+  13%, 21% { opacity: 1; }
+  26%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-avatar-gaze-right {
+  0%, 51% { opacity: 0; }
+  55%, 64% { opacity: 1; }
+  69%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-avatar-gaze-left-calm {
+  0%, 9% { opacity: 0; }
+  14%, 24% { opacity: 0.7; }
+  29%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-avatar-gaze-right-calm {
+  0%, 53% { opacity: 0; }
+  58%, 68% { opacity: 0.7; }
+  73%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-gaze-think-left {
+  0%, 12% { opacity: 0; }
+  18%, 30% { opacity: 0.9; }
+  36%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-gaze-think-right {
+  0%, 55% { opacity: 0; }
+  61%, 73% { opacity: 0.9; }
+  79%, 100% { opacity: 0; }
+}
+
+/* Coordinated 15s active expression: normal smile -> wider warm smile ->
+   both brows rise -> eyes squint -> natural blink -> normal expression. */
+@keyframes ddw-face-smile-wide {
+  0%, 5% { opacity: 0; }
+  12%, 24% { opacity: 1; }
+  33%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-face-brows-both {
+  0%, 7% { opacity: 0; }
+  14%, 24% { opacity: 1; }
+  32%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-face-squint {
+  0%, 8% { opacity: 0; }
+  14.5%, 24% { opacity: 1; }
+  32%, 100% { opacity: 0; }
+}
+
+/* Calmer 21s cycles for history avatars, no-results and initializing. */
+@keyframes ddw-face-smile-wide-calm {
+  0%, 6% { opacity: 0; }
+  15%, 27% { opacity: 0.55; }
+  38%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-face-brows-both-calm {
+  0%, 8% { opacity: 0; }
+  17%, 27% { opacity: 0.5; }
+  37%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-face-squint-calm {
+  0%, 9% { opacity: 0; }
+  18%, 27% { opacity: 0.36; }
+  37%, 100% { opacity: 0; }
+}
+
+@keyframes ddw-face-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ddw-face-ready-wide {
+  0% { opacity: 0; }
+  20%, 68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ddw-face-ready-brows {
+  0% { opacity: 0; }
+  28%, 66% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ddw-face-ready-squint {
+  0% { opacity: 0; }
+  34%, 66% { opacity: 0.72; }
+  100% { opacity: 0; }
 }
 
 @keyframes ddw-avatar-idle {
@@ -2131,6 +2457,16 @@ body.ddw-standalone {
 @keyframes ddw-avatar-idle-glow {
   0%, 100% { opacity: 0.30; transform: scale(0.92); }
   50% { opacity: 0.55; transform: scale(1.05); }
+}
+
+@keyframes ddw-avatar-calm-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1px) scale(1.008); }
+}
+
+@keyframes ddw-avatar-calm-glow {
+  0%, 100% { opacity: 0.27; transform: scale(0.94); }
+  50% { opacity: 0.38; transform: scale(1.01); }
 }
 
 @keyframes ddw-avatar-think {
@@ -2179,12 +2515,6 @@ body.ddw-standalone {
   0% { transform: rotate(0deg) translateY(0); }
   35%, 65% { transform: rotate(4deg) translateY(1.5px); }
   100% { transform: rotate(0deg) translateY(0); }
-}
-
-@keyframes ddw-avatar-no-results-glow {
-  0% { opacity: 0.44; }
-  50% { opacity: 0.18; }
-  100% { opacity: 0.30; }
 }
 
 @keyframes ddw-avatar-init {
@@ -2327,8 +2657,14 @@ body.ddw-standalone {
     background-position: 0% 0 !important;
   }
 
-  .ddw-motion-toggle {
-    display: none !important;
+  .ddw-mini-avatar__eyes-gaze-left,
+  .ddw-mini-avatar__eyes-gaze-right,
+  .ddw-mini-avatar__eyes-squint,
+  .ddw-mini-avatar__brows-both,
+  .ddw-mini-avatar__brows-one,
+  .ddw-mini-avatar__mouth-wide,
+  .ddw-mini-avatar__mouth-thinking {
+    opacity: 0 !important;
   }
 }
 

@@ -90,8 +90,6 @@ const SUN_ICON_PATHS = ['M12 2v2', 'M12 20v2', 'm4.93 4.93 1.41 1.41', 'm17.66 1
 const MOON_ICON_PATHS = ['M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'];
 const TOPIC_ORDER = ['clinicalTrials', 'treatments', 'understand', 'dailyCare'];
 const SEND_ICON_PATHS = ['M5 12h14M13 6l6 6-6 6'];
-const MOTION_PAUSE_ICON_PATHS = ['M9 6v12M15 6v12'];
-const MOTION_PLAY_ICON_PATHS = ['M9 6l10 6-10 6z'];
 const EXTERNAL_ICON_PATHS = ['M15 3h6v6', 'M10 14 21 3', 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'];
 const WHATSAPP_ICON_PATHS = ['M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413z'];
 
@@ -275,8 +273,7 @@ export async function mountSearchWidget(container, options = {}) {
   let heroAvatar = null;
   let motionPaused = false;
   let motionObserver = null;
-  const motionToggles = [];
-  const motionTargets = new Set();
+  let avatarSerial = 0;
   const syncDocumentMotion = () => {
     root.classList.toggle('ddw-motion-document-hidden', Boolean(doc && doc.hidden));
   };
@@ -298,7 +295,6 @@ export async function mountSearchWidget(container, options = {}) {
     welcomeHero.append(welcomeTitle);
   }
   welcome.appendChild(welcomeHero);
-  if (mode === 'page') welcome.appendChild(createMotionToggle(doc, 'welcome'));
 
   function updateFilterButtons() {
     for (const button of filterButtons) {
@@ -437,7 +433,7 @@ export async function mountSearchWidget(container, options = {}) {
   newConversationBtn.hidden = true;
   newConversationBtn.addEventListener('click', () => newConversation());
   const conversationToolbar = createEl(doc, 'div', 'ddw-conversation__toolbar');
-  conversationToolbar.append(createMotionToggle(doc, 'toolbar'), newConversationBtn);
+  conversationToolbar.appendChild(newConversationBtn);
   const composerDock = createEl(doc, 'div', 'ddw-conversation__composer');
   const followUpComposer = createComposer('followup');
   composerDock.appendChild(followUpComposer.form);
@@ -603,6 +599,30 @@ export async function mountSearchWidget(container, options = {}) {
     return avatarClassString(state, { active, fallback, unavailable });
   }
 
+  function updateMotionControl(el) {
+    if (!el) return;
+    const label = message(messages, motionPaused ? 'motionResume' : 'motionPause') || '';
+    el.setAttribute('aria-label', label);
+    el.setAttribute('aria-pressed', motionPaused ? 'true' : 'false');
+  }
+
+  function updateAvatarInteractivity(avatar, active) {
+    const normalized = normalizeAvatarState(avatar.getAttribute('data-state') || 'idle');
+    const interactive = Boolean(active) && normalized !== 'error' && normalized !== 'disabled';
+    if (interactive) {
+      avatar.setAttribute('role', 'button');
+      avatar.setAttribute('tabindex', '0');
+      avatar.removeAttribute('aria-hidden');
+      updateMotionControl(avatar);
+    } else {
+      avatar.removeAttribute('role');
+      avatar.removeAttribute('tabindex');
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.removeAttribute('aria-label');
+      avatar.removeAttribute('aria-pressed');
+    }
+  }
+
   function bindAvatarAnimationEnd(avatar) {
     if (!avatar || avatar.dataset?.avatarBound === '1' || typeof avatar.addEventListener !== 'function') return;
     if (avatar.dataset) avatar.dataset.avatarBound = '1';
@@ -626,6 +646,7 @@ export async function mountSearchWidget(container, options = {}) {
     avatar.className = avatarClassFor(avatar, normalized, { active });
     avatar.setAttribute('data-state', normalized);
     bindAvatarAnimationEnd(avatar);
+    updateAvatarInteractivity(avatar, active);
   }
 
   function settleActiveAvatar() {
@@ -652,12 +673,8 @@ export async function mountSearchWidget(container, options = {}) {
     const normalized = normalizeAvatarState(state);
     activeAvatar = avatar;
     applyAvatarState(avatar, normalized, { active: true });
-    if (prefersReducedMotion()) {
-      if (normalized === 'ready') applyAvatarState(avatar, 'idle', { active: true });
-      else if (normalized === 'no-results') {
-        applyAvatarState(avatar, 'no-results', { active: false });
-        activeAvatar = null;
-      }
+    if (prefersReducedMotion() && normalized === 'ready') {
+      applyAvatarState(avatar, 'idle', { active: true });
     }
   }
 
@@ -680,43 +697,15 @@ export async function mountSearchWidget(container, options = {}) {
 
   function observeMotion(el) {
     if (!el) return;
-    motionTargets.add(el);
     ensureMotionObserver();
     if (motionObserver) motionObserver.observe(el);
-  }
-
-  function updateMotionToggles() {
-    const label = message(messages, motionPaused ? 'motionResume' : 'motionPause') || '';
-    for (const toggle of motionToggles) {
-      toggle.button.setAttribute('aria-pressed', motionPaused ? 'true' : 'false');
-      toggle.button.setAttribute('aria-label', label);
-      toggle.button.setAttribute('title', label);
-      if (toggle.textEl) toggle.textEl.textContent = label;
-    }
   }
 
   function setMotionPaused(value) {
     motionPaused = Boolean(value);
     root.classList.toggle('ddw-motion-paused', motionPaused);
-    updateMotionToggles();
-  }
-
-  function createMotionToggle(docRef, variant) {
-    const withLabel = variant === 'welcome';
-    const button = createEl(docRef, 'button', `ddw-motion-toggle ddw-motion-toggle--${variant}`);
-    button.type = 'button';
-    const pauseIcon = createSvg(docRef, 'ddw-motion-toggle__icon ddw-motion-toggle__icon--pause', MOTION_PAUSE_ICON_PATHS);
-    const playIcon = createSvg(docRef, 'ddw-motion-toggle__icon ddw-motion-toggle__icon--play', MOTION_PLAY_ICON_PATHS);
-    button.append(pauseIcon, playIcon);
-    let textEl = null;
-    if (withLabel) {
-      textEl = createEl(docRef, 'span', 'ddw-motion-toggle__label');
-      button.appendChild(textEl);
-    }
-    button.addEventListener('click', () => setMotionPaused(!motionPaused));
-    motionToggles.push({ button, textEl });
-    updateMotionToggles();
-    return button;
+    if (heroAvatar) updateMotionControl(heroAvatar);
+    if (activeAvatar && activeAvatar.getAttribute('role') === 'button') updateMotionControl(activeAvatar);
   }
 
   function createAvatarLayers(docRef, wrapper) {
@@ -731,9 +720,23 @@ export async function mountSearchWidget(container, options = {}) {
     image.height = 512;
     image.decoding = 'async';
     image.draggable = false;
-    const eyes = createEl(docRef, 'span', 'ddw-mini-avatar__eyes');
-    eyes.setAttribute('aria-hidden', 'true');
-    body.append(image, eyes);
+    body.appendChild(image);
+    const addLayer = (className) => {
+      const layer = createEl(docRef, 'span', `ddw-mini-avatar__face-layer ${className}`);
+      layer.setAttribute('aria-hidden', 'true');
+      body.appendChild(layer);
+      return layer;
+    };
+    const eyes = addLayer('ddw-mini-avatar__eyes');
+    addLayer('ddw-mini-avatar__eyes-gaze-left');
+    addLayer('ddw-mini-avatar__eyes-gaze-right');
+    addLayer('ddw-mini-avatar__eyes-squint');
+    addLayer('ddw-mini-avatar__brows');
+    addLayer('ddw-mini-avatar__brows-both');
+    addLayer('ddw-mini-avatar__brows-one');
+    addLayer('ddw-mini-avatar__mouth');
+    addLayer('ddw-mini-avatar__mouth-wide');
+    addLayer('ddw-mini-avatar__mouth-thinking');
     wrapper.append(glow, orbit, body);
     return { glow, orbit, body, image, eyes };
   }
@@ -753,10 +756,11 @@ export async function mountSearchWidget(container, options = {}) {
   }
 
   function createHeroAvatar(docRef) {
-    const hero = createEl(docRef, 'span', heroAvatarClassString());
-    hero.setAttribute('aria-hidden', 'true');
+    const hero = createEl(docRef, 'button', heroAvatarClassString());
+    hero.type = 'button';
     hero.setAttribute('data-state', 'idle');
     hero.setAttribute('data-avatar', 'mini-warrior-ai');
+    updateMotionControl(hero);
     const layers = createAvatarLayers(docRef, hero);
     bindAvatarImageFallback(hero, layers.image, () => {
       hero.className = heroAvatarClassString({
@@ -764,6 +768,7 @@ export async function mountSearchWidget(container, options = {}) {
         unavailable: hero.dataset?.unavailable === '1',
       });
     });
+    hero.addEventListener('click', () => setMotionPaused(!motionPaused));
     observeMotion(hero);
     return hero;
   }
@@ -773,10 +778,21 @@ export async function mountSearchWidget(container, options = {}) {
     avatar.setAttribute('aria-hidden', 'true');
     avatar.setAttribute('data-state', 'idle');
     avatar.setAttribute('data-avatar', 'mini-warrior-ai');
+    avatar.setAttribute('data-avatar-phase', String(avatarSerial++ % 12));
     const layers = createAvatarLayers(docRef, avatar);
     bindAvatarImageFallback(avatar, layers.image, () => {
       applyAvatarState(avatar, avatar.getAttribute('data-state') || 'idle', { active: avatar === activeAvatar });
     });
+    const toggleFromCharacter = (event) => {
+      if (!avatar.classList.contains('ddw-mini-avatar--active')) return;
+      if (event && event.type === 'keydown') {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+      }
+      setMotionPaused(!motionPaused);
+    };
+    avatar.addEventListener('click', toggleFromCharacter);
+    avatar.addEventListener('keydown', toggleFromCharacter);
     observeMotion(avatar);
     return avatar;
   }
@@ -1040,6 +1056,11 @@ export async function mountSearchWidget(container, options = {}) {
     setSourceFilter('all');
     setBusy(false);
     setFormError(null);
+    if (motionObserver) {
+      for (const avatar of log.querySelectorAll('.ddw-mini-avatar')) {
+        try { motionObserver.unobserve(avatar); } catch { /* noop */ }
+      }
+    }
     log.replaceChildren();
     welcomeComposer.input.value = '';
     followUpComposer.input.value = '';

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T14:07:08.110Z",
+  "generatedAt": "2026-12-31T15:06:28.365Z",
   "baseUrl": "https://ai.dmdwarrior.com",
   "mode": "full",
   "expectedIndexVersion": "live-20261231T063806Z",
@@ -29,25 +29,34 @@
       }
     },
     {
+      "name": "asset:live-mini-warrior-eyes-sprite",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "bytes": 19327,
+        "sha256": "dd735b24856e90e98bc613935f64707b3ca8498e8a75831dfd5b4faa96029260"
+      }
+    },
+    {
       "name": "code:live-avatar-core",
       "ok": true,
       "detail": {
         "http": 200,
-        "bytes": 2852
+        "bytes": 3451
       }
     },
     {
       "name": "code:live-css-mini-avatar",
       "ok": true,
       "detail": {
-        "bytes": 41242
+        "bytes": 51191
       }
     },
     {
       "name": "code:live-ui-app-mini-avatar",
       "ok": true,
       "detail": {
-        "bytes": 45936
+        "bytes": 50260
       }
     },
     {
@@ -88,6 +97,284 @@
       }
     },
     {
+      "name": "hero:en:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "en",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "How can I help you today?"
+      }
+    },
+    {
+      "name": "hero:en:live-continuous-animations",
+      "ok": true,
+      "detail": {
+        "wrapper": "ddw-hero-float",
+        "body": "ddw-hero-sway",
+        "eyes": {
+          "exists": true,
+          "animationName": "ddw-avatar-blink",
+          "animationDuration": "15s",
+          "animationPlayState": "running",
+          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+          "backgroundSize": "300% 100%",
+          "backgroundPositionX": "0%",
+          "display": "block"
+        },
+        "orbit": {
+          "exists": true,
+          "opacity": "0.68",
+          "animationName": "ddw-avatar-orbit",
+          "animationPlayState": "running",
+          "display": "block"
+        },
+        "glow": {
+          "exists": true,
+          "opacity": "0.38743",
+          "animationName": "ddw-hero-glow",
+          "animationPlayState": "running",
+          "afterAnimationName": "ddw-hero-eye-light"
+        }
+      }
+    },
+    {
+      "name": "hero:en:live-blink-frames",
+      "ok": true,
+      "detail": {
+        "found": true,
+        "animationName": "ddw-avatar-blink",
+        "duration": 15000,
+        "frames": {
+          "open1": "0%",
+          "half1": "50%",
+          "closed1": "100%",
+          "half2": "50%",
+          "open2": "0%",
+          "half2nd": "50%",
+          "closed2nd": "100%",
+          "half3rd": "50%",
+          "closed3rd": "100%",
+          "open3rd": "0%"
+        }
+      }
+    },
+    {
+      "name": "hero:en:pause-pauses",
+      "ok": true,
+      "detail": {
+        "button": {
+          "exists": true,
+          "text": "Resume animations",
+          "ariaLabel": "Resume animations",
+          "title": "Resume animations",
+          "pressed": "true",
+          "display": "flex",
+          "rect": {
+            "left": 547.8125,
+            "right": 732.171875,
+            "top": 560.21875,
+            "bottom": 596.21875,
+            "width": 184.359375,
+            "height": 36,
+            "centerX": 639.9921875,
+            "centerY": 578.21875
+          }
+        },
+        "parts": [
+          {
+            "s": ".ddw-hero-avatar",
+            "state": "paused"
+          },
+          {
+            "s": ".ddw-hero-avatar .ddw-mini-avatar__body",
+            "state": "paused"
+          },
+          {
+            "s": ".ddw-hero-avatar .ddw-mini-avatar__eyes",
+            "state": "paused"
+          },
+          {
+            "s": ".ddw-hero-avatar .ddw-mini-avatar__glow",
+            "state": "paused"
+          },
+          {
+            "s": ".ddw-hero-avatar .ddw-mini-avatar__orbit",
+            "state": "paused"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hero:en:pause-resumes",
+      "ok": true,
+      "detail": {
+        "button": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 555.171875,
+            "right": 724.828125,
+            "top": 560.21875,
+            "bottom": 596.21875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 578.21875
+          }
+        },
+        "parts": [
+          {
+            "s": ".ddw-hero-avatar",
+            "state": "running"
+          },
+          {
+            "s": ".ddw-hero-avatar .ddw-mini-avatar__body",
+            "state": "running"
+          },
+          {
+            "s": ".ddw-hero-avatar .ddw-mini-avatar__eyes",
+            "state": "running"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hero:en:dark-theme-no-refetch",
+      "ok": true,
+      "detail": {
+        "theme": "dark",
+        "extraRequests": []
+      }
+    },
+    {
+      "name": "hero:live-responsive:320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 72,
+        "width": "72px",
+        "height": "72px",
+        "stacked": true,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "name": "hero:live-responsive:375",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 72,
+        "width": "72px",
+        "height": "72px",
+        "stacked": true,
+        "scrollWidth": 375
+      }
+    },
+    {
+      "name": "hero:live-responsive:768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 84,
+        "width": "84px",
+        "height": "84px",
+        "stacked": false,
+        "scrollWidth": 768
+      }
+    },
+    {
+      "name": "hero:live-responsive:1024",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 84,
+        "width": "84px",
+        "height": "84px",
+        "stacked": false,
+        "scrollWidth": 1024
+      }
+    },
+    {
+      "name": "hero:live-responsive:1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 96,
+        "width": "96px",
+        "height": "96px",
+        "stacked": false,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "hero:live-responsive:1920",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 96,
+        "width": "96px",
+        "height": "96px",
+        "stacked": false,
+        "scrollWidth": 1920
+      }
+    },
+    {
+      "name": "hero:en:reduced-motion-static",
+      "ok": true,
+      "detail": {
+        "wrapper": "none",
+        "body": "none",
+        "eyes": {
+          "exists": true,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+          "backgroundSize": "300% 100%",
+          "backgroundPositionX": "0%",
+          "display": "block"
+        },
+        "glow": {
+          "exists": true,
+          "opacity": "0.34",
+          "animationName": "none",
+          "animationPlayState": "running",
+          "afterAnimationName": "none"
+        },
+        "orbit": {
+          "exists": true,
+          "opacity": "0.68",
+          "animationName": "none",
+          "animationPlayState": "running",
+          "display": "none"
+        },
+        "pauseButton": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "none",
+          "rect": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "centerX": 0,
+            "centerY": 0
+          }
+        }
+      }
+    },
+    {
       "name": "locale:en:live-conversation-avatar",
       "ok": true,
       "detail": {
@@ -95,7 +382,7 @@
         "dir": "ltr",
         "lang": "en",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
@@ -104,23 +391,76 @@
       }
     },
     {
+      "name": "hero:en:paused-while-chat-active",
+      "ok": true,
+      "detail": {
+        "welcomeHidden": true,
+        "offscreen": true,
+        "wrapper": "paused",
+        "body": "paused",
+        "eyes": "paused"
+      }
+    },
+    {
+      "name": "chat:en:toolbar-pause",
+      "ok": true,
+      "detail": {
+        "rootPaused": true,
+        "pressed": "true",
+        "label": "Resume animations",
+        "body": "paused",
+        "eyes": "paused",
+        "glow": "paused"
+      }
+    },
+    {
+      "name": "chat:en:toolbar-resume",
+      "ok": true,
+      "detail": {
+        "rootPaused": false,
+        "pressed": "false",
+        "label": "Pause animations",
+        "body": "running",
+        "eyes": "running"
+      }
+    },
+    {
+      "name": "chat:en:reduced-motion-static",
+      "ok": true,
+      "detail": {
+        "wrapper": "none",
+        "body": "none",
+        "eyes": {
+          "animationName": "none",
+          "animationDuration": "0s",
+          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+          "backgroundPositionX": "0%",
+          "display": "block"
+        },
+        "glow": "none",
+        "orbit": "none",
+        "toolbarDisplay": "none"
+      }
+    },
+    {
       "name": "animation:processing-live",
       "ok": true,
       "detail": {
         "state": "processing",
-        "animationName": "ddw-avatar-think",
+        "bodyAnimation": "ddw-avatar-think",
+        "imageAnimation": "ddw-avatar-eye-pulse",
         "glowAnimation": "ddw-avatar-pulse",
         "orbitAnimation": "ddw-avatar-orbit",
-        "width": "44px",
-        "imageComplete": false
+        "width": "48px",
+        "imageComplete": true
       }
     },
     {
       "name": "performance:live-cls",
       "ok": true,
       "detail": {
-        "cls": 0,
-        "lcp": 48
+        "cls": 0.00004299924638536241,
+        "lcp": 120
       }
     },
     {
@@ -128,7 +468,8 @@
       "ok": true,
       "detail": [
         "https://ai.dmdwarrior.com/ui/avatar-core.js",
-        "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-512.png"
+        "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-512.png",
+        "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png"
       ]
     },
     {
@@ -145,10 +486,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 36,
+        "expected": 40,
         "actual": {
-          "width": "36px",
-          "height": "36px"
+          "width": "40px",
+          "height": "40px"
         },
         "scrollWidth": 320,
         "viewport": 320
@@ -159,10 +500,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 36,
+        "expected": 40,
         "actual": {
-          "width": "36px",
-          "height": "36px"
+          "width": "40px",
+          "height": "40px"
         },
         "scrollWidth": 375,
         "viewport": 375
@@ -173,10 +514,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 40,
+        "expected": 44,
         "actual": {
-          "width": "40px",
-          "height": "40px"
+          "width": "44px",
+          "height": "44px"
         },
         "scrollWidth": 768,
         "viewport": 768
@@ -187,10 +528,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 44,
+        "expected": 48,
         "actual": {
-          "width": "44px",
-          "height": "44px"
+          "width": "48px",
+          "height": "48px"
         },
         "scrollWidth": 1280,
         "viewport": 1280
@@ -201,10 +542,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 44,
+        "expected": 48,
         "actual": {
-          "width": "44px",
-          "height": "44px"
+          "width": "48px",
+          "height": "48px"
         },
         "scrollWidth": 1920,
         "viewport": 1920
@@ -226,6 +567,17 @@
       }
     },
     {
+      "name": "hero:tr:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "tr",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "Bugün size nasıl yardımcı olabilirim?"
+      }
+    },
+    {
       "name": "locale:tr:live-conversation-avatar",
       "ok": true,
       "detail": {
@@ -233,12 +585,23 @@
         "dir": "ltr",
         "lang": "tr",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
         "traceOk": true,
         "placementOk": true
+      }
+    },
+    {
+      "name": "hero:zh:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "zh-Hans",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "今天我能为您提供什么帮助？"
       }
     },
     {
@@ -249,12 +612,23 @@
         "dir": "ltr",
         "lang": "zh-Hans",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
         "traceOk": true,
         "placementOk": true
+      }
+    },
+    {
+      "name": "hero:hi:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "hi",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "आज मैं आपकी कैसे मदद कर सकता हूँ?"
       }
     },
     {
@@ -265,12 +639,23 @@
         "dir": "ltr",
         "lang": "hi",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
         "traceOk": true,
         "placementOk": true
+      }
+    },
+    {
+      "name": "hero:es:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "es",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "¿Cómo puedo ayudarte hoy?"
       }
     },
     {
@@ -281,12 +666,23 @@
         "dir": "ltr",
         "lang": "es",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
         "traceOk": true,
         "placementOk": true
+      }
+    },
+    {
+      "name": "hero:fr:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "fr",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "Comment puis-je vous aider aujourd'hui ?"
       }
     },
     {
@@ -297,12 +693,23 @@
         "dir": "ltr",
         "lang": "fr",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
         "traceOk": true,
         "placementOk": true
+      }
+    },
+    {
+      "name": "hero:de:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "de",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "Wie kann ich Ihnen heute helfen?"
       }
     },
     {
@@ -313,12 +720,23 @@
         "dir": "ltr",
         "lang": "de",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
         "traceOk": true,
         "placementOk": true
+      }
+    },
+    {
+      "name": "hero:pt:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "pt-BR",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "Como posso ajudar você hoje?"
       }
     },
     {
@@ -329,12 +747,23 @@
         "dir": "ltr",
         "lang": "pt-BR",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
         "traceOk": true,
         "placementOk": true
+      }
+    },
+    {
+      "name": "hero:ru:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "ru",
+        "dir": "ltr",
+        "width": "96px",
+        "title": "Чем я могу помочь вам сегодня?"
       }
     },
     {
@@ -345,12 +774,23 @@
         "dir": "ltr",
         "lang": "ru",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
         "traceOk": true,
         "placementOk": true
+      }
+    },
+    {
+      "name": "hero:ar:live-homepage",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "lang": "ar",
+        "dir": "rtl",
+        "width": "96px",
+        "title": "كيف يمكنني مساعدتك اليوم؟"
       }
     },
     {
@@ -361,7 +801,7 @@
         "dir": "rtl",
         "lang": "ar",
         "state": "idle",
-        "width": "44px",
+        "width": "48px",
         "imageComplete": true,
         "naturalWidth": 512,
         "idleAnimated": true,
@@ -394,32 +834,48 @@
   "failures": [],
   "screenshots": [
     {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-hero-desktop.png",
+      "bytes": 205694
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-hero-dark.png",
+      "bytes": 235209
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-hero-mobile.png",
+      "bytes": 108778
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-reduced-motion.png",
+      "bytes": 191818
+    },
+    {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-desktop.png",
-      "bytes": 209219
+      "bytes": 210642
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-dark.png",
-      "bytes": 248925
+      "bytes": 250612
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-mobile.png",
-      "bytes": 57870
+      "bytes": 58617
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-no-results.png",
-      "bytes": 77351
+      "bytes": 79030
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-tr-light.png",
-      "bytes": 214807
+      "bytes": 216285
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-ar-rtl.png",
-      "bytes": 208781
+      "bytes": 210266
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-fallback.png",
-      "bytes": 73816
+      "bytes": 74919
     }
   ],
   "locales": {
@@ -428,7 +884,7 @@
       "dir": "ltr",
       "lang": "en",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -440,7 +896,7 @@
       "dir": "ltr",
       "lang": "tr",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -452,7 +908,7 @@
       "dir": "ltr",
       "lang": "zh-Hans",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -464,7 +920,7 @@
       "dir": "ltr",
       "lang": "hi",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -476,7 +932,7 @@
       "dir": "ltr",
       "lang": "es",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -488,7 +944,7 @@
       "dir": "ltr",
       "lang": "fr",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -500,7 +956,7 @@
       "dir": "ltr",
       "lang": "de",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -512,7 +968,7 @@
       "dir": "ltr",
       "lang": "pt-BR",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -524,7 +980,7 @@
       "dir": "ltr",
       "lang": "ru",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -536,7 +992,7 @@
       "dir": "rtl",
       "lang": "ar",
       "state": "idle",
-      "width": "44px",
+      "width": "48px",
       "imageComplete": true,
       "naturalWidth": 512,
       "idleAnimated": true,
@@ -544,53 +1000,175 @@
       "placementOk": true
     }
   },
-  "responsive": {
+  "heroLocales": {
+    "en": {
+      "ok": true,
+      "lang": "en",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "How can I help you today?"
+    },
+    "tr": {
+      "ok": true,
+      "lang": "tr",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "Bugün size nasıl yardımcı olabilirim?"
+    },
+    "zh": {
+      "ok": true,
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "今天我能为您提供什么帮助？"
+    },
+    "hi": {
+      "ok": true,
+      "lang": "hi",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "आज मैं आपकी कैसे मदद कर सकता हूँ?"
+    },
+    "es": {
+      "ok": true,
+      "lang": "es",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "¿Cómo puedo ayudarte hoy?"
+    },
+    "fr": {
+      "ok": true,
+      "lang": "fr",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "Comment puis-je vous aider aujourd'hui ?"
+    },
+    "de": {
+      "ok": true,
+      "lang": "de",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "Wie kann ich Ihnen heute helfen?"
+    },
+    "pt": {
+      "ok": true,
+      "lang": "pt-BR",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "Como posso ajudar você hoje?"
+    },
+    "ru": {
+      "ok": true,
+      "lang": "ru",
+      "dir": "ltr",
+      "width": "96px",
+      "title": "Чем я могу помочь вам сегодня?"
+    },
+    "ar": {
+      "ok": true,
+      "lang": "ar",
+      "dir": "rtl",
+      "width": "96px",
+      "title": "كيف يمكنني مساعدتك اليوم؟"
+    }
+  },
+  "heroResponsive": {
     "320": {
       "ok": true,
-      "expected": 36,
-      "actual": {
-        "width": "36px",
-        "height": "36px"
-      },
-      "scrollWidth": 320,
-      "viewport": 320
+      "expected": 72,
+      "width": "72px",
+      "height": "72px",
+      "stacked": true,
+      "scrollWidth": 320
     },
     "375": {
       "ok": true,
-      "expected": 36,
-      "actual": {
-        "width": "36px",
-        "height": "36px"
-      },
-      "scrollWidth": 375,
-      "viewport": 375
+      "expected": 72,
+      "width": "72px",
+      "height": "72px",
+      "stacked": true,
+      "scrollWidth": 375
     },
     "768": {
+      "ok": true,
+      "expected": 84,
+      "width": "84px",
+      "height": "84px",
+      "stacked": false,
+      "scrollWidth": 768
+    },
+    "1024": {
+      "ok": true,
+      "expected": 84,
+      "width": "84px",
+      "height": "84px",
+      "stacked": false,
+      "scrollWidth": 1024
+    },
+    "1280": {
+      "ok": true,
+      "expected": 96,
+      "width": "96px",
+      "height": "96px",
+      "stacked": false,
+      "scrollWidth": 1280
+    },
+    "1920": {
+      "ok": true,
+      "expected": 96,
+      "width": "96px",
+      "height": "96px",
+      "stacked": false,
+      "scrollWidth": 1920
+    }
+  },
+  "responsive": {
+    "320": {
       "ok": true,
       "expected": 40,
       "actual": {
         "width": "40px",
         "height": "40px"
       },
-      "scrollWidth": 768,
-      "viewport": 768
+      "scrollWidth": 320,
+      "viewport": 320
     },
-    "1280": {
+    "375": {
+      "ok": true,
+      "expected": 40,
+      "actual": {
+        "width": "40px",
+        "height": "40px"
+      },
+      "scrollWidth": 375,
+      "viewport": 375
+    },
+    "768": {
       "ok": true,
       "expected": 44,
       "actual": {
         "width": "44px",
         "height": "44px"
       },
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    "1280": {
+      "ok": true,
+      "expected": 48,
+      "actual": {
+        "width": "48px",
+        "height": "48px"
+      },
       "scrollWidth": 1280,
       "viewport": 1280
     },
     "1920": {
       "ok": true,
-      "expected": 44,
+      "expected": 48,
       "actual": {
-        "width": "44px",
-        "height": "44px"
+        "width": "48px",
+        "height": "48px"
       },
       "scrollWidth": 1920,
       "viewport": 1920
@@ -598,22 +1176,24 @@
   },
   "processingSample": {
     "state": "processing",
-    "animationName": "ddw-avatar-think",
+    "bodyAnimation": "ddw-avatar-think",
+    "imageAnimation": "ddw-avatar-eye-pulse",
     "glowAnimation": "ddw-avatar-pulse",
     "orbitAnimation": "ddw-avatar-orbit",
-    "width": "44px",
-    "imageComplete": false
+    "width": "48px",
+    "imageComplete": true
   },
   "performance": {
     "vitals": {
-      "cls": 0,
-      "lcp": 48
+      "cls": 0.00004299924638536241,
+      "lcp": 120
     },
     "resources": [
       "https://ai.dmdwarrior.com/ui/avatar-core.js",
-      "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-512.png"
+      "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-512.png",
+      "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png"
     ],
-    "networkRequests": 156,
+    "networkRequests": 171,
     "firstTraceStates": [
       "processing",
       "idle",
@@ -647,9 +1227,9 @@
   },
   "firstEn": {
     "state": "idle",
-    "width": "44px",
+    "width": "48px",
     "imgComplete": true,
-    "idleAnimation": "ddw-avatar-idle"
+    "idleAnimation": "none"
   },
   "checksByGroup": {
     "health": {
@@ -658,8 +1238,8 @@
       "failed": 0
     },
     "asset": {
-      "total": 2,
-      "passed": 2,
+      "total": 3,
+      "passed": 3,
       "failed": 0
     },
     "code": {
@@ -677,9 +1257,19 @@
       "passed": 2,
       "failed": 0
     },
+    "hero": {
+      "total": 23,
+      "passed": 23,
+      "failed": 0
+    },
     "locale": {
       "total": 10,
       "passed": 10,
+      "failed": 0
+    },
+    "chat": {
+      "total": 3,
+      "passed": 3,
       "failed": 0
     },
     "animation": {
@@ -719,8 +1309,8 @@
     }
   },
   "summary": {
-    "checks": 32,
-    "passed": 32,
+    "checks": 59,
+    "passed": 59,
     "failed": 0,
     "allPass": true
   }
