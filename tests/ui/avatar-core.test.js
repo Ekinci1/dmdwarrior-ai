@@ -8,10 +8,11 @@ import { inflateSync } from 'node:zlib';
 import {
   AVATAR_ASSET_PATH,
   AVATAR_BASE_CLASS,
-  AVATAR_EYES_SPRITE_PATH,
-  AVATAR_EYEBROWS_SPRITE_PATH,
+  AVATAR_FACE_ATLAS,
+  AVATAR_FACE_ATLAS_PATH,
+  AVATAR_FACE_FRAMES,
+  AVATAR_FACE_FRAME_COUNT,
   AVATAR_FALLBACK_PATH,
-  AVATAR_MOUTH_SPRITE_PATH,
   AVATAR_STATES,
   HERO_AVATAR_BASE_CLASS,
   avatarClassString,
@@ -25,9 +26,8 @@ import {
 } from '../../web/ui/avatar-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const EYES = [{ cx: 189, cy: 217 }, { cx: 321.5, cy: 217 }];
-const RX = 43;
-const RY = 47;
+const FRAME_NAMES = ['normal', 'halfClosed', 'closed', 'smile', 'browsRaisedSmile', 'squintSmile', 'thinking', 'gazeLeft', 'gazeRight'];
+const SOURCE_BOX = { x0: 145, y0: 141, x1: 366, y1: 270 };
 
 function decodePngRgba(buf) {
   assert.equal(buf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'valid PNG signature');
@@ -73,28 +73,19 @@ function decodePngRgba(buf) {
   return { width, height, data: out };
 }
 
-function alphaAt(png, frame, x, y) {
-  return png.data[(y * png.width + frame * 512 + x) * 4 + 3];
-}
-function inEyeRegion(x, y, margin = 0) {
-  return EYES.some((eye) => {
-    const dx = (x - eye.cx) / (RX + margin);
-    const dy = (y - eye.cy) / (RY + margin);
-    return dx * dx + dy * dy <= 1;
-  });
+function pixelAt(png, x, y, frame = null, frameWidth = null) {
+  const offsetX = frame === null ? x : frame * frameWidth + x;
+  const i = (y * png.width + offsetX) * 4;
+  return [png.data[i], png.data[i + 1], png.data[i + 2], png.data[i + 3]];
 }
 
-test('Mini Warrior AI base art is unchanged; face sprites are lightweight multi-frame RGBA strips', async () => {
+test('Mini Warrior AI base art is unchanged; unified 9-expression face atlas is a lightweight RGBA strip', async () => {
   const webPath = path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-512.png');
   const originalPath = path.join(ROOT, 'docs', 'phases', 'artifacts', 'mini-warrior-ai-original.png');
-  const eyesPath = path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-eyes-sprite.png');
-  const browsPath = path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-eyebrows-sprite.png');
-  const mouthPath = path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-mouth-sprite.png');
+  const atlasPath = path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-face-atlas.png');
   const web = await readFile(webPath);
   const original = await readFile(originalPath);
-  const eyes = await readFile(eyesPath);
-  const brows = await readFile(browsPath);
-  const mouth = await readFile(mouthPath);
+  const atlas = await readFile(atlasPath);
   assert.equal(web.readUInt32BE(16), 512);
   assert.equal(web.readUInt32BE(20), 512);
   assert.equal(web[24], 8);
@@ -106,93 +97,90 @@ test('Mini Warrior AI base art is unchanged; face sprites are lightweight multi-
   assert.ok(web.length < original.length, 'web asset is optimized');
   assert.ok(web.length <= 350 * 1024, `web asset stays lightweight (${web.length} bytes)`);
 
-  assert.equal(eyes.readUInt32BE(16), 3072, 'six 512px eye frames');
-  assert.equal(eyes.readUInt32BE(20), 512);
-  assert.equal(eyes[25], 6);
-  assert.ok(eyes.length <= 80 * 1024, `eye sprite stays lightweight (${eyes.length} bytes)`);
-  assert.equal(createHash('sha256').update(eyes).digest('hex'), '25697f7d6f6f80fc0ddaac4ce90588a93a4253c8e333e9f34d84adc8a41fa60e');
-
-  assert.equal(brows.readUInt32BE(16), 1536, 'three 512px eyebrow frames');
-  assert.equal(brows.readUInt32BE(20), 512);
-  assert.equal(brows[25], 6);
-  assert.ok(brows.length <= 40 * 1024, `eyebrow sprite stays lightweight (${brows.length} bytes)`);
-  assert.equal(createHash('sha256').update(brows).digest('hex'), '06501ec02437f5770e888865fd155a8f154eed4b3386c009fc0eb6cf74242269');
-
-  assert.equal(mouth.readUInt32BE(16), 1536, 'three 512px mouth frames');
-  assert.equal(mouth.readUInt32BE(20), 512);
-  assert.equal(mouth[25], 6);
-  assert.ok(mouth.length <= 40 * 1024, `mouth sprite stays lightweight (${mouth.length} bytes)`);
-  assert.equal(createHash('sha256').update(mouth).digest('hex'), '76dc1c1aa6fabe0a3a3229c526f1c2bec98c04c60c72bd81c034a286bd725579');
-
+  assert.equal(atlas.readUInt32BE(16), AVATAR_FACE_ATLAS.width, 'nine 240px face frames');
+  assert.equal(atlas.readUInt32BE(20), AVATAR_FACE_ATLAS.height);
+  assert.equal(atlas[24], 8);
+  assert.equal(atlas[25], 6);
+  assert.ok(atlas.length <= 180 * 1024, `face atlas stays lightweight (${atlas.length} bytes)`);
+  assert.equal(AVATAR_FACE_ATLAS_PATH, '/ui/brand/mini-warrior-ai-face-atlas.png');
   assert.equal(AVATAR_ASSET_PATH, '/ui/brand/mini-warrior-ai-512.png');
-  assert.equal(AVATAR_EYES_SPRITE_PATH, '/ui/brand/mini-warrior-ai-eyes-sprite.png');
-  assert.equal(AVATAR_EYEBROWS_SPRITE_PATH, '/ui/brand/mini-warrior-ai-eyebrows-sprite.png');
-  assert.equal(AVATAR_MOUTH_SPRITE_PATH, '/ui/brand/mini-warrior-ai-mouth-sprite.png');
   assert.equal(AVATAR_FALLBACK_PATH, '/ui/brand/assistant-64.png');
-  const webStat = await stat(webPath);
-  assert.ok(webStat.size > 0);
+  assert.equal(AVATAR_FACE_FRAME_COUNT, 9);
+  assert.deepEqual(FRAME_NAMES.map((name) => AVATAR_FACE_FRAMES[name]), [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual({ ...AVATAR_FACE_ATLAS }, {
+    width: 2160, height: 144, frameWidth: 240, frameHeight: 144, sourceX: 136, sourceY: 132, sourceSize: 512,
+  });
+  const atlasStat = await stat(atlasPath);
+  assert.equal(atlasStat.size, atlas.length);
 });
 
-test('eye sprite frame 0 is transparent and frames 1-5 only touch the eye socket regions', async () => {
-  const png = decodePngRgba(await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-eyes-sprite.png')));
-  assert.equal(png.width, 3072);
-  assert.equal(png.height, 512);
-  const counts = [0, 0, 0, 0, 0, 0];
-  for (let y = 0; y < 512; y++) {
-    for (let x = 0; x < 512; x++) {
-      assert.equal(alphaAt(png, 0, x, y), 0, 'open frame is fully transparent so the base art is untouched');
-      for (let frame = 1; frame <= 5; frame++) {
-        const alpha = alphaAt(png, frame, x, y);
-        if (alpha > 0) {
-          counts[frame]++;
-          assert.ok(inEyeRegion(x, y, 1.5), `eye frame ${frame} alpha only inside eye socket at ${x},${y}`);
-        }
-        if (!inEyeRegion(x, y, 1.5)) assert.equal(alpha, 0, `eye frame ${frame} leaves non-eye pixels untouched at ${x},${y}`);
+test('face atlas frames are complete opaque patches; frame 0 matches the original base crop exactly', async () => {
+  const base = decodePngRgba(await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-512.png')));
+  const atlas = decodePngRgba(await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-face-atlas.png')));
+  assert.equal(atlas.width, 2160);
+  assert.equal(atlas.height, 144);
+  const { frameWidth: FW, frameHeight: FH, sourceX: OX, sourceY: OY } = AVATAR_FACE_ATLAS;
+  for (let frame = 0; frame < 9; frame++) {
+    for (let y = 0; y < FH; y++) {
+      for (let x = 0; x < FW; x++) {
+        const px = pixelAt(atlas, x, y, frame, FW);
+        assert.equal(px[3], 255, `frame ${frame} must be fully opaque at ${x},${y} so no base facial feature bleeds through`);
       }
     }
   }
-  for (let frame = 1; frame <= 5; frame++) assert.ok(counts[frame] > 3000, `eye frame ${frame} has visible content (${counts[frame]})`);
-});
-
-test('eyebrow and mouth sprites keep all alpha inside their face regions and preserve base pixels elsewhere', async () => {
-  const brows = decodePngRgba(await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-eyebrows-sprite.png')));
-  assert.equal(brows.width, 1536); assert.equal(brows.height, 512);
-  const browCounts = [0, 0, 0];
-  for (let y = 0; y < 512; y++) {
-    for (let x = 0; x < 512; x++) {
-      const insideBrowField = x >= 145 && x <= 365 && y >= 135 && y <= 185;
-      for (let frame = 0; frame < 3; frame++) {
-        const alpha = alphaAt(brows, frame, x, y);
-        if (alpha > 0) {
-          browCounts[frame]++;
-          assert.ok(insideBrowField, `eyebrow frame ${frame} alpha only around brows at ${x},${y}`);
-        }
-        if (!insideBrowField) assert.equal(alpha, 0, `eyebrow frame ${frame} leaves other pixels untouched at ${x},${y}`);
-      }
+  for (let y = 0; y < FH; y++) {
+    for (let x = 0; x < FW; x++) {
+      const framePixel = pixelAt(atlas, x, y, 0, FW);
+      const basePixel = pixelAt(base, OX + x, OY + y);
+      assert.deepEqual(framePixel.slice(0, 3), basePixel.slice(0, 3), `normal frame preserves original RGB art at ${x},${y}`);
     }
   }
-  assert.ok(browCounts[0] > 1000 && browCounts[1] > 1000 && browCounts[2] > 700, JSON.stringify(browCounts));
-
-  const mouth = decodePngRgba(await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-mouth-sprite.png')));
-  assert.equal(mouth.width, 1536); assert.equal(mouth.height, 512);
-  const mouthCounts = [0, 0, 0];
-  for (let y = 0; y < 512; y++) {
-    for (let x = 0; x < 512; x++) {
-      const insideMouthField = x >= 218 && x <= 294 && y >= 228 && y <= 278;
-      for (let frame = 0; frame < 3; frame++) {
-        const alpha = alphaAt(mouth, frame, x, y);
-        if (alpha > 0) {
-          mouthCounts[frame]++;
-          assert.ok(insideMouthField, `mouth frame ${frame} alpha only around mouth at ${x},${y}`);
-        }
-        if (!insideMouthField) assert.equal(alpha, 0, `mouth frame ${frame} leaves other pixels untouched at ${x},${y}`);
-      }
-    }
-  }
-  assert.ok(mouthCounts[0] > 500 && mouthCounts[1] > 500 && mouthCounts[2] > 500, JSON.stringify(mouthCounts));
 });
 
-test('avatar state helpers cover all states; active/calm/static classes and transitions match v3 behavior', () => {
+test('face atlas expression frames change real eye, brow and mouth pixels only inside the visor feature field', async () => {
+  const base = decodePngRgba(await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-512.png')));
+  const atlas = decodePngRgba(await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-face-atlas.png')));
+  const { frameWidth: FW, frameHeight: FH, sourceX: OX, sourceY: OY } = AVATAR_FACE_ATLAS;
+  const regions = {
+    mouth: { x0: 226, y0: 238, x1: 286, y1: 272 },
+    brows: { x0: 145, y0: 140, x1: 365, y1: 182 },
+    eyes: { x0: 150, y0: 175, x1: 360, y1: 260 },
+  };
+  const inside = (sx, sy, r) => sx >= r.x0 && sx <= r.x1 && sy >= r.y0 && sy <= r.y1;
+  const results = [];
+  for (let frame = 0; frame < 9; frame++) {
+    let total = 0; let mouth = 0; let brows = 0; let eyes = 0;
+    let minX = Infinity, minY = Infinity, maxX = -1, maxY = -1;
+    for (let y = 0; y < FH; y++) {
+      for (let x = 0; x < FW; x++) {
+        const sx = OX + x; const sy = OY + y;
+        const a = pixelAt(atlas, x, y, frame, FW);
+        const b = pixelAt(base, sx, sy);
+        const diff = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
+        if (diff <= 12) continue;
+        assert.ok(sx >= SOURCE_BOX.x0 && sx <= SOURCE_BOX.x1 && sy >= SOURCE_BOX.y0 && sy <= SOURCE_BOX.y1,
+          `frame ${frame} changed pixel outside the visor feature field at ${sx},${sy}`);
+        total++; minX = Math.min(minX, sx); minY = Math.min(minY, sy); maxX = Math.max(maxX, sx); maxY = Math.max(maxY, sy);
+        if (inside(sx, sy, regions.mouth)) mouth++;
+        if (inside(sx, sy, regions.brows)) brows++;
+        if (inside(sx, sy, regions.eyes)) eyes++;
+      }
+    }
+    results.push({ frame, total, mouth, brows, eyes, bbox: total ? [minX, minY, maxX, maxY] : null });
+  }
+  assert.equal(results[0].total, 0, 'normal frame must not change a pixel');
+  for (const frame of [1, 2, 5, 7, 8]) assert.ok(results[frame].eyes > 6000, `eye motion/expression must change eye pixels: ${JSON.stringify(results[frame])}`);
+  for (const frame of [3, 4, 5]) assert.ok(results[frame].mouth > 1400, `wide smile must change mouth pixels: ${JSON.stringify(results[frame])}`);
+  assert.ok(results[6].mouth > 1200, `thinking neutral mouth must change mouth pixels: ${JSON.stringify(results[6])}`);
+  assert.ok(results[4].brows > 3000, `raised brows must change brow pixels: ${JSON.stringify(results[4])}`);
+  assert.ok(results[6].brows > 2000, `thinking one-brow raise must change brow pixels: ${JSON.stringify(results[6])}`);
+  assert.ok(results[4].total !== results[3].total && results[4].brows > results[3].brows + 2000, 'raised-brow smile adds real brow movement');
+  assert.ok(results[6].total !== results[3].total && results[6].mouth !== results[3].mouth, 'thinking mouth differs from wide smile');
+  const framesHash = results.slice(1).map((r) => `${r.frame}:${r.total}:${r.mouth}:${r.brows}:${r.eyes}`);
+  assert.equal(new Set(framesHash).size, 8, 'every expression frame has distinct pixel data');
+});
+
+test('avatar state helpers cover all states; active/calm/static classes and transitions match behavior', () => {
   assert.deepEqual([...AVATAR_STATES], ['idle', 'processing', 'ready', 'no-results', 'initializing', 'error', 'disabled']);
   assert.equal(normalizeAvatarState('anything'), 'idle');
   assert.equal(avatarStateForReplyKind('ok'), 'ready');
@@ -258,7 +246,7 @@ test('avatar classes distinguish active, calm history, static error/disabled, fa
   assert.ok(heroAvatarClassString({ fallback: true, unavailable: true }).includes('ddw-hero-avatar--unavailable'));
 });
 
-test('avatar CSS keeps ddw scoping, sizes, independent face layers, expressions, calm history, direct-character pause and reduced motion', async () => {
+test('avatar CSS uses one aligned face atlas layer with active/calm/ready expressions, direct-character pause and reduced motion', async () => {
   const css = await readFile(path.join(ROOT, 'web', 'ui', 'app.css'), 'utf8');
   assert.match(css, /\.ddw-mini-avatar\s*\{/);
   assert.match(css, /--ddw-avatar-size:\s*48px/);
@@ -269,41 +257,48 @@ test('avatar CSS keeps ddw scoping, sizes, independent face layers, expressions,
   assert.match(css, /--ddw-avatar-size:\s*84px/);
   assert.match(css, /--ddw-avatar-size:\s*72px/);
   assert.match(css, /\.ddw-mini-avatar__image\s*\{[\s\S]*object-fit:\s*contain/);
-  assert.match(css, /background-image:\s*url\("\/ui\/brand\/mini-warrior-ai-eyes-sprite\.png"\)[\s\S]*background-size:\s*600% 100%/);
-  assert.match(css, /background-image:\s*url\("\/ui\/brand\/mini-warrior-ai-eyebrows-sprite\.png"\)/);
-  assert.match(css, /background-image:\s*url\("\/ui\/brand\/mini-warrior-ai-mouth-sprite\.png"\)/);
-  for (const layer of [
-    'ddw-mini-avatar__eyes', 'ddw-mini-avatar__eyes-gaze-left', 'ddw-mini-avatar__eyes-gaze-right', 'ddw-mini-avatar__eyes-squint',
-    'ddw-mini-avatar__brows', 'ddw-mini-avatar__brows-both', 'ddw-mini-avatar__brows-one',
-    'ddw-mini-avatar__mouth', 'ddw-mini-avatar__mouth-wide', 'ddw-mini-avatar__mouth-thinking', 'ddw-mini-avatar__face-layer',
-  ]) {
-    assert.match(css, new RegExp(`\\.${layer}\\b`), layer);
-  }
+  assert.match(css, /\.ddw-mini-avatar__face\s*\{[\s\S]*left:\s*26\.5625%[\s\S]*top:\s*25\.78125%[\s\S]*inline-size:\s*46\.875%[\s\S]*block-size:\s*28\.125%/);
+  assert.match(css, /\.ddw-mini-avatar__face\s*\{[\s\S]*background-image:\s*url\("\/ui\/brand\/mini-warrior-ai-face-atlas\.png"\)[\s\S]*background-size:\s*900% 100%[\s\S]*background-repeat:\s*no-repeat/);
+  for (const old of [
+    'mini-warrior-ai-eyes-sprite.png', 'mini-warrior-ai-eyebrows-sprite.png', 'mini-warrior-ai-mouth-sprite.png',
+    'ddw-mini-avatar__eyes', 'ddw-mini-avatar__brows', 'ddw-mini-avatar__mouth', 'ddw-mini-avatar__face-layer',
+  ]) assert.equal(css.includes(old), false, `old independent layer removed: ${old}`);
   for (const keyframe of [
     'ddw-hero-float', 'ddw-hero-sway', 'ddw-hero-glow', 'ddw-hero-eye-light', 'ddw-avatar-light', 'ddw-avatar-light-calm',
-    'ddw-avatar-blink', 'ddw-avatar-blink-calm', 'ddw-avatar-gaze-left', 'ddw-avatar-gaze-right',
-    'ddw-avatar-gaze-left-calm', 'ddw-avatar-gaze-right-calm', 'ddw-gaze-think-left', 'ddw-gaze-think-right',
-    'ddw-face-smile-wide', 'ddw-face-brows-both', 'ddw-face-squint', 'ddw-face-smile-wide-calm', 'ddw-face-brows-both-calm',
-    'ddw-face-squint-calm', 'ddw-face-enter', 'ddw-face-ready-wide', 'ddw-face-ready-brows', 'ddw-face-ready-squint',
-    'ddw-avatar-idle', 'ddw-avatar-calm-float', 'ddw-avatar-think', 'ddw-avatar-ready', 'ddw-avatar-ready-ring',
-    'ddw-avatar-no-results', 'ddw-avatar-init-glow', 'ddw-avatar-eye-pulse', 'ddw-avatar-orbit',
+    'ddw-face-active', 'ddw-face-calm', 'ddw-face-ready', 'ddw-avatar-idle', 'ddw-avatar-calm-float', 'ddw-avatar-think',
+    'ddw-avatar-ready', 'ddw-avatar-ready-ring', 'ddw-avatar-no-results', 'ddw-avatar-init-glow', 'ddw-avatar-eye-pulse', 'ddw-avatar-orbit',
   ]) {
     assert.match(css, new RegExp(`@keyframes ${keyframe}\\b`), keyframe);
   }
   assert.match(css, /animation:\s*ddw-hero-float 4\.6s ease-in-out infinite/);
   assert.match(css, /@keyframes ddw-hero-float\s*\{[\s\S]*translateY\(-7px\)/);
   assert.match(css, /@keyframes ddw-hero-sway\s*\{[\s\S]*rotate\(-1\.3deg\)[\s\S]*rotate\(1\.3deg\)/);
-  assert.match(css, /animation:\s*ddw-avatar-blink 15s step-end var\(--ddw-avatar-phase\) infinite/);
-  assert.match(css, /animation:\s*ddw-avatar-blink-calm 17s step-end var\(--ddw-avatar-phase\) infinite/);
+  assert.match(css, /\.ddw-hero-avatar \.ddw-mini-avatar__face\s*\{\s*animation:\s*ddw-face-active 15s step-end infinite/);
+  assert.match(css, /\.ddw-mini-avatar--idle\.ddw-mini-avatar--active \.ddw-mini-avatar__face\s*\{\s*animation:\s*ddw-face-active 15s step-end var\(--ddw-avatar-phase\) infinite/);
+  assert.match(css, /\.ddw-mini-avatar--calm \.ddw-mini-avatar__face,\s*\.ddw-mini-avatar--no-results\.ddw-mini-avatar--active \.ddw-mini-avatar__face\s*\{\s*animation:\s*ddw-face-calm 21s step-end var\(--ddw-avatar-phase\) infinite/);
+  assert.match(css, /\.ddw-mini-avatar--initializing\.ddw-mini-avatar--active \.ddw-mini-avatar__face\s*\{\s*animation:\s*ddw-face-calm 24s step-end var\(--ddw-avatar-phase\) infinite/);
+  assert.match(css, /\.ddw-mini-avatar--processing\.ddw-mini-avatar--active \.ddw-mini-avatar__face\s*\{\s*background-position:\s*75% 0/);
+  assert.match(css, /\.ddw-mini-avatar--ready\.ddw-mini-avatar--active \.ddw-mini-avatar__face\s*\{\s*animation:\s*ddw-face-ready 1500ms step-end 1 both/);
   assert.match(css, /animation:\s*ddw-avatar-ready 1500ms/);
   assert.match(css, /animation:\s*ddw-avatar-no-results 900ms/);
   assert.match(css, /\.ddw-mini-avatar--calm\s+\.ddw-mini-avatar__body/);
   assert.match(css, /\.ddw-mini-avatar\[data-avatar-phase="11"\]\s*\{\s*--ddw-avatar-phase:\s*-14\.3s/);
-  const blinkBlock = css.match(/@keyframes ddw-avatar-blink\s*\{([\s\S]*?)\n\}/)?.[1] || '';
-  const positions = [...blinkBlock.matchAll(/background-position:\s*(\d+%)\s+0;/g)].map((m) => m[1]);
-  assert.deepEqual(positions, ['0%', '20%', '40%', '20%', '0%', '20%', '40%', '20%', '0%', '20%', '40%', '20%', '0%']);
-  assert.match(blinkBlock, /15\.34%, 15\.86% \{ background-position: 40% 0; \}/);
+  const activeBlock = css.match(/@keyframes ddw-face-active\s*\{([\s\S]*?)\n\}/)?.[1] || '';
+  const activePositions = [...activeBlock.matchAll(/background-position:\s*([\d.]+%)\s+0;/g)].map((m) => m[1]);
+  for (const expected of ['0%', '12.5%', '25%', '37.5%', '50%', '62.5%', '87.5%', '100%']) {
+    assert.ok(activePositions.includes(expected), `active cycle uses atlas frame position ${expected}`);
+  }
+  assert.deepEqual(activePositions.slice(0, 8), ['0%', '37.5%', '50%', '62.5%', '12.5%', '25%', '12.5%', '0%']);
+  const calmBlock = css.match(/@keyframes ddw-face-calm\s*\{([\s\S]*?)\n\}/)?.[1] || '';
+  assert.match(calmBlock, /background-position:\s*37\.5% 0/);
+  assert.match(calmBlock, /background-position:\s*12\.5% 0/);
+  assert.match(calmBlock, /background-position:\s*25% 0/);
+  const readyBlock = css.match(/@keyframes ddw-face-ready\s*\{([\s\S]*?)\n\}/)?.[1] || '';
+  assert.match(readyBlock, /background-position:\s*50% 0/);
+  assert.match(readyBlock, /background-position:\s*62\.5% 0/);
   assert.match(css, /\.ddw-mini-avatar--static,\s*\.ddw-mini-avatar--static \*\s*\{\s*animation:\s*none\s*!important/);
+  assert.match(css, /\.ddw-mini-avatar--static \.ddw-mini-avatar__face\s*\{\s*background-position:\s*0% 0/);
+  assert.match(css, /\.ddw-mini-avatar--fallback \.ddw-mini-avatar__face[\s\S]*display:\s*none/);
   assert.match(css, /\.ddw-root\.ddw-motion-paused[\s\S]*--ddw-motion-play:\s*paused/);
   assert.match(css, /animation-play-state:\s*var\(--ddw-motion-play, running\) !important/);
   assert.match(css, /\[data-motion-offscreen="true"\]/);
@@ -311,19 +306,20 @@ test('avatar CSS keeps ddw scoping, sizes, independent face layers, expressions,
   assert.match(css, /\.ddw-hero-avatar:focus-visible,\s*\.ddw-mini-avatar--active:focus-visible/);
   assert.doesNotMatch(css, /\.ddw-motion-toggle\b/, 'visible pause toggle styles removed');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*\.ddw-mini-avatar,\s*\.ddw-mini-avatar \*,\s*\.ddw-hero-avatar,\s*\.ddw-hero-avatar \*[\s\S]*animation:\s*none\s*!important/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*\.ddw-mini-avatar__eyes-gaze-left,[\s\S]*opacity:\s*0\s*!important/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*\.ddw-mini-avatar__face\s*\{[\s\S]*animation:\s*none\s*!important;[\s\S]*background-position:\s*0% 0\s*!important/);
   assert.doesNotMatch(css, /\.mini-warrior-avatar\s*\{/, 'avatar styles stay scoped with ddw prefix');
   assert.doesNotMatch(css, /@import|fonts\.googleapis|cdn\./i);
   assert.doesNotMatch(css, /\.(gif|webp|mp4|webm)\b/i, 'no GIF/video assets');
 });
 
-test('UI source keeps Mini Warrior assets only for character layers, adds independent expressions/direct-character pause and no visible motion toggle/timers', async () => {
+test('UI source uses one unified face atlas layer, direct-character pause and no visible motion toggle/timers', async () => {
   const source = await readFile(path.join(ROOT, 'web', 'ui', 'ui-app.js'), 'utf8');
   const avatar = await import('../../web/ui/avatar-core.js');
   assert.equal(avatar.AVATAR_ASSET_PATH, '/ui/brand/mini-warrior-ai-512.png');
-  assert.equal(avatar.AVATAR_EYES_SPRITE_PATH, '/ui/brand/mini-warrior-ai-eyes-sprite.png');
-  assert.equal(avatar.AVATAR_EYEBROWS_SPRITE_PATH, '/ui/brand/mini-warrior-ai-eyebrows-sprite.png');
-  assert.equal(avatar.AVATAR_MOUTH_SPRITE_PATH, '/ui/brand/mini-warrior-ai-mouth-sprite.png');
+  assert.equal(avatar.AVATAR_FACE_ATLAS_PATH, '/ui/brand/mini-warrior-ai-face-atlas.png');
+  assert.equal('AVATAR_EYES_SPRITE_PATH' in avatar, false);
+  assert.equal('AVATAR_EYEBROWS_SPRITE_PATH' in avatar, false);
+  assert.equal('AVATAR_MOUTH_SPRITE_PATH' in avatar, false);
   assert.match(source, /from '\.\/avatar-core\.js'/);
   assert.match(source, /AVATAR_ASSET_PATH/);
   assert.match(source, /AVATAR_FALLBACK_PATH/);
@@ -331,9 +327,11 @@ test('UI source keeps Mini Warrior assets only for character layers, adds indepe
   assert.match(source, /createHeroAvatar\(docRef\)/);
   assert.match(source, /createEl\(docRef, 'button', heroAvatarClassString\(\)\)/, 'hero character itself is the accessible button');
   assert.match(source, /data-avatar-phase/);
-  assert.match(source, /ddw-mini-avatar__eyes-gaze-left/);
-  assert.match(source, /ddw-mini-avatar__brows-both/);
-  assert.match(source, /ddw-mini-avatar__mouth-wide/);
+  assert.match(source, /createEl\(docRef, 'span', 'ddw-mini-avatar__face'\)/);
+  assert.equal((source.match(/ddw-mini-avatar__face/g) || []).length, 1, 'exactly one face atlas layer is created');
+  for (const old of ['ddw-mini-avatar__eyes', 'ddw-mini-avatar__brows', 'ddw-mini-avatar__mouth', 'ddw-mini-avatar__face-layer']) {
+    assert.equal(source.includes(old), false, `old independent layer not created: ${old}`);
+  }
   assert.match(source, /setAttribute\('role', 'button'\)/);
   assert.match(source, /setAttribute\('tabindex', '0'\)/);
   assert.match(source, /aria-pressed/);

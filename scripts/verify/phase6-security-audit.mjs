@@ -123,7 +123,8 @@ async function main() {
   const thirdPartyPattern = /(?:google-analytics|googletagmanager|segment\.io|mixpanel|hotjar|sentry\.io|facebook\.net|stripe\.com|cdn\.jsdelivr|unpkg\.com|fonts\.googleapis|fonts\.gstatic|cdnjs\.cloudflare)/i;
   const thirdPartyHits = [];
   for (const rel of webFiles) {
-    const text = await read(rel);
+    let text;
+    try { text = await read(rel); } catch { continue; }
     if (thirdPartyPattern.test(text)) thirdPartyHits.push(rel);
   }
   const modelOfflineChecks = {

@@ -721,24 +721,14 @@ export async function mountSearchWidget(container, options = {}) {
     image.decoding = 'async';
     image.draggable = false;
     body.appendChild(image);
-    const addLayer = (className) => {
-      const layer = createEl(docRef, 'span', `ddw-mini-avatar__face-layer ${className}`);
-      layer.setAttribute('aria-hidden', 'true');
-      body.appendChild(layer);
-      return layer;
-    };
-    const eyes = addLayer('ddw-mini-avatar__eyes');
-    addLayer('ddw-mini-avatar__eyes-gaze-left');
-    addLayer('ddw-mini-avatar__eyes-gaze-right');
-    addLayer('ddw-mini-avatar__eyes-squint');
-    addLayer('ddw-mini-avatar__brows');
-    addLayer('ddw-mini-avatar__brows-both');
-    addLayer('ddw-mini-avatar__brows-one');
-    addLayer('ddw-mini-avatar__mouth');
-    addLayer('ddw-mini-avatar__mouth-wide');
-    addLayer('ddw-mini-avatar__mouth-thinking');
+    // Unified face atlas: one complete, opaque visor patch per expression.
+    // Switching frames replaces every facial feature at once (no independent
+    // eye/brow/mouth overlays, no double features, nothing outside the visor).
+    const face = createEl(docRef, 'span', 'ddw-mini-avatar__face');
+    face.setAttribute('aria-hidden', 'true');
+    body.appendChild(face);
     wrapper.append(glow, orbit, body);
-    return { glow, orbit, body, image, eyes };
+    return { glow, orbit, body, image, face };
   }
 
   function bindAvatarImageFallback(wrapper, image, onFallbackChange) {

@@ -17,9 +17,28 @@ export const AVATAR_STATES = Object.freeze([
 ]);
 
 export const AVATAR_ASSET_PATH = '/ui/brand/mini-warrior-ai-512.png';
-export const AVATAR_EYES_SPRITE_PATH = '/ui/brand/mini-warrior-ai-eyes-sprite.png';
-export const AVATAR_EYEBROWS_SPRITE_PATH = '/ui/brand/mini-warrior-ai-eyebrows-sprite.png';
-export const AVATAR_MOUTH_SPRITE_PATH = '/ui/brand/mini-warrior-ai-mouth-sprite.png';
+export const AVATAR_FACE_ATLAS_PATH = '/ui/brand/mini-warrior-ai-face-atlas.png';
+export const AVATAR_FACE_FRAME_COUNT = 9;
+export const AVATAR_FACE_FRAMES = Object.freeze({
+  normal: 0,
+  halfClosed: 1,
+  closed: 2,
+  smile: 3,
+  browsRaisedSmile: 4,
+  squintSmile: 5,
+  thinking: 6,
+  gazeLeft: 7,
+  gazeRight: 8,
+});
+export const AVATAR_FACE_ATLAS = Object.freeze({
+  width: 2160,
+  height: 144,
+  frameWidth: 240,
+  frameHeight: 144,
+  sourceX: 136,
+  sourceY: 132,
+  sourceSize: 512,
+});
 export const AVATAR_FALLBACK_PATH = '/ui/brand/assistant-64.png';
 export const AVATAR_BASE_CLASS = 'ddw-mini-avatar';
 export const HERO_AVATAR_BASE_CLASS = 'ddw-hero-avatar';
