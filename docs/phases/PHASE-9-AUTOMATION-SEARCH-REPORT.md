@@ -674,9 +674,9 @@ Not: Excerpt toplam sayısının azalması; padding/ilgisiz sonuçların elenmes
 
 ---
 
-## 26. Phase 9 — Minor UI Refinement & Footer Standardization (31 Aralık 2026 — yerel; onay bekliyor)
+## 26. Phase 9 — Minor UI Refinement & Footer Standardization (31 Aralık 2026 — canlıya alındı ve doğrulandı)
 
-> **Durum:** Yerel olarak uygulandı, test edildi ve doğrulandı; **commit/push/deploy yapılmadı.** Yalnızca görsel UI değişikliğidir. Arama motoru, sıralama/cevap mekanizması, SEO/canonical/hreflang/sitemap, snapshot/cron/otomatik indeksleme, WordPress ve diğer DMDWarrior uygulamaları değişmedi. Gate 9 gerçek zamanlanmış cron + yeni/güncellenmiş içerik + canlı excerpt kanıtına bağlı olarak koşullu kalmaya devam ediyor. Phase 10/11 başlatılmadı; ek maliyet 0 USD, yeni bağımlılık yok.
+> **Durum:** Yerel olarak uygulandı, test edildi, `c8e7992` commit'i ile `origin/main`'e push edildi ve Hostinger otomatik deploy ile **canlıya alındı**; canlı doğrulama tamamlandı (`verify:live:phase8` **67/67**, `verify:live:phase9` **27/27**, canlı UI footer kontrolü **16/16**). **Yalnızca görsel UI değişikliğidir.** Arama motoru, sıralama/cevap mekanizması, SEO/canonical/hreflang/sitemap, snapshot/cron/otomatik indeksleme, WordPress ve diğer DMDWarrior uygulamaları değişmedi. Gate 9 gerçek zamanlanmış cron + yeni/güncellenmiş içerik + canlı excerpt kanıtına bağlı olarak koşullu kalmaya devam ediyor. Phase 10/11 başlatılmadı; ek maliyet 0 USD, yeni bağımlılık yok.
 
 ### 26.1 Referans analizi ve eşlenen tasarım token'ları
 
@@ -728,13 +728,21 @@ Referans footer içeriği: `Educational tool only — not medical advice.` → `
 - **10 dil görsel kanıtı:** `phase9-ui-refinement-after-locales-footer.png` ve `phase9-ui-refinement-after-locales-disclaimer.png`.
 - **Referans:** `phase9-ui-refinement-reference-exon-footer-desktop.png`, `phase9-ui-refinement-reference-exon-footer-mobile.png`.
 - **Veri:** `docs/phases/artifacts/phase9-ui-refinement.json` (101 kontrol + 100 satırlık matris), `phase9-ui-refinement-links.json` (30/30 URL).
+- **Canlı doğrulama:** `phase9-ui-refinement-live.json` (16/16 kontrol: 10 dil SSR footer/disclaimer + CSS/JS + headless desktop/mobile/Arapça RTL), `phase9-ui-refinement-live-desktop.png`, `live-mobile.png`, `live-footer-desktop.png`, `live-footer-mobile.png`, `live-footer-ar-mobile.png`; `phase8-live-smoke.json` ve `phase9-live-smoke.json` güncellendi.
 - Tüm görseller `docs/phases/artifacts/` altındadır.
 
-### 26.5 Riskler, sınırlamalar ve sonraki adım
+### 26.5 Production deploy ve canlı doğrulama (31 Aralık 2026)
 
-- **Canlı doğrulama yapılmadı:** Değişiklikler yalnızca yerel runtime + headless Chrome ile doğrulandı; production'a deploy edilmedi. Onay sonrası deploy ve düşük hacimli canlı görsel/SSR kontrolü gerekir.
+- **Commit / push / deploy:** Değişiklikler `c8e7992` (`feat: refine medical disclaimer and standardize footer`) commit'i ile `origin/main`'e push edildi; Hostinger otomatik deploy tetiklendi. Deploy penceresinde `/health` kısa süreli `503` (`modelReady:false`) verdi, ardından `200` (`status:"ok"`, `index_version:"live-20261231T063806Z"`, 9.030 doc / 40.736 chunk, `mode:"hybrid"`, `modelReady:true`) döndü. Snapshot, DATA_DIR/MODEL_DIR, seed, Cron Job, otomatik indeksleme ve WordPress'e dokunulmadı.
+- **Canlı smoke (read-only, düşük hacim; yük testi yok):** `npm run verify:live:phase8` **67/67 PASS**; `npm run verify:live:phase9` **27/27 PASS**. Canlıda 10 dil landing/SEO/redirect/robots/sitemap/CSP/CORS ve arama sözleşmeleri korunuyor.
+- **Canlı UI footer doğrulaması:** Yeni `phase9-ui-refinement-live.json` — **16/16 PASS**: CSS/JS yeni footer stillerini ve `mainSiteFooterUrls` bileşenini içeriyor; 10 dilde SSR HTML'de footer `<main>` sonrasında, yeni disclaimer/about/contact/copyright/initiative metinleri ve doğrulanmış lokalize URL'lerle yer alıyor; tıbbi uyarı içeriği korunuyor. Headless Chrome (temiz profil) ile canlı `https://ai.dmdwarrior.com/` desktop 1280px, mobile 375px ve `/ar` 375px RTL kontrol edildi: disclaimer oranı, metin ortalaması, footer kartı ortalaması/genişliği, aynı satırdaki linkler, 700 initiative ağırlığı, link renkleri ve yatay taşma yok.
+- **Canlı görsel kanıt:** `docs/phases/artifacts/phase9-ui-refinement-live-desktop.png`, `phase9-ui-refinement-live-mobile.png`, `phase9-ui-refinement-live-footer-desktop.png`, `phase9-ui-refinement-live-footer-mobile.png`, `phase9-ui-refinement-live-footer-ar-mobile.png`.
+- **Rollback:** Kod rollback hedefi önceki canlı commit `5cb1298`; snapshot ve veri değişmediği için veri rollback gerekmez. Gate 9 koşullu durumu değişmedi.
+
+### 26.6 Riskler, sınırlamalar ve sonraki adım
+
 - **Mobil disclaimer genişliği:** Masaüstü %80, `<=680px` %100; bu, okunabilirlik için bilinçli esnetmedir.
 - **Ayırıcı:** `About Us · Contact` arasındaki `·` içerik şartından gelir; referans footer'da yalnızca boşluk vardır. Görsel etkiyi bozmaması için `--ddw-muted` ve `aria-hidden` kullanıldı.
 - **Çeviriler:** 10 dildeki footer metinleri referans Exon Tool çevirileriyle aynıdır; ana dil konuşuru son incelemesi isteğe bağlıdır.
 - **Gate 9 değişmedi:** Bu görev yalnızca görsel UI'dır; arama/sıralama/cevap, SEO, snapshot/cron/otomatik indeksleme ve WordPress'e dokunulmadı. Gate 9 gerçek zamanlanmış cron + yeni/güncellenmiş içerik + canlı excerpt kanıtını beklemeye devam ediyor.
-- **STOP — onay bekleyen adımlar:** (1) commit, (2) push, (3) production deploy. Ayrı ürün sahibi onayı olmadan bunlar yapılmayacak.
+- **Durum:** Yerel doğrulamalar, commit/push/deploy ve canlı doğrulama tamamlandı; bu görev için ek onay beklenmiyor. Phase 10/11 başlatılmadı.

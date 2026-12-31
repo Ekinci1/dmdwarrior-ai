@@ -1,0 +1,472 @@
+{
+  "checkedAt": "2026-12-31T10:02:56.294Z",
+  "base": "https://ai.dmdwarrior.com",
+  "health": {
+    "httpStatus": 200,
+    "status": "ok",
+    "service": "dmdwarrior-ai",
+    "index_version": "live-20261231T063806Z",
+    "documents": 9030,
+    "chunks": 40736,
+    "mode": "hybrid",
+    "modelReady": true
+  },
+  "checks": [
+    {
+      "name": "health-200",
+      "ok": true,
+      "detail": {
+        "httpStatus": 200,
+        "status": "ok",
+        "service": "dmdwarrior-ai",
+        "index_version": "live-20261231T063806Z",
+        "documents": 9030,
+        "chunks": 40736,
+        "mode": "hybrid",
+        "modelReady": true
+      }
+    },
+    {
+      "name": "css-deployed",
+      "ok": true
+    },
+    {
+      "name": "js-deployed",
+      "ok": true
+    },
+    {
+      "name": "live:en:footer",
+      "ok": true,
+      "detail": {
+        "locale": "en",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:tr:footer",
+      "ok": true,
+      "detail": {
+        "locale": "tr",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:zh:footer",
+      "ok": true,
+      "detail": {
+        "locale": "zh",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:hi:footer",
+      "ok": true,
+      "detail": {
+        "locale": "hi",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:es:footer",
+      "ok": true,
+      "detail": {
+        "locale": "es",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:fr:footer",
+      "ok": true,
+      "detail": {
+        "locale": "fr",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:de:footer",
+      "ok": true,
+      "detail": {
+        "locale": "de",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:pt:footer",
+      "ok": true,
+      "detail": {
+        "locale": "pt",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:ru:footer",
+      "ok": true,
+      "detail": {
+        "locale": "ru",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live:ar:footer",
+      "ok": true,
+      "detail": {
+        "locale": "ar",
+        "localeStatus": 200,
+        "pageStatus": 200,
+        "hasFooter": true,
+        "afterMain": true,
+        "hasCopy": true,
+        "hasLinks": true,
+        "hasNotice": true
+      }
+    },
+    {
+      "name": "live-browser:en-desktop",
+      "ok": true,
+      "detail": {
+        "theme": "system",
+        "dir": "ltr",
+        "noticeRatio": 0.8,
+        "noticeCenter": -0.01,
+        "noticeTextAlign": "center",
+        "noticeFont": 12.64,
+        "footerWidth": 1280,
+        "cardWidth": 896,
+        "cardCenter": 0,
+        "linkSameLine": true,
+        "linkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "linkDeco": [
+          "dotted",
+          "dotted"
+        ],
+        "initiativeWeight": 700,
+        "initiativeText": "An initiative of DMDWarrior.com — Independent Global Duchenne Platform.",
+        "bg": "rgb(245, 245, 245)",
+        "cardBg": "rgb(255, 255, 255)",
+        "cardRadius": "16px",
+        "cardMax": "896px",
+        "overflow": false
+      }
+    },
+    {
+      "name": "live-browser:en-mobile",
+      "ok": true,
+      "detail": {
+        "theme": "system",
+        "dir": "ltr",
+        "noticeRatio": 1,
+        "noticeCenter": 0,
+        "noticeTextAlign": "center",
+        "noticeFont": 12.16,
+        "footerWidth": 375,
+        "cardWidth": 351,
+        "cardCenter": 0,
+        "linkSameLine": true,
+        "linkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "linkDeco": [
+          "dotted",
+          "dotted"
+        ],
+        "initiativeWeight": 700,
+        "initiativeText": "An initiative of DMDWarrior.com — Independent Global Duchenne Platform.",
+        "bg": "rgb(245, 245, 245)",
+        "cardBg": "rgb(255, 255, 255)",
+        "cardRadius": "16px",
+        "cardMax": "896px",
+        "overflow": false
+      }
+    },
+    {
+      "name": "live-browser:ar-mobile-rtl",
+      "ok": true,
+      "detail": {
+        "theme": "system",
+        "dir": "rtl",
+        "noticeRatio": 1,
+        "noticeCenter": 0,
+        "noticeTextAlign": "center",
+        "noticeFont": 12.16,
+        "footerWidth": 375,
+        "cardWidth": 351,
+        "cardCenter": 0,
+        "linkSameLine": true,
+        "linkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "linkDeco": [
+          "dotted",
+          "dotted"
+        ],
+        "initiativeWeight": 700,
+        "initiativeText": "مبادرة من DMDWarrior.com — منصة عالمية مستقلة معنية بمرض دوشين.",
+        "bg": "rgb(245, 245, 245)",
+        "cardBg": "rgb(255, 255, 255)",
+        "cardRadius": "16px",
+        "cardMax": "896px",
+        "overflow": false
+      }
+    }
+  ],
+  "failures": [],
+  "html": [
+    {
+      "locale": "en",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "tr",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "zh",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "hi",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "es",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "fr",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "de",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "pt",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "ru",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    },
+    {
+      "locale": "ar",
+      "localeStatus": 200,
+      "pageStatus": 200,
+      "hasFooter": true,
+      "afterMain": true,
+      "hasCopy": true,
+      "hasLinks": true,
+      "hasNotice": true
+    }
+  ],
+  "browser": [
+    {
+      "name": "en-desktop",
+      "width": 1280,
+      "theme": "system",
+      "dir": "ltr",
+      "noticeRatio": 0.8,
+      "noticeCenter": -0.01,
+      "noticeTextAlign": "center",
+      "noticeFont": 12.64,
+      "footerWidth": 1280,
+      "cardWidth": 896,
+      "cardCenter": 0,
+      "linkSameLine": true,
+      "linkColors": [
+        "rgb(193, 0, 0)",
+        "rgb(193, 0, 0)"
+      ],
+      "linkDeco": [
+        "dotted",
+        "dotted"
+      ],
+      "initiativeWeight": 700,
+      "initiativeText": "An initiative of DMDWarrior.com — Independent Global Duchenne Platform.",
+      "bg": "rgb(245, 245, 245)",
+      "cardBg": "rgb(255, 255, 255)",
+      "cardRadius": "16px",
+      "cardMax": "896px",
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "name": "en-mobile",
+      "width": 375,
+      "theme": "system",
+      "dir": "ltr",
+      "noticeRatio": 1,
+      "noticeCenter": 0,
+      "noticeTextAlign": "center",
+      "noticeFont": 12.16,
+      "footerWidth": 375,
+      "cardWidth": 351,
+      "cardCenter": 0,
+      "linkSameLine": true,
+      "linkColors": [
+        "rgb(193, 0, 0)",
+        "rgb(193, 0, 0)"
+      ],
+      "linkDeco": [
+        "dotted",
+        "dotted"
+      ],
+      "initiativeWeight": 700,
+      "initiativeText": "An initiative of DMDWarrior.com — Independent Global Duchenne Platform.",
+      "bg": "rgb(245, 245, 245)",
+      "cardBg": "rgb(255, 255, 255)",
+      "cardRadius": "16px",
+      "cardMax": "896px",
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "name": "ar-mobile-rtl",
+      "width": 375,
+      "theme": "system",
+      "dir": "rtl",
+      "noticeRatio": 1,
+      "noticeCenter": 0,
+      "noticeTextAlign": "center",
+      "noticeFont": 12.16,
+      "footerWidth": 375,
+      "cardWidth": 351,
+      "cardCenter": 0,
+      "linkSameLine": true,
+      "linkColors": [
+        "rgb(193, 0, 0)",
+        "rgb(193, 0, 0)"
+      ],
+      "linkDeco": [
+        "dotted",
+        "dotted"
+      ],
+      "initiativeWeight": 700,
+      "initiativeText": "مبادرة من DMDWarrior.com — منصة عالمية مستقلة معنية بمرض دوشين.",
+      "bg": "rgb(245, 245, 245)",
+      "cardBg": "rgb(255, 255, 255)",
+      "cardRadius": "16px",
+      "cardMax": "896px",
+      "overflow": false,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "allPass": true
+  }
+}

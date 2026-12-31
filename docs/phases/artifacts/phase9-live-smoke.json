@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:32:59.646Z",
+  "generatedAt": "2026-12-31T10:02:15.513Z",
   "baseUrl": "https://ai.dmdwarrior.com",
   "index_version": "live-20261231T063806Z",
   "summary": {
@@ -275,14 +275,14 @@
       "name": "locale:phase9-keys",
       "ok": true,
       "detail": {
-        "keys": 82
+        "keys": 88
       }
     },
     {
       "name": "ui:phase9-client-bundle",
       "ok": true,
       "detail": {
-        "bytes": 39456
+        "bytes": 40978
       }
     },
     {
@@ -356,10 +356,10 @@
   "failures": [],
   "performance": {
     "sampleMs": [
-      105.2,
-      99.2,
-      89.8,
-      314.2
+      107.2,
+      97.1,
+      88.6,
+      319.8
     ],
     "note": "Low-volume read-only smoke; not a load test. Excerpt may be omitted when no safe verbatim sentence exists; UI falls back to description."
   }
