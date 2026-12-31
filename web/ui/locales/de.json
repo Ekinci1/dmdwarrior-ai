@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "Bestpassende Quelle",
   "answerLead": "Laut den veröffentlichten Inhalten von DMDWarrior:",
-  "answerNoPassage": "Ich konnte keinen sicheren direkten Auszug finden. Bitte prüfen Sie die bestpassende Quelle unten."
+  "answerNoPassage": "Ich konnte keinen sicheren direkten Auszug finden. Bitte prüfen Sie die bestpassende Quelle unten.",
+  "analyticsConsentTitle": "Optionale Analyse",
+  "analyticsConsentDescription": "Anonyme Seitenaufruf-Analyse erlauben? Suchanfragen, Chats und Gesundheitsdaten werden niemals gesendet.",
+  "analyticsConsentAllow": "Analyse erlauben",
+  "analyticsConsentDecline": "Ablehnen",
+  "analyticsSettings": "Analyse-Einstellungen",
+  "analyticsConsentClose": "Schließen"
 }

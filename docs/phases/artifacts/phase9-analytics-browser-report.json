@@ -1,0 +1,1340 @@
+{
+  "generatedAt": "2026-12-31T18:40:59.667Z",
+  "browser": "chrome.exe",
+  "measurementId": "G-K8M49QXNXQ",
+  "localRuntime": "lexical fixture snapshot (model disabled)",
+  "interceptMode": "CDP Fetch fulfilled local runtime + real fetched gtag.js; GA collect requests captured and fulfilled locally with 204 (no synthetic hit reaches Google)",
+  "realGtag": {
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-K8M49QXNXQ",
+    "http": 200,
+    "contentType": "application/javascript; charset=UTF-8",
+    "bytes": 558376,
+    "sha256": "96b6fe63c7ba2c7842c497519d4e3b6d093c6be25832283cc5f1d85cf905339a",
+    "fetchedAt": "2026-12-31T18:40:59.235Z",
+    "delivery": "exact fetched Google bytes fulfilled through CDP Fetch; no gtag.js stub"
+  },
+  "locales": {
+    "en": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "Analytics settings",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "tr": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "Analiz ayarları",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "zh": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "分析设置",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "hi": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "एनालिटिक्स सेटिंग्स",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "es": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "Configuración de analítica",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "fr": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "Paramètres d’analyse",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "de": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "Analyse-Einstellungen",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "pt": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "Configurações de análise",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "ru": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "Настройки аналитики",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    "ar": {
+      "status": "consent-pending",
+      "exactText": true,
+      "dirOk": true,
+      "settingsText": "إعدادات التحليلات",
+      "mobile": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    }
+  },
+  "consent": {
+    "decline": {
+      "status": "declined",
+      "bannerGone": true,
+      "stored": "denied",
+      "keys": [
+        "ddw-analytics-consent"
+      ],
+      "settingsVisible": true,
+      "gtagScripts": 0,
+      "dataLayer": "undefined",
+      "cookies": "",
+      "csp": [],
+      "errors": []
+    },
+    "allow": {
+      "gtagScriptRequests": [
+        {
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-K8M49QXNXQ",
+          "method": "GET",
+          "ts": 1798742466561
+        }
+      ],
+      "gaRequests": [
+        {
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-K8M49QXNXQ&gtm=45je6cg1v9195833904za200zd9195833904xf1&_p=1798742466561&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=-&dma=0&cid=1973226426.1798742467&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1280x900&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~125040403~125040411&dl=https%3A%2F%2Fai.dmdwarrior.com%2F&dr=&dt=Duchenne%20Muscular%20Dystrophy%20AI%20Assistant%20%7C%20DMDWarrior&sid=1798742466&sct=1&seg=0&_tu=QAg&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&ep.ui_language=en&ep.content_group=en&tfd=773",
+          "method": "POST",
+          "postData": null,
+          "event": "page_view",
+          "paramNames": [
+            "_ee",
+            "_fv",
+            "_nsi",
+            "_p",
+            "_s",
+            "_ss",
+            "_tu",
+            "cid",
+            "dl",
+            "dma",
+            "dma_cps",
+            "dr",
+            "dt",
+            "en",
+            "ep.content_group",
+            "ep.ui_language",
+            "frm",
+            "gcd",
+            "gcs",
+            "gtm",
+            "ngs",
+            "npa",
+            "pscdl",
+            "rcb",
+            "sct",
+            "seg",
+            "sid",
+            "sr",
+            "tag_exp",
+            "tfd",
+            "tid",
+            "uaa",
+            "uab",
+            "uafvl",
+            "uam",
+            "uamb",
+            "uap",
+            "uapv",
+            "uaw",
+            "ul",
+            "v"
+          ],
+          "params": {
+            "v": "2",
+            "tid": "G-K8M49QXNXQ",
+            "gtm": "45je6cg1v9195833904za200zd9195833904xf1",
+            "_p": "1798742466561",
+            "gcs": "G101",
+            "gcd": "13p3t3p3p7l1",
+            "npa": "1",
+            "dma_cps": "-",
+            "dma": "0",
+            "cid": "1973226426.1798742467",
+            "frm": "0",
+            "ngs": "1",
+            "pscdl": "denied",
+            "rcb": "11",
+            "sr": "1280x900",
+            "uaa": "x86",
+            "uab": "64",
+            "uafvl": "Google%20Chrome;159.0.8154.113|Not%2FA)Brand;8.0.0.0|Chromium;159.0.8154.113",
+            "uam": "",
+            "uamb": "0",
+            "uap": "Windows",
+            "uapv": "19.0.0",
+            "uaw": "0",
+            "ul": "en-us",
+            "_s": "1",
+            "tag_exp": "115938466~115938469~120213116~120385423~125040403~125040411",
+            "dl": "https://ai.dmdwarrior.com/",
+            "dr": "",
+            "dt": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
+            "sid": "1798742466",
+            "sct": "1",
+            "seg": "0",
+            "_tu": "QAg",
+            "en": "page_view",
+            "_fv": "1",
+            "_nsi": "1",
+            "_ss": "1",
+            "_ee": "1",
+            "ep.ui_language": "en",
+            "ep.content_group": "en",
+            "tfd": "773"
+          }
+        }
+      ],
+      "cookies": [
+        {
+          "name": "_ga",
+          "domain": "ai.dmdwarrior.com",
+          "hostOnly": true,
+          "path": "/",
+          "secure": true,
+          "httpOnly": false,
+          "sameSite": "Lax",
+          "session": false
+        },
+        {
+          "name": "_ga_K8M49QXNXQ",
+          "domain": "ai.dmdwarrior.com",
+          "hostOnly": true,
+          "path": "/",
+          "secure": true,
+          "httpOnly": false,
+          "sameSite": "Lax",
+          "session": false
+        }
+      ],
+      "localStorage": [
+        "ddw-analytics-consent"
+      ],
+      "events": [
+        "page_view"
+      ],
+      "pageView": {
+        "locationValue": "https://ai.dmdwarrior.com/",
+        "referrerValue": "",
+        "titleValue": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
+        "languageValue": "en",
+        "groupValue": "en",
+        "params": {
+          "v": "2",
+          "tid": "G-K8M49QXNXQ",
+          "gtm": "45je6cg1v9195833904za200zd9195833904xf1",
+          "_p": "1798742466561",
+          "gcs": "G101",
+          "gcd": "13p3t3p3p7l1",
+          "npa": "1",
+          "dma_cps": "-",
+          "dma": "0",
+          "cid": "1973226426.1798742467",
+          "frm": "0",
+          "ngs": "1",
+          "pscdl": "denied",
+          "rcb": "11",
+          "sr": "1280x900",
+          "uaa": "x86",
+          "uab": "64",
+          "uafvl": "Google%20Chrome;159.0.8154.113|Not%2FA)Brand;8.0.0.0|Chromium;159.0.8154.113",
+          "uam": "",
+          "uamb": "0",
+          "uap": "Windows",
+          "uapv": "19.0.0",
+          "uaw": "0",
+          "ul": "en-us",
+          "_s": "1",
+          "tag_exp": "115938466~115938469~120213116~120385423~125040403~125040411",
+          "dl": "https://ai.dmdwarrior.com/",
+          "dr": "",
+          "dt": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
+          "sid": "1798742466",
+          "sct": "1",
+          "seg": "0",
+          "_tu": "QAg",
+          "en": "page_view",
+          "_fv": "1",
+          "_nsi": "1",
+          "_ss": "1",
+          "_ee": "1",
+          "ep.ui_language": "en",
+          "ep.content_group": "en",
+          "tfd": "773"
+        }
+      },
+      "violations": []
+    },
+    "revoke": {
+      "afterRevoke": {
+        "status": "declined",
+        "stored": "denied",
+        "keys": [
+          "ddw-analytics-consent"
+        ],
+        "bannerGone": true,
+        "disableFlag": true,
+        "cookies": "",
+        "consentUpdateDenied": true,
+        "csp": [],
+        "errors": []
+      },
+      "revokedCookies": []
+    },
+    "reAllow": {
+      "afterReAllow": {
+        "status": "loaded",
+        "stored": "granted",
+        "keys": [
+          "ddw-analytics-consent"
+        ],
+        "disableFlag": false,
+        "gtagScriptCount": 1,
+        "csp": [],
+        "errors": []
+      },
+      "eventsAfterReAllow": []
+    },
+    "grantedReload": {
+      "grantedState": {
+        "status": "loaded",
+        "stored": "granted",
+        "keys": [
+          "ddw-analytics-consent"
+        ],
+        "banner": false,
+        "settingsVisible": true,
+        "gtagScriptCount": 1,
+        "csp": [],
+        "errors": [],
+        "documentReferrer": "https://dmdwarrior.com/"
+      },
+      "pageViewCount": 1,
+      "grantedLocation": "https://ai.dmdwarrior.com/tr",
+      "grantedReferrer": "https://dmdwarrior.com/",
+      "grantedLanguage": "tr",
+      "grantedGroup": "tr"
+    }
+  },
+  "conversation": {
+    "cards": 1,
+    "clickResult": {
+      "dispatchResult": false,
+      "defaultPrevented": true,
+      "href": "https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-44-deletion"
+    },
+    "afterClick": {
+      "path": "/",
+      "csp": [],
+      "errors": []
+    },
+    "gaRequestsDuringSearch": [],
+    "gaRequestsDuringClick": []
+  },
+  "embed": {
+    "hasWidget": true,
+    "consentBanner": false,
+    "settingsControl": false,
+    "gtagScripts": 0,
+    "analyticsStatus": "",
+    "dataLayer": "undefined",
+    "cookies": "",
+    "csp": [],
+    "errors": []
+  },
+  "privacy": {
+    "realGtagRequests": [
+      {
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-K8M49QXNXQ",
+        "method": "GET",
+        "ts": 1798742466561
+      },
+      {
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-K8M49QXNXQ",
+        "method": "GET",
+        "ts": 1798742471312
+      }
+    ],
+    "googleAnalyticsRequests": [
+      {
+        "host": "www.google-analytics.com",
+        "path": "/g/collect",
+        "method": "POST",
+        "event": "page_view",
+        "paramNames": [
+          "_ee",
+          "_fv",
+          "_nsi",
+          "_p",
+          "_s",
+          "_ss",
+          "_tu",
+          "cid",
+          "dl",
+          "dma",
+          "dma_cps",
+          "dr",
+          "dt",
+          "en",
+          "ep.content_group",
+          "ep.ui_language",
+          "frm",
+          "gcd",
+          "gcs",
+          "gtm",
+          "ngs",
+          "npa",
+          "pscdl",
+          "rcb",
+          "sct",
+          "seg",
+          "sid",
+          "sr",
+          "tag_exp",
+          "tfd",
+          "tid",
+          "uaa",
+          "uab",
+          "uafvl",
+          "uam",
+          "uamb",
+          "uap",
+          "uapv",
+          "uaw",
+          "ul",
+          "v"
+        ],
+        "params": {
+          "v": "2",
+          "tid": "G-K8M49QXNXQ",
+          "gtm": "45je6cg1v9195833904za200zd9195833904xf1",
+          "_p": "1798742466561",
+          "gcs": "G101",
+          "gcd": "13p3t3p3p7l1",
+          "npa": "1",
+          "dma_cps": "-",
+          "dma": "0",
+          "cid": "1973226426.1798742467",
+          "frm": "0",
+          "ngs": "1",
+          "pscdl": "denied",
+          "rcb": "11",
+          "sr": "1280x900",
+          "uaa": "x86",
+          "uab": "64",
+          "uafvl": "Google%20Chrome;159.0.8154.113|Not%2FA)Brand;8.0.0.0|Chromium;159.0.8154.113",
+          "uam": "",
+          "uamb": "0",
+          "uap": "Windows",
+          "uapv": "19.0.0",
+          "uaw": "0",
+          "ul": "en-us",
+          "_s": "1",
+          "tag_exp": "115938466~115938469~120213116~120385423~125040403~125040411",
+          "dl": "https://ai.dmdwarrior.com/",
+          "dr": "",
+          "dt": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
+          "sid": "1798742466",
+          "sct": "1",
+          "seg": "0",
+          "_tu": "QAg",
+          "en": "page_view",
+          "_fv": "1",
+          "_nsi": "1",
+          "_ss": "1",
+          "_ee": "1",
+          "ep.ui_language": "en",
+          "ep.content_group": "en",
+          "tfd": "773"
+        },
+        "postData": null
+      },
+      {
+        "host": "www.google-analytics.com",
+        "path": "/g/collect",
+        "method": "POST",
+        "event": "page_view",
+        "paramNames": [
+          "_ee",
+          "_fv",
+          "_nsi",
+          "_p",
+          "_s",
+          "_ss",
+          "_tu",
+          "cid",
+          "dl",
+          "dma",
+          "dma_cps",
+          "dr",
+          "dt",
+          "en",
+          "ep.content_group",
+          "ep.ui_language",
+          "frm",
+          "gcd",
+          "gcs",
+          "gtm",
+          "ngs",
+          "npa",
+          "pscdl",
+          "rcb",
+          "sct",
+          "seg",
+          "sid",
+          "sr",
+          "tag_exp",
+          "tfd",
+          "tid",
+          "uaa",
+          "uab",
+          "uafvl",
+          "uam",
+          "uamb",
+          "uap",
+          "uapv",
+          "uaw",
+          "ul",
+          "v"
+        ],
+        "params": {
+          "v": "2",
+          "tid": "G-K8M49QXNXQ",
+          "gtm": "45je6cg1v9195833904za200zd9195833904xf1",
+          "_p": "1798742471311",
+          "gcs": "G101",
+          "gcd": "13p3t3p3p7l1",
+          "npa": "1",
+          "dma_cps": "-",
+          "dma": "0",
+          "cid": "2034596319.1798742471",
+          "frm": "0",
+          "ngs": "1",
+          "pscdl": "denied",
+          "rcb": "12",
+          "sr": "1280x900",
+          "uaa": "x86",
+          "uab": "64",
+          "uafvl": "Google%20Chrome;159.0.8154.113|Not%2FA)Brand;8.0.0.0|Chromium;159.0.8154.113",
+          "uam": "",
+          "uamb": "0",
+          "uap": "Windows",
+          "uapv": "19.0.0",
+          "uaw": "0",
+          "ul": "en-us",
+          "_s": "1",
+          "tag_exp": "115616985~115938466~115938468~120213116~120385422~125040403~125040411",
+          "dl": "https://ai.dmdwarrior.com/tr",
+          "dr": "https://dmdwarrior.com/",
+          "dt": "Duchenne Musküler Distrofi: Yapay Zekâ Asistanı | DMDWarrior",
+          "sid": "1798742471",
+          "sct": "1",
+          "seg": "0",
+          "_tu": "QAg",
+          "en": "page_view",
+          "_fv": "1",
+          "_nsi": "1",
+          "_ss": "1",
+          "_ee": "1",
+          "ep.ui_language": "tr",
+          "ep.content_group": "tr",
+          "tfd": "121"
+        },
+        "postData": null
+      }
+    ],
+    "otherThirdPartyRequests": [],
+    "consentRequests": 17,
+    "finalCsp": [],
+    "pageExceptions": []
+  },
+  "summary": {
+    "checks": 50,
+    "passed": 50,
+    "failed": 0,
+    "allPass": true
+  },
+  "checks": [
+    {
+      "name": "locale:en:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:en:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:en:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:tr:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:tr:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:tr:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:zh:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:zh:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:zh:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:hi:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:hi:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:hi:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:es:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:es:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:es:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:fr:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:fr:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:fr:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:de:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:de:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:de:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:pt:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:pt:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:pt:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:ru:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:ru:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:ru:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "locale:ar:consent-banner-localized-before-ga",
+      "ok": true,
+      "detail": {
+        "status": "consent-pending",
+        "exactText": true,
+        "dirOk": true,
+        "settingsHidden": false,
+        "noGa": true,
+        "noStorage": true,
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "locale:ar:eligibility-check-only",
+      "ok": true,
+      "detail": {
+        "delta": 1
+      }
+    },
+    {
+      "name": "locale:ar:consent-banner-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "bannerWidth": 359,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "consent:decline-remembered-no-ga",
+      "ok": true,
+      "detail": {
+        "declinedState": {
+          "status": "declined",
+          "bannerGone": true,
+          "stored": "denied",
+          "keys": [
+            "ddw-analytics-consent"
+          ],
+          "settingsVisible": true,
+          "gtagScripts": 0,
+          "dataLayer": "undefined",
+          "cookies": "",
+          "csp": [],
+          "errors": []
+        },
+        "gaDelta": 0
+      }
+    },
+    {
+      "name": "consent:denied-reload-remembered-no-ga",
+      "ok": true,
+      "detail": {
+        "deniedReload": {
+          "status": "declined",
+          "banner": false,
+          "stored": "denied",
+          "keys": [
+            "ddw-analytics-consent"
+          ],
+          "settingsVisible": true,
+          "gtagScripts": 0,
+          "dataLayer": "undefined",
+          "cookies": "",
+          "csp": [],
+          "errors": []
+        },
+        "consentDelta": 1
+      }
+    },
+    {
+      "name": "consent:settings-banner-localized-with-close",
+      "ok": true,
+      "detail": {
+        "buttons": [
+          "Decline",
+          "Allow analytics",
+          "Close"
+        ],
+        "closeText": "Close",
+        "stored": "denied"
+      }
+    },
+    {
+      "name": "consent:settings-close-keeps-denied",
+      "ok": true,
+      "detail": {
+        "banner": false,
+        "stored": "denied",
+        "status": "declined"
+      }
+    },
+    {
+      "name": "allow:real-gtag-script-exactly-once",
+      "ok": true,
+      "detail": {
+        "allowGtagRequests": [
+          {
+            "url": "https://www.googletagmanager.com/gtag/js?id=G-K8M49QXNXQ",
+            "method": "GET",
+            "ts": 1798742466561
+          }
+        ],
+        "gtagScriptCount": 1,
+        "realGtag": {
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-K8M49QXNXQ",
+          "http": 200,
+          "contentType": "application/javascript; charset=UTF-8",
+          "bytes": 558376,
+          "sha256": "96b6fe63c7ba2c7842c497519d4e3b6d093c6be25832283cc5f1d85cf905339a",
+          "fetchedAt": "2026-12-31T18:40:59.235Z",
+          "delivery": "exact fetched Google bytes fulfilled through CDP Fetch; no gtag.js stub"
+        }
+      }
+    },
+    {
+      "name": "allow:single-sanitized-pageview-real-payload",
+      "ok": true,
+      "detail": {
+        "allowEvents": [
+          "page_view"
+        ],
+        "requestCount": 1,
+        "locationValue": "https://ai.dmdwarrior.com/",
+        "referrerValue": "",
+        "titleValue": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
+        "languageValue": "en",
+        "groupValue": "en",
+        "allowViolations": [],
+        "pageViewParams": {
+          "v": "2",
+          "tid": "G-K8M49QXNXQ",
+          "gtm": "45je6cg1v9195833904za200zd9195833904xf1",
+          "_p": "1798742466561",
+          "gcs": "G101",
+          "gcd": "13p3t3p3p7l1",
+          "npa": "1",
+          "dma_cps": "-",
+          "dma": "0",
+          "cid": "1973226426.1798742467",
+          "frm": "0",
+          "ngs": "1",
+          "pscdl": "denied",
+          "rcb": "11",
+          "sr": "1280x900",
+          "uaa": "x86",
+          "uab": "64",
+          "uafvl": "Google%20Chrome;159.0.8154.113|Not%2FA)Brand;8.0.0.0|Chromium;159.0.8154.113",
+          "uam": "",
+          "uamb": "0",
+          "uap": "Windows",
+          "uapv": "19.0.0",
+          "uaw": "0",
+          "ul": "en-us",
+          "_s": "1",
+          "tag_exp": "115938466~115938469~120213116~120385423~125040403~125040411",
+          "dl": "https://ai.dmdwarrior.com/",
+          "dr": "",
+          "dt": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
+          "sid": "1798742466",
+          "sct": "1",
+          "seg": "0",
+          "_tu": "QAg",
+          "en": "page_view",
+          "_fv": "1",
+          "_nsi": "1",
+          "_ss": "1",
+          "_ee": "1",
+          "ep.ui_language": "en",
+          "ep.content_group": "en",
+          "tfd": "773"
+        },
+        "paramNames": [
+          "_ee",
+          "_fv",
+          "_nsi",
+          "_p",
+          "_s",
+          "_ss",
+          "_tu",
+          "cid",
+          "dl",
+          "dma",
+          "dma_cps",
+          "dr",
+          "dt",
+          "en",
+          "ep.content_group",
+          "ep.ui_language",
+          "frm",
+          "gcd",
+          "gcs",
+          "gtm",
+          "ngs",
+          "npa",
+          "pscdl",
+          "rcb",
+          "sct",
+          "seg",
+          "sid",
+          "sr",
+          "tag_exp",
+          "tfd",
+          "tid",
+          "uaa",
+          "uab",
+          "uafvl",
+          "uam",
+          "uamb",
+          "uap",
+          "uapv",
+          "uaw",
+          "ul",
+          "v"
+        ],
+        "csp": [],
+        "errors": [],
+        "payloadHasSensitive": false
+      }
+    },
+    {
+      "name": "allow:only-basic-hostonly-ga-cookies",
+      "ok": true,
+      "detail": {
+        "cookieSummary": [
+          {
+            "name": "_ga",
+            "domain": "ai.dmdwarrior.com",
+            "hostOnly": true,
+            "path": "/",
+            "secure": true,
+            "httpOnly": false,
+            "sameSite": "Lax",
+            "session": false
+          },
+          {
+            "name": "_ga_K8M49QXNXQ",
+            "domain": "ai.dmdwarrior.com",
+            "hostOnly": true,
+            "path": "/",
+            "secure": true,
+            "httpOnly": false,
+            "sameSite": "Lax",
+            "session": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "allow:csp-and-runtime-clean",
+      "ok": true,
+      "detail": {
+        "csp": [],
+        "errors": []
+      }
+    },
+    {
+      "name": "search:no-sensitive-ga-payloads-or-forbidden-events",
+      "ok": true,
+      "detail": {
+        "cards": 1,
+        "pageViewsBeforeConversation": 1,
+        "pageViewsAfterSearch": 1,
+        "conversationViolations": [],
+        "forbiddenEvents": [],
+        "conversationEvents": []
+      }
+    },
+    {
+      "name": "result-link-click:no-ga-outbound-click-or-navigation",
+      "ok": true,
+      "detail": {
+        "clickResult": {
+          "dispatchResult": false,
+          "defaultPrevented": true,
+          "href": "https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-44-deletion"
+        },
+        "clickEvents": [],
+        "afterClick": {
+          "path": "/",
+          "csp": [],
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "consent:revoke-disables-ga-and-clears-cookies",
+      "ok": true,
+      "detail": {
+        "afterRevoke": {
+          "status": "declined",
+          "stored": "denied",
+          "keys": [
+            "ddw-analytics-consent"
+          ],
+          "bannerGone": true,
+          "disableFlag": true,
+          "cookies": "",
+          "consentUpdateDenied": true,
+          "csp": [],
+          "errors": []
+        },
+        "revokedCookies": [],
+        "gaDeltaAfterRevoke": 0
+      }
+    },
+    {
+      "name": "consent:reallow-no-duplicate-script-or-pageview",
+      "ok": true,
+      "detail": {
+        "afterReAllow": {
+          "status": "loaded",
+          "stored": "granted",
+          "keys": [
+            "ddw-analytics-consent"
+          ],
+          "disableFlag": false,
+          "gtagScriptCount": 1,
+          "csp": [],
+          "errors": []
+        },
+        "newGtagRequests": 0,
+        "eventsAfterReAllow": [],
+        "totalPageViews": 1
+      }
+    },
+    {
+      "name": "consent:granted-reload-autoloads-single-localized-pageview",
+      "ok": true,
+      "detail": {
+        "grantedState": {
+          "status": "loaded",
+          "stored": "granted",
+          "keys": [
+            "ddw-analytics-consent"
+          ],
+          "banner": false,
+          "settingsVisible": true,
+          "gtagScriptCount": 1,
+          "csp": [],
+          "errors": [],
+          "documentReferrer": "https://dmdwarrior.com/"
+        },
+        "grantedGtag": [
+          {
+            "url": "https://www.googletagmanager.com/gtag/js?id=G-K8M49QXNXQ",
+            "method": "GET",
+            "ts": 1798742471312
+          }
+        ],
+        "pageViewCount": 1,
+        "grantedLocation": "https://ai.dmdwarrior.com/tr",
+        "grantedReferrer": "https://dmdwarrior.com/",
+        "grantedLanguage": "tr",
+        "grantedGroup": "tr",
+        "grantedViolations": [],
+        "syntheticReferrer": "https://dmdwarrior.com/exon-51-sensitive-article/?q=secret-patient#frag"
+      }
+    },
+    {
+      "name": "consent:light-dark-theme-preserved-before-consent",
+      "ok": true,
+      "detail": {
+        "theme": "dark",
+        "bg": "rgb(30, 41, 59)",
+        "color": "rgb(241, 245, 249)",
+        "keys": [
+          "ddw-theme"
+        ],
+        "cookies": ""
+      }
+    },
+    {
+      "name": "embed:no-analytics-no-consent-no-settings",
+      "ok": true,
+      "detail": {
+        "embed": {
+          "hasWidget": true,
+          "consentBanner": false,
+          "settingsControl": false,
+          "gtagScripts": 0,
+          "analyticsStatus": "",
+          "dataLayer": "undefined",
+          "cookies": "",
+          "csp": [],
+          "errors": []
+        },
+        "gaDelta": 0,
+        "gtagDelta": 0
+      }
+    },
+    {
+      "name": "query-url:redirects-canonical-no-ga-before-consent",
+      "ok": true,
+      "detail": {
+        "queryPage": {
+          "path": "/",
+          "search": "",
+          "banner": true,
+          "gtagScripts": 0,
+          "status": "consent-pending",
+          "cookies": "",
+          "csp": [],
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "gpc:no-consent-fetch-or-analytics",
+      "ok": true,
+      "detail": {
+        "gpcState": {
+          "gpc": true,
+          "status": "privacy-signal",
+          "banner": false,
+          "settingsControl": true,
+          "settingsHidden": true,
+          "gtagScripts": 0,
+          "dataLayer": "undefined",
+          "cookies": "",
+          "csp": [],
+          "errors": []
+        },
+        "consentDelta": 0
+      }
+    },
+    {
+      "name": "global:no-unexpected-third-party-requests",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "global:no-runtime-exceptions",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "global:all-google-network-payloads-inspected-safe",
+      "ok": true,
+      "detail": {
+        "requestCount": 2,
+        "eventCounts": {
+          "page_view": 2
+        },
+        "allViolations": [],
+        "allForbidden": [],
+        "hosts": [
+          "www.google-analytics.com"
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

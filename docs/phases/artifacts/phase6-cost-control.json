@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:20:09.843Z",
+  "generatedAt": "2026-12-31T18:43:24.920Z",
   "currency": "USD",
   "estimatedMonthlyCost": 0,
   "paidServicesUsed": [],
@@ -44,7 +44,7 @@
   ],
   "externalNetworkCallsAtRuntime": {
     "searchApi": "none (snapshot + local model only)",
-    "uiAssets": "same-origin only; no CDN/fonts/analytics",
+    "uiAssets": "same-origin only; no CDN/fonts; exact GA4 origins only on consent-approved standalone landing pages after explicit visitor opt-in",
     "indexer": "read-only allowlisted dmdwarrior.com pages during explicit indexing jobs only"
   },
   "costGuardrails": [

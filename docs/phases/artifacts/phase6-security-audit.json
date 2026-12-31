@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:20:09.842Z",
+  "generatedAt": "2026-12-31T18:43:24.920Z",
   "dependencies": {
     "direct": [
       {
@@ -64,7 +64,7 @@
     }
   },
   "repositoryHygiene": {
-    "trackedFiles": 435,
+    "trackedFiles": 438,
     "forbiddenTrackedFiles": [],
     "gitignoreChecks": {
       "local_data": true,
@@ -73,7 +73,7 @@
       "env": true
     },
     "secretPatternScan": {
-      "filesScanned": 204,
+      "filesScanned": 209,
       "hits": []
     }
   },
@@ -91,7 +91,16 @@
       "passed": 23,
       "failed": 0
     },
-    "thirdPartyTrackerAssetHits": []
+    "thirdPartyTrackerAssetHits": [],
+    "approvedAnalyticsFiles": [
+      "web/ui/analytics.js"
+    ],
+    "approvedAnalyticsOrigins": [
+      "https://www.googletagmanager.com",
+      "https://www.google-analytics.com",
+      "https://analytics.google.com",
+      "https://region1.google-analytics.com"
+    ]
   },
   "pass": {
     "noVulnerabilities": true,

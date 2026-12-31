@@ -1,5 +1,6 @@
 import { normalizeLocale } from './ui-core.js';
 import { mountSearchWidget, normalizeTheme, readStoredTheme } from './ui-app.js';
+import { initPageAnalytics } from './analytics.js';
 
 async function init() {
   const container = document.getElementById('ddw-app');
@@ -15,7 +16,7 @@ async function init() {
   if (ssrRoot) ssrRoot.setAttribute('data-theme', theme);
 
   try {
-    await mountSearchWidget(container, {
+    const app = await mountSearchWidget(container, {
       mode: 'page',
       locale,
       showLanguageSelect: true,
@@ -24,6 +25,13 @@ async function init() {
       theme,
       persistTheme: true,
       autoFocus: false,
+    });
+    // GA4 is consent-gated and only offered on the 10 canonical standalone
+    // landing routes; widget/embed/preview never import this module or call it.
+    void initPageAnalytics({
+      locale: app.getLocale(),
+      messages: app.getMessages(),
+      root: app.root,
     });
   } catch (err) {
     console.error('[ui] failed to initialize', err?.name || 'Error');

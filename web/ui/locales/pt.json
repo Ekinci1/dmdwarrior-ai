@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "Fonte mais relevante",
   "answerLead": "Com base no conteúdo publicado da DMDWarrior:",
-  "answerNoPassage": "Não encontrei um trecho direto seguro. Consulte a fonte mais relevante abaixo."
+  "answerNoPassage": "Não encontrei um trecho direto seguro. Consulte a fonte mais relevante abaixo.",
+  "analyticsConsentTitle": "Análise opcional",
+  "analyticsConsentDescription": "Permitir análise anônima de visualizações de página? Pesquisas, conversas e dados de saúde nunca são enviados.",
+  "analyticsConsentAllow": "Permitir análise",
+  "analyticsConsentDecline": "Recusar",
+  "analyticsSettings": "Configurações de análise",
+  "analyticsConsentClose": "Fechar"
 }

@@ -45,6 +45,7 @@ import { resolveDataDir, resolveIndexRoot, resolveModelDir } from '../config/pat
 import { E5Embedder } from '../model/embedder.js';
 import { SearchEngine } from '../search/engine.js';
 import { createApp, parseAllowedOrigins } from './app.js';
+import { loadAnalyticsConfig } from './analytics.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const STARTUP_SNAPSHOT_ERROR = 'Active index snapshot is missing or invalid. Upload the runtime package (runtime-package/local-data + runtime-package/model-cache) to the server and set DATA_DIR and MODEL_DIR (see README > Deployment).';
@@ -229,6 +230,7 @@ function resolveRuntimeSettings(env, rootDir) {
       windowMs: Math.max(1000, intEnv(env, 'RATE_LIMIT_WINDOW_MS', 60_000)),
       maxKeys: Math.max(100, intEnv(env, 'RATE_LIMIT_MAX_KEYS', 10_000)),
     },
+    analytics: loadAnalyticsConfig({ rootDir, env }),
   };
   return {
     dataDir,

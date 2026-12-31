@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:20:20.541Z",
+  "generatedAt": "2026-12-31T18:43:36.890Z",
   "dataDir": "local-data",
   "modelDir": "model-cache",
   "buildCheck": "[build] OK — Node v24.18.0; runtime sources and dependencies present.",
@@ -22,7 +22,7 @@
     "lastGood": {
       "exists": true,
       "bytes": 162,
-      "sha256": "db0de03b780675fadcd85338fe0c44378b21a87161d8e93c39bc6cd7dcfb418a"
+      "sha256": "a070c49c89dd09ac35b0e553d6906cea465a92715139e0f25701d8d16461b277"
     },
     "checkpoint": {
       "exists": true,
@@ -32,7 +32,7 @@
     "inventory": {
       "exists": true,
       "bytes": 3752574,
-      "sha256": "7d7280bdf3f2ad3203a3dd516180ed513080be1a3124ee8e8763ed76081c1aa7"
+      "sha256": "adaf48280db8726e78810786d05fdcb3e94a6f51625cb62e9c369a2e8c2ef78e"
     },
     "recordSample": {
       "exists": true,
@@ -59,7 +59,7 @@
     "lastGood": {
       "exists": true,
       "bytes": 162,
-      "sha256": "db0de03b780675fadcd85338fe0c44378b21a87161d8e93c39bc6cd7dcfb418a"
+      "sha256": "a070c49c89dd09ac35b0e553d6906cea465a92715139e0f25701d8d16461b277"
     },
     "checkpoint": {
       "exists": true,
@@ -69,7 +69,7 @@
     "inventory": {
       "exists": true,
       "bytes": 3752574,
-      "sha256": "7d7280bdf3f2ad3203a3dd516180ed513080be1a3124ee8e8763ed76081c1aa7"
+      "sha256": "adaf48280db8726e78810786d05fdcb3e94a6f51625cb62e9c369a2e8c2ef78e"
     },
     "recordSample": {
       "exists": true,

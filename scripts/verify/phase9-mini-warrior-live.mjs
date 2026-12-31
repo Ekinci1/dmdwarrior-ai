@@ -182,7 +182,10 @@ async function fillAndSubmit(cdp, selector, value) {
     el.value = ${JSON.stringify(value)};
     el.dispatchEvent(new Event('input', { bubbles: true }));
     const form = el.closest('form');
-    if (form) form.requestSubmit();
+    if (form) { form.requestSubmit(); return; }
+    const send = el.closest('.ddw-composer')?.querySelector('.ddw-send');
+    if (!send) throw new Error('composer send button not found');
+    send.click();
   })()`);
 }
 
@@ -723,6 +726,37 @@ async function runFull() {
     await setScheme(cdp, 'light');
     await navigate(cdp, `${BASE}/`);
     await waitHydrated(cdp);
+    // Phase 9 GA4: consent notice appears; no gtag script/dataLayer/Google request
+    // before explicit visitor consent. Decline keeps analytics fully disabled.
+    await waitFor(cdp, '!!document.querySelector(".ddw-consent")', 10_000);
+    const firstAnalytics = await evaluate(cdp, `({
+      status: document.documentElement.dataset.ddwAnalytics || '',
+      banner: !!document.querySelector('.ddw-consent'),
+      gtagScripts: document.querySelectorAll('script[data-ddw-ga4="1"]').length,
+      dataLayer: typeof window.dataLayer,
+      gtag: typeof window.gtag,
+    })`);
+    const googleBeforeConsent = networkRequests.filter((r) => /googletagmanager|google-analytics/i.test(r.url));
+    check('analytics:live-consent-before-ga', firstAnalytics.status === 'consent-pending' && firstAnalytics.banner
+      && firstAnalytics.gtagScripts === 0 && firstAnalytics.dataLayer === 'undefined' && firstAnalytics.gtag === 'undefined'
+      && googleBeforeConsent.length === 0, { firstAnalytics, googleBeforeConsent: googleBeforeConsent.slice(0, 3) });
+    await evaluate(cdp, 'document.querySelector(".ddw-consent__button--decline")?.click()');
+    await waitFor(cdp, 'document.documentElement.dataset.ddwAnalytics === "declined"', 4000);
+    await sleep(220);
+    const declinedAnalytics = await evaluate(cdp, `({
+      status: document.documentElement.dataset.ddwAnalytics || '',
+      bannerGone: !document.querySelector('.ddw-consent'),
+      gtagScripts: document.querySelectorAll('script[data-ddw-ga4="1"]').length,
+      dataLayer: typeof window.dataLayer,
+      gtag: typeof window.gtag,
+    })`);
+    const googleAfterDecline = networkRequests.filter((r) => /googletagmanager|google-analytics/i.test(r.url));
+    check('analytics:live-decline-no-ga', declinedAnalytics.status === 'declined' && declinedAnalytics.bannerGone
+      && declinedAnalytics.gtagScripts === 0 && declinedAnalytics.dataLayer === 'undefined' && declinedAnalytics.gtag === 'undefined'
+      && googleAfterDecline.length === 0, { declinedAnalytics, googleAfterDecline: googleAfterDecline.slice(0, 3) });
+    // Exclude this smoke browser from GA for the remaining navigations so the
+    // consent notice does not overlay screenshots/clicks (shared exclusion cookie).
+    await cdp.send('Network.setCookie', { name: 'dmd_exclude_ga', value: '1', url: `${BASE}/`, path: '/', secure: true, sameSite: 'Lax' });
     await evaluate(cdp, "localStorage.setItem('ddw-theme', 'light')");
     await navigate(cdp, `${BASE}/`);
     await waitHydrated(cdp);

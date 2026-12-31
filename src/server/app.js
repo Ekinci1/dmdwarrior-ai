@@ -31,6 +31,7 @@ import {
   renderNotFoundHtml,
   renderSitemapXml,
 } from './seo.js';
+import { buildAnalyticsConsentPayload } from './analytics.js';
 
 export const SERVICE_NAME = 'dmdwarrior-ai';
 const ALLOWED_BODY_KEYS = new Set(['query', 'locale', 'limit', 'sourceType']);
@@ -241,6 +242,7 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
     maxQueueSize: Number.isInteger(config.maxQueueSize) ? config.maxQueueSize : 16,
     queueTimeoutMs: Number.isFinite(config.queueTimeoutMs) ? config.queueTimeoutMs : 10_000,
     trustProxy: config.trustProxy ?? false,
+    analytics: config.analytics && typeof config.analytics === 'object' ? config.analytics : null,
   };
   const rateLimit = limiter ?? createMemoryRateLimiter(cfg.rateLimit);
   const gate = createConcurrencyGate({
@@ -369,7 +371,9 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
         const ldJson = buildJsonLd(locale, messages);
         res.setHeader('Cache-Control', 'public, max-age=300');
         res.setHeader('X-Robots-Tag', 'index, follow');
-        res.setHeader('Content-Security-Policy', cspWithScriptHash(ldJson));
+        res.setHeader('Content-Security-Policy', cspWithScriptHash(ldJson, {
+          analyticsEnabled: cfg.analytics?.enabled === true,
+        }));
         res.type('html').send(html);
       } catch (err) {
         next(err);
@@ -464,6 +468,18 @@ export function createApp({ engine, healthInfo = null, config = {}, limiter = nu
 
   app.all('/api/search', (req, res) => {
     res.setHeader('Allow', 'POST');
+    res.status(405).json({ status: 'error', error: 'method_not_allowed' });
+  });
+
+  app.get('/api/analytics-consent', (req, res) => {
+    const getHeader = (name) => (typeof req.get === 'function' ? req.get(name) : req.headers?.[String(name).toLowerCase()]);
+    const payload = buildAnalyticsConsentPayload(cfg.analytics, getHeader);
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Vary', 'Cookie, Sec-GPC');
+    res.json(payload);
+  });
+  app.all('/api/analytics-consent', (req, res) => {
+    res.setHeader('Allow', 'GET');
     res.status(405).json({ status: 'error', error: 'method_not_allowed' });
   });
 

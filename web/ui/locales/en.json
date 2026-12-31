@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "Best matching source",
   "answerLead": "Based on DMDWarrior's published content:",
-  "answerNoPassage": "I couldn't find a safe direct passage. Please review the best matching source below."
+  "answerNoPassage": "I couldn't find a safe direct passage. Please review the best matching source below.",
+  "analyticsConsentTitle": "Optional analytics",
+  "analyticsConsentDescription": "Allow anonymous page-view analytics? Search queries, chats and health details are never sent.",
+  "analyticsConsentAllow": "Allow analytics",
+  "analyticsConsentDecline": "Decline",
+  "analyticsSettings": "Analytics settings",
+  "analyticsConsentClose": "Close"
 }

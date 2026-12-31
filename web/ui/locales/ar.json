@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "المصدر الأكثر صلة",
   "answerLead": "استنادًا إلى المحتوى المنشور على DMDWarrior:",
-  "answerNoPassage": "لم أجد مقطعًا مباشرًا آمنًا. يُرجى مراجعة المصدر الأكثر صلة أدناه."
+  "answerNoPassage": "لم أجد مقطعًا مباشرًا آمنًا. يُرجى مراجعة المصدر الأكثر صلة أدناه.",
+  "analyticsConsentTitle": "تحليلات اختيارية",
+  "analyticsConsentDescription": "هل تسمح بتحليلات مجهولة لزيارات الصفحة؟ لا تُرسل عبارات البحث أو المحادثات أو التفاصيل الصحية أبدًا.",
+  "analyticsConsentAllow": "السماح بالتحليلات",
+  "analyticsConsentDecline": "رفض",
+  "analyticsSettings": "إعدادات التحليلات",
+  "analyticsConsentClose": "إغلاق"
 }

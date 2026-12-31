@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "最匹配的来源",
   "answerLead": "根据 DMDWarrior 已发布的内容：",
-  "answerNoPassage": "未找到可安全直接引用的段落，请查看下方最匹配的来源。"
+  "answerNoPassage": "未找到可安全直接引用的段落，请查看下方最匹配的来源。",
+  "analyticsConsentTitle": "可选分析",
+  "analyticsConsentDescription": "是否允许匿名页面浏览分析？搜索查询、聊天和健康信息绝不会发送。",
+  "analyticsConsentAllow": "允许分析",
+  "analyticsConsentDecline": "拒绝",
+  "analyticsSettings": "分析设置",
+  "analyticsConsentClose": "关闭"
 }

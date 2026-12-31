@@ -113,18 +113,29 @@ async function main() {
 
   const read = (rel) => readFile(path.join(ROOT, rel), 'utf8');
   const embedder = await read('src/model/embedder.js');
-  const runtimeFiles = ['src/server/app.js', 'src/server/seo.js', 'src/server/runtime.js', 'src/server/index.js', 'src/search/engine.js', 'src/search/lexical-index.js', 'src/search/bm25.js', 'src/model/embedder.js'];
+  const runtimeFiles = ['src/server/app.js', 'src/server/seo.js', 'src/server/runtime.js', 'src/server/analytics.js', 'src/server/index.js', 'src/search/engine.js', 'src/search/lexical-index.js', 'src/search/bm25.js', 'src/model/embedder.js'];
   const runtimeOutboundHits = [];
   for (const rel of runtimeFiles) {
     const text = await read(rel);
     if (/\bfetch\s*\(|https?\.request\s*\(|https?\.get\s*\(|\baxios\b|\bundici\b|node:https?\b/.test(text)) runtimeOutboundHits.push(rel);
   }
   const webFiles = tracked.filter((f) => f.startsWith('web/'));
+  // Only the consent-gated standalone analytics module may reference the exact
+  // approved GA4 gtag.js URL. Any other third-party tracker/origin is a failure.
+  const approvedGaWebFiles = new Set(['web/ui/analytics.js']);
+  const approvedGtagPrefix = 'https://www.googletagmanager.com/gtag/js?id=';
   const thirdPartyPattern = /(?:google-analytics|googletagmanager|segment\.io|mixpanel|hotjar|sentry\.io|facebook\.net|stripe\.com|cdn\.jsdelivr|unpkg\.com|fonts\.googleapis|fonts\.gstatic|cdnjs\.cloudflare)/i;
   const thirdPartyHits = [];
+  const approvedAnalyticsFiles = [];
   for (const rel of webFiles) {
     let text;
     try { text = await read(rel); } catch { continue; }
+    if (approvedGaWebFiles.has(rel) && text.includes(approvedGtagPrefix)) {
+      const remainder = text.split(approvedGtagPrefix).join('');
+      approvedAnalyticsFiles.push(rel);
+      if (thirdPartyPattern.test(remainder)) thirdPartyHits.push(rel);
+      continue;
+    }
     if (thirdPartyPattern.test(text)) thirdPartyHits.push(rel);
   }
   const modelOfflineChecks = {
@@ -156,6 +167,8 @@ async function main() {
       modelManifestPinned: Boolean(modelManifest?.modelId || modelManifest?.model),
       snapshotVerify: { index_version: snapshotVerify?.index_version ?? null, passed: snapshotVerify?.passed ?? null, failed: snapshotVerify?.failed ?? null },
       thirdPartyTrackerAssetHits: thirdPartyHits,
+      approvedAnalyticsFiles,
+      approvedAnalyticsOrigins: ['https://www.googletagmanager.com', 'https://www.google-analytics.com', 'https://analytics.google.com', 'https://region1.google-analytics.com'],
     },
     pass: {
       noVulnerabilities: (auditSummary.total ?? 1) === 0,
@@ -180,7 +193,7 @@ async function main() {
     directDependencies: directDeps.map((d) => ({ name: d.name, scope: d.scope, version: d.declared, license: d.license, cost: 0 })),
     externalNetworkCallsAtRuntime: {
       searchApi: 'none (snapshot + local model only)',
-      uiAssets: 'same-origin only; no CDN/fonts/analytics',
+      uiAssets: 'same-origin only; no CDN/fonts; exact GA4 origins only on consent-approved standalone landing pages after explicit visitor opt-in',
       indexer: 'read-only allowlisted dmdwarrior.com pages during explicit indexing jobs only',
     },
     costGuardrails: [

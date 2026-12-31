@@ -154,7 +154,10 @@ async function fillAndSubmit(cdp, selector, value) {
     el.value = ${JSON.stringify(value)};
     el.dispatchEvent(new Event('input', { bubbles: true }));
     const form = el.closest('form');
-    if (form) form.requestSubmit();
+    if (form) { form.requestSubmit(); return; }
+    const send = el.closest('.ddw-composer')?.querySelector('.ddw-send');
+    if (!send) throw new Error('composer send button not found');
+    send.click();
   })()`);
 }
 async function assistantReplyCount(cdp) {

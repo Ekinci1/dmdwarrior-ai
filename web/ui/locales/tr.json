@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "En ilgili kaynak",
   "answerLead": "DMDWarrior'ın yayımlanmış içeriğine göre:",
-  "answerNoPassage": "Güvenli bir doğrudan pasaj bulamadım. Lütfen aşağıdaki en ilgili kaynağı inceleyin."
+  "answerNoPassage": "Güvenli bir doğrudan pasaj bulamadım. Lütfen aşağıdaki en ilgili kaynağı inceleyin.",
+  "analyticsConsentTitle": "İsteğe bağlı analiz",
+  "analyticsConsentDescription": "Anonim sayfa görüntüleme analizine izin verilsin mi? Arama sorguları, sohbetler ve sağlık bilgileri asla gönderilmez.",
+  "analyticsConsentAllow": "Analize izin ver",
+  "analyticsConsentDecline": "Reddet",
+  "analyticsSettings": "Analiz ayarları",
+  "analyticsConsentClose": "Kapat"
 }

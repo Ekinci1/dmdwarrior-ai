@@ -19,6 +19,17 @@ import {
 } from '../../web/ui/ui-core.js';
 
 export const SITE_ORIGIN = 'https://ai.dmdwarrior.com';
+export const GA_SCRIPT_ORIGIN = 'https://www.googletagmanager.com';
+export const GA_CONNECT_ORIGINS = Object.freeze([
+  'https://www.google-analytics.com',
+  'https://analytics.google.com',
+  'https://region1.google-analytics.com',
+  'https://www.googletagmanager.com',
+]);
+export const GA_IMG_ORIGINS = Object.freeze([
+  'https://www.google-analytics.com',
+  'https://www.googletagmanager.com',
+]);
 export const LOCALE_ROUTES = {
   en: '/',
   tr: '/tr',
@@ -138,9 +149,16 @@ export function buildJsonLd(locale, messages) {
   });
 }
 
-export function cspWithScriptHash(scriptText) {
+export function cspWithScriptHash(scriptText, { analyticsEnabled = false } = {}) {
   const hash = createHash('sha256').update(scriptText, 'utf8').digest('base64');
-  return `default-src 'none'; script-src 'self' 'sha256-${hash}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
+  // Landing pages load same-origin modules only. Only when GA4 is enabled in
+  // configuration are the exact Google Analytics origins (gtag.js + collection
+  // endpoints) added for the consent-gated standalone analytics module.
+  // No inline scripts/unsafe-inline/unsafe-eval are ever allowed.
+  const gaScript = analyticsEnabled ? ` ${GA_SCRIPT_ORIGIN}` : '';
+  const gaImg = analyticsEnabled ? ` ${GA_IMG_ORIGINS.join(' ')}` : '';
+  const gaConnect = analyticsEnabled ? ` ${GA_CONNECT_ORIGINS.join(' ')}` : '';
+  return `default-src 'none'; script-src 'self' 'sha256-${hash}'${gaScript}; style-src 'self'; img-src 'self' data:${gaImg}; font-src 'self'; connect-src 'self'${gaConnect}; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
 }
 
 export function renderHreflangLinks() {
@@ -285,15 +303,15 @@ export function renderLandingHtml(locale, messages) {
           <div class="ddw-welcome__hero">
             <h2 class="ddw-welcome__title" id="ddw-welcome-title">${escapeHtml(messages.welcomeTitle)}</h2>
           </div>
-          <form class="ddw-composer ddw-composer--welcome" role="search" novalidate>
+          <div class="ddw-composer ddw-composer--welcome" role="search">
             <label class="ddw-sr-only" for="ddw-welcome-input">${escapeHtml(messages.composerLabel)}</label>
             <div class="ddw-composer__box">
-              <textarea class="ddw-composer__input" id="ddw-welcome-input" name="query" rows="2" maxlength="250" placeholder="${escapeHtml(messages.composerPlaceholder)}" aria-label="${escapeHtml(messages.composerLabel)}" aria-describedby="ddw-welcome-hint"></textarea>
-              <button class="ddw-send" type="submit" aria-label="${escapeHtml(messages.sendLabel)}">${sendIconSvg()}</button>
+              <textarea class="ddw-composer__input" id="ddw-welcome-input" rows="2" maxlength="250" placeholder="${escapeHtml(messages.composerPlaceholder)}" aria-label="${escapeHtml(messages.composerLabel)}" aria-describedby="ddw-welcome-hint"></textarea>
+              <button class="ddw-send" type="button" aria-label="${escapeHtml(messages.sendLabel)}">${sendIconSvg()}</button>
             </div>
             <p class="ddw-composer__hint" id="ddw-welcome-hint">${escapeHtml(messages.queryHint)}</p>
             <p class="ddw-error" role="alert" hidden></p>
-          </form>
+          </div>
           <p class="ddw-source-statement">${escapeHtml(messages.sourceStatement)}</p>
           <div class="ddw-topics" role="group" aria-label="${escapeHtml(messages.topicsLabel || messages.welcomeTitle)}">
             ${topicCards}

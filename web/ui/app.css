@@ -1878,6 +1878,98 @@ body.ddw-standalone {
   margin-top: 6px;
 }
 
+/* Phase 9 GA4 consent notice: standalone pages only, fixed at the bottom so
+   it never shifts layout/CLS, scoped entirely to .ddw-consent* classes. */
+.ddw-consent {
+  position: fixed;
+  bottom: 16px;
+  inset-inline: 12px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: auto;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--ddw-border-strong);
+  border-radius: 16px;
+  background: var(--ddw-surface);
+  color: var(--ddw-text);
+  box-shadow: var(--ddw-shadow);
+  text-align: start;
+}
+
+.ddw-consent__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ddw-consent__description {
+  margin: 0;
+  color: var(--ddw-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.ddw-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ddw-consent__button {
+  padding: 8px 14px;
+  border: 1px solid var(--ddw-border-strong);
+  border-radius: 999px;
+  background: var(--ddw-surface-subtle);
+  color: var(--ddw-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ddw-consent__button:hover {
+  border-color: var(--ddw-primary);
+}
+
+.ddw-consent__button:focus-visible {
+  outline: 3px solid var(--ddw-focus);
+  outline-offset: 2px;
+}
+
+.ddw-consent__button--allow {
+  border-color: var(--ddw-primary);
+  background: var(--ddw-primary);
+  color: var(--ddw-on-primary);
+}
+
+.ddw-consent__button--allow:hover {
+  background: var(--ddw-primary-hover);
+  border-color: var(--ddw-primary-hover);
+}
+
+@media (max-width: 680px) {
+  .ddw-consent {
+    bottom: 10px;
+    inset-inline: 8px;
+    padding: 12px;
+  }
+
+  .ddw-consent__actions {
+    justify-content: stretch;
+  }
+
+  .ddw-consent__button {
+    flex: 1 1 140px;
+  }
+}
+
 /* Footer mirrors the DMDWarrior Exon Deletion Tool reference: full-bleed
    muted band, inset shadow, centered card, dotted primary links, bold last line. */
 .ddw-footer {
@@ -1937,6 +2029,16 @@ body.ddw-standalone {
 
 .ddw-footer__link:hover {
   text-decoration-style: solid;
+}
+
+.ddw-analytics-settings {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }
 
 .ddw-footer__link:focus-visible {

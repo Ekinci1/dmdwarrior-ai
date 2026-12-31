@@ -268,7 +268,14 @@ async function fillAndSubmit(cdp, selector, text, { useEnter = true } = {}) {
   if (useEnter) {
     await pressEnter(cdp);
   } else {
-    await evaluate(cdp, `document.querySelector(${JSON.stringify(selector)}).closest('form').requestSubmit()`);
+    await evaluate(cdp, `(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      const form = el.closest('form');
+      if (form) { form.requestSubmit(); return; }
+      const send = el.closest('.ddw-composer')?.querySelector('.ddw-send');
+      if (!send) throw new Error('composer send button not found');
+      send.click();
+    })()`);
   }
 }
 
@@ -305,7 +312,12 @@ async function storageSnapshot(cdp) {
 function storageOnlyThemePolicy(store) {
   const localKeys = Object.keys(store.local);
   const sessionKeys = Object.keys(store.session);
-  const localOk = localKeys.every((k) => k === 'ddw-theme' && ['light', 'dark', 'system'].includes(store.local[k]));
+  // Only these two allowed localStorage keys may ever exist: theme preference
+  // and the explicit GA4 consent choice (granted/denied). Never chat/query/health data.
+  const localOk = localKeys.every((k) => (
+    (k === 'ddw-theme' && ['light', 'dark', 'system'].includes(store.local[k]))
+    || (k === 'ddw-analytics-consent' && ['granted', 'denied'].includes(store.local[k]))
+  ));
   return {
     noChatData: localOk && sessionKeys.length === 0 && store.cookie === '' && store.dbs.length === 0,
     localKeys,
@@ -362,6 +374,7 @@ async function main() {
   let cdp = null;
   const screenshots = [];
   const apiRequests = [];
+  const thirdPartyRequests = [];
   const pageExceptions = [];
   const report = {
     generatedAt: new Date().toISOString(),
@@ -401,6 +414,7 @@ async function main() {
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
     cdp.on('Network.requestWillBeSent', (params) => {
       const url = params.request?.url || '';
+      if (/^https?:\/\//.test(url) && !url.startsWith(baseUrl) && !/kaspersky-labs\.com/i.test(url)) thirdPartyRequests.push(url);
       if (/\/api\/search(?:$|\?)/.test(url)) {
         apiRequests.push({
           url,
@@ -1201,7 +1215,7 @@ async function main() {
       && resourcesPreviewInitial.includes('/embed/loader.js')
       && resourcesPreviewInitial.includes('/embed/launcher.css')
       && resourcesPreviewInitial.includes('/embed/preview.js')
-      && !resourcesPreviewInitial.some((p) => p === '/embed/widget.js' || p === '/ui/app.css' || p === '/ui/ui-app.js' || p === '/ui/ui-core.js' || p === '/ui/conversation-core.js' || p.startsWith('/ui/locales/'));
+      && !resourcesPreviewInitial.some((p) => p === '/embed/widget.js' || p === '/ui/app.css' || p === '/ui/ui-app.js' || p === '/ui/ui-core.js' || p === '/ui/conversation-core.js' || p === '/ui/analytics.js' || p.startsWith('/ui/locales/'));
     check('wordpress:lazy-initial-only-loader', lazyOk, { previewInitial, resourcesPreviewInitial });
 
     await evaluate(cdp, `document.querySelector('.ddw-launcher__btn').click()`);
@@ -1225,7 +1239,8 @@ async function main() {
         csp: window.__ddwVitals.csp,
       };
     })()`);
-    const widgetAssetsLoaded = ['/embed/widget.js', '/ui/app.css', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/conversation-core.js', '/ui/locales/en.json'].every((p) => resourcesPreviewAfter.includes(p));
+    const widgetAssetsLoaded = ['/embed/widget.js', '/ui/app.css', '/ui/ui-app.js', '/ui/ui-core.js', '/ui/conversation-core.js', '/ui/locales/en.json'].every((p) => resourcesPreviewAfter.includes(p))
+      && !resourcesPreviewAfter.includes('/ui/analytics.js');
     const tagsUntouched = JSON.stringify(previewInitial.canonical) === JSON.stringify(previewAfter.canonical)
       && JSON.stringify(previewInitial.hreflang) === JSON.stringify(previewAfter.hreflang);
     check('wordpress:click-loads-widget-assets-and-keeps-tags', previewAfter.state === 'ready' && previewAfter.hasWidgetRoot && widgetAssetsLoaded && previewAfter.h1 === en.headerHeadline && previewAfter.welcomeH2 === en.welcomeTitle && previewAfter.url === '/preview/wordpress' && tagsUntouched && previewAfter.csp.length === 0, { previewAfter, widgetAssetsLoaded, tagsUntouched, resourcesPreviewAfter });
@@ -1300,9 +1315,28 @@ async function main() {
       newConversation: newConv,
       reload: { afterReload, reloadContext, beforeFollowupCount: beforeReloadCount },
     };
+    // Phase 9 analytics: local/preview host must never show consent, load GA,
+    // or make any third-party request (analytics is only for the production
+    // ai.dmdwarrior.com landing routes after explicit visitor consent).
+    await setViewport(cdp, 1280, 900);
+    await navigate(cdp, `${baseUrl}/`);
+    await waitHydrated(cdp);
+    await sleep(250);
+    const localAnalytics = await evaluate(cdp, `({
+      banner: !!document.querySelector('.ddw-consent'),
+      gtagScripts: document.querySelectorAll('script[data-ddw-ga4="1"]').length,
+      status: document.documentElement.dataset.ddwAnalytics || '',
+      dataLayer: typeof window.dataLayer,
+      settingsHidden: !document.querySelector('.ddw-analytics-settings') || document.querySelector('.ddw-analytics-settings').hidden === true,
+    })`);
+    check('analytics:local-preview-no-consent-no-third-party', !localAnalytics.banner && localAnalytics.gtagScripts === 0
+      && localAnalytics.status === 'skipped' && localAnalytics.dataLayer === 'undefined'
+      && localAnalytics.settingsHidden && thirdPartyRequests.length === 0, { localAnalytics, thirdPartyRequests: thirdPartyRequests.slice(0, 5) });
     report.privacy = {
       afterConversation: privacyConversation,
       themeStorage: storageOnlyThemePolicy(themeDarkStore),
+      localAnalytics,
+      thirdPartyRequests,
     };
     report.pageExceptions = pageExceptions;
     check('global:no-runtime-exceptions', pageExceptions.length === 0, pageExceptions.slice(0, 5));

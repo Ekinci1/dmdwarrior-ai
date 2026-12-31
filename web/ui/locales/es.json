@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "Fuente más relevante",
   "answerLead": "Según el contenido publicado de DMDWarrior:",
-  "answerNoPassage": "No encontré un pasaje directo seguro. Consulte la fuente más relevante a continuación."
+  "answerNoPassage": "No encontré un pasaje directo seguro. Consulte la fuente más relevante a continuación.",
+  "analyticsConsentTitle": "Analítica opcional",
+  "analyticsConsentDescription": "¿Permitir analítica anónima de vistas de página? Las búsquedas, los chats y los datos de salud nunca se envían.",
+  "analyticsConsentAllow": "Permitir analítica",
+  "analyticsConsentDecline": "Rechazar",
+  "analyticsSettings": "Configuración de analítica",
+  "analyticsConsentClose": "Cerrar"
 }

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T16:17:47.808Z",
+  "generatedAt": "2026-12-31T18:42:54.286Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:50502",
+  "baseUrl": "http://127.0.0.1:53068",
   "states": [
     "idle",
     "processing",
@@ -89,7 +89,7 @@
       "name": "asset:css-v31-unified-atlas",
       "ok": true,
       "detail": {
-        "bytes": 56176
+        "bytes": 58147
       }
     },
     {
@@ -132,23 +132,23 @@
         "rect": {
           "left": 393.328125,
           "right": 489.328125,
-          "top": 461.9591979980469,
-          "bottom": 557.959228515625,
+          "top": 462.21875,
+          "bottom": 558.21875,
           "width": 96,
-          "height": 96.00003051757812,
+          "height": 96,
           "centerX": 441.328125,
-          "centerY": 509.95921325683594
+          "centerY": 510.21875
         },
         "bubbleRect": null,
         "bodyRect": {
-          "left": 391.99017333984375,
+          "left": 391.9901123046875,
           "right": 490.1434020996094,
-          "top": 460.88555908203125,
-          "bottom": 559.038818359375,
-          "width": 98.15322875976562,
+          "top": 461.14508056640625,
+          "bottom": 559.29833984375,
+          "width": 98.15328979492188,
           "height": 98.15325927734375,
-          "centerX": 441.06678771972656,
-          "centerY": 509.9621887207031
+          "centerX": 441.06675720214844,
+          "centerY": 510.2217102050781
         },
         "width": "96px",
         "height": "96px",
@@ -166,19 +166,19 @@
         "face": {
           "exists": true,
           "rect": {
-            "left": 418.04510498046875,
+            "left": 418.0450744628906,
             "right": 463.64605712890625,
-            "top": 486.20770263671875,
-            "bottom": 514.2216796875,
-            "width": 45.6009521484375,
+            "top": 486.46722412109375,
+            "bottom": 514.481201171875,
+            "width": 45.600982666015625,
             "height": 28.01397705078125,
-            "centerX": 440.8455810546875,
-            "centerY": 500.2146911621094
+            "centerX": 440.84556579589844,
+            "centerY": 500.4742126464844
           },
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "0%",
           "animationName": "ddw-face-active",
@@ -193,7 +193,7 @@
         },
         "image": {
           "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-          "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
           "alt": "",
           "width": 96,
           "height": 96,
@@ -208,7 +208,7 @@
         },
         "glow": {
           "exists": true,
-          "opacity": "0.380005",
+          "opacity": "0.38",
           "animationName": "ddw-hero-glow",
           "animationPlayState": "running"
         },
@@ -225,33 +225,33 @@
         "titleRect": {
           "left": 505.328125,
           "right": 886.671875,
-          "top": 490.7561950683594,
-          "bottom": 529.1468505859375,
+          "top": 491.015625,
+          "bottom": 529.40625,
           "width": 381.34375,
-          "height": 38.390655517578125,
+          "height": 38.390625,
           "centerX": 696,
-          "centerY": 509.95152282714844
+          "centerY": 510.2109375
         },
         "titleText": "How can I help you today?",
         "welcomeRect": {
           "left": 142,
           "right": 1138,
-          "top": 423.9593200683594,
-          "bottom": 962.8343200683594,
+          "top": 424.21875,
+          "bottom": 963.09375,
           "width": 996,
           "height": 538.875,
           "centerX": 640,
-          "centerY": 693.3968200683594
+          "centerY": 693.65625
         },
         "heroRowRect": {
           "left": 393.328125,
           "right": 886.671875,
-          "top": 461.9593200683594,
-          "bottom": 557.9593505859375,
+          "top": 462.21875,
+          "bottom": 558.21875,
           "width": 493.34375,
-          "height": 96.00003051757812,
+          "height": 96,
           "centerX": 640,
-          "centerY": 509.95933532714844
+          "centerY": 510.21875
         },
         "motionToggleCount": 0,
         "root": {
@@ -277,19 +277,19 @@
         "face": {
           "exists": true,
           "rect": {
-            "left": 418.04510498046875,
+            "left": 418.0450744628906,
             "right": 463.64605712890625,
-            "top": 486.20770263671875,
-            "bottom": 514.2216796875,
-            "width": 45.6009521484375,
+            "top": 486.46722412109375,
+            "bottom": 514.481201171875,
+            "width": 45.600982666015625,
             "height": 28.01397705078125,
-            "centerX": 440.8455810546875,
-            "centerY": 500.2146911621094
+            "centerX": 440.84556579589844,
+            "centerY": 500.4742126464844
           },
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "0%",
           "animationName": "ddw-face-active",
@@ -307,7 +307,7 @@
         },
         "glow": {
           "exists": true,
-          "opacity": "0.380005",
+          "opacity": "0.38",
           "animationName": "ddw-hero-glow",
           "animationPlayState": "running"
         }
@@ -367,19 +367,19 @@
         "face": {
           "exists": true,
           "rect": {
-            "left": 418.25506591796875,
-            "right": 463.8352355957031,
-            "top": 477.060546875,
-            "bottom": 504.7918395996094,
-            "width": 45.580169677734375,
-            "height": 27.731292724609375,
-            "centerX": 441.04515075683594,
-            "centerY": 490.9261932373047
+            "left": 418.0804138183594,
+            "right": 463.6783142089844,
+            "top": 478.23675537109375,
+            "bottom": 506.2030944824219,
+            "width": 45.597900390625,
+            "height": 27.966339111328125,
+            "centerX": 440.8793640136719,
+            "centerY": 492.2199249267578
           },
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "0%",
           "animationName": "ddw-face-active",
@@ -413,21 +413,21 @@
         "face": {
           "exists": true,
           "rect": {
-            "left": 418.30078125,
-            "right": 463.8756408691406,
-            "top": 476.7156982421875,
-            "bottom": 504.38543701171875,
-            "width": 45.574859619140625,
-            "height": 27.66973876953125,
-            "centerX": 441.0882110595703,
-            "centerY": 490.5505676269531
+            "left": 418.1037292480469,
+            "right": 463.6994934082031,
+            "top": 478.0858459472656,
+            "bottom": 506.02081298828125,
+            "width": 45.59576416015625,
+            "height": 27.934967041015625,
+            "centerX": 440.901611328125,
+            "centerY": 492.05332946777344
           },
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
-          "backgroundPositionX": "0%",
+          "backgroundPositionX": "37.5%",
           "animationName": "ddw-face-active",
           "animationDuration": "15s",
           "animationDelay": "0s",
@@ -611,7 +611,7 @@
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "0%",
           "animationName": "none",
@@ -675,14 +675,14 @@
           "centerY": 612.4453125
         },
         "bodyRect": {
-          "left": 199.7028350830078,
-          "right": 248.18167114257812,
-          "top": 567.18310546875,
-          "bottom": 615.6619262695312,
-          "width": 48.47883605957031,
-          "height": 48.47882080078125,
-          "centerX": 223.94225311279297,
-          "centerY": 591.4225158691406
+          "left": 199.67153930664062,
+          "right": 248.20074462890625,
+          "top": 567.1199951171875,
+          "bottom": 615.649169921875,
+          "width": 48.529205322265625,
+          "height": 48.5291748046875,
+          "centerX": 223.93614196777344,
+          "centerY": 591.3845825195312
         },
         "width": "48px",
         "height": "48px",
@@ -700,19 +700,19 @@
         "face": {
           "exists": true,
           "rect": {
-            "left": 212.57626342773438,
-            "right": 235.21047973632812,
-            "top": 579.685302734375,
-            "bottom": 593.4102172851562,
-            "width": 22.63421630859375,
-            "height": 13.72491455078125,
-            "centerX": 223.89337158203125,
-            "centerY": 586.5477600097656
+            "left": 212.55795288085938,
+            "right": 235.20623779296875,
+            "top": 579.6356201171875,
+            "bottom": 593.3842163085938,
+            "width": 22.648284912109375,
+            "height": 13.74859619140625,
+            "centerX": 223.88209533691406,
+            "centerY": 586.5099182128906
           },
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "75%",
           "animationName": "none",
@@ -727,7 +727,7 @@
         },
         "image": {
           "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-          "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
           "alt": "",
           "width": 48,
           "height": 48,
@@ -742,7 +742,7 @@
         },
         "glow": {
           "exists": true,
-          "opacity": "0.598851",
+          "opacity": "0.60774",
           "animationName": "ddw-avatar-pulse",
           "animationPlayState": "running"
         },
@@ -785,7 +785,7 @@
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "50%",
           "animationName": "ddw-face-ready",
@@ -836,14 +836,14 @@
             "centerY": 772.3359375
           },
           "bodyRect": {
-            "left": 199.7077178955078,
-            "right": 248.2922821044922,
-            "top": 566.0656433105469,
-            "bottom": 614.6502075195312,
-            "width": 48.584564208984375,
-            "height": 48.584564208984375,
+            "left": 199.7037811279297,
+            "right": 248.2962188720703,
+            "top": 566.0425415039062,
+            "bottom": 614.6349792480469,
+            "width": 48.592437744140625,
+            "height": 48.592437744140625,
             "centerX": 224,
-            "centerY": 590.3579254150391
+            "centerY": 590.3387603759766
           },
           "width": "48px",
           "height": "48px",
@@ -861,19 +861,19 @@
           "face": {
             "exists": true,
             "rect": {
-              "left": 212.6129913330078,
-              "right": 235.3870086669922,
-              "top": 578.5913696289062,
-              "bottom": 592.2557678222656,
-              "width": 22.774017333984375,
-              "height": 13.664398193359375,
+              "left": 212.61114501953125,
+              "right": 235.38885498046875,
+              "top": 578.5702819824219,
+              "bottom": 592.2369079589844,
+              "width": 22.7777099609375,
+              "height": 13.6666259765625,
               "centerX": 224,
-              "centerY": 585.4235687255859
+              "centerY": 585.4035949707031
             },
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "50%",
             "animationName": "ddw-face-active",
@@ -888,7 +888,7 @@
           },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
             "width": 48,
             "height": 48,
@@ -903,7 +903,7 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.469146",
+            "opacity": "0.471425",
             "animationName": "ddw-avatar-idle-glow",
             "animationPlayState": "running"
           },
@@ -1099,19 +1099,19 @@
           "face": {
             "exists": true,
             "rect": {
-              "left": 212.5712127685547,
-              "right": 235.42877197265625,
-              "top": 578.1141967773438,
-              "bottom": 591.8287353515625,
-              "width": 22.857559204101562,
-              "height": 13.71453857421875,
-              "centerX": 223.99999237060547,
-              "centerY": 584.9714660644531
+              "left": 212.5689239501953,
+              "right": 235.4310760498047,
+              "top": 578.0879516601562,
+              "bottom": 591.8052673339844,
+              "width": 22.862152099609375,
+              "height": 13.717315673828125,
+              "centerX": 224,
+              "centerY": 584.9466094970703
             },
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "0%",
             "animationName": "ddw-face-active",
@@ -1162,14 +1162,14 @@
           "centerY": 772.3359375
         },
         "bodyRect": {
-          "left": 199.60150146484375,
-          "right": 248.39849853515625,
-          "top": 565.4421691894531,
-          "bottom": 614.2391967773438,
-          "width": 48.7969970703125,
-          "height": 48.797027587890625,
+          "left": 199.59754943847656,
+          "right": 248.40245056152344,
+          "top": 565.4190063476562,
+          "bottom": 614.2239074707031,
+          "width": 48.804901123046875,
+          "height": 48.804901123046875,
           "centerX": 224,
-          "centerY": 589.8406829833984
+          "centerY": 589.8214569091797
         },
         "width": "48px",
         "height": "48px",
@@ -1187,19 +1187,19 @@
         "face": {
           "exists": true,
           "rect": {
-            "left": 212.56320190429688,
-            "right": 235.43679809570312,
-            "top": 578.0226440429688,
-            "bottom": 591.746826171875,
-            "width": 22.87359619140625,
-            "height": 13.72418212890625,
-            "centerX": 224,
-            "centerY": 584.8847351074219
+            "left": 212.5613555908203,
+            "right": 235.43865966796875,
+            "top": 578.0015258789062,
+            "bottom": 591.7279052734375,
+            "width": 22.877304077148438,
+            "height": 13.72637939453125,
+            "centerX": 224.00000762939453,
+            "centerY": 584.8647155761719
           },
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "0%",
           "animationName": "ddw-face-active",
@@ -1214,7 +1214,7 @@
         },
         "image": {
           "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-          "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
           "alt": "",
           "width": 48,
           "height": 48,
@@ -1229,7 +1229,7 @@
         },
         "glow": {
           "exists": true,
-          "opacity": "0.530616",
+          "opacity": "0.532902",
           "animationName": "ddw-avatar-idle-glow",
           "animationPlayState": "running"
         },
@@ -1323,7 +1323,7 @@
       "ok": true,
       "detail": {
         "cls": 0,
-        "lcp": 68
+        "lcp": 88
       }
     },
     {
@@ -1348,7 +1348,7 @@
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "37.5%",
             "animationName": "ddw-face-calm",
@@ -1405,34 +1405,34 @@
           "ariaLabel": "Pause animations",
           "ariaPressed": "false",
           "rect": {
-            "left": 199.95249938964844,
-            "right": 248.07716369628906,
-            "top": 1618.5201416015625,
-            "bottom": 1666.644775390625,
-            "width": 48.124664306640625,
-            "height": 48.1246337890625,
-            "centerX": 224.01483154296875,
-            "centerY": 1642.5824584960938
+            "left": 199.9527587890625,
+            "right": 248.07675170898438,
+            "top": 1619.0185546875,
+            "bottom": 1667.1424560546875,
+            "width": 48.123992919921875,
+            "height": 48.1239013671875,
+            "centerX": 224.01475524902344,
+            "centerY": 1643.0805053710938
           },
           "bubbleRect": {
             "left": 258,
             "right": 1038,
-            "top": 1638.292236328125,
-            "bottom": 1789.026611328125,
+            "top": 1638.79052734375,
+            "bottom": 1789.52490234375,
             "width": 780,
             "height": 150.734375,
             "centerX": 648,
-            "centerY": 1713.659423828125
+            "centerY": 1714.15771484375
           },
           "bodyRect": {
-            "left": 199.94973754882812,
-            "right": 248.0800018310547,
-            "top": 1618.502197265625,
-            "bottom": 1666.6324462890625,
-            "width": 48.13026428222656,
-            "height": 48.1302490234375,
-            "centerX": 224.0148696899414,
-            "centerY": 1642.5673217773438
+            "left": 199.9499969482422,
+            "right": 248.07960510253906,
+            "top": 1619.00048828125,
+            "bottom": 1667.1300048828125,
+            "width": 48.129608154296875,
+            "height": 48.1295166015625,
+            "centerX": 224.01480102539062,
+            "centerY": 1643.0652465820312
           },
           "width": "48px",
           "height": "48px",
@@ -1450,19 +1450,19 @@
           "face": {
             "exists": true,
             "rect": {
-              "left": 212.75872802734375,
-              "right": 235.29638671875,
-              "top": 1630.9117431640625,
-              "bottom": 1644.4716796875,
-              "width": 22.53765869140625,
-              "height": 13.5599365234375,
-              "centerX": 224.02755737304688,
-              "centerY": 1637.6917114257812
+              "left": 212.7586669921875,
+              "right": 235.296142578125,
+              "top": 1631.4097900390625,
+              "bottom": 1644.9696044921875,
+              "width": 22.5374755859375,
+              "height": 13.559814453125,
+              "centerX": 224.02740478515625,
+              "centerY": 1638.189697265625
             },
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "0%",
             "animationName": "ddw-face-calm",
@@ -1477,7 +1477,7 @@
           },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
             "width": 48,
             "height": 48,
@@ -1492,7 +1492,7 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.271602",
+            "opacity": "0.271603",
             "animationName": "ddw-avatar-calm-glow",
             "animationPlayState": "paused"
           },
@@ -1549,14 +1549,14 @@
             "centerY": 1709.2265625
           },
           "bodyRect": {
-            "left": 199.9720458984375,
-            "right": 248.0279541015625,
-            "top": 1613.9134521484375,
-            "bottom": 1661.9693603515625,
-            "width": 48.055908203125,
-            "height": 48.055908203125,
+            "left": 199.97158813476562,
+            "right": 248.02841186523438,
+            "top": 1613.9105224609375,
+            "bottom": 1661.9674072265625,
+            "width": 48.05682373046875,
+            "height": 48.056884765625,
             "centerX": 224,
-            "centerY": 1637.94140625
+            "centerY": 1637.93896484375
           },
           "width": "48px",
           "height": "48px",
@@ -1574,19 +1574,19 @@
           "face": {
             "exists": true,
             "rect": {
-              "left": 212.7368927001953,
-              "right": 235.2631072998047,
-              "top": 1626.3028564453125,
-              "bottom": 1639.818603515625,
-              "width": 22.526214599609375,
-              "height": 13.5157470703125,
-              "centerX": 224,
-              "centerY": 1633.0607299804688
+              "left": 212.73667907714844,
+              "right": 235.2633056640625,
+              "top": 1626.3001708984375,
+              "bottom": 1639.816162109375,
+              "width": 22.526626586914062,
+              "height": 13.5159912109375,
+              "centerX": 223.99999237060547,
+              "centerY": 1633.0581665039062
             },
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "0%",
             "animationName": "ddw-face-calm",
@@ -1601,7 +1601,7 @@
           },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
             "width": 48,
             "height": 48,
@@ -1616,7 +1616,7 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.286016",
+            "opacity": "0.286274",
             "animationName": "ddw-avatar-calm-glow",
             "animationPlayState": "running"
           },
@@ -1664,32 +1664,32 @@
           "rect": {
             "left": 200,
             "right": 248,
-            "top": 1894.23095703125,
-            "bottom": 1942.23095703125,
+            "top": 1894.2301025390625,
+            "bottom": 1942.2301025390625,
             "width": 48,
             "height": 48,
             "centerX": 224,
-            "centerY": 1918.23095703125
+            "centerY": 1918.2301025390625
           },
           "bubbleRect": {
             "left": 258,
             "right": 575.046875,
-            "top": 1913.99658203125,
-            "bottom": 2043.60595703125,
+            "top": 1913.9957275390625,
+            "bottom": 2043.6051025390625,
             "width": 317.046875,
             "height": 129.609375,
             "centerX": 416.5234375,
-            "centerY": 1978.80126953125
+            "centerY": 1978.8004150390625
           },
           "bodyRect": {
             "left": 200,
             "right": 248,
-            "top": 1894.23095703125,
-            "bottom": 1942.23095703125,
+            "top": 1894.2301025390625,
+            "bottom": 1942.2301025390625,
             "width": 48,
             "height": 48,
             "centerX": 224,
-            "centerY": 1918.23095703125
+            "centerY": 1918.2301025390625
           },
           "width": "48px",
           "height": "48px",
@@ -1709,17 +1709,17 @@
             "rect": {
               "left": 212.75,
               "right": 235.25,
-              "top": 1906.60595703125,
-              "bottom": 1920.10595703125,
+              "top": 1906.6051025390625,
+              "bottom": 1920.1051025390625,
               "width": 22.5,
               "height": 13.5,
               "centerX": 224,
-              "centerY": 1913.35595703125
+              "centerY": 1913.3551025390625
             },
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "0%",
             "animationName": "none",
@@ -1734,7 +1734,7 @@
           },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
             "width": 48,
             "height": 48,
@@ -1852,7 +1852,7 @@
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "75%",
           "animationName": "none",
@@ -1867,7 +1867,7 @@
         },
         "image": {
           "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-          "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
           "alt": "",
           "width": 48,
           "height": 48,
@@ -1919,32 +1919,32 @@
           "rect": {
             "left": 200,
             "right": 248,
-            "top": 2448.5257568359375,
-            "bottom": 2496.5257568359375,
+            "top": 2448.527099609375,
+            "bottom": 2496.527099609375,
             "width": 48,
             "height": 48,
             "centerX": 224,
-            "centerY": 2472.5257568359375
+            "centerY": 2472.527099609375
           },
           "bubbleRect": {
             "left": 258,
             "right": 674.234375,
-            "top": 2468.2913818359375,
-            "bottom": 2597.90087890625,
+            "top": 2468.292724609375,
+            "bottom": 2597.902099609375,
             "width": 416.234375,
-            "height": 129.6094970703125,
+            "height": 129.609375,
             "centerX": 466.1171875,
-            "centerY": 2533.0961303710938
+            "centerY": 2533.097412109375
           },
           "bodyRect": {
             "left": 200,
             "right": 248,
-            "top": 2448.5257568359375,
-            "bottom": 2496.5257568359375,
+            "top": 2448.527099609375,
+            "bottom": 2496.527099609375,
             "width": 48,
             "height": 48,
             "centerX": 224,
-            "centerY": 2472.5257568359375
+            "centerY": 2472.527099609375
           },
           "width": "48px",
           "height": "48px",
@@ -1964,17 +1964,17 @@
             "rect": {
               "left": 212.75,
               "right": 235.25,
-              "top": 2460.9007568359375,
-              "bottom": 2474.4007568359375,
+              "top": 2460.902099609375,
+              "bottom": 2474.402099609375,
               "width": 22.5,
               "height": 13.5,
               "centerX": 224,
-              "centerY": 2467.6507568359375
+              "centerY": 2467.652099609375
             },
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "0%",
             "animationName": "none",
@@ -1989,7 +1989,7 @@
           },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
             "width": 48,
             "height": 48,
@@ -2043,32 +2043,32 @@
           "rect": {
             "left": 200,
             "right": 248,
-            "top": 2950.920654296875,
-            "bottom": 2998.920654296875,
+            "top": 2950.922119140625,
+            "bottom": 2998.922119140625,
             "width": 48,
             "height": 48,
             "centerX": 224,
-            "centerY": 2974.920654296875
+            "centerY": 2974.922119140625
           },
           "bubbleRect": {
             "left": 258,
             "right": 705.96875,
-            "top": 2970.686279296875,
-            "bottom": 3020.483154296875,
+            "top": 2970.687744140625,
+            "bottom": 3020.484619140625,
             "width": 447.96875,
             "height": 49.796875,
             "centerX": 481.984375,
-            "centerY": 2995.584716796875
+            "centerY": 2995.586181640625
           },
           "bodyRect": {
             "left": 200,
             "right": 248,
-            "top": 2950.920654296875,
-            "bottom": 2998.920654296875,
+            "top": 2950.922119140625,
+            "bottom": 2998.922119140625,
             "width": 48,
             "height": 48,
             "centerX": 224,
-            "centerY": 2974.920654296875
+            "centerY": 2974.922119140625
           },
           "width": "48px",
           "height": "48px",
@@ -2088,17 +2088,17 @@
             "rect": {
               "left": 212.75,
               "right": 235.25,
-              "top": 2963.295654296875,
-              "bottom": 2976.795654296875,
+              "top": 2963.297119140625,
+              "bottom": 2976.797119140625,
               "width": 22.5,
               "height": 13.5,
               "centerX": 224,
-              "centerY": 2970.045654296875
+              "centerY": 2970.047119140625
             },
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "12.5%",
             "animationName": "ddw-face-calm",
@@ -2113,7 +2113,7 @@
           },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
             "width": 48,
             "height": 48,
@@ -2232,7 +2232,7 @@
           "display": "block",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "75%",
           "animationName": "none",
@@ -2247,7 +2247,7 @@
         },
         "image": {
           "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-          "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
           "alt": "",
           "width": 48,
           "height": 48,
@@ -2296,7 +2296,7 @@
       "name": "fallback:image-error-uses-static-face-hidden",
       "ok": true,
       "detail": {
-        "src": "http://127.0.0.1:50502/ui/brand/assistant-64.png",
+        "src": "http://127.0.0.1:53068/ui/brand/assistant-64.png",
         "naturalWidth": 64,
         "face": {
           "exists": true,
@@ -2313,7 +2313,7 @@
           "display": "none",
           "opacity": "1",
           "zIndex": "4",
-          "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
           "backgroundSize": "900% 100%",
           "backgroundPositionX": "0%",
           "animationName": "ddw-face-active",
@@ -2402,7 +2402,7 @@
             "display": "block",
             "opacity": "1",
             "zIndex": "4",
-            "backgroundImage": "url(\"http://127.0.0.1:50502/ui/brand/mini-warrior-ai-face-atlas.png\")",
+            "backgroundImage": "url(\"http://127.0.0.1:53068/ui/brand/mini-warrior-ai-face-atlas.png\")",
             "backgroundSize": "900% 100%",
             "backgroundPositionX": "0%",
             "animationName": "none",
@@ -2417,7 +2417,7 @@
           },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50502/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:53068/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
             "width": 48,
             "height": 48,
@@ -2860,67 +2860,67 @@
   "screenshots": [
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-hero-desktop.png",
-      "bytes": 196808
+      "bytes": 203500
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-hero-dark.png",
-      "bytes": 237194
+      "bytes": 236373
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-hero-mobile.png",
-      "bytes": 110772
+      "bytes": 110273
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-processing.png",
-      "bytes": 170956
+      "bytes": 170963
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-ready.png",
-      "bytes": 98060
+      "bytes": 98081
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-desktop.png",
-      "bytes": 207567
+      "bytes": 207572
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-mobile.png",
-      "bytes": 72592
+      "bytes": 72605
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-no-results.png",
-      "bytes": 70304
+      "bytes": 70298
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-fallback.png",
-      "bytes": 94936
+      "bytes": 95021
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-mobile-chat.png",
-      "bytes": 72934
+      "bytes": 72962
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-dark.png",
-      "bytes": 246678
+      "bytes": 246744
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-light.png",
-      "bytes": 221074
+      "bytes": 221447
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-ar-rtl.png",
-      "bytes": 217630
+      "bytes": 217617
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-zh-mobile.png",
-      "bytes": 192300
+      "bytes": 192062
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-preview-desktop.png",
-      "bytes": 1385657
+      "bytes": 1385231
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-v31-preview-mobile.png",
-      "bytes": 1972859
+      "bytes": 1971753
     }
   ],
   "pixel": {
@@ -3273,14 +3273,14 @@
   "performance": {
     "vitalsAfterFirst": {
       "cls": 0,
-      "lcp": 68
+      "lcp": 88
     },
     "resources": {
       "core": 1,
       "base": 1,
       "face": 1
     },
-    "networkRequests": 360
+    "networkRequests": 381
   },
   "checksByGroup": {
     "asset": {

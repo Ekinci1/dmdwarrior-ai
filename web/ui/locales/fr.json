@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "Source la plus pertinente",
   "answerLead": "D'après le contenu publié de DMDWarrior :",
-  "answerNoPassage": "Je n'ai pas trouvé de passage direct sûr. Veuillez consulter la source la plus pertinente ci-dessous."
+  "answerNoPassage": "Je n'ai pas trouvé de passage direct sûr. Veuillez consulter la source la plus pertinente ci-dessous.",
+  "analyticsConsentTitle": "Analyse facultative",
+  "analyticsConsentDescription": "Autoriser l’analyse anonyme des pages vues ? Les requêtes de recherche, les discussions et les données de santé ne sont jamais envoyées.",
+  "analyticsConsentAllow": "Autoriser l’analyse",
+  "analyticsConsentDecline": "Refuser",
+  "analyticsSettings": "Paramètres d’analyse",
+  "analyticsConsentClose": "Fermer"
 }

@@ -328,9 +328,14 @@ export async function mountSearchWidget(container, options = {}) {
 
   const composers = [];
   function createComposer(variant) {
-    const form = createEl(doc, 'form', `ddw-composer ddw-composer--${variant}`);
+    // Standalone page mode intentionally avoids <form> elements so GA4's
+    // automatic enhanced-measurement form tracking cannot attach to the AI
+    // composer. Keyboard (Enter) and the send button keep the same behavior;
+    // the WordPress widget keeps its native form (widget never loads GA).
+    const isPageMode = mode === 'page';
+    const form = createEl(doc, isPageMode ? 'div' : 'form', `ddw-composer ddw-composer--${variant}`);
     form.setAttribute('role', 'search');
-    form.noValidate = true;
+    if (!isPageMode) form.noValidate = true;
     const inputId = `${uid}-${variant}-input`;
     const hintId = `${uid}-${variant}-hint`;
     const errorId = `${uid}-${variant}-error`;
@@ -339,7 +344,7 @@ export async function mountSearchWidget(container, options = {}) {
     const box = createEl(doc, 'div', 'ddw-composer__box');
     const input = createEl(doc, 'textarea', 'ddw-composer__input');
     input.id = inputId;
-    input.name = 'query';
+    if (!isPageMode) input.name = 'query';
     input.rows = 2;
     input.maxLength = 250;
     input.placeholder = message(messages, 'composerPlaceholder');
@@ -349,7 +354,7 @@ export async function mountSearchWidget(container, options = {}) {
     input.setAttribute('enterkeyhint', 'send');
     input.spellcheck = false;
     const button = createEl(doc, 'button', 'ddw-send');
-    button.type = 'submit';
+    button.type = isPageMode ? 'button' : 'submit';
     button.setAttribute('aria-label', message(messages, 'sendLabel'));
     button.appendChild(createSvg(doc, 'ddw-send__icon', SEND_ICON_PATHS));
     box.append(input, button);
@@ -364,22 +369,29 @@ export async function mountSearchWidget(container, options = {}) {
     form.append(label, box, createFilterBar(), hint, error);
     const composer = { variant, form, input, button, hint, error, errorText };
     composers.push(composer);
-    input.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
-        event.preventDefault();
-        if (state === 'loading') return;
-        const text = input.value;
-        clearTransientInput(input);
-        handleQuery(text);
-      }
-    });
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+    const submitComposer = () => {
       if (state === 'loading') return;
       const text = input.value;
       clearTransientInput(input);
       handleQuery(text);
+    };
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        submitComposer();
+      }
     });
+    if (isPageMode) {
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        submitComposer();
+      });
+    } else {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitComposer();
+      });
+    }
     return composer;
   }
 
@@ -468,6 +480,13 @@ export async function mountSearchWidget(container, options = {}) {
   );
   footerCard.appendChild(footerInitiative);
   footer.appendChild(footerCard);
+  if (mode === 'page') {
+    const analyticsSettings = createEl(doc, 'button', 'ddw-footer__link ddw-analytics-settings', message(messages, 'analyticsSettings'));
+    analyticsSettings.type = 'button';
+    analyticsSettings.hidden = true;
+    analyticsSettings.setAttribute('hidden', '');
+    footer.appendChild(analyticsSettings);
+  }
   root.appendChild(main);
   root.appendChild(footer);
   root.setAttribute('data-ddw-mounted', '1');

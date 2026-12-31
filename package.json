@@ -38,6 +38,7 @@
     "verify:ui": "node scripts/verify/ui-browser-audit.mjs --write-docs",
     "verify:ui-refinement": "node scripts/verify/phase9-ui-refinement.mjs",
     "verify:mini-warrior": "node scripts/verify/phase9-mini-warrior.mjs",
+    "verify:analytics": "node scripts/verify/phase9-analytics-browser.mjs",
     "verify:phase8": "node scripts/verify/phase8-e2e.mjs",
     "verify:phase9": "node scripts/verify/phase9-e2e.mjs",
     "verify:relevance": "node scripts/verify/phase9-relevance-audit.mjs --write-docs && node scripts/verify/phase9-relevance-consistency.mjs --write-docs",

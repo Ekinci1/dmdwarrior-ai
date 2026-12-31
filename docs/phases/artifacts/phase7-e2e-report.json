@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:18:56.382Z",
+  "generatedAt": "2026-12-31T18:43:10.245Z",
   "indexVersion": "phase9-relevance-local-v1",
   "modelReady": true,
   "summary": {
@@ -31,7 +31,7 @@
       "query": "ali taghizadeh",
       "http": 200,
       "status": "ok",
-      "ms": 43.8,
+      "ms": 64.5,
       "count": 1,
       "top": "article:en:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
       "hit": true,
@@ -43,7 +43,7 @@
       "query": "Ali Taghizadeh",
       "http": 200,
       "status": "ok",
-      "ms": 43.1,
+      "ms": 123.8,
       "count": 1,
       "top": "article:en:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
       "hit": true,
@@ -55,7 +55,7 @@
       "query": "ali taghizadeh",
       "http": 200,
       "status": "ok",
-      "ms": 68.8,
+      "ms": 88.9,
       "count": 1,
       "top": "article:tr:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
       "hit": true,
@@ -67,7 +67,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 38.4,
+      "ms": 107.1,
       "count": 2,
       "top": "article:en:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -79,7 +79,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 50.7,
+      "ms": 82.5,
       "count": 2,
       "top": "article:tr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -91,7 +91,7 @@
       "query": "ENDEAVOR klinik çalışması",
       "http": 200,
       "status": "ok",
-      "ms": 56.6,
+      "ms": 97.8,
       "count": 1,
       "top": "clinical_trial:tr:elevidys-endeavor-phase-1-clinical-trial",
       "hit": true,
@@ -103,7 +103,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 47.2,
+      "ms": 74.7,
       "count": 2,
       "top": "article:zh:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -115,7 +115,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 61.7,
+      "ms": 89.5,
       "count": 1,
       "top": "clinical_trial:hi:elevidys-endeavor-phase-1-clinical-trial",
       "hit": true,
@@ -127,7 +127,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 55.4,
+      "ms": 89.3,
       "count": 2,
       "top": "article:es:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -139,7 +139,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 62.4,
+      "ms": 85.9,
       "count": 2,
       "top": "article:fr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -151,7 +151,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 57.4,
+      "ms": 104.8,
       "count": 2,
       "top": "article:de:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -163,7 +163,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 60.3,
+      "ms": 75.5,
       "count": 2,
       "top": "article:pt:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -175,7 +175,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 50.3,
+      "ms": 69.9,
       "count": 2,
       "top": "article:ru:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -187,7 +187,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 69.5,
+      "ms": 91.9,
       "count": 2,
       "top": "article:ar:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -199,7 +199,7 @@
       "query": "oğlum kabız oldu",
       "http": 200,
       "status": "ok",
-      "ms": 72.7,
+      "ms": 106.2,
       "count": 1,
       "top": "article:tr:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -211,7 +211,7 @@
       "query": "kabızlığın çözümü",
       "http": 200,
       "status": "ok",
-      "ms": 56.7,
+      "ms": 73.1,
       "count": 1,
       "top": "article:tr:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -223,7 +223,7 @@
       "query": "my son is constipated",
       "http": 200,
       "status": "ok",
-      "ms": 91.3,
+      "ms": 125.1,
       "count": 1,
       "top": "article:en:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -235,7 +235,7 @@
       "query": "我的儿子便秘",
       "http": 200,
       "status": "ok",
-      "ms": 30.8,
+      "ms": 68.3,
       "count": 1,
       "top": "article:zh:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -247,7 +247,7 @@
       "query": "मेरा बेटा कब्ज से पीड़ित है",
       "http": 200,
       "status": "ok",
-      "ms": 55.9,
+      "ms": 85.5,
       "count": 1,
       "top": "article:hi:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -259,7 +259,7 @@
       "query": "mi hijo está estreñido",
       "http": 200,
       "status": "ok",
-      "ms": 60.9,
+      "ms": 79,
       "count": 1,
       "top": "article:es:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -271,7 +271,7 @@
       "query": "mon fils est constipé",
       "http": 200,
       "status": "ok",
-      "ms": 83.8,
+      "ms": 109.6,
       "count": 1,
       "top": "article:fr:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -283,7 +283,7 @@
       "query": "mein Sohn ist verstopft",
       "http": 200,
       "status": "ok",
-      "ms": 56.3,
+      "ms": 102.2,
       "count": 1,
       "top": "article:de:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -295,7 +295,7 @@
       "query": "meu filho está constipado",
       "http": 200,
       "status": "ok",
-      "ms": 79.4,
+      "ms": 115.4,
       "count": 1,
       "top": "article:pt:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -307,7 +307,7 @@
       "query": "мой сын страдает запором",
       "http": 200,
       "status": "ok",
-      "ms": 63,
+      "ms": 72.7,
       "count": 1,
       "top": "article:ru:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -319,7 +319,7 @@
       "query": "ابني يعاني من الإمساك",
       "http": 200,
       "status": "ok",
-      "ms": 55.4,
+      "ms": 67.4,
       "count": 1,
       "top": "article:ar:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -453,70 +453,70 @@
       "name": "locale-file:en",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:tr",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:zh",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:hi",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:es",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:fr",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:de",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:pt",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:ru",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "locale-file:ar",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {

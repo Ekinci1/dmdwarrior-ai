@@ -155,5 +155,11 @@
   },
   "bestMatchingSource": "सबसे प्रासंगिक स्रोत",
   "answerLead": "DMDWarrior की प्रकाशित सामग्री के अनुसार:",
-  "answerNoPassage": "मुझे सुरक्षित सीधा अंश नहीं मिला। कृपया नीचे दिए गए सबसे प्रासंगिक स्रोत को देखें।"
+  "answerNoPassage": "मुझे सुरक्षित सीधा अंश नहीं मिला। कृपया नीचे दिए गए सबसे प्रासंगिक स्रोत को देखें।",
+  "analyticsConsentTitle": "वैकल्पिक एनालिटिक्स",
+  "analyticsConsentDescription": "क्या आप अनाम पृष्ठ-दृश्य एनालिटिक्स की अनुमति देते हैं? खोज प्रश्न, चैट और स्वास्थ्य विवरण कभी नहीं भेजे जाते।",
+  "analyticsConsentAllow": "एनालिटिक्स की अनुमति दें",
+  "analyticsConsentDecline": "अस्वीकार करें",
+  "analyticsSettings": "एनालिटिक्स सेटिंग्स",
+  "analyticsConsentClose": "बंद करें"
 }

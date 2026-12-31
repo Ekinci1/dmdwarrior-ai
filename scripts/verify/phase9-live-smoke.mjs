@@ -103,6 +103,30 @@ for (const locale of SUPPORTED_LOCALES) {
 }
 check('landing:10-unique-titles-descriptions', titles.size === 10 && descriptions.size === 10, { titles: titles.size, descriptions: descriptions.size });
 
+const landingCsp = await req('/', { headers: { 'User-Agent': 'DMDWarriorAI-phase9-live-smoke/1.0 (+https://ai.dmdwarrior.com)' } });
+const landingCspHeader = landingCsp.headers.get('content-security-policy') || '';
+check('analytics:landing-csp-exact-ga-origins', landingCsp.http === 200
+  && /script-src 'self' 'sha256-[A-Za-z0-9+/=]+' https:\/\/www\.googletagmanager\.com/.test(landingCspHeader)
+  && /connect-src 'self' https:\/\/www\.google-analytics\.com https:\/\/analytics\.google\.com https:\/\/region1\.google-analytics\.com https:\/\/www\.googletagmanager\.com/.test(landingCspHeader)
+  && !/unsafe-inline|unsafe-eval|\*/.test(landingCspHeader), landingCspHeader);
+const analyticsConsent = await req('/api/analytics-consent', { headers: { 'User-Agent': 'DMDWarriorAI-phase9-live-smoke/1.0 (+https://ai.dmdwarrior.com)' } });
+check('analytics:consent-eligibility-endpoint', analyticsConsent.http === 200
+  && analyticsConsent.json?.load === true && analyticsConsent.json?.measurementId === 'G-K8M49QXNXQ'
+  && analyticsConsent.json?.clientIp === undefined && analyticsConsent.json?.excludedConfigured === undefined
+  && analyticsConsent.headers.get('cache-control') === 'no-store'
+  && analyticsConsent.headers.get('set-cookie') === null
+  && /noindex/.test(analyticsConsent.headers.get('x-robots-tag') || ''), analyticsConsent.json);
+const analyticsGpc = await req('/api/analytics-consent', { headers: { 'User-Agent': 'DMDWarriorAI-phase9-live-smoke/1.0 (+https://ai.dmdwarrior.com)', 'Sec-GPC': '1' } });
+check('analytics:gpc-fail-closed', analyticsGpc.http === 200 && analyticsGpc.json?.load === false && analyticsGpc.json?.measurementId === undefined && analyticsGpc.headers.get('set-cookie') === null, analyticsGpc.json);
+const analyticsClient = await req('/ui/analytics.js', { headers: { Origin: 'https://dmdwarrior.com' } });
+check('analytics:client-asset-consent-gated', analyticsClient.http === 200 && /javascript/.test(analyticsClient.headers.get('content-type') || '')
+  && analyticsClient.text.includes('ANALYTICS_CONSENT_ENDPOINT') && analyticsClient.text.includes('createAnalyticsController')
+  && analyticsClient.text.includes('send_page_view: false') && analyticsClient.text.includes("cookie_domain: 'none'")
+  && analyticsClient.text.includes('ddw-analytics-consent') && analyticsClient.text.includes('openPreferences')
+  && analyticsClient.text.includes('suppressAnalyticsLinkClicks') && !analyticsClient.text.includes('google-analytics.com')
+  && analyticsClient.headers.get('access-control-allow-origin') === 'https://dmdwarrior.com'
+  && /noindex/.test(analyticsClient.headers.get('x-robots-tag') || ''), { bytes: analyticsClient.text.length });
+
 const robots = await req('/robots.txt');
 check('robots', robots.http === 200 && robots.text === 'User-agent: *\nAllow: /\nSitemap: https://ai.dmdwarrior.com/sitemap.xml\n' && !/^Disallow:/m.test(robots.text), robots.text);
 const sitemap = await req('/sitemap.xml');
@@ -110,7 +134,7 @@ const locs = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 check('sitemap:10-canonical', sitemap.http === 200 && locs.length === 10 && SUPPORTED_LOCALES.every((l) => locs.includes(canonicalUrl(l))), locs);
 
 const localeEn = await req('/ui/locales/en.json', { headers: { Origin: 'https://dmdwarrior.com' } });
-check('locale:phase9-keys', localeEn.http === 200 && localeEn.json?.headerHeadline === 'AI-Powered Duchenne Information Assistant' && localeEn.json?.filters?.all === 'All Sources' && typeof localeEn.json?.followUpTemplates?.exonVariant === 'string' && localeEn.headers.get('access-control-allow-origin') === 'https://dmdwarrior.com', { keys: Object.keys(localeEn.json || {}).length });
+check('locale:phase9-keys', localeEn.http === 200 && localeEn.json?.headerHeadline === 'AI-Powered Duchenne Information Assistant' && localeEn.json?.filters?.all === 'All Sources' && typeof localeEn.json?.followUpTemplates?.exonVariant === 'string' && typeof localeEn.json?.analyticsConsentTitle === 'string' && typeof localeEn.json?.analyticsConsentDescription === 'string' && typeof localeEn.json?.analyticsConsentAllow === 'string' && typeof localeEn.json?.analyticsConsentDecline === 'string' && typeof localeEn.json?.analyticsConsentClose === 'string' && typeof localeEn.json?.analyticsSettings === 'string' && localeEn.headers.get('access-control-allow-origin') === 'https://dmdwarrior.com', { keys: Object.keys(localeEn.json || {}).length });
 const uiApp = await req('/ui/ui-app.js', { headers: { Origin: 'https://dmdwarrior.com' } });
 check('ui:phase9-client-bundle', uiApp.http === 200 && uiApp.text.includes('ddw-filter') && uiApp.text.includes('ddw-followups') && /noindex/.test(uiApp.headers.get('x-robots-tag') || ''), { bytes: uiApp.text.length });
 
