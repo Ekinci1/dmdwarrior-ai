@@ -1,0 +1,1841 @@
+{
+  "generatedAt": "2026-12-31T13:40:51.967Z",
+  "browser": "chrome.exe",
+  "baseUrl": "http://127.0.0.1:50736",
+  "states": [
+    "idle",
+    "processing",
+    "ready",
+    "no-results",
+    "initializing",
+    "error",
+    "disabled"
+  ],
+  "asset": {
+    "path": "/ui/brand/mini-warrior-ai-512.png",
+    "fallbackPath": "/ui/brand/assistant-64.png",
+    "width": 512,
+    "height": 512,
+    "colorType": 6,
+    "bytes": 289969,
+    "gzipBytes": 289895,
+    "originalWidth": 1254,
+    "originalHeight": 1254,
+    "originalBytes": 1587746,
+    "fallbackBytes": 4980,
+    "sha256": "786dc15befb6f8e372c7a6c60b12c84c1453ec5561b6419baea0e993b519379d"
+  },
+  "checks": [
+    {
+      "name": "asset:web-512-served",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "bytes": 289969
+      }
+    },
+    {
+      "name": "asset:original-preserved",
+      "ok": true,
+      "detail": {
+        "bytes": 1587746
+      }
+    },
+    {
+      "name": "asset:fallback-preserved",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "asset:avatar-core-served",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "states:processing-loading",
+      "ok": true,
+      "detail": {
+        "avatar": {
+          "state": "processing",
+          "className": "ddw-mini-avatar ddw-mini-avatar--processing ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 573.78125,
+            "bottom": 617.78125,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 539.453125,
+            "top": 593.546875,
+            "bottom": 643.34375,
+            "width": 285.453125,
+            "height": 49.796875
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "ddw-avatar-think",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.42",
+            "animationName": "ddw-avatar-pulse"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "1",
+            "animationName": "ddw-avatar-orbit",
+            "display": "block"
+          }
+        },
+        "counts": {
+          "avatarCount": 1,
+          "activeCount": 1,
+          "staticCount": 0,
+          "userAvatars": 0,
+          "roleLabels": [
+            "DMDWarrior AI"
+          ]
+        },
+        "expectedRole": "DMDWarrior AI"
+      }
+    },
+    {
+      "name": "states:processing-animation-css",
+      "ok": true,
+      "detail": {
+        "wrapper": "ddw-avatar-think",
+        "image": "none",
+        "orbit": "ddw-avatar-orbit"
+      }
+    },
+    {
+      "name": "states:ready-one-shot",
+      "ok": true,
+      "detail": {
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "scrollWidth": 1280,
+          "bodyScrollWidth": 1280
+        },
+        "root": {
+          "theme": "light",
+          "dir": "ltr",
+          "lang": "en",
+          "busy": null
+        },
+        "htmlDir": "ltr",
+        "avatarCount": 1,
+        "activeCount": 1,
+        "staticCount": 0,
+        "avatars": [
+          {
+            "state": "ready",
+            "className": "ddw-mini-avatar ddw-mini-avatar--ready ddw-mini-avatar--active",
+            "active": true,
+            "static": false,
+            "fallback": false,
+            "ariaHidden": "true",
+            "rect": {
+              "left": 198.88050842285156,
+              "right": 245.11949157714844,
+              "top": 568.0050964355469,
+              "bottom": 614.2440795898438,
+              "width": 46.238983154296875,
+              "height": 46.238983154296875
+            },
+            "bubbleRect": {
+              "left": 254,
+              "right": 1034,
+              "top": 590.0501403808594,
+              "bottom": 959.6282958984375,
+              "width": 780,
+              "height": 369.5781555175781
+            },
+            "width": "44px",
+            "height": "44px",
+            "display": "block",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none",
+            "borderTopWidth": "0px",
+            "animationName": "ddw-avatar-ready",
+            "image": {
+              "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+              "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+              "alt": "",
+              "width": 44,
+              "height": 44,
+              "naturalWidth": 512,
+              "naturalHeight": 512,
+              "complete": true,
+              "objectFit": "contain",
+              "borderRadius": "0px",
+              "animationName": "none",
+              "alpha": {
+                "corner": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "center": 252
+              }
+            },
+            "glow": {
+              "exists": true,
+              "opacity": "0.637057",
+              "animationName": "ddw-avatar-ready-glow"
+            },
+            "orbit": {
+              "exists": true,
+              "opacity": "0",
+              "animationName": "none",
+              "display": "block"
+            }
+          }
+        ],
+        "latestAvatar": {
+          "state": "ready",
+          "className": "ddw-mini-avatar ddw-mini-avatar--ready ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 198.88050842285156,
+            "right": 245.11949157714844,
+            "top": 568.0050964355469,
+            "bottom": 614.2440795898438,
+            "width": 46.238983154296875,
+            "height": 46.238983154296875
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 1034,
+            "top": 590.0501403808594,
+            "bottom": 959.6282958984375,
+            "width": 780,
+            "height": 369.5781555175781
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "ddw-avatar-ready",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.637057",
+            "animationName": "ddw-avatar-ready-glow"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "block"
+          }
+        },
+        "userAvatars": 0,
+        "faviconHref": "/ui/brand/favicon-32.png",
+        "logoHref": "/ui/brand/dmdwarrior-logo-light.png",
+        "roleLabels": [
+          "DMDWarrior AI"
+        ],
+        "visibleText": "Skip to main content\nAI-Powered Duchenne Information Assistant\n\nExplore Duchenne research, treatments, clinical trials and everyday care with DMDWarrior AI.\n\nEN\nTR\nZH\nHI\nES\nFR\nDE\nPT\nRU\nAR\nHome\n|\nClinical Trials\n|\nDuchenne Dictionary\n|\nExon Deletion Tool\n|\nWhatsApp Channel\ni\n\nThis tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional.\n\nNew conversation\nYou\n\nWhat is exon skipping in Duchenne muscular dystrophy?\n\nDMDWarrior AI\n\nI couldn't find a safe direct passage. Please review the best matching source below.\n\nSOURCES\nDuchenne Dictionary\nBest matching source\n\nWhat does Exon Skipping mean in Duchenne (DMD)?\n\nDictionary term: Exon Skipping\n\nExon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.\n\nSuggested follow-up questions\n\nWhat is exon 44 skipping?\nWhich exon skipping therapies are approved?\nAre there ongoing exon skipping clinical trials?\nAsk a question\nAll Sources\nNews & Articles\nClinical Trials\nDuchenne Dictionary\nExon Deletion Tool\n\nEducational tool only — not medical advice.\n\nAbout Us\n·\nContact\n\n© 2024–2026 DMDWarrior. All rights reserved.\n\nAn initiative of DMDWarrior.com — Independent Global Duchenne Platform.",
+        "vitals": {
+          "cls": 0,
+          "lcp": 448
+        },
+        "full": true
+      }
+    },
+    {
+      "name": "states:trace-processing-ready-idle",
+      "ok": true,
+      "detail": [
+        {
+          "id": "av1",
+          "state": "processing",
+          "active": true,
+          "static": false,
+          "reason": "added"
+        },
+        {
+          "id": "av1",
+          "state": "processing",
+          "active": true,
+          "static": false,
+          "reason": "attribute"
+        },
+        {
+          "id": "av1",
+          "state": "processing",
+          "active": true,
+          "static": false,
+          "reason": "attribute"
+        },
+        {
+          "id": "av1",
+          "state": "idle",
+          "active": false,
+          "static": true,
+          "reason": "removed"
+        },
+        {
+          "id": "av1",
+          "state": "idle",
+          "active": false,
+          "static": true,
+          "reason": "attribute"
+        },
+        {
+          "id": "av1",
+          "state": "idle",
+          "active": false,
+          "static": true,
+          "reason": "attribute"
+        },
+        {
+          "id": "av2",
+          "state": "ready",
+          "active": true,
+          "static": false,
+          "reason": "added"
+        },
+        {
+          "id": "av2",
+          "state": "ready",
+          "active": true,
+          "static": false,
+          "reason": "attribute"
+        },
+        {
+          "id": "av2",
+          "state": "ready",
+          "active": true,
+          "static": false,
+          "reason": "attribute"
+        },
+        {
+          "id": "av2",
+          "state": "idle",
+          "active": true,
+          "static": false,
+          "reason": "attribute"
+        },
+        {
+          "id": "av2",
+          "state": "idle",
+          "active": true,
+          "static": false,
+          "reason": "attribute"
+        }
+      ]
+    },
+    {
+      "name": "states:idle-settled-active",
+      "ok": true,
+      "detail": {
+        "settled": {
+          "state": "idle",
+          "className": "ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 567.78125,
+            "bottom": 611.78125,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 1034,
+            "top": 587.546875,
+            "bottom": 957.125,
+            "width": 780,
+            "height": 369.578125
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "ddw-avatar-idle",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.300725",
+            "animationName": "ddw-avatar-idle-glow"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "block"
+          }
+        },
+        "all": [
+          {
+            "state": "idle",
+            "static": false,
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "a11y:avatar-decorative-no-duplicate-role",
+      "ok": true,
+      "detail": {
+        "roleLabels": [
+          "DMDWarrior AI"
+        ]
+      }
+    },
+    {
+      "name": "performance:no-avatar-requests-or-keepalive",
+      "ok": true,
+      "detail": {
+        "extra": []
+      }
+    },
+    {
+      "name": "performance:avatar-assets-loaded-once",
+      "ok": true,
+      "detail": [
+        "http://127.0.0.1:50736/ui/avatar-core.js",
+        "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png"
+      ]
+    },
+    {
+      "name": "performance:cls-with-avatar",
+      "ok": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 448
+      }
+    },
+    {
+      "name": "lifecycle:old-avatar-static-while-processing",
+      "ok": true,
+      "detail": {
+        "old": {
+          "state": "idle",
+          "className": "ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--static",
+          "active": false,
+          "static": true,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 567.78125,
+            "bottom": 611.78125,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 1034,
+            "top": 587.546875,
+            "bottom": 957.125,
+            "width": 780,
+            "height": 369.578125
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.3",
+            "animationName": "none"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "block"
+          }
+        },
+        "loading": {
+          "state": "processing",
+          "className": "ddw-mini-avatar ddw-mini-avatar--processing ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 1070.6875,
+            "bottom": 1114.6875,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 539.453125,
+            "top": 1090.453125,
+            "bottom": 1140.25,
+            "width": 285.453125,
+            "height": 49.796875
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "ddw-avatar-think",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.42",
+            "animationName": "ddw-avatar-pulse"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "1",
+            "animationName": "ddw-avatar-orbit",
+            "display": "block"
+          }
+        }
+      }
+    },
+    {
+      "name": "lifecycle:one-active-avatar-after-followup",
+      "ok": true,
+      "detail": [
+        {
+          "state": "idle",
+          "static": true,
+          "active": false,
+          "animation": "none"
+        },
+        {
+          "state": "idle",
+          "static": false,
+          "active": true,
+          "animation": "none"
+        }
+      ]
+    },
+    {
+      "name": "states:no-results-one-shot",
+      "ok": true,
+      "detail": {
+        "avatar": {
+          "state": "no-results",
+          "className": "ddw-mini-avatar ddw-mini-avatar--no-results ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 199.86485290527344,
+            "right": 244.21707153320312,
+            "top": 1619.1746826171875,
+            "bottom": 1663.52685546875,
+            "width": 44.35221862792969,
+            "height": 44.3521728515625
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 1034,
+            "top": 1638.9320068359375,
+            "bottom": 1789.6663818359375,
+            "width": 780,
+            "height": 150.734375
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "ddw-avatar-no-results",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.404275",
+            "animationName": "ddw-avatar-no-results-glow"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "block"
+          }
+        },
+        "avatarCount": 3
+      }
+    },
+    {
+      "name": "states:no-results-settled-static",
+      "ok": true,
+      "detail": {
+        "settled": {
+          "state": "no-results",
+          "className": "ddw-mini-avatar ddw-mini-avatar--no-results ddw-mini-avatar--static",
+          "active": false,
+          "static": true,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 1614.09375,
+            "bottom": 1658.09375,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 1034,
+            "top": 1633.859375,
+            "bottom": 1784.59375,
+            "width": 780,
+            "height": 150.734375
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.22",
+            "animationName": "none"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "block"
+          }
+        },
+        "avatarCount": 3,
+        "text": {
+          "text": "I couldn't find enough published DMDWarrior content for that question. Could you try rephrasing it or asking about a different topic?",
+          "cards": 0,
+          "suggestions": 3
+        }
+      }
+    },
+    {
+      "name": "states:error-static-avatar-and-retry-preserved",
+      "ok": true,
+      "detail": {
+        "avatar": {
+          "state": "error",
+          "className": "ddw-mini-avatar ddw-mini-avatar--error ddw-mini-avatar--static",
+          "active": false,
+          "static": true,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 1898.15625,
+            "bottom": 1942.15625,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 571.046875,
+            "top": 1917.921875,
+            "bottom": 2047.53125,
+            "width": 317.046875,
+            "height": 129.609375
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.3",
+            "animationName": "none"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "none"
+          }
+        },
+        "errorState": {
+          "role": "alert",
+          "title": "Search could not be completed",
+          "text": "Check your internet connection and try again.",
+          "retry": "Try again"
+        }
+      }
+    },
+    {
+      "name": "lifecycle:retry-processing-and-previous-static",
+      "ok": true,
+      "detail": {
+        "state": "processing",
+        "className": "ddw-mini-avatar ddw-mini-avatar--processing ddw-mini-avatar--active",
+        "active": true,
+        "static": false,
+        "fallback": false,
+        "ariaHidden": "true",
+        "rect": {
+          "left": 200,
+          "right": 244,
+          "top": 1898.15625,
+          "bottom": 1942.15625,
+          "width": 44,
+          "height": 44
+        },
+        "bubbleRect": {
+          "left": 254,
+          "right": 539.453125,
+          "top": 1917.921875,
+          "bottom": 1967.71875,
+          "width": 285.453125,
+          "height": 49.796875
+        },
+        "width": "44px",
+        "height": "44px",
+        "display": "block",
+        "borderRadius": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderTopWidth": "0px",
+        "animationName": "ddw-avatar-think",
+        "image": {
+          "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+          "alt": "",
+          "width": 44,
+          "height": 44,
+          "naturalWidth": 512,
+          "naturalHeight": 512,
+          "complete": true,
+          "objectFit": "contain",
+          "borderRadius": "0px",
+          "animationName": "none",
+          "alpha": {
+            "corner": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "center": 252
+          }
+        },
+        "glow": {
+          "exists": true,
+          "opacity": "0.42",
+          "animationName": "ddw-avatar-pulse"
+        },
+        "orbit": {
+          "exists": true,
+          "opacity": "1",
+          "animationName": "ddw-avatar-orbit",
+          "display": "block"
+        }
+      }
+    },
+    {
+      "name": "states:disabled-static-and-error-copy-preserved",
+      "ok": true,
+      "detail": {
+        "avatar": {
+          "state": "disabled",
+          "className": "ddw-mini-avatar ddw-mini-avatar--disabled ddw-mini-avatar--static",
+          "active": false,
+          "static": true,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 2452.453125,
+            "bottom": 2496.453125,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 670.234375,
+            "top": 2472.21875,
+            "bottom": 2601.828125,
+            "width": 416.234375,
+            "height": 129.609375
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.3",
+            "animationName": "none"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "none"
+          }
+        },
+        "text": "The search service is temporarily unavailable. Please try again."
+      }
+    },
+    {
+      "name": "states:initializing-preparing-preserved",
+      "ok": true,
+      "detail": {
+        "avatar": {
+          "state": "initializing",
+          "className": "ddw-mini-avatar ddw-mini-avatar--initializing ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 2950.135498046875,
+            "bottom": 2994.135498046875,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 701.96875,
+            "top": 2969.901123046875,
+            "bottom": 3019.697998046875,
+            "width": 447.96875,
+            "height": 49.796875
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.280207",
+            "animationName": "ddw-avatar-init-glow"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0.72",
+            "animationName": "ddw-avatar-orbit",
+            "display": "block"
+          }
+        },
+        "preparingState": {
+          "exists": true,
+          "dataState": "preparing",
+          "text": "Preparing the search index. This can take a few seconds…"
+        }
+      }
+    },
+    {
+      "name": "states:initializing-resumes-processing-after-wait",
+      "ok": true,
+      "detail": {
+        "initCount": 2
+      }
+    },
+    {
+      "name": "states:initializing-auto-retry-request-count",
+      "ok": true,
+      "detail": {
+        "initCount": 2
+      }
+    },
+    {
+      "name": "lifecycle:cancel-processing-active",
+      "ok": true,
+      "detail": {
+        "state": "processing",
+        "className": "ddw-mini-avatar ddw-mini-avatar--processing ddw-mini-avatar--active",
+        "active": true,
+        "static": false,
+        "fallback": false,
+        "ariaHidden": "true",
+        "rect": {
+          "left": 200,
+          "right": 244,
+          "top": 3450.96875,
+          "bottom": 3494.96875,
+          "width": 44,
+          "height": 44
+        },
+        "bubbleRect": {
+          "left": 254,
+          "right": 539.453125,
+          "top": 3470.734375,
+          "bottom": 3520.53125,
+          "width": 285.453125,
+          "height": 49.796875
+        },
+        "width": "44px",
+        "height": "44px",
+        "display": "block",
+        "borderRadius": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderTopWidth": "0px",
+        "animationName": "ddw-avatar-think",
+        "image": {
+          "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+          "alt": "",
+          "width": 44,
+          "height": 44,
+          "naturalWidth": 512,
+          "naturalHeight": 512,
+          "complete": true,
+          "objectFit": "contain",
+          "borderRadius": "0px",
+          "animationName": "none",
+          "alpha": {
+            "corner": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "center": 252
+          }
+        },
+        "glow": {
+          "exists": true,
+          "opacity": "0.42",
+          "animationName": "ddw-avatar-pulse"
+        },
+        "orbit": {
+          "exists": true,
+          "opacity": "1",
+          "animationName": "ddw-avatar-orbit",
+          "display": "block"
+        }
+      }
+    },
+    {
+      "name": "lifecycle:new-conversation-cancels-and-stale-response-ignored",
+      "ok": true,
+      "detail": {
+        "welcomeHidden": false,
+        "conversationHidden": true,
+        "logChildren": 0,
+        "avatarCount": 0,
+        "busy": false,
+        "url": "/",
+        "animations": 0
+      }
+    },
+    {
+      "name": "fallback:image-error-uses-static-assistant-avatar",
+      "ok": true,
+      "detail": {
+        "src": "http://127.0.0.1:50736/ui/brand/assistant-64.png",
+        "natural": 64,
+        "state": "idle"
+      }
+    },
+    {
+      "name": "reduced-motion:loading-static",
+      "ok": true,
+      "detail": {
+        "avatar": {
+          "state": "processing",
+          "className": "ddw-mini-avatar ddw-mini-avatar--processing ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 567.78125,
+            "bottom": 611.78125,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 539.453125,
+            "top": 587.546875,
+            "bottom": 637.34375,
+            "width": 285.453125,
+            "height": 49.796875
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.34",
+            "animationName": "none"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "1",
+            "animationName": "none",
+            "display": "none"
+          }
+        },
+        "animationCount": 0
+      }
+    },
+    {
+      "name": "reduced-motion:reply-static-and-text-preserved",
+      "ok": true,
+      "detail": {
+        "avatar": {
+          "state": "idle",
+          "className": "ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 244,
+            "top": 567.78125,
+            "bottom": 611.78125,
+            "width": 44,
+            "height": 44
+          },
+          "bubbleRect": {
+            "left": 254,
+            "right": 1034,
+            "top": 587.546875,
+            "bottom": 957.125,
+            "width": 780,
+            "height": 369.578125
+          },
+          "width": "44px",
+          "height": "44px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 44,
+            "height": 44,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.34",
+            "animationName": "none"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "none"
+          }
+        },
+        "text": "I couldn't find a safe direct passage. Please review the best matching source below.",
+        "animationCount": 0
+      }
+    },
+    {
+      "name": "responsive:320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 36,
+        "actual": {
+          "width": "36px",
+          "height": "36px"
+        },
+        "scrollWidth": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "name": "responsive:375",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 36,
+        "actual": {
+          "width": "36px",
+          "height": "36px"
+        },
+        "scrollWidth": 375,
+        "viewport": 375
+      }
+    },
+    {
+      "name": "responsive:768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 40,
+        "actual": {
+          "width": "40px",
+          "height": "40px"
+        },
+        "scrollWidth": 768,
+        "viewport": 768
+      }
+    },
+    {
+      "name": "responsive:1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 44,
+        "actual": {
+          "width": "44px",
+          "height": "44px"
+        },
+        "scrollWidth": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "name": "responsive:1920",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 44,
+        "actual": {
+          "width": "44px",
+          "height": "44px"
+        },
+        "scrollWidth": 1920,
+        "viewport": 1920
+      }
+    },
+    {
+      "name": "themes:dark-switch-no-refetch",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "theme": "dark",
+        "state": "idle",
+        "extraRequests": []
+      }
+    },
+    {
+      "name": "locale:en:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "en",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:tr:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "tr",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:zh:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "zh-Hans",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:hi:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "hi",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:es:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "es",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:fr:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "fr",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:de:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "de",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:pt:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "pt-BR",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:ru:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "ru",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:ar:avatar-conversation",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "rtl",
+        "lang": "ar",
+        "state": "idle",
+        "placementOk": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "locale:zh:long-followup-mobile-no-overflow",
+      "ok": true,
+      "detail": {
+        "avatarCount": 2,
+        "activeCount": 1,
+        "staticCount": 1,
+        "scrollWidth": 320,
+        "viewport": 320,
+        "size": "36px"
+      }
+    },
+    {
+      "name": "runtime:no-page-exceptions",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "runtime:no-csp-errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "runtime:no-raw-locale-keys",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-processing.png",
+      "bytes": 129592
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-ready.png",
+      "bytes": 104807
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-desktop.png",
+      "bytes": 205169
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-no-results.png",
+      "bytes": 75611
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-fallback.png",
+      "bytes": 182608
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-mobile.png",
+      "bytes": 51088
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-dark.png",
+      "bytes": 244477
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-light.png",
+      "bytes": 214444
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-ar-rtl.png",
+      "bytes": 207982
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-zh-mobile.png",
+      "bytes": 185458
+    }
+  ],
+  "locales": {
+    "en": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "en",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "tr": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "tr",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "zh": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "zh-Hans",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "hi": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "hi",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "es": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "es",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "fr": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "fr",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "de": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "de",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "pt": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "pt-BR",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "ru": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "ru",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    },
+    "ar": {
+      "ok": true,
+      "dir": "rtl",
+      "lang": "ar",
+      "state": "idle",
+      "placementOk": true,
+      "width": "44px"
+    }
+  },
+  "responsive": {
+    "320": {
+      "ok": true,
+      "expected": 36,
+      "actual": {
+        "width": "36px",
+        "height": "36px"
+      },
+      "scrollWidth": 320,
+      "viewport": 320
+    },
+    "375": {
+      "ok": true,
+      "expected": 36,
+      "actual": {
+        "width": "36px",
+        "height": "36px"
+      },
+      "scrollWidth": 375,
+      "viewport": 375
+    },
+    "768": {
+      "ok": true,
+      "expected": 40,
+      "actual": {
+        "width": "40px",
+        "height": "40px"
+      },
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    "1280": {
+      "ok": true,
+      "expected": 44,
+      "actual": {
+        "width": "44px",
+        "height": "44px"
+      },
+      "scrollWidth": 1280,
+      "viewport": 1280
+    },
+    "1920": {
+      "ok": true,
+      "expected": 44,
+      "actual": {
+        "width": "44px",
+        "height": "44px"
+      },
+      "scrollWidth": 1920,
+      "viewport": 1920
+    }
+  },
+  "themes": {
+    "dark": {
+      "ok": true,
+      "theme": "dark",
+      "state": "idle",
+      "extraRequests": []
+    }
+  },
+  "summary": {
+    "checks": 48,
+    "passed": 48,
+    "failed": 0,
+    "allPass": true
+  },
+  "performance": {
+    "vitalsAfterFirst": {
+      "cls": 0,
+      "lcp": 448
+    },
+    "resourcesMini": [
+      "http://127.0.0.1:50736/ui/avatar-core.js",
+      "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png"
+    ],
+    "assetGzipBytes": 289895,
+    "networkRequests": 287
+  },
+  "checksByGroup": {
+    "asset": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "states": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "a11y": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "performance": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "lifecycle": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "fallback": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "reduced-motion": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "responsive": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "themes": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "locale": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0
+    },
+    "runtime": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  }
+}

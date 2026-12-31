@@ -872,3 +872,88 @@ Referans footer içeriği: `Educational tool only — not medical advice.` → `
 - **SEO / 10 dil / cold start:** `verify:live:phase8` 10 dil SSR/SEO/redirect/robots/sitemap/CORS/CSP/CSP hash ve `verify:live:phase9` H1/locale/bundle kontrolleri geçti. Deploy sırasında `503 initializing/loading_model` → `200` gözlendi; ayrıca ~345 saniye boşta kalma sonrası `/` ve `/tr` **200 HTML** (ham JSON değil, H1 mevcut), `/health` **200** (`live-20261231T063806Z`, 9030/40736, hybrid, modelReady true), `/api/search` **200** (`DMD'de öğrenme güçlüğü` → ilk sonuç `article:tr:learning-disabilities-in-duchenne-muscular-dystrophy`) döndü; ham JSON/service unavailable gözlenmedi.
 - **Korunan durum / rollback:** Canlı snapshot **`live-20261231T063806Z`** (9.030 doc / 40.736 chunk) değişmedi; `DATA_DIR`, `MODEL_DIR`, record store, inventory, checkpoint, pending, LAST_GOOD, Cron Job yapılandırması ve WordPress'e dokunulmadı. Rollback hedefleri: bu değişiklik öncesi canlı kod **`c8e7992`** / docs `d6cdc53` (veya ilk feature commit `ea70600`), snapshot `live-20261230T183009Z` / `live-20261231T063806Z`, mevcut backup'lar; snapshot değişmediği için veri rollback gerekmez.
 - **Gate 9 / kapsam:** Gate 9 gerçek zamanlanmış cron çalışması + yeni/güncellenmiş DMDWarrior içeriğinin otomatik keşfi/indekslenmesi + canlı arama + canlı excerpt kanıtı beklediği için **kapatılmadı**. Phase 10/11 başlatılmadı; minör maddeler P10-28 (çok dilli doğal dil/yazım kapsamı), P10-29 (tanımsız konu ek ilgili kaynak politikası), P10-30 (cache RSS/latency izleme) backlog'a kaydedildi.
+
+## 28. Mini Warrior AI — Dynamic Assistant Avatar & Visual Intelligence (31 Aralık 2026 — yerel uygulama; görsel onay bekliyor)
+
+### 28.1 Kapsam ve durum
+
+Bu bölüm, DMDWarrior AI sohbet asistanı için ürün sahibinin sağladığı Mini Warrior AI karakterinin yerel uygulama, test, performans ve görsel doğrulama kayıtlarını içerir. **Yerel uygulama ve testler tamamlandı; ürün sahibinin görsel onayı bekleniyor. Görsel onay öncesi commit, push veya production deploy YAPILMADI.** Canlı production kodu `11810d1`, canlı snapshot `live-20261231T063806Z`, `DATA_DIR`/`MODEL_DIR`, Cron Job/otomatik indeksleme, WordPress ve diğer DMDWarrior uygulamaları değişmedi. Arama motoru, concept matching, reranker, retrieval, cevap/excerpt seçimi, tıbbi güvenlik mekanizmaları ve API sözleşmesi değiştirilmedi; snapshot rebuild/yeni bağımlılık/ücretli servis/Phase 10-11 yok; ek aylık maliyet **0 USD**.
+
+### 28.2 Karakter asset'i ve optimizasyon
+
+- **Orijinal (korunuyor):** Ürün sahibinin sağladığı `Mini Warrior AI.png` — **1254 × 1254**, 8-bit RGBA PNG, **1.587.746 bayt**, SHA-256 `3a08004a36ff6ad849730a99a31cc6168504fd9c08db487d8d3e587ec55717ae`; `docs/phases/artifacts/mini-warrior-ai-original.png` olarak birebir korundu.
+- **Web asset'i:** `web/ui/brand/mini-warrior-ai-512.png` — **512 × 512**, 8-bit RGBA PNG (color type 6, transparan arka plan), **289.969 bayt (~283 KB)**; orijinale göre **%81,7 daha küçük**; SHA-256 `786dc15befb6f8e372c7a6c60b12c84c1453ec5561b6419baea0e993b519379d`.
+- **İşleme:** Mevcut çalışma ortamındaki `sharp` (yalnızca `@huggingface/transformers` üzerinden gelen mevcut bağımlılık; `package.json` bağımlılıklarına eklenmedi) ile 1:1 en-boy oranı korunarak `fit: contain` + `lanczos3` küçültme; kırpma/deformasyon/yeni arka plan yok; lossless PNG (`compressionLevel: 9`, `adaptiveFiltering: true`, `palette: false`) ve metadata temizliği. Sonuçta transparent pixel oranı korundu (%41 tamamen transparan; köşe alpha 0, merkez alpha 252); pelerin, zırh, yüz ve gözler orijinal tasarımla aynı. Görsel işleme için yeni production bağımlılığı eklenmedi.
+- **Dokunulmayan görseller:** Site favicon'u (`favicon-32/180/512.png`), header logoları (`dmdwarrior-logo-light/dark.png`), kullanıcı mesaj avatarı, SEO/OG/sosyal medya görselleri ve diğer DMDWarrior uygulama logoları değiştirilmedi. Eski `assistant-64.png` dosyası **fallback** olarak korundu.
+
+### 28.3 Değişen / eklenen dosyalar
+
+- **Yeni:** `web/ui/avatar-core.js` (DOM'suz state/class/motion yardımcıları), `web/ui/brand/mini-warrior-ai-512.png` (web karakteri), `docs/phases/artifacts/mini-warrior-ai-original.png` (orijinal yüksek çözünürlüklü kaynak), `scripts/verify/phase9-mini-warrior.mjs` (yeni browser görsel/state denetimi), `tests/ui/avatar-core.test.js` (5 yeni frontend/asset testi), `docs/phases/artifacts/phase9-mini-warrior.json` + `phase9-mini-warrior-*.png` + `phase9-mini-warrior-animation-preview.html`.
+- **Değişen:** `web/ui/ui-app.js` (avatar bileşeni, state/lifecycle/fallback entegrasyonu; API/arama kodu yok), `web/ui/app.css` (yalnız `.ddw-*` kapsamlı avatar stilleri/keyframes/reduced-motion/dark tema), `scripts/verify/build-check.mjs` (yeni runtime dosyalarının deploy build kontrolü), `scripts/verify/ui-browser-audit.mjs` (asset ölçüm listesi ve güncel browser görselleri), `tests/ui/server-ui.test.js` (yeni assetlerin 200/cache kontrolü), `package.json` (`verify:mini-warrior`), bu rapor ve `PROJECT-STATUS.md`. Doğrulama koşularının yeniden ürettiği mevcut Phase 6/7/8/9 artifact'ları ve `phase8-preview-*.png` görselleri de çalışma ağacında güncellendi (commit edilmedi).
+
+### 28.4 Yerel avatar state sistemi (gerçek uygulama durumları)
+
+| State | Gerçek tetikleyici | Görsel davranış |
+|---|---|---|
+| `idle` | Yanıt `ready` animasyonu bittikten sonra güncel asistan avatarı; geçmiş avatarlar `--static` | Yumuşak nefes alma + hafif ışık/glow nabzı; tarihsel avatarlarda animasyon yok |
+| `processing` | `POST /api/search` isteği sürerken loading mesajı | Tek gerçek işlem durumu; hafif düşünme hareketi, kırmızı enerji halkası/parçacıkları, mavi-kırmızı ışık |
+| `ready` | Başarılı yanıt (`reply.kind === 'ok'`) eklendiğinde | 560 ms tek seferlik yumuşak yükselme/ışık; `animationend` sonrası `idle`'a geçer; cevap gösterimi beklenmez |
+| `no-results` | `reply.kind === 'no_results'` | 520 ms tek seferlik hafif baş eğme + ışık azalması; ardından `--static` no-results görünümü |
+| `initializing` | API `503 service_initializing` döndürüp mevcut sınırlı retry/preparing akışı çalışırken | Sakin mavi/kırmızı ışık + yavaş halka; mevcut `assistantPreparing` metni ve retry politikası korunur |
+| `error` | Ağ/sunucu/zaman aşımı veya retry sonrası gerçek hata | Statik, sakin karakter; mevcut hata mesajı ve Try Again mekanizması korunur |
+| `disabled` | API `503 service_disabled` (kill switch) | Statik, sakin karakter; mevcut hata metni korunur, animasyon teknik hatayı gizlemez |
+
+- API tek bir arama isteği sunduğu için **`analyzing` ve `searching` ayrı gösterilmedi; tek dürüst `processing` state'inde birleştirildi.** Yapay `setTimeout`/interval aşamaları eklenmedi; yeni timer/keepalive yoktur (mevcut retry timer'ı dışında).
+- Yalnızca güncel aktif asistan avatarı animasyonludur. Yeni mesaj/retry başladığında önceki avatar `--static` olur; tüm eski sohbet avatarları statiktir. `New Conversation` aktif isteği iptal eder, animasyonu sonlandırır, state/log'u temizler; eski/iptal edilmiş isteklerin yanıtları `requestSeq` sayesinde güncel avatarı etkilemez.
+- `clarify` yanıtları aktif `idle` avatar ile gösterilir; tıbbi tavsiye/`no-results`/hata akışlarındaki mevcut erişilebilir `role=status/alert`, metinler ve odak davranışı korundu.
+
+### 28.5 Animasyon, erişilebilirlik ve performans uygulaması
+
+- **CSS-only mimari:** Native `@keyframes`, `transform`, `opacity`, kontrollü `filter: drop-shadow()`, pseudo-elementler ve CSS custom properties kullanıldı; GIF/Lottie/WebGL/Three.js/animasyon kütüphanesi eklenmedi. Tüm seçiciler `.ddw-mini-avatar`, `__image`, `__glow`, `__orbit` ve `--idle/--processing/--ready/--no-results/--initializing/--error/--disabled/--static/--active/--fallback/--unavailable` sınıflarıyla **`.ddw-*` kapsamlıdır**.
+- **Boyut ve düzen:** Masaüstü **44 × 44**, tablet (≤1024 px) **40 × 40**, mobil (≤680 px) **36 × 36**; sabit `inline-size/block-size` rezervasyonu, `object-fit: contain`, şeffaf arka plan, çerçeve/kart arka planı yok, dairesel kırpma yok; pelerin ve kafa tamamen görünür. `avatar` bileşeni dekoratif olduğundan `aria-hidden="true"` ve `img alt=""`; sistem durumu yalnızca renk/animasyonla değil mevcut lokalize metin/status ile iletilir. Yatay konumlandırma mantıksal özelliklerle yapıldı; Arapça RTL'de avatar inline-start (sağ) tarafta kalır.
+- **Tema / RTL:** Light ve dark temada ayrı kontrollü glow/drop-shadow değişkenleri; tema geçişinde PNG yeniden yüklenmez, layout değişmez. RTL ve 10 dil browser testinde doğrulandı.
+- **Asset fallback:** `mini-warrior-ai-512.png` yüklenemezse `img` `error` olayı ile mevcut `assistant-64.png` statik avatarına geçer (`--fallback`); o da yüklenemezse kırık görsel gizlenir (`--unavailable`). Fallback browser testinde gerçek ağ engellemesiyle doğrulandı.
+- **Reduced motion:** `prefers-reduced-motion: reduce` altında avatar ve tüm alt öğelerinde `animation: none !important`, `transition: none !important`, orbit gizli, statik ışık; metinsel işlem/hata durumları aynen korunur. JS aynı zamanda ready/no-results sonuçlarını doğrudan statik state'e oturtur.
+- **Performans:** Sabit boyut rezervasyonu sayesinde avatar CLS üretmez (browser audit CLS **0**; LCP 448 ms lokal lexical mod); avatar assetleri sayfa başına birer kez yüklenir (`avatar-core.js` + `mini-warrior-ai-512.png`), idle/animasyon sırasında ek HTTP/keepalive/API isteği yoktur; sunucu CPU/RAM/retrieval üzerinde değişiklik yoktur. PNG mevcut `/ui/*` cache politikasıyla (`public, max-age=3600`) servis edilir. Görsel 289.969 bayt (gzip 289.895 bayt) ve CSP `img-src 'self' data:` ile uyumludur.
+
+### 28.6 Sadeleştirilen / yapılamayan animasyonlar
+
+- **`analyzing` + `searching`:** API tek bir arama isteği sunduğu için ayrı aşamalar uydurulmadı; tek `processing` durumu kullanıldı.
+- **Bağımsız göz kırpma ve ayrı kafa hareketi:** Sağlanan PNG tek katmanlı olduğu için gerçek göz kapağı kırpması/bağımsız kafa artikülasyonu yapılmadı; yüzü/oranları bozan squash-stretch kullanılmadı. Bunun yerine güvenli CSS nefes/ışık/glow, hafif dönüş ve kısa ışık yükselmeleri uygulandı. Gerçek göz kırpma istenirse ayrı göz/kafa katmanlı veya kare bazlı yeni bir asset gerekir.
+- Browser görselleri yerel `MODEL_ENABLED=false` / lexical modda alındı; kart içerikleri hibrit production içeriğinden farklı olabilir, avatar görünümü ve davranışı aynıdır.
+
+### 28.7 Test ve doğrulama sonuçları
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm test` | **296/296 PASS** (5 yeni avatar-core/asset testi dahil) |
+| `npm run lint` | **0 hata** |
+| `npm run build` | **OK** (yeni `avatar-core.js` ve `mini-warrior-ai-512.png` deploy kontrolüne eklendi) |
+| Yeni `npm run verify:mini-warrior` | **48/48 PASS** (asset 4/4, states 12/12, a11y 1/1, performance 3/3, lifecycle 5/5, fallback 1/1, reduced-motion 2/2, responsive 5/5, themes 1/1, locale 11/11, runtime 3/3) |
+| `npm run verify:ui` | **125/125 PASS** (LCP 64 ms, CLS 0, CSP/runtime hata 0) |
+| `npm run verify:phase8` | **119/119 PASS** |
+| `npm run verify:phase9` | **55/55 PASS** |
+| `npm run verify:e2e` | **96/96 PASS** |
+| `npm run verify:concepts` | **320/320 PASS** |
+| `npm run verify:answer-quality` | **120/120 PASS** |
+| `npm run security:audit` | **PASS** (npm audit 0, secret 0, third-party 0, runtime outbound 0; yeni bağımlılık yok) |
+| `npm run verify:deploy-safety` | **PASS** (tek başına, `unchanged:true`) |
+
+Browser audit kapsamı: statik asset 200/cache/PNG 512 RGBA/transparency; ilk yükleme ve `processing → ready → idle` geçişi; loading sırasında tek aktif avatar; cevap sonrası eski avatarların statik kalması; ikinci sorgu, `no-results` bir kez çalışma + statik dönüş; ağ hatası + retry; `service_disabled`; `service_initializing` + bounded retry (2 istek); New Conversation iptal/geç yanıt yoksayma; gerçek ağ engellemesiyle assistant-64 fallback; reduced motion (`animationName: none`, 0 avatar animasyonu); 320/375/768/1280/1920 boyut/overflow/CLS; light/dark geçişi; 10 dil eşzamanlı sohbet; Arapça RTL konumlandırma; zh uzun çoklu takip; CSP/page exception 0; idle sırasında ek istek yok.
+
+### 28.8 Görsel teslimatlar (local, commit edilmedi)
+
+- **Önceki favicon ile mevcut görünüm:** `docs/phases/artifacts/phase9-mini-warrior-before-favicon.png` (UI değişikliği öncesi mevcut `phase8-preview-conversation-desktop.png` kopyası; eski 32 px DMD favicon avatarı).
+- **Yeni masaüstü:** `docs/phases/artifacts/phase9-mini-warrior-desktop.png` (EN, 1280 px, light).
+- **Yeni mobil:** `docs/phases/artifacts/phase9-mini-warrior-mobile.png` (EN, 375 px, light; avatar görünür).
+- **Light mode:** `docs/phases/artifacts/phase9-mini-warrior-light.png` (TR, 1280 px).
+- **Dark mode:** `docs/phases/artifacts/phase9-mini-warrior-dark.png` (EN, 1280 px).
+- **Arapça RTL:** `docs/phases/artifacts/phase9-mini-warrior-ar-rtl.png`.
+- **Processing:** `docs/phases/artifacts/phase9-mini-warrior-processing.png`.
+- **Ready:** `docs/phases/artifacts/phase9-mini-warrior-ready.png`.
+- **No-results:** `docs/phases/artifacts/phase9-mini-warrior-no-results.png`.
+- **Ek görseller / önizleme:** `phase9-mini-warrior-fallback.png`, `phase9-mini-warrior-zh-mobile.png`, `phase9-mini-warrior-animation-preview.html` (yerel CSS animasyon önizlemesi; production'a yüklenmez), `docs/phases/artifacts/phase9-mini-warrior.json` (tüm ölçüm/kontroller).
+
+Görsel değerlendirme notu: Avatar 44 px masaüstü/36 px mobilde kompakt ve okunaklı görünüyor; karakter/pelerin tamamı görünür, çerçeve veya dairesel kırpma yok. Ürün sahibi görsel incelemede boyut/konum/parlaklık için `--ddw-avatar-size` veya CSS değişkenleri üzerinden ek ince ayar isteyebilir; bu değişiklikler onay sonrası yapılacaktır.
+
+**STOP — Ürün sahibi görsel onayı bekleniyor.** Görsel onay olmadan commit, push veya production deployment yapılmayacaktır. Gate 9 koşullu durumu ve tüm canlı production verileri korunuyor.

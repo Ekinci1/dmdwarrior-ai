@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Warrior AI — local animation preview</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 28px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  p { margin: 0 0 22px; color: #475569; max-width: 760px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; max-width: 1100px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, .06); }
+  .card h2 { margin: 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #64748b; }
+  .card small { color: #64748b; text-align: center; line-height: 1.35; }
+  .preview-avatar { --ddw-avatar-size: 88px; width: var(--ddw-avatar-size); height: var(--ddw-avatar-size); position: relative; display: inline-block; transform-origin: 50% 62%; }
+  .preview-avatar img { width: 100%; height: 100%; object-fit: contain; display: block; position: relative; z-index: 2; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, .2)); transform-origin: 50% 62%; }
+  .preview-avatar .glow { position: absolute; inset: 4%; z-index: 0; border-radius: 50%; background: radial-gradient(circle at 50% 46%, rgba(193,0,0,.28), rgba(193,0,0,.44) 24%, transparent 68%); filter: blur(4px); opacity: .34; transform: scale(.92); }
+  .preview-avatar .orbit { position: absolute; inset: -2px; z-index: 1; border-radius: 50%; opacity: 0; }
+  .preview-avatar .orbit::before, .preview-avatar .orbit::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: rgba(125,231,255,.8); box-shadow: 0 0 5px rgba(193,0,0,.4); }
+  .preview-avatar .orbit::before { top: 2%; left: 44%; }
+  .preview-avatar .orbit::after { bottom: 5%; right: 17%; background: #c10000; }
+  .idle img { animation: idle 7s ease-in-out infinite; }
+  .idle .glow { animation: idleGlow 7s ease-in-out infinite; }
+  .processing { animation: think 2.8s ease-in-out infinite; }
+  .processing img { filter: drop-shadow(0 2px 3px rgba(15,23,42,.2)) drop-shadow(0 0 7px rgba(193,0,0,.44)); }
+  .processing .glow { opacity: .58; animation: pulse 1.8s ease-in-out infinite; }
+  .processing .orbit { opacity: 1; animation: orbit 4.2s linear infinite; }
+  .ready { animation: ready 1.8s ease-in-out infinite; }
+  .ready .glow { animation: readyGlow 1.8s ease-in-out infinite; }
+  .initializing img { filter: drop-shadow(0 2px 3px rgba(15,23,42,.2)) drop-shadow(0 0 5px rgba(125,231,255,.78)); }
+  .initializing .glow { opacity: .5; animation: initGlow 3.2s ease-in-out infinite; }
+  .initializing .orbit { opacity: .72; animation: orbit 6s linear infinite; }
+  .no-results { opacity: .9; animation: noResults 2.4s ease-in-out infinite; }
+  .no-results .glow { opacity: .22; }
+  .no-results img { filter: drop-shadow(0 1px 2px rgba(15,23,42,.18)) saturate(.95) brightness(.98); }
+  @keyframes idle { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-.5px) scale(1.015); } }
+  @keyframes idleGlow { 0%,100% { opacity: .30; transform: scale(.92); } 50% { opacity: .46; transform: scale(1.02); } }
+  @keyframes think { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-1px) rotate(-1.5deg); } }
+  @keyframes pulse { 0%,100% { opacity: .42; transform: scale(.94); } 50% { opacity: .72; transform: scale(1.05); } }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes ready { 0%,100% { transform: scale(1) translateY(0); } 35% { transform: scale(1.06) translateY(-1px); } }
+  @keyframes readyGlow { 0%,100% { opacity: .36; transform: scale(.94); } 35% { opacity: .90; transform: scale(1.12); } }
+  @keyframes initGlow { 0%,100% { opacity: .28; transform: scale(.94); } 50% { opacity: .64; transform: scale(1.04); } }
+  @keyframes noResults { 0%,100% { transform: rotate(0deg) translateY(0); } 40% { transform: rotate(2.5deg) translateY(1px); } 60% { transform: rotate(2.5deg) translateY(1px); } }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f172a; color: #f1f5f9; }
+    p, small, .card h2 { color: #cbd5e1; }
+    .card { background: #1e293b; border-color: #475569; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .preview-avatar, .preview-avatar * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<h1>Mini Warrior AI — local animation preview</h1>
+<p>Local visual reference only (not loaded by the production app). Production uses the real CSS in <code>web/ui/app.css</code>; reduced-motion disables all avatar animations. The ready/no-results previews loop here only so the short effects can be reviewed.</p>
+<main class="grid">
+  <section class="card">
+    <h2>Idle</h2>
+    <span class="preview-avatar idle"><span class="glow"></span><span class="orbit"></span><img src="../../../web/ui/brand/mini-warrior-ai-512.png" alt=""></span>
+    <small>Gentle breathing / glow pulse</small>
+  </section>
+  <section class="card">
+    <h2>Processing</h2>
+    <span class="preview-avatar processing"><span class="glow"></span><span class="orbit"></span><img src="../../../web/ui/brand/mini-warrior-ai-512.png" alt=""></span>
+    <small>Single honest request state (analyze + search)</small>
+  </section>
+  <section class="card">
+    <h2>Ready (one-shot)</h2>
+    <span class="preview-avatar ready"><span class="glow"></span><span class="orbit"></span><img src="../../../web/ui/brand/mini-warrior-ai-512.png" alt=""></span>
+    <small>560 ms light lift, then settles to idle</small>
+  </section>
+  <section class="card">
+    <h2>No results</h2>
+    <span class="preview-avatar no-results"><span class="glow"></span><span class="orbit"></span><img src="../../../web/ui/brand/mini-warrior-ai-512.png" alt=""></span>
+    <small>Gentle head tilt + dim, then static</small>
+  </section>
+  <section class="card">
+    <h2>Initializing</h2>
+    <span class="preview-avatar initializing"><span class="glow"></span><span class="orbit"></span><img src="../../../web/ui/brand/mini-warrior-ai-512.png" alt=""></span>
+    <small>Calm blue/red glow during cold start retry</small>
+  </section>
+</main>
+</body>
+</html>

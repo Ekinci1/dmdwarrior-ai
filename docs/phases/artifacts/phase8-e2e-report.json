@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:52:49.946Z",
+  "generatedAt": "2026-12-31T13:40:20.429Z",
   "indexVersion": "phase9-relevance-local-v1",
   "modelReady": true,
   "summary": {
@@ -148,25 +148,25 @@
   "performance": {
     "landingRequests": {
       "count": 30,
-      "p50Ms": 15.8,
-      "p95Ms": 17.2,
-      "maxMs": 17.3
+      "p50Ms": 15.4,
+      "p95Ms": 17.6,
+      "maxMs": 18.3
     },
     "apiRequests": {
       "count": 10,
-      "p50Ms": 16.2,
-      "p95Ms": 31,
-      "maxMs": 31
+      "p50Ms": 16.8,
+      "p95Ms": 29.9,
+      "maxMs": 29.9
     },
     "cpu": {
-      "userMs": 1688,
-      "systemMs": 0,
-      "wallMs": 637
+      "userMs": 1750,
+      "systemMs": 31,
+      "wallMs": 636
     },
     "memory": {
-      "rssMB": 719.6,
-      "heapUsedMB": 188.3,
-      "maxRssMB": 719.6
+      "rssMB": 720.1,
+      "heapUsedMB": 188.4,
+      "maxRssMB": 720.1
     },
     "ssrHtml": {
       "rawBytes": 14409,
@@ -175,8 +175,8 @@
     "assets": [
       {
         "route": "/ui/app.css",
-        "rawBytes": 33680,
-        "gzipBytes": 6528
+        "rawBytes": 41270,
+        "gzipBytes": 7920
       },
       {
         "route": "/ui/page.js",
@@ -185,8 +185,8 @@
       },
       {
         "route": "/ui/ui-app.js",
-        "rawBytes": 40987,
-        "gzipBytes": 10372
+        "rawBytes": 45945,
+        "gzipBytes": 11303
       },
       {
         "route": "/ui/ui-core.js",
@@ -1268,15 +1268,15 @@
         },
         "landing": {
           "count": 30,
-          "p50Ms": 15.8,
-          "p95Ms": 17.2,
-          "maxMs": 17.3
+          "p50Ms": 15.4,
+          "p95Ms": 17.6,
+          "maxMs": 18.3
         },
         "api": {
           "count": 10,
-          "p50Ms": 16.2,
-          "p95Ms": 31,
-          "maxMs": 31
+          "p50Ms": 16.8,
+          "p95Ms": 29.9,
+          "maxMs": 29.9
         }
       }
     }

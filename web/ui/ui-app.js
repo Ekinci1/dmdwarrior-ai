@@ -31,6 +31,16 @@ import {
   buildLastTopic,
   resolveFollowUp,
 } from './conversation-core.js';
+import {
+  AVATAR_ASSET_PATH,
+  AVATAR_FALLBACK_PATH,
+  avatarClassString,
+  avatarStateForErrorCode,
+  avatarStateForReplyKind,
+  avatarTransitionOnAnimationEnd,
+  normalizeAvatarState,
+  settledAvatarState,
+} from './avatar-core.js';
 
 export const THEME_STORAGE_KEY = 'ddw-theme';
 let uidCounter = 0;
@@ -451,6 +461,7 @@ export async function mountSearchWidget(container, options = {}) {
   let requestSeq = 0;
   let activeController = null;
   let retryTimer = null;
+  let activeAvatar = null;
 
   function clearPendingRetry() {
     if (retryTimer) {
@@ -561,12 +572,102 @@ export async function mountSearchWidget(container, options = {}) {
     newConversationBtn.hidden = true;
   }
 
+  function avatarClassFor(avatar, state, { active = false } = {}) {
+    const fallback = avatar.dataset?.fallbackApplied === '1' || avatar.dataset?.fallbackApplied === true;
+    const unavailable = avatar.dataset?.unavailable === '1' || avatar.dataset?.unavailable === true;
+    return avatarClassString(state, { active, fallback, unavailable });
+  }
+
+  function bindAvatarAnimationEnd(avatar) {
+    if (!avatar || avatar.dataset?.avatarBound === '1' || typeof avatar.addEventListener !== 'function') return;
+    if (avatar.dataset) avatar.dataset.avatarBound = '1';
+    avatar.addEventListener('animationend', (event) => {
+      if (!event || event.target !== avatar) return;
+      if (avatar !== activeAvatar) return;
+      const next = avatarTransitionOnAnimationEnd(avatar.getAttribute('data-state'), { active: true });
+      if (!next) return;
+      if (next.active) {
+        applyAvatarState(avatar, next.state, { active: true });
+      } else {
+        applyAvatarState(avatar, next.state, { active: false });
+        activeAvatar = null;
+      }
+    });
+  }
+
+  function applyAvatarState(avatar, state, { active = false } = {}) {
+    if (!avatar) return;
+    const normalized = normalizeAvatarState(state);
+    avatar.className = avatarClassFor(avatar, normalized, { active });
+    avatar.setAttribute('data-state', normalized);
+    bindAvatarAnimationEnd(avatar);
+  }
+
+  function settleActiveAvatar() {
+    if (!activeAvatar) return;
+    const state = settledAvatarState(activeAvatar.getAttribute('data-state') || 'idle');
+    applyAvatarState(activeAvatar, state, { active: false });
+    activeAvatar = null;
+  }
+
+  function cancelActiveAvatar() {
+    if (!activeAvatar) return;
+    const state = settledAvatarState(activeAvatar.getAttribute('data-state') || 'idle');
+    applyAvatarState(activeAvatar, state, { active: false });
+    activeAvatar = null;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(win && typeof win.matchMedia === 'function' && win.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function activateAvatar(avatar, state) {
+    if (!avatar) return;
+    if (activeAvatar && activeAvatar !== avatar) settleActiveAvatar();
+    const normalized = normalizeAvatarState(state);
+    activeAvatar = avatar;
+    applyAvatarState(avatar, normalized, { active: true });
+    if (prefersReducedMotion()) {
+      if (normalized === 'ready') applyAvatarState(avatar, 'idle', { active: true });
+      else if (normalized === 'no-results') {
+        applyAvatarState(avatar, 'no-results', { active: false });
+        activeAvatar = null;
+      }
+    }
+  }
+
+  function setActiveAvatarState(state) {
+    if (!activeAvatar) return;
+    applyAvatarState(activeAvatar, normalizeAvatarState(state), { active: true });
+  }
+
   function createAvatar(docRef) {
-    const avatar = createEl(docRef, 'img', 'ddw-msg__avatar');
-    avatar.src = asset('/ui/brand/assistant-64.png');
-    avatar.alt = '';
-    avatar.width = 32;
-    avatar.height = 32;
+    const avatar = createEl(docRef, 'span', avatarClassString('idle', { active: false }));
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.setAttribute('data-state', 'idle');
+    avatar.setAttribute('data-avatar', 'mini-warrior-ai');
+    const glow = createEl(docRef, 'span', 'ddw-mini-avatar__glow');
+    glow.setAttribute('aria-hidden', 'true');
+    const orbit = createEl(docRef, 'span', 'ddw-mini-avatar__orbit');
+    orbit.setAttribute('aria-hidden', 'true');
+    const image = createEl(docRef, 'img', 'ddw-mini-avatar__image');
+    image.alt = '';
+    image.width = 512;
+    image.height = 512;
+    image.decoding = 'async';
+    image.draggable = false;
+    image.addEventListener('error', () => {
+      if (avatar.dataset?.fallbackApplied !== '1') {
+        if (avatar.dataset) avatar.dataset.fallbackApplied = '1';
+        applyAvatarState(avatar, avatar.getAttribute('data-state') || 'idle', { active: avatar === activeAvatar });
+        image.src = asset(AVATAR_FALLBACK_PATH);
+      } else {
+        if (avatar.dataset) avatar.dataset.unavailable = '1';
+        applyAvatarState(avatar, avatar.getAttribute('data-state') || 'idle', { active: avatar === activeAvatar });
+      }
+    });
+    image.src = asset(AVATAR_ASSET_PATH);
+    avatar.append(glow, orbit, image);
     return avatar;
   }
 
@@ -583,7 +684,8 @@ export async function mountSearchWidget(container, options = {}) {
   function appendLoadingMessage() {
     const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant ddw-msg--loading');
     article.setAttribute('role', 'status');
-    article.appendChild(createAvatar(doc));
+    const avatar = createAvatar(doc);
+    article.appendChild(avatar);
     const body = createEl(doc, 'div', 'ddw-msg__body');
     body.appendChild(createEl(doc, 'span', 'ddw-msg__role', message(messages, 'assistantMessageLabel')));
     const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
@@ -595,6 +697,7 @@ export async function mountSearchWidget(container, options = {}) {
     body.appendChild(bubble);
     article.appendChild(body);
     log.appendChild(article);
+    activateAvatar(avatar, 'processing');
     return article;
   }
 
@@ -604,6 +707,8 @@ export async function mountSearchWidget(container, options = {}) {
     article.setAttribute('data-state', 'preparing');
     const text = article.querySelector ? article.querySelector('.ddw-msg__loading .ddw-msg__text') : null;
     if (text) text.textContent = message(messages, 'assistantPreparing') || message(messages, 'assistantLoading');
+    const avatar = article.querySelector ? article.querySelector('.ddw-mini-avatar') : null;
+    if (avatar && avatar === activeAvatar) applyAvatarState(avatar, 'initializing', { active: true });
   }
 
   function createSuggestionList() {
@@ -649,7 +754,8 @@ export async function mountSearchWidget(container, options = {}) {
 
   function appendAssistantText(text, { suggestions = false } = {}) {
     const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant');
-    article.appendChild(createAvatar(doc));
+    const avatar = createAvatar(doc);
+    article.appendChild(avatar);
     const body = createEl(doc, 'div', 'ddw-msg__body');
     body.appendChild(createEl(doc, 'span', 'ddw-msg__role', message(messages, 'assistantMessageLabel')));
     const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
@@ -661,6 +767,7 @@ export async function mountSearchWidget(container, options = {}) {
     body.appendChild(bubble);
     article.appendChild(body);
     log.appendChild(article);
+    activateAvatar(avatar, 'idle');
     return article;
   }
 
@@ -741,7 +848,8 @@ export async function mountSearchWidget(container, options = {}) {
 
   function appendAssistantReply(reply) {
     const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant');
-    article.appendChild(createAvatar(doc));
+    const avatar = createAvatar(doc);
+    article.appendChild(avatar);
     const body = createEl(doc, 'div', 'ddw-msg__body');
     body.appendChild(createEl(doc, 'span', 'ddw-msg__role', message(messages, 'assistantMessageLabel')));
     const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
@@ -777,13 +885,15 @@ export async function mountSearchWidget(container, options = {}) {
     body.appendChild(bubble);
     article.appendChild(body);
     log.appendChild(article);
+    activateAvatar(avatar, avatarStateForReplyKind(reply.kind));
     return article;
   }
 
-  function appendErrorMessage(kind, attempt) {
+  function appendErrorMessage(kind, attempt, avatarState = 'error') {
     const article = createEl(doc, 'article', 'ddw-msg ddw-msg--assistant ddw-msg--error');
     article.setAttribute('role', 'alert');
-    article.appendChild(createAvatar(doc));
+    const avatar = createAvatar(doc);
+    article.appendChild(avatar);
     const body = createEl(doc, 'div', 'ddw-msg__body');
     body.appendChild(createEl(doc, 'span', 'ddw-msg__role', message(messages, 'assistantMessageLabel')));
     const bubble = createEl(doc, 'div', 'ddw-msg__bubble');
@@ -802,12 +912,14 @@ export async function mountSearchWidget(container, options = {}) {
     body.appendChild(bubble);
     article.appendChild(body);
     log.appendChild(article);
+    activateAvatar(avatar, normalizeAvatarState(avatarState));
     return article;
   }
 
   function newConversation() {
     requestSeq++;
     clearPendingRetry();
+    cancelActiveAvatar();
     if (activeController) {
       try { activeController.abort(); } catch { /* noop */ }
       activeController = null;
@@ -875,11 +987,14 @@ export async function mountSearchWidget(container, options = {}) {
                 markPreparing(loadingEl);
                 clearTimeout(timeout);
                 await waitForRetry(waitMs, controller);
+                if (reqId !== requestSeq) return;
+                setActiveAvatarState('processing');
                 continue;
               }
               kind = 'starting';
             }
             loadingEl.remove();
+            cancelActiveAvatar();
             if (kind === 'invalid_query' || kind === 'too_long') {
               state = kind;
               setFormError(kind);
@@ -887,18 +1002,20 @@ export async function mountSearchWidget(container, options = {}) {
               return;
             }
             state = 'error';
-            appendErrorMessage(kind, attempt);
+            appendErrorMessage(kind, attempt, avatarStateForErrorCode(payload?.error));
             const retry = log.querySelector('.ddw-retry');
             if (retry) { try { retry.focus({ preventScroll: true }); } catch { /* noop */ } }
             return;
           }
           if (!payload || typeof payload !== 'object' || !Array.isArray(payload.results)) {
             loadingEl.remove();
+            cancelActiveAvatar();
             state = 'error';
             appendErrorMessage('server', attempt);
             return;
           }
           loadingEl.remove();
+          cancelActiveAvatar();
           const reply = buildAssistantReply(payload, locale, messages, {
             query: attempt.originalQuery || attempt.effectiveQuery,
           });
@@ -917,6 +1034,7 @@ export async function mountSearchWidget(container, options = {}) {
           if (reqId !== requestSeq) return;
           if (err?.name === 'AbortError' && !timedOut) return;
           loadingEl.remove();
+          cancelActiveAvatar();
           state = 'error';
           appendErrorMessage('network', attempt);
           return;
