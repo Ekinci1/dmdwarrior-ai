@@ -1,0 +1,378 @@
+{
+  "generatedAt": "2026-12-31T06:41:11.207Z",
+  "baseUrl": "https://ai.dmdwarrior.com",
+  "index_version": "live-20261231T063806Z",
+  "summary": {
+    "checks": 23,
+    "passed": 23,
+    "failed": 0,
+    "allPass": true
+  },
+  "checks": [
+    {
+      "name": "health:ok",
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "service": "dmdwarrior-ai",
+        "index_version": "live-20261231T063806Z",
+        "documents": 9030,
+        "chunks": 40736,
+        "mode": "hybrid",
+        "modelReady": true
+      }
+    },
+    {
+      "name": "country:TR:en",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:tr",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:zh",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:hi",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:es",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:fr",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:de",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:pt",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:ru",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:ar",
+      "ok": true,
+      "detail": {
+        "ncts": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "country:TR:consistent-10-locales",
+      "ok": true,
+      "detail": {
+        "en": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "tr": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "zh": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "hi": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "es": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "fr": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "de": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "pt": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "ru": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ],
+        "ar": [
+          "NCT05996003",
+          "NCT06053814",
+          "NCT07573631",
+          "NCT06280209",
+          "NCT07037862"
+        ]
+      }
+    },
+    {
+      "name": "status:recruiting:en",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          "Recruiting",
+          "Recruiting"
+        ],
+        "ncts": [
+          "NCT07037862",
+          "NCT07038824"
+        ]
+      }
+    },
+    {
+      "name": "status:recruiting:tr",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          "Recruiting",
+          "Recruiting"
+        ],
+        "ncts": [
+          "NCT07037862",
+          "NCT07038824"
+        ]
+      }
+    },
+    {
+      "name": "status:recruiting:cross-locale",
+      "ok": true,
+      "detail": {
+        "recruitingEn": [
+          "NCT07037862",
+          "NCT07038824"
+        ],
+        "recruitingTr": [
+          "NCT07037862",
+          "NCT07038824"
+        ]
+      }
+    },
+    {
+      "name": "status:enrolling-invitation:en",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          "EnrollingByInvitation",
+          "EnrollingByInvitation"
+        ],
+        "ncts": [
+          "NCT07573631",
+          "NCT07943598"
+        ]
+      }
+    },
+    {
+      "name": "status:enrolling-invitation:tr",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          "EnrollingByInvitation",
+          "EnrollingByInvitation"
+        ],
+        "ncts": [
+          "NCT07573631",
+          "NCT07943598"
+        ]
+      }
+    },
+    {
+      "name": "status:enrolling-invitation:cross-locale",
+      "ok": true,
+      "detail": {
+        "enrollingEn": [
+          "NCT07573631",
+          "NCT07943598"
+        ],
+        "enrollingTr": [
+          "NCT07573631",
+          "NCT07943598"
+        ]
+      }
+    },
+    {
+      "name": "status:recruiting-vs-invitation-disjoint",
+      "ok": true,
+      "detail": {
+        "recruitingEn": [
+          "NCT07037862",
+          "NCT07038824"
+        ],
+        "enrollingEn": [
+          "NCT07573631",
+          "NCT07943598"
+        ]
+      }
+    },
+    {
+      "name": "status:center-accepting:en",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          "Recruiting",
+          "Recruiting"
+        ],
+        "ncts": [
+          "NCT07037862",
+          "NCT07038824"
+        ]
+      }
+    },
+    {
+      "name": "status:center-accepting:tr",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          "Recruiting",
+          "Recruiting"
+        ],
+        "ncts": [
+          "NCT07037862",
+          "NCT07038824"
+        ]
+      }
+    },
+    {
+      "name": "person-story:aziz:en",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "article:en:the-story-of-aziz-dmd-warrior-from-turkey"
+        ]
+      }
+    },
+    {
+      "name": "person-story:aziz:tr",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "article:tr:the-story-of-aziz-dmd-warrior-from-turkey"
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "note": "Low-volume read-only smoke (spaced requests); not a load test."
+}
