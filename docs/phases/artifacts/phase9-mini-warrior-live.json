@@ -1,0 +1,727 @@
+{
+  "generatedAt": "2026-12-31T14:07:08.110Z",
+  "baseUrl": "https://ai.dmdwarrior.com",
+  "mode": "full",
+  "expectedIndexVersion": "live-20261231T063806Z",
+  "checks": [
+    {
+      "name": "health:ok-snapshot-unchanged",
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "service": "dmdwarrior-ai",
+        "index_version": "live-20261231T063806Z",
+        "documents": 9030,
+        "chunks": 40736,
+        "mode": "hybrid",
+        "modelReady": true
+      }
+    },
+    {
+      "name": "asset:live-mini-warrior-512",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "bytes": 289969,
+        "sha256": "786dc15befb6f8e372c7a6c60b12c84c1453ec5561b6419baea0e993b519379d",
+        "cache": "public, max-age=3600",
+        "robots": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "name": "code:live-avatar-core",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "bytes": 2852
+      }
+    },
+    {
+      "name": "code:live-css-mini-avatar",
+      "ok": true,
+      "detail": {
+        "bytes": 41242
+      }
+    },
+    {
+      "name": "code:live-ui-app-mini-avatar",
+      "ok": true,
+      "detail": {
+        "bytes": 45936
+      }
+    },
+    {
+      "name": "asset:favicon-header-logo-unchanged",
+      "ok": true,
+      "detail": {
+        "faviconSha": "9342a7988ab5ffea535c6d20a20f5fae671cfabeeb43dd7a0e6ce815e872d116",
+        "logoSha": "bad321b42f36a8c80a67495a3bbc92b18bf4fc1f5b715af69ccd8933c7c407e1"
+      }
+    },
+    {
+      "name": "assets:no-external-runtime",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "seo:robots-unchanged",
+      "ok": true,
+      "detail": "User-agent: *\nAllow: /\nSitemap: https://ai.dmdwarrior.com/sitemap.xml\n"
+    },
+    {
+      "name": "seo:sitemap-10-canonical",
+      "ok": true,
+      "detail": {
+        "count": 10,
+        "locs": [
+          "https://ai.dmdwarrior.com/",
+          "https://ai.dmdwarrior.com/tr",
+          "https://ai.dmdwarrior.com/zh",
+          "https://ai.dmdwarrior.com/hi",
+          "https://ai.dmdwarrior.com/es",
+          "https://ai.dmdwarrior.com/fr",
+          "https://ai.dmdwarrior.com/de",
+          "https://ai.dmdwarrior.com/pt",
+          "https://ai.dmdwarrior.com/ru",
+          "https://ai.dmdwarrior.com/ar"
+        ]
+      }
+    },
+    {
+      "name": "locale:en:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "en",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "animation:processing-live",
+      "ok": true,
+      "detail": {
+        "state": "processing",
+        "animationName": "ddw-avatar-think",
+        "glowAnimation": "ddw-avatar-pulse",
+        "orbitAnimation": "ddw-avatar-orbit",
+        "width": "44px",
+        "imageComplete": false
+      }
+    },
+    {
+      "name": "performance:live-cls",
+      "ok": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 48
+      }
+    },
+    {
+      "name": "performance:live-avatar-loaded-once",
+      "ok": true,
+      "detail": [
+        "https://ai.dmdwarrior.com/ui/avatar-core.js",
+        "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-512.png"
+      ]
+    },
+    {
+      "name": "theme:live-dark-switch-no-refetch",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "theme": "dark",
+        "extraRequests": []
+      }
+    },
+    {
+      "name": "responsive:320:live",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 36,
+        "actual": {
+          "width": "36px",
+          "height": "36px"
+        },
+        "scrollWidth": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "name": "responsive:375:live",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 36,
+        "actual": {
+          "width": "36px",
+          "height": "36px"
+        },
+        "scrollWidth": 375,
+        "viewport": 375
+      }
+    },
+    {
+      "name": "responsive:768:live",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 40,
+        "actual": {
+          "width": "40px",
+          "height": "40px"
+        },
+        "scrollWidth": 768,
+        "viewport": 768
+      }
+    },
+    {
+      "name": "responsive:1280:live",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 44,
+        "actual": {
+          "width": "44px",
+          "height": "44px"
+        },
+        "scrollWidth": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "name": "responsive:1920:live",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 44,
+        "actual": {
+          "width": "44px",
+          "height": "44px"
+        },
+        "scrollWidth": 1920,
+        "viewport": 1920
+      }
+    },
+    {
+      "name": "state:live-no-results-static",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "avatarCount": 2,
+        "staticCount": 2,
+        "latestState": "no-results",
+        "assistant": {
+          "text": "I couldn't find enough published DMDWarrior content for that question. Could you try rephrasing it or asking about a different topic?",
+          "cards": 0,
+          "suggestions": 3
+        }
+      }
+    },
+    {
+      "name": "locale:tr:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "tr",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "locale:zh:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "zh-Hans",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "locale:hi:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "hi",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "locale:es:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "es",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "locale:fr:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "fr",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "locale:de:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "de",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "locale:pt:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "pt-BR",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "locale:ru:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "ltr",
+        "lang": "ru",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "locale:ar:live-conversation-avatar",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dir": "rtl",
+        "lang": "ar",
+        "state": "idle",
+        "width": "44px",
+        "imageComplete": true,
+        "naturalWidth": 512,
+        "idleAnimated": true,
+        "traceOk": true,
+        "placementOk": true
+      }
+    },
+    {
+      "name": "fallback:live-image-error-assistant-64",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "src": "https://ai.dmdwarrior.com/ui/brand/assistant-64.png",
+        "naturalWidth": 64,
+        "state": "idle",
+        "fallback": true
+      }
+    },
+    {
+      "name": "runtime:live-no-page-exceptions",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "runtime:live-no-csp-errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-desktop.png",
+      "bytes": 209219
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-dark.png",
+      "bytes": 248925
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-mobile.png",
+      "bytes": 57870
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-no-results.png",
+      "bytes": 77351
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-tr-light.png",
+      "bytes": 214807
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-ar-rtl.png",
+      "bytes": 208781
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-live-fallback.png",
+      "bytes": 73816
+    }
+  ],
+  "locales": {
+    "en": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "en",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "tr": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "tr",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "zh": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "zh-Hans",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "hi": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "hi",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "es": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "es",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "fr": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "fr",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "de": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "de",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "pt": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "pt-BR",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "ru": {
+      "ok": true,
+      "dir": "ltr",
+      "lang": "ru",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    },
+    "ar": {
+      "ok": true,
+      "dir": "rtl",
+      "lang": "ar",
+      "state": "idle",
+      "width": "44px",
+      "imageComplete": true,
+      "naturalWidth": 512,
+      "idleAnimated": true,
+      "traceOk": true,
+      "placementOk": true
+    }
+  },
+  "responsive": {
+    "320": {
+      "ok": true,
+      "expected": 36,
+      "actual": {
+        "width": "36px",
+        "height": "36px"
+      },
+      "scrollWidth": 320,
+      "viewport": 320
+    },
+    "375": {
+      "ok": true,
+      "expected": 36,
+      "actual": {
+        "width": "36px",
+        "height": "36px"
+      },
+      "scrollWidth": 375,
+      "viewport": 375
+    },
+    "768": {
+      "ok": true,
+      "expected": 40,
+      "actual": {
+        "width": "40px",
+        "height": "40px"
+      },
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    "1280": {
+      "ok": true,
+      "expected": 44,
+      "actual": {
+        "width": "44px",
+        "height": "44px"
+      },
+      "scrollWidth": 1280,
+      "viewport": 1280
+    },
+    "1920": {
+      "ok": true,
+      "expected": 44,
+      "actual": {
+        "width": "44px",
+        "height": "44px"
+      },
+      "scrollWidth": 1920,
+      "viewport": 1920
+    }
+  },
+  "processingSample": {
+    "state": "processing",
+    "animationName": "ddw-avatar-think",
+    "glowAnimation": "ddw-avatar-pulse",
+    "orbitAnimation": "ddw-avatar-orbit",
+    "width": "44px",
+    "imageComplete": false
+  },
+  "performance": {
+    "vitals": {
+      "cls": 0,
+      "lcp": 48
+    },
+    "resources": [
+      "https://ai.dmdwarrior.com/ui/avatar-core.js",
+      "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-512.png"
+    ],
+    "networkRequests": 156,
+    "firstTraceStates": [
+      "processing",
+      "idle",
+      "ready"
+    ]
+  },
+  "themes": {
+    "dark": {
+      "ok": true,
+      "theme": "dark",
+      "extraRequests": []
+    }
+  },
+  "noResults": {
+    "ok": true,
+    "avatarCount": 2,
+    "staticCount": 2,
+    "latestState": "no-results",
+    "assistant": {
+      "text": "I couldn't find enough published DMDWarrior content for that question. Could you try rephrasing it or asking about a different topic?",
+      "cards": 0,
+      "suggestions": 3
+    }
+  },
+  "fallback": {
+    "ok": true,
+    "src": "https://ai.dmdwarrior.com/ui/brand/assistant-64.png",
+    "naturalWidth": 64,
+    "state": "idle",
+    "fallback": true
+  },
+  "firstEn": {
+    "state": "idle",
+    "width": "44px",
+    "imgComplete": true,
+    "idleAnimation": "ddw-avatar-idle"
+  },
+  "checksByGroup": {
+    "health": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "asset": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "code": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "assets": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "seo": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "locale": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "animation": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "performance": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "theme": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "responsive": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "state": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "fallback": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "runtime": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "summary": {
+    "checks": 32,
+    "passed": 32,
+    "failed": 0,
+    "allPass": true
+  }
+}

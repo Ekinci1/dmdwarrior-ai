@@ -1,0 +1,332 @@
+{
+  "generatedAt": "2026-12-31T14:19:45.807Z",
+  "baseUrl": "https://ai.dmdwarrior.com",
+  "mode": "cold-start",
+  "trigger": "deploy-restart",
+  "waitMs": 0,
+  "checks": [
+    {
+      "name": "cold:landing-html-200",
+      "ok": true,
+      "detail": {
+        "preloaded": {
+          "root": true,
+          "rawJson": false,
+          "title": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior"
+        },
+        "duringInit": {
+          "http": 200,
+          "hasRoot": true,
+          "rawJson": false
+        }
+      }
+    },
+    {
+      "name": "cold:deploy-restart-detected",
+      "ok": true,
+      "detail": {
+        "detected": true,
+        "elapsedMs": 20791,
+        "health": {
+          "http": 503,
+          "json": {
+            "status": "initializing",
+            "service": "dmdwarrior-ai",
+            "ready": false,
+            "phase": "loading_model",
+            "modelReady": false
+          },
+          "retryAfter": "5",
+          "search": {
+            "http": 503,
+            "json": {
+              "status": "error",
+              "error": "service_initializing"
+            },
+            "retryAfter": "5"
+          },
+          "elapsedMs": 20791,
+          "landing": {
+            "http": 200,
+            "hasRoot": true,
+            "rawJson": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cold:observed-service-initializing",
+      "ok": true,
+      "detail": {
+        "healthCold": {
+          "http": 503,
+          "json": {
+            "status": "initializing",
+            "service": "dmdwarrior-ai",
+            "ready": false,
+            "phase": "loading_index",
+            "modelReady": true
+          },
+          "retryAfter": "5"
+        },
+        "searchCold": {
+          "http": 503,
+          "json": {
+            "status": "error",
+            "error": "service_initializing"
+          },
+          "retryAfter": "5"
+        },
+        "landingDuring": {
+          "http": 200,
+          "hasRoot": true,
+          "rawJson": false
+        },
+        "uiInitializing": {
+          "state": "initializing",
+          "active": true,
+          "className": "ddw-mini-avatar ddw-mini-avatar--initializing ddw-mini-avatar--active",
+          "glowAnimation": "ddw-avatar-init-glow",
+          "preparing": {
+            "exists": true,
+            "dataState": "preparing",
+            "text": "Preparing the search index. This can take a few seconds…"
+          }
+        },
+        "traceStates": [
+          "processing",
+          "initializing",
+          "idle",
+          "ready"
+        ],
+        "healthAfter": {
+          "http": 200,
+          "json": {
+            "status": "ok",
+            "service": "dmdwarrior-ai",
+            "index_version": "live-20261231T063806Z",
+            "documents": 9030,
+            "chunks": 40736,
+            "mode": "hybrid",
+            "modelReady": true
+          }
+        },
+        "searchAfter": {
+          "http": 200,
+          "status": "ok",
+          "results": 1
+        },
+        "afterAvatar": {
+          "state": "idle",
+          "active": true,
+          "width": "44px"
+        },
+        "exceptions": [],
+        "cspErrors": []
+      }
+    },
+    {
+      "name": "cold:health-503-during-init",
+      "ok": true,
+      "detail": {
+        "http": 503,
+        "json": {
+          "status": "initializing",
+          "service": "dmdwarrior-ai",
+          "ready": false,
+          "phase": "loading_model",
+          "modelReady": false
+        },
+        "retryAfter": "5",
+        "search": {
+          "http": 503,
+          "json": {
+            "status": "error",
+            "error": "service_initializing"
+          },
+          "retryAfter": "5"
+        },
+        "elapsedMs": 20791,
+        "landing": {
+          "http": 200,
+          "hasRoot": true,
+          "rawJson": false
+        }
+      }
+    },
+    {
+      "name": "cold:api-503-service-initializing",
+      "ok": true,
+      "detail": {
+        "http": 503,
+        "json": {
+          "status": "error",
+          "error": "service_initializing"
+        },
+        "retryAfter": "5"
+      }
+    },
+    {
+      "name": "cold:ui-initializing-state",
+      "ok": true,
+      "detail": {
+        "state": "initializing",
+        "active": true,
+        "className": "ddw-mini-avatar ddw-mini-avatar--initializing ddw-mini-avatar--active",
+        "glowAnimation": "ddw-avatar-init-glow",
+        "preparing": {
+          "exists": true,
+          "dataState": "preparing",
+          "text": "Preparing the search index. This can take a few seconds…"
+        }
+      }
+    },
+    {
+      "name": "cold:auto-retry-recovers-idle",
+      "ok": true,
+      "detail": {
+        "state": "idle",
+        "active": true,
+        "width": "44px"
+      }
+    },
+    {
+      "name": "cold:health-recovers-200-same-snapshot",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "json": {
+          "status": "ok",
+          "service": "dmdwarrior-ai",
+          "index_version": "live-20261231T063806Z",
+          "documents": 9030,
+          "chunks": 40736,
+          "mode": "hybrid",
+          "modelReady": true
+        }
+      }
+    },
+    {
+      "name": "cold:runtime-no-exceptions",
+      "ok": true,
+      "detail": {
+        "pageExceptions": [],
+        "cspErrors": []
+      }
+    }
+  ],
+  "failures": [],
+  "deployWatch": {
+    "detected": true,
+    "elapsedMs": 20791,
+    "health": {
+      "http": 503,
+      "json": {
+        "status": "initializing",
+        "service": "dmdwarrior-ai",
+        "ready": false,
+        "phase": "loading_model",
+        "modelReady": false
+      },
+      "retryAfter": "5",
+      "search": {
+        "http": 503,
+        "json": {
+          "status": "error",
+          "error": "service_initializing"
+        },
+        "retryAfter": "5"
+      },
+      "elapsedMs": 20791,
+      "landing": {
+        "http": 200,
+        "hasRoot": true,
+        "rawJson": false
+      }
+    }
+  },
+  "screenshot": {
+    "path": "docs/phases/artifacts/phase9-mini-warrior-live-cold-start.png",
+    "bytes": 169544
+  },
+  "observed": {
+    "healthCold": {
+      "http": 503,
+      "json": {
+        "status": "initializing",
+        "service": "dmdwarrior-ai",
+        "ready": false,
+        "phase": "loading_index",
+        "modelReady": true
+      },
+      "retryAfter": "5"
+    },
+    "searchCold": {
+      "http": 503,
+      "json": {
+        "status": "error",
+        "error": "service_initializing"
+      },
+      "retryAfter": "5"
+    },
+    "landingDuring": {
+      "http": 200,
+      "hasRoot": true,
+      "rawJson": false
+    },
+    "uiInitializing": {
+      "state": "initializing",
+      "active": true,
+      "className": "ddw-mini-avatar ddw-mini-avatar--initializing ddw-mini-avatar--active",
+      "glowAnimation": "ddw-avatar-init-glow",
+      "preparing": {
+        "exists": true,
+        "dataState": "preparing",
+        "text": "Preparing the search index. This can take a few seconds…"
+      }
+    },
+    "traceStates": [
+      "processing",
+      "initializing",
+      "idle",
+      "ready"
+    ],
+    "healthAfter": {
+      "http": 200,
+      "json": {
+        "status": "ok",
+        "service": "dmdwarrior-ai",
+        "index_version": "live-20261231T063806Z",
+        "documents": 9030,
+        "chunks": 40736,
+        "mode": "hybrid",
+        "modelReady": true
+      }
+    },
+    "searchAfter": {
+      "http": 200,
+      "status": "ok",
+      "results": 1
+    },
+    "afterAvatar": {
+      "state": "idle",
+      "active": true,
+      "width": "44px"
+    },
+    "exceptions": [],
+    "cspErrors": []
+  },
+  "checksByGroup": {
+    "cold": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    }
+  },
+  "summary": {
+    "checks": 9,
+    "passed": 9,
+    "failed": 0,
+    "allPass": true
+  }
+}
