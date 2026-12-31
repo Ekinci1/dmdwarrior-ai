@@ -1,0 +1,3143 @@
+{
+  "generatedAt": "2026-12-31T09:53:12.653Z",
+  "browser": "chrome.exe",
+  "widths": [
+    320,
+    375,
+    768,
+    1280,
+    1920
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "locales": [
+    "en",
+    "tr",
+    "zh",
+    "hi",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "ru",
+    "ar"
+  ],
+  "reference": {
+    "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/",
+    "tokens": {
+      "light": {
+        "pageBg": "rgb(250, 250, 250)",
+        "cardBg": "rgb(255, 255, 255)",
+        "footerBg": "rgb(245, 245, 245)",
+        "mutedText": "rgb(89, 89, 89)",
+        "border": "rgb(229, 229, 229)",
+        "link": "rgb(193, 0, 0)",
+        "noticeBg": "rgb(255, 251, 235)",
+        "noticeBorder": "rgb(229, 192, 123)",
+        "noticeText": "rgb(74, 51, 0)"
+      },
+      "dark": {
+        "pageBg": "rgb(15, 23, 42)",
+        "cardBg": "rgb(30, 41, 59)",
+        "footerBg": "rgb(36, 50, 71)",
+        "mutedText": "rgb(203, 213, 225)",
+        "border": "rgb(71, 85, 105)",
+        "link": "rgb(255, 170, 170)",
+        "noticeBg": "rgb(42, 33, 15)",
+        "noticeBorder": "rgb(156, 116, 37)",
+        "noticeText": "rgb(248, 229, 189)"
+      }
+    },
+    "geometry": {
+      "footerMaxWidthPx": 896,
+      "footerCardRadiusPx": 16,
+      "footerOuterPaddingInlinePx": {
+        "mobile": 12,
+        "desktop": 24
+      },
+      "footerOuterPaddingTopPx": 24,
+      "footerOuterPaddingBottomPx": 16,
+      "footerCardPaddingInlinePx": {
+        "mobile": 16,
+        "desktop": 24
+      },
+      "footerCardPaddingBlockPx": 20,
+      "footerRowGapPx": 8,
+      "footerFontSizePx": 14,
+      "footerLineHeight": 1.625,
+      "disclaimerFontSizePx": 12,
+      "noticeDesktopWidthRatio": 0.8,
+      "noticeMobileWidthRatio": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "matrix:en:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:320:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:375:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:768:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:1280:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:1920:light",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:en:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:tr:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:zh:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:hi:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:es:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:fr:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:de:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:pt:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ru:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:320:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:375:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:768:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:1280:dark",
+      "ok": true
+    },
+    {
+      "name": "matrix:ar:1920:dark",
+      "ok": true
+    },
+    {
+      "name": "reference:all-locales-widths-themes-match",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "combos": 100,
+    "combosPassed": 100,
+    "checks": 101,
+    "passed": 101,
+    "failed": 0,
+    "allPass": true
+  },
+  "matrix": [
+    {
+      "locale": "en",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1412.46875,
+          1412.46875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1278.796875,
+          1278.796875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1101.203125,
+          1101.203125
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1011.671875,
+          1011.671875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1011.671875,
+          1011.671875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1464.25,
+          1464.25
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1356.578125,
+          1356.578125
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1141.203125,
+          1141.203125
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1305.234375,
+          1305.234375
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1252.6875,
+          1252.6875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          985.359375,
+          985.359375
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          995.296875,
+          995.296875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          995.296875,
+          995.296875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1346.25,
+          1346.25
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1265.484375,
+          1265.484375
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          985.359375,
+          985.359375
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1011.671875,
+          1011.671875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1011.671875,
+          1011.671875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1558.546875,
+          1558.546875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1396.796875,
+          1396.796875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1131.515625,
+          1131.515625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1131.515625,
+          1131.515625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1594.421875,
+          1594.421875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1425.59375,
+          1425.59375
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1540.296875,
+          1540.296875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1364.5,
+          1364.5
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1550.296875,
+          1550.296875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1430,
+          1430
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1131.515625,
+          1131.515625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1131.515625,
+          1131.515625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1644.46875,
+          1644.46875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1522.796875,
+          1522.796875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 320,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1406.84375,
+          1406.84375
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 375,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1327.078125,
+          1327.078125
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 768,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1080.84375,
+          1080.84375
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 1280,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1050.71875,
+          1050.71875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 1920,
+      "theme": "light",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "light",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1050.71875,
+          1050.71875
+        ],
+        "footerLinkColors": [
+          "rgb(193, 0, 0)",
+          "rgb(193, 0, 0)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1412.46875,
+          1412.46875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1278.796875,
+          1278.796875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1101.203125,
+          1101.203125
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1011.671875,
+          1011.671875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "en",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1011.671875,
+          1011.671875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1464.25,
+          1464.25
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1356.578125,
+          1356.578125
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1141.203125,
+          1141.203125
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "tr",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1305.234375,
+          1305.234375
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1252.6875,
+          1252.6875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          985.359375,
+          985.359375
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          995.296875,
+          995.296875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "zh",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          995.296875,
+          995.296875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1346.25,
+          1346.25
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1265.484375,
+          1265.484375
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          985.359375,
+          985.359375
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1011.671875,
+          1011.671875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "hi",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1011.671875,
+          1011.671875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1558.546875,
+          1558.546875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1396.796875,
+          1396.796875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1131.515625,
+          1131.515625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "es",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1131.515625,
+          1131.515625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1594.421875,
+          1594.421875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1425.59375,
+          1425.59375
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "fr",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1540.296875,
+          1540.296875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1364.5,
+          1364.5
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "de",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1550.296875,
+          1550.296875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1430,
+          1430
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1131.515625,
+          1131.515625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "pt",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1131.515625,
+          1131.515625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1644.46875,
+          1644.46875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1522.796875,
+          1522.796875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1158.890625,
+          1158.890625
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ru",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "ltr",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1080.921875,
+          1080.921875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 320,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 296,
+        "footerCardLeft": 12,
+        "footerCardRight": 308,
+        "footerLinksTop": [
+          1406.84375,
+          1406.84375
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 320,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 375,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 1,
+        "noticeFontSize": 12.16,
+        "footerCardWidth": 351,
+        "footerCardLeft": 12,
+        "footerCardRight": 363,
+        "footerLinksTop": [
+          1327.078125,
+          1327.078125
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 375,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 768,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 720,
+        "footerCardLeft": 24,
+        "footerCardRight": 744,
+        "footerLinksTop": [
+          1080.84375,
+          1080.84375
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 768,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 1280,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 192,
+        "footerCardRight": 1088,
+        "footerLinksTop": [
+          1050.71875,
+          1050.71875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1280,
+        "cls": 0
+      }
+    },
+    {
+      "locale": "ar",
+      "width": 1920,
+      "theme": "dark",
+      "ok": true,
+      "failed": [],
+      "metrics": {
+        "rootTheme": "dark",
+        "rootDir": "rtl",
+        "noticeWidthRatio": 0.8,
+        "noticeFontSize": 12.64,
+        "footerCardWidth": 896,
+        "footerCardLeft": 512,
+        "footerCardRight": 1408,
+        "footerLinksTop": [
+          1050.71875,
+          1050.71875
+        ],
+        "footerLinkColors": [
+          "rgb(255, 170, 170)",
+          "rgb(255, 170, 170)"
+        ],
+        "scrollWidth": 1920,
+        "cls": 0
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-desktop.png",
+      "bytes": 184910
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-disclaimer-desktop.png",
+      "bytes": 7074
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-footer-desktop.png",
+      "bytes": 10302
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-locales-footer.png",
+      "bytes": 284574
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-locales-disclaimer.png",
+      "bytes": 90936
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-mobile.png",
+      "bytes": 121423
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-disclaimer-mobile.png",
+      "bytes": 5907
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-footer-mobile.png",
+      "bytes": 9107
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-dark.png",
+      "bytes": 224942
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-footer-dark.png",
+      "bytes": 10993
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-ar-rtl.png",
+      "bytes": 198042
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-ui-refinement-after-ar-rtl-mobile.png",
+      "bytes": 115783
+    }
+  ]
+}

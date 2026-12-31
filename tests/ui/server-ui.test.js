@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp, createMemoryRateLimiter } from '../../src/server/app.js';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
-import { headerNavItems } from '../../web/ui/ui-core.js';
+import { headerNavItems, mainSiteFooterUrls } from '../../web/ui/ui-core.js';
 import {
   HREFLANG_BY_LOCALE,
   LOCALE_ROUTES,
@@ -213,6 +213,49 @@ test('all 10 canonical locale URLs return unique indexable localized SSR pages',
     }
     assert.equal(titles.size, 10, '10 unique SEO titles');
     assert.equal(descriptions.size, 10, '10 unique meta descriptions');
+  } finally {
+    await srv.close();
+  }
+});
+
+test('SSR footer matches the standardized reference structure with localized links in all 10 locales', async () => {
+  const srv = await listen(makeApp());
+  try {
+    for (const locale of SUPPORTED_LOCALES) {
+      const messages = await getLocaleMessages(locale);
+      const urls = mainSiteFooterUrls(locale);
+      const html = await (await fetch(`${srv.base}${LOCALE_ROUTES[locale]}`)).text();
+      const mainClose = html.indexOf('</main>');
+      const footerStart = html.indexOf('<footer class="ddw-footer">');
+      assert.ok(mainClose > 0 && footerStart > mainClose, `${locale} footer is outside main`);
+      const footerEnd = html.indexOf('</footer>', footerStart);
+      assert.ok(footerEnd > footerStart, `${locale} footer closes`);
+      const footer = html.slice(footerStart, footerEnd + '</footer>'.length);
+
+      const order = ['ddw-footer__disclaimer', 'ddw-footer__links', 'ddw-footer__copyright', 'ddw-footer__initiative'];
+      let cursor = -1;
+      for (const cls of order) {
+        const index = footer.indexOf(cls);
+        assert.ok(index > cursor, `${locale} footer order: ${cls}`);
+        cursor = index;
+      }
+      assert.ok(footer.includes('<div class="ddw-footer__card">'), `${locale} footer card`);
+      assert.ok(footer.includes(`<p class="ddw-footer__disclaimer">${escapeHtml(messages.footerDisclaimer)}</p>`), `${locale} footer disclaimer`);
+
+      const nav = footer.match(/<nav class="ddw-footer__links" aria-label="([^"]+)">([\s\S]*?)<\/nav>/);
+      assert.ok(nav, `${locale} footer links nav`);
+      assert.equal(nav[1], escapeHtml(messages.footerLinksLabel), `${locale} footer links aria label`);
+      const about = `<a href="${escapeHtml(urls.aboutUs)}" class="ddw-footer__link">${escapeHtml(messages.footerAbout)}</a>`;
+      const dot = '<span class="ddw-footer__dot" aria-hidden="true">·</span>';
+      const contact = `<a href="${escapeHtml(urls.contact)}" class="ddw-footer__link">${escapeHtml(messages.footerContact)}</a>`;
+      assert.equal(nav[2], `${about}${dot}${contact}`, `${locale} about and contact links share one row with the separator`);
+
+      assert.ok(footer.includes(`<p class="ddw-footer__copyright">${escapeHtml(messages.footerCopyright)}</p>`), `${locale} footer copyright`);
+      const initiative = `<p class="ddw-footer__initiative"><span>${escapeHtml(messages.footerInitiativeBefore)}</span><a href="${escapeHtml(urls.home)}" class="ddw-footer__link">${escapeHtml(messages.footerSiteName)}</a><span>${escapeHtml(messages.footerInitiativeAfter)}</span></p>`;
+      assert.ok(footer.includes(initiative), `${locale} bold initiative line with localized homepage link`);
+      assert.equal((footer.match(/<a /g) || []).length, 3, `${locale} footer has exactly three links`);
+      assert.ok(html.includes('<div class="ddw-notice ddw-notice--compact" role="note">'), `${locale} medical notice container`);
+    }
   } finally {
     await srv.close();
   }

@@ -1,0 +1,249 @@
+{
+  "checkedAt": "2026-12-31T09:56:07.981Z",
+  "source": "DMDWarrior AI SSR footer link targets",
+  "ok": 30,
+  "total": 30,
+  "allPass": true,
+  "results": [
+    {
+      "name": "en.home",
+      "url": "https://dmdwarrior.com/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "en.about",
+      "url": "https://dmdwarrior.com/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "en.contact",
+      "url": "https://dmdwarrior.com/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "tr.home",
+      "url": "https://dmdwarrior.com/tr/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/tr/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "tr.about",
+      "url": "https://dmdwarrior.com/tr/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/tr/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "tr.contact",
+      "url": "https://dmdwarrior.com/tr/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/tr/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "zh.home",
+      "url": "https://dmdwarrior.com/zh/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/zh/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "zh.about",
+      "url": "https://dmdwarrior.com/zh/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/zh/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "zh.contact",
+      "url": "https://dmdwarrior.com/zh/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/zh/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "hi.home",
+      "url": "https://dmdwarrior.com/hi/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/hi/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "hi.about",
+      "url": "https://dmdwarrior.com/hi/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/hi/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "hi.contact",
+      "url": "https://dmdwarrior.com/hi/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/hi/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "es.home",
+      "url": "https://dmdwarrior.com/es/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/es/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "es.about",
+      "url": "https://dmdwarrior.com/es/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/es/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "es.contact",
+      "url": "https://dmdwarrior.com/es/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/es/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "fr.home",
+      "url": "https://dmdwarrior.com/fr/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/fr/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "fr.about",
+      "url": "https://dmdwarrior.com/fr/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/fr/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "fr.contact",
+      "url": "https://dmdwarrior.com/fr/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/fr/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "de.home",
+      "url": "https://dmdwarrior.com/de/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/de/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "de.about",
+      "url": "https://dmdwarrior.com/de/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/de/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "de.contact",
+      "url": "https://dmdwarrior.com/de/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/de/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "pt.home",
+      "url": "https://dmdwarrior.com/pt/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/pt/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "pt.about",
+      "url": "https://dmdwarrior.com/pt/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/pt/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "pt.contact",
+      "url": "https://dmdwarrior.com/pt/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/pt/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "ru.home",
+      "url": "https://dmdwarrior.com/ru/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/ru/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "ru.about",
+      "url": "https://dmdwarrior.com/ru/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/ru/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "ru.contact",
+      "url": "https://dmdwarrior.com/ru/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/ru/contact/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "ar.home",
+      "url": "https://dmdwarrior.com/ar/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/ar/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "ar.about",
+      "url": "https://dmdwarrior.com/ar/about-us/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/ar/about-us/",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "ar.contact",
+      "url": "https://dmdwarrior.com/ar/contact/",
+      "status": 200,
+      "finalUrl": "https://dmdwarrior.com/ar/contact/",
+      "ok": true,
+      "error": null
+    }
+  ]
+}

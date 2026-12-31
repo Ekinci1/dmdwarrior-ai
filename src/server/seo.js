@@ -14,6 +14,7 @@ import { SUPPORTED_LOCALES } from '../search/text.js';
 import {
   headerNavItems,
   localeRoute,
+  mainSiteFooterUrls,
   mainSiteNavUrls,
 } from '../../web/ui/ui-core.js';
 
@@ -215,6 +216,7 @@ export function renderLandingHtml(locale, messages) {
   const topics = messages.topics || {};
   const productName = messages.productName || 'DMDWarrior AI';
   const headerHeadline = messages.headerHeadline || productName;
+  const footerUrls = mainSiteFooterUrls(locale);
   const topicCards = TOPIC_ORDER.map((key, idx) => {
     const topic = topics[key] || {};
     return `<button type="button" class="ddw-topic ddw-topic--${key}" data-topic-key="${key}" data-topic-query="${escapeHtml(topic.query || '')}" data-topic-index="${idx}">
@@ -297,11 +299,15 @@ export function renderLandingHtml(locale, messages) {
             ${topicCards}
           </div>
         </section>
-        <footer class="ddw-footer">
-          <p class="ddw-footer__disclaimer">${escapeHtml(messages.footerDisclaimer)}</p>
-          <p class="ddw-footer__note">${escapeHtml(messages.footerDataNote)}</p>
-        </footer>
       </main>
+      <footer class="ddw-footer">
+        <div class="ddw-footer__card">
+          <p class="ddw-footer__disclaimer">${escapeHtml(messages.footerDisclaimer)}</p>
+          <nav class="ddw-footer__links" aria-label="${escapeHtml(messages.footerLinksLabel)}"><a href="${escapeHtml(footerUrls.aboutUs)}" class="ddw-footer__link">${escapeHtml(messages.footerAbout)}</a><span class="ddw-footer__dot" aria-hidden="true">·</span><a href="${escapeHtml(footerUrls.contact)}" class="ddw-footer__link">${escapeHtml(messages.footerContact)}</a></nav>
+          <p class="ddw-footer__copyright">${escapeHtml(messages.footerCopyright)}</p>
+          <p class="ddw-footer__initiative"><span>${escapeHtml(messages.footerInitiativeBefore)}</span><a href="${escapeHtml(footerUrls.home)}" class="ddw-footer__link">${escapeHtml(messages.footerSiteName)}</a><span>${escapeHtml(messages.footerInitiativeAfter)}</span></p>
+        </div>
+      </footer>
     </div>
   </div>
 </body>

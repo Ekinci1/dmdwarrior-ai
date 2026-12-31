@@ -17,6 +17,7 @@ import {
   localeRoute,
   languageLinkLabel,
   mainSiteNavUrls,
+  mainSiteFooterUrls,
   headerNavItems,
   ALLOWED_SOURCE_FILTERS,
   validateQuery,
@@ -410,13 +411,36 @@ export async function mountSearchWidget(container, options = {}) {
   conversation.append(conversationToolbar, log, composerDock);
   main.appendChild(conversation);
 
+  // Footer standard (reference: DMDWarrior Exon Deletion Tool): full-bleed
+  // muted band with a centered card, two inline links, copyright and a bold
+  // initiative line. Kept outside <main> so the band aligns to the page edges.
   const footer = createEl(doc, 'footer', 'ddw-footer');
-  footer.append(
-    createEl(doc, 'p', 'ddw-footer__disclaimer', message(messages, 'footerDisclaimer')),
-    createEl(doc, 'p', 'ddw-footer__note', message(messages, 'footerDataNote')),
+  const footerCard = createEl(doc, 'div', 'ddw-footer__card');
+  footerCard.appendChild(createEl(doc, 'p', 'ddw-footer__disclaimer', message(messages, 'footerDisclaimer')));
+  const footerLinks = createEl(doc, 'nav', 'ddw-footer__links');
+  footerLinks.setAttribute('aria-label', message(messages, 'footerLinksLabel'));
+  const footerUrls = mainSiteFooterUrls(locale);
+  const footerAbout = createEl(doc, 'a', 'ddw-footer__link', message(messages, 'footerAbout'));
+  footerAbout.href = footerUrls.aboutUs;
+  const footerDot = createEl(doc, 'span', 'ddw-footer__dot', '·');
+  footerDot.setAttribute('aria-hidden', 'true');
+  const footerContact = createEl(doc, 'a', 'ddw-footer__link', message(messages, 'footerContact'));
+  footerContact.href = footerUrls.contact;
+  footerLinks.append(footerAbout, footerDot, footerContact);
+  footerCard.appendChild(footerLinks);
+  footerCard.appendChild(createEl(doc, 'p', 'ddw-footer__copyright', message(messages, 'footerCopyright')));
+  const footerInitiative = createEl(doc, 'p', 'ddw-footer__initiative');
+  const footerSite = createEl(doc, 'a', 'ddw-footer__link', message(messages, 'footerSiteName'));
+  footerSite.href = footerUrls.home;
+  footerInitiative.append(
+    createEl(doc, 'span', '', message(messages, 'footerInitiativeBefore')),
+    footerSite,
+    createEl(doc, 'span', '', message(messages, 'footerInitiativeAfter')),
   );
-  main.appendChild(footer);
+  footerCard.appendChild(footerInitiative);
+  footer.appendChild(footerCard);
   root.appendChild(main);
+  root.appendChild(footer);
   root.setAttribute('data-ddw-mounted', '1');
   container.replaceChildren(root);
 

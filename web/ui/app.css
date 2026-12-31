@@ -219,11 +219,14 @@ body.ddw-standalone {
 }
 
 .ddw-mode-page {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background: var(--ddw-bg);
 }
 
 .ddw-mode-page .ddw-main {
+  flex: 1 0 auto;
   width: 100%;
   max-width: 1060px;
   margin-inline: auto;
@@ -580,11 +583,19 @@ body.ddw-standalone {
 }
 
 .ddw-notice--compact {
-  margin-top: 6px;
+  justify-content: center;
+  width: 80%;
+  max-width: 80%;
+  margin: 6px auto 0;
   padding: 7px 12px;
   border-radius: 11px;
   font-size: 0.79rem;
   line-height: 1.4;
+  text-align: center;
+}
+
+.ddw-notice--compact .ddw-notice__text {
+  text-align: center;
 }
 
 .ddw-advice {
@@ -1382,19 +1393,90 @@ body.ddw-standalone {
   margin-top: 6px;
 }
 
+/* Footer mirrors the DMDWarrior Exon Deletion Tool reference: full-bleed
+   muted band, inset shadow, centered card, dotted primary links, bold last line. */
 .ddw-footer {
-  margin-top: clamp(22px, 5vw, 38px);
-  padding-block: 14px 20px;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 1.5rem 0.75rem 1rem;
   border-top: 1px solid var(--ddw-border);
+  background: var(--ddw-surface-subtle);
+  box-shadow: inset 0 8px 12px -10px rgba(0, 0, 0, 0.28);
   color: var(--ddw-muted);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  text-align: center;
+}
+
+.ddw-footer__card {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--ddw-border);
+  border-radius: 1rem;
+  background: var(--ddw-surface);
+  color: var(--ddw-muted);
   text-align: center;
 }
 
 .ddw-footer__disclaimer,
-.ddw-footer__note {
-  margin: 0 0 4px;
+.ddw-footer__links,
+.ddw-footer__copyright,
+.ddw-footer__initiative {
+  margin: 0;
+}
+
+.ddw-footer__card > * + * {
+  margin-top: 0.5rem;
+}
+
+.ddw-footer__disclaimer {
+  font-size: 0.75rem;
+  line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.ddw-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.ddw-footer__link {
+  color: var(--ddw-link);
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+.ddw-footer__link:hover {
+  text-decoration-style: solid;
+}
+
+.ddw-footer__link:focus-visible {
+  outline: 2px solid var(--ddw-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.ddw-footer__dot {
+  color: var(--ddw-muted);
+}
+
+.ddw-footer__initiative {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .ddw-footer {
+    padding-inline: 1.5rem;
+  }
+
+  .ddw-footer__card {
+    padding-inline: 1.5rem;
+  }
 }
 
 /* ---- WordPress widget (compact) ---- */
@@ -1478,7 +1560,16 @@ body.ddw-standalone {
 
 .ddw-mode-widget .ddw-footer {
   margin-top: 14px;
-  padding: 10px 0 0;
+  padding: 0;
+  border-top: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.8125rem;
+}
+
+.ddw-mode-widget .ddw-footer__card {
+  padding: 0.85rem 0.75rem;
+  border-radius: 0.875rem;
 }
 
 .ddw-init-error {
@@ -1522,6 +1613,8 @@ body.ddw-standalone {
 
 @media (max-width: 680px) {
   .ddw-notice--compact {
+    width: 100%;
+    max-width: 100%;
     border-radius: 10px;
     font-size: 0.76rem;
   }

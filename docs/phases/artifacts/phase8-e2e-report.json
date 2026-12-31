@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:29:20.834Z",
+  "generatedAt": "2026-12-31T09:55:24.254Z",
   "indexVersion": "phase9-relevance-local-v1",
   "modelReady": true,
   "summary": {
@@ -15,7 +15,7 @@
       "lang": "en",
       "dir": "ltr",
       "http": 200,
-      "bytes": 13894,
+      "bytes": 14409,
       "title": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
       "description": "Free AI assistant for Duchenne muscular dystrophy (DMD). Explore articles, clinical trials, a dictionary and the exon deletion tool in 10 languages.",
       "h1": "AI-Powered Duchenne Information Assistant",
@@ -28,7 +28,7 @@
       "lang": "tr",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14124,
+      "bytes": 14668,
       "title": "Duchenne Musküler Distrofi: Yapay Zekâ Asistanı | DMDWarrior",
       "description": "Duchenne musküler distrofi (DMD) için ücretsiz yapay zekâ asistanı. 10 dilde makaleleri, klinik araştırmaları, sözlüğü ve ekzon delesyon aracını keşfedin.",
       "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
@@ -41,7 +41,7 @@
       "lang": "zh-Hans",
       "dir": "ltr",
       "http": 200,
-      "bytes": 13894,
+      "bytes": 14444,
       "title": "杜氏肌营养不良（DMD）AI助手 | DMDWarrior",
       "description": "免费的杜氏肌营养不良（DMD）AI信息助手。支持10种语言，查找相关文章、临床试验、医学术语及外显子缺失分析工具。",
       "h1": "AI 驱动的杜氏肌营养不良信息助手",
@@ -54,7 +54,7 @@
       "lang": "hi",
       "dir": "ltr",
       "http": 200,
-      "bytes": 16436,
+      "bytes": 16991,
       "title": "ड्यूशेन मस्कुलर डिस्ट्रॉफी AI सहायक | DMDWarrior",
       "description": "ड्यूशेन मस्कुलर डिस्ट्रॉफी (DMD) के लिए मुफ़्त AI सहायक। 10 भाषाओं में लेख, क्लिनिकल ट्रायल, शब्दकोश और एक्सॉन डिलीशन टूल खोजें।",
       "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
@@ -67,7 +67,7 @@
       "lang": "es",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14164,
+      "bytes": 14703,
       "title": "Asistente de IA: distrofia muscular de Duchenne | DMDWarrior",
       "description": "IA gratuita para la distrofia muscular de Duchenne (DMD). Artículos, ensayos clínicos, diccionario y herramienta de deleción de exones en 10 idiomas.",
       "h1": "Asistente de información sobre Duchenne impulsado por IA",
@@ -80,7 +80,7 @@
       "lang": "fr",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14319,
+      "bytes": 14845,
       "title": "Assistant IA – Dystrophie musculaire de Duchenne | DMDWarrior",
       "description": "Assistant IA gratuit pour la dystrophie musculaire de Duchenne (DMD). Articles, essais cliniques, dictionnaire et outil de délétion d’exons en 10 langues.",
       "h1": "Assistant d'information sur Duchenne propulsé par l'IA",
@@ -93,7 +93,7 @@
       "lang": "de",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14078,
+      "bytes": 14588,
       "title": "KI-Assistent für Duchenne-Muskeldystrophie | DMDWarrior",
       "description": "Kostenloser KI-Assistent für Duchenne-Muskeldystrophie (DMD). Artikel, klinische Studien, Wörterbuch und Exon-Deletions-Tool in 10 Sprachen.",
       "h1": "KI-gestützter Duchenne-Informationsassistent",
@@ -106,7 +106,7 @@
       "lang": "pt-BR",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14187,
+      "bytes": 14728,
       "title": "Assistente de IA: distrofia muscular de Duchenne | DMDWarrior",
       "description": "IA gratuita para distrofia muscular de Duchenne (DMD). Explore artigos, ensaios clínicos, dicionário e ferramenta de deleção de éxons em 10 idiomas.",
       "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
@@ -119,7 +119,7 @@
       "lang": "ru",
       "dir": "ltr",
       "http": 200,
-      "bytes": 15763,
+      "bytes": 16308,
       "title": "ИИ-ассистент по миодистрофии Дюшенна | DMDWarrior",
       "description": "Бесплатный ИИ-ассистент по миодистрофии Дюшенна (ДМД). Статьи, клинические исследования, словарь и инструмент анализа делеций экзонов на 10 языках.",
       "h1": "ИИ-ассистент по информации о Дюшенне",
@@ -132,7 +132,7 @@
       "lang": "ar",
       "dir": "rtl",
       "http": 200,
-      "bytes": 15151,
+      "bytes": 15687,
       "title": "مساعد الذكاء الاصطناعي للحثل العضلي الدوشيني | DMDWarrior",
       "description": "مساعد ذكاء اصطناعي مجاني للحثل العضلي الدوشيني (DMD). استكشف المقالات والتجارب السريرية والقاموس وأداة تحليل حذف الإكسونات بـ10 لغات.",
       "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
@@ -148,35 +148,35 @@
   "performance": {
     "landingRequests": {
       "count": 30,
-      "p50Ms": 15.4,
-      "p95Ms": 17.9,
-      "maxMs": 18.5
+      "p50Ms": 15.3,
+      "p95Ms": 17.1,
+      "maxMs": 17.2
     },
     "apiRequests": {
       "count": 10,
-      "p50Ms": 16.6,
-      "p95Ms": 27.5,
-      "maxMs": 27.5
+      "p50Ms": 15.2,
+      "p95Ms": 25.8,
+      "maxMs": 25.8
     },
     "cpu": {
-      "userMs": 1625,
-      "systemMs": 0,
-      "wallMs": 631
+      "userMs": 1422,
+      "systemMs": 15,
+      "wallMs": 586
     },
     "memory": {
-      "rssMB": 696.7,
+      "rssMB": 696.3,
       "heapUsedMB": 159.9,
-      "maxRssMB": 699.6
+      "maxRssMB": 707.2
     },
     "ssrHtml": {
-      "rawBytes": 13894,
-      "gzipBytes": 3983
+      "rawBytes": 14409,
+      "gzipBytes": 4120
     },
     "assets": [
       {
         "route": "/ui/app.css",
-        "rawBytes": 31880,
-        "gzipBytes": 6235
+        "rawBytes": 33680,
+        "gzipBytes": 6528
       },
       {
         "route": "/ui/page.js",
@@ -185,13 +185,13 @@
       },
       {
         "route": "/ui/ui-app.js",
-        "rawBytes": 39464,
-        "gzipBytes": 10009
+        "rawBytes": 40987,
+        "gzipBytes": 10372
       },
       {
         "route": "/ui/ui-core.js",
-        "rawBytes": 13566,
-        "gzipBytes": 3772
+        "rawBytes": 14754,
+        "gzipBytes": 3910
       },
       {
         "route": "/ui/conversation-core.js",
@@ -200,8 +200,8 @@
       },
       {
         "route": "/ui/locales/en.json",
-        "rawBytes": 7144,
-        "gzipBytes": 2596
+        "rawBytes": 7361,
+        "gzipBytes": 2700
       },
       {
         "route": "/embed/loader.js",
@@ -1263,20 +1263,20 @@
       "ok": true,
       "detail": {
         "ssr": {
-          "rawBytes": 13894,
-          "gzipBytes": 3983
+          "rawBytes": 14409,
+          "gzipBytes": 4120
         },
         "landing": {
           "count": 30,
-          "p50Ms": 15.4,
-          "p95Ms": 17.9,
-          "maxMs": 18.5
+          "p50Ms": 15.3,
+          "p95Ms": 17.1,
+          "maxMs": 17.2
         },
         "api": {
           "count": 10,
-          "p50Ms": 16.6,
-          "p95Ms": 27.5,
-          "maxMs": 27.5
+          "p50Ms": 15.2,
+          "p95Ms": 25.8,
+          "maxMs": 25.8
         }
       }
     }

@@ -671,3 +671,70 @@ Not: Excerpt toplam sayısının azalması; padding/ilgisiz sonuçların elenmes
 - **Rollback imkânı:** Kod rollback hedefi önceki canlı commit **`9d0cb38`** / Hostinger önceki başarılı sürüm; snapshot değişmediği için veri rollback gerekmez; önceki `live-20261230T183009Z` ve backup'lar korunuyor. Kill-switch, `LAST_GOOD` kurtarma ve deploy güvenliği korunuyor.
 - **Canlı doğrulama artifact'ları:** `docs/phases/artifacts/phase8-live-smoke.json`, `phase9-live-smoke.json`, `phase9-relevance-live-smoke.json`, `phase9-answer-quality-live-smoke.json`.
 - **Kapsam:** Phase 10/11 başlatılmadı; P10-24–P10-27 backlog'da; ücretli API/LLM/hosting yükseltmesi yok; ek aylık maliyet **0 USD**. Gate 9 kapanmadı.
+
+---
+
+## 26. Phase 9 — Minor UI Refinement & Footer Standardization (31 Aralık 2026 — yerel; onay bekliyor)
+
+> **Durum:** Yerel olarak uygulandı, test edildi ve doğrulandı; **commit/push/deploy yapılmadı.** Yalnızca görsel UI değişikliğidir. Arama motoru, sıralama/cevap mekanizması, SEO/canonical/hreflang/sitemap, snapshot/cron/otomatik indeksleme, WordPress ve diğer DMDWarrior uygulamaları değişmedi. Gate 9 gerçek zamanlanmış cron + yeni/güncellenmiş içerik + canlı excerpt kanıtına bağlı olarak koşullu kalmaya devam ediyor. Phase 10/11 başlatılmadı; ek maliyet 0 USD, yeni bağımlılık yok.
+
+### 26.1 Referans analizi ve eşlenen tasarım token'ları
+
+Referans: `https://dmdwarrior.com/duchenne-exon-deletion-tool/` footer'ı canlı sayfadan ve `local-data/reference-exon-tool.html` / `reference-exon-tool.css` üzerinden incelendi. Referans footer'ın Tailwind sınıfları ve CSS değişkenleri AI'nın mevcut `.ddw-*` tema token'larıyla birebir eşleşiyor:
+
+| Referans öğesi | Referans değeri / sınıfı | DMDWarrior AI karşılığı |
+|---|---|---|
+| Dış bant | `border-t border-border bg-muted px-3 pb-4 pt-6 sm:px-6 shadow-[inset_0_8px_12px_-10px_rgba(0,0,0,0.28)]` | `.ddw-footer`: tam genişlik, üst border, `--ddw-surface-subtle`, `1.5rem 0.75rem 1rem` / `>=640px` inline `1.5rem`, inset gölge |
+| İç kart | `mx-auto max-w-4xl space-y-2 rounded-2xl border border-border bg-card px-4 py-5 text-center text-sm leading-relaxed text-muted-foreground sm:px-6` | `.ddw-footer__card`: `max-width: 56rem (896px)`, `border-radius: 1rem`, `--ddw-surface`, `1.25rem 1rem` / `>=640px` inline `1.5rem`, satır aralığı `0.5rem`, `0.875rem / 1.625`, ortalı |
+| İlk satır | `text-xs text-muted-foreground` | `.ddw-footer__disclaimer`: `0.75rem`, `--ddw-muted`, ortalı |
+| Bağlantılar | `text-primary underline decoration-dotted underline-offset-4 hover:decoration-solid focus-visible:outline-2` | `.ddw-footer__link`: `--ddw-link`, noktalı alt çizgi, `text-underline-offset: 4px`, hover düz çizgi, 2px focus outline |
+| Son satır | `font-bold` | `.ddw-footer__initiative`: `font-weight: 700`, `--ddw-muted` |
+| Renkler (light) | `#fafafa / #ffffff / #f5f5f5 / #595959 / #e5e5e5 / #c10000` | `--ddw-bg / --ddw-surface / --ddw-surface-subtle / --ddw-muted / --ddw-border / --ddw-link` |
+| Renkler (dark) | `#0f172a / #1e293b / #243247 / #cbd5e1 / #475569 / #ffaaaa` | `--ddw-bg / --ddw-surface / --ddw-surface-subtle / --ddw-muted / --ddw-border / --ddw-link` |
+
+Referans footer içeriği: `Educational tool only — not medical advice.` → `About Us · Contact` → `© 2024–2026 DMDWarrior. All rights reserved.` → **`An initiative of DMDWarrior.com — Independent Global Duchenne Platform.`** (son satır bold, `DMDWarrior.com` bağlantı). Referansın 10 dildeki çevirileri (`aboutUs`, `contact`, `copyright`, `initiative`, `disclaimerShort`) canlı Exon Tool sayfalarından doğrulandı ve AI locale dosyalarına aynı anlamla taşındı.
+
+### 26.2 Uygulanan değişiklikler
+
+- **Tıbbi uyarı:** `.ddw-notice--compact` masaüstünde mevcut içerik genişliğinin **%80'i** (`width: 80%; max-width: 80%`), `margin-inline: auto` ile yatay ortalandı; metin `text-align: center`. `<=680px` ekranlarda okunabilirlik için genişlik **%100**'e esnetildi. Yazı boyutu (`0.79rem`, mobilde `0.76rem`), renkler, radius (`11px` / mobilde `10px`) ve mevcut `i` işareti korundu. Uyarı metinleri 10 dilde değiştirilmedi.
+- **Footer yapısı:** Footer `<main>` dışına, `.ddw-root` içinde `<main>` sonrasına taşındı; sayfa `flex-direction: column` + `main { flex: 1 0 auto }` ile footer kısa sayfalarda da alta yerleşiyor. Yeni yapı: dış bant → ortalanmış kart → disclaimer → `About Us · Contact` (aynı `nav`, `flex-wrap`, ortalanmış) → copyright → bold initiative. `About Us` / `Contact` arasındaki `·` içerik şartına göre `aria-hidden="true"` ayırıcı olarak eklendi; referansın geniş boşluk ritmi korundu.
+- **Bağlantılar:** Footer'da yalnızca 3 bağlantı var: About Us, Contact, DMDWarrior.com. Hepsi aynı sekmede açılır; ikon/dekoratif ek metin yoktur. URL'ler `mainSiteFooterUrls(locale)` ile üretilir; SSR (`src/server/seo.js`) ve client (`web/ui/ui-app.js`) aynı kaynağı kullanır.
+- **Lokalizasyon:** 10 locale JSON'unda eski `footerDisclaimer` / `footerDataNote` yerine yeni footer anahtarları (`footerDisclaimer`, `footerAbout`, `footerContact`, `footerCopyright`, `footerInitiativeBefore`, `footerInitiativeAfter`, `footerLinksLabel`, `footerSiteName`) aynı anahtar setiyle eklendi. Marka adı `DMDWarrior.com` / `DMDWarrior` korunur; Arapça `dir: "rtl"` ve Arapça metin yönü korunur. Tüm görünür metin locale JSON'dan gelir; hardcoded İngilizce yoktur.
+- **Lokalize URL'ler:** Footer bağlantıları her dilde doğrulanmış lokalize adresleri kullanır: `https://dmdwarrior.com/` / `https://dmdwarrior.com/{locale}/` (EN `https://dmdwarrior.com/`), `https://dmdwarrior.com/about-us/` / `https://dmdwarrior.com/{locale}/about-us/`, `https://dmdwarrior.com/contact/` / `https://dmdwarrior.com/{locale}/contact/`. 10 dil × 3 URL = **30/30** canlı GET 200 ve final URL birebir doğrulandı (`docs/phases/artifacts/phase9-ui-refinement-links.json`).
+- **Widget uyumu:** `.ddw-mode-widget .ddw-footer` dış bandı kaldırıp kompakt kartı korur; gömülü widget içinde taşma/çift çerçeve oluşturmaz.
+- **Değişen dosyalar:** `web/ui/locales/{en,tr,zh,hi,es,fr,de,pt,ru,ar}.json`, `web/ui/ui-core.js`, `web/ui/ui-app.js`, `src/server/seo.js`, `web/ui/app.css`, `tests/ui/locales.test.js`, `tests/ui/ui-core.test.js`, `tests/ui/server-ui.test.js`, `scripts/verify/phase9-ui-refinement.mjs`, `package.json` (`verify:ui-refinement`). Ayrıca doğrulama scriptlerinin yeniden ürettiği `docs/phases/artifacts/phase6-*`, `phase7-e2e-report.json`, `phase8-e2e-report.json`, `phase8-ui-browser-audit.json`, `phase8-preview-*.png`, `phase9-e2e-report.json` ve yeni Phase 9 refinement artifact'ları.
+
+### 26.3 Doğrulama sonuçları
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm test` | **275/275 PASS** (önceki 272 + 3 yeni: footer locale içeriği, lokalize footer URL'leri, SSR footer yapısı/linkleri) |
+| `npm run lint` | **0 hata** |
+| `npm run build` | **OK** (Node v24.18.0; build sırasında indeks verisi değişmedi) |
+| `npm run verify:ui` | **125/125 PASS**; LCP **48 ms**, CLS **0**, INP **16 ms**; CSP ihlali 0, runtime hatası 0 |
+| `npm run verify:phase8` | **119/119 PASS** + **40/40** konu sorgusu; SSR HTML 14.409 B raw / 4.120 B gzip |
+| `npm run verify:phase9` | **55/55 PASS** |
+| `npm run verify:ui-refinement` (yeni) | **100/100 kombinasyon PASS**, **101/101 kontrol PASS** (10 dil × 320/375/768/1280/1920 px × Light/Dark); yatay taşma yok, CLS ≤ 0.01 |
+| `npm run verify:e2e` | **96/96 PASS** + **25/25** regresyon |
+| `npm run security:audit` | **PASS**; `npm audit` 0, secret 0, third-party tracker 0, runtime outbound 0, yeni bağımlılık yok |
+| Footer URL canlı kontrolü | **30/30** HTTP 200 + final URL aynı |
+
+`verify:ui-refinement` matrisinde doğrulanan ölçümler: disclaimer genişliği masaüstünde içerik genişliğinin **0.80×**, mobilde **1.00×**; kutu ortalama sapması ≤ 1.25 px; disclaimer yazı boyutu 12.64 px / mobilde 12.16 px; footer dış bandı viewport genişliğinde; kart merkezi ≤ 1.25 px sapmalı; kart genişliği 896 px (`>=1000px` viewport) / kenar boşluklarıyla uyumlu; `About Us` ve `Contact` tüm 100 kombinasyonda aynı satırda; son satır 700 ağırlıkta; footer link renkleri light `rgb(193, 0, 0)` / dark `rgb(255, 170, 170)`; noktalı underline ve 4 px offset; Arapça RTL'de `dir=rtl` ve link sırası doğru.
+
+### 26.4 Önce/sonra ekran görüntüleri ve artifact'lar
+
+- **Önce:** `phase9-ui-refinement-before-desktop.png`, `before-mobile.png`, `before-dark.png`, `before-ar-rtl.png`, `before-ar-rtl-mobile.png`; yakın çekim: `before-disclaimer-desktop.png`, `before-disclaimer-mobile.png`, `before-footer-desktop.png`, `before-footer-mobile.png`, `before-footer-dark.png`.
+- **Sonra:** `phase9-ui-refinement-after-desktop.png`, `after-mobile.png`, `after-dark.png`, `after-ar-rtl.png`, `after-ar-rtl-mobile.png`; yakın çekim: `after-disclaimer-desktop.png`, `after-disclaimer-mobile.png`, `after-footer-desktop.png`, `after-footer-mobile.png`, `after-footer-dark.png`.
+- **10 dil görsel kanıtı:** `phase9-ui-refinement-after-locales-footer.png` ve `phase9-ui-refinement-after-locales-disclaimer.png`.
+- **Referans:** `phase9-ui-refinement-reference-exon-footer-desktop.png`, `phase9-ui-refinement-reference-exon-footer-mobile.png`.
+- **Veri:** `docs/phases/artifacts/phase9-ui-refinement.json` (101 kontrol + 100 satırlık matris), `phase9-ui-refinement-links.json` (30/30 URL).
+- Tüm görseller `docs/phases/artifacts/` altındadır.
+
+### 26.5 Riskler, sınırlamalar ve sonraki adım
+
+- **Canlı doğrulama yapılmadı:** Değişiklikler yalnızca yerel runtime + headless Chrome ile doğrulandı; production'a deploy edilmedi. Onay sonrası deploy ve düşük hacimli canlı görsel/SSR kontrolü gerekir.
+- **Mobil disclaimer genişliği:** Masaüstü %80, `<=680px` %100; bu, okunabilirlik için bilinçli esnetmedir.
+- **Ayırıcı:** `About Us · Contact` arasındaki `·` içerik şartından gelir; referans footer'da yalnızca boşluk vardır. Görsel etkiyi bozmaması için `--ddw-muted` ve `aria-hidden` kullanıldı.
+- **Çeviriler:** 10 dildeki footer metinleri referans Exon Tool çevirileriyle aynıdır; ana dil konuşuru son incelemesi isteğe bağlıdır.
+- **Gate 9 değişmedi:** Bu görev yalnızca görsel UI'dır; arama/sıralama/cevap, SEO, snapshot/cron/otomatik indeksleme ve WordPress'e dokunulmadı. Gate 9 gerçek zamanlanmış cron + yeni/güncellenmiş içerik + canlı excerpt kanıtını beklemeye devam ediyor.
+- **STOP — onay bekleyen adımlar:** (1) commit, (2) push, (3) production deploy. Ayrı ürün sahibi onayı olmadan bunlar yapılmayacak.

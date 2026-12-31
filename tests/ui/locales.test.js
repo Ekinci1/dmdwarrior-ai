@@ -233,3 +233,38 @@ test('SEO metadata is unique per locale and HTML/hreflang tags follow the exact 
   assert.equal(titles.size, 10, '10 unique SEO titles');
   assert.equal(descriptions.size, 10, '10 unique meta descriptions');
 });
+
+test('Phase 9 footer content is translated in all 10 locales without legacy footer keys', async () => {
+  const locales = await loadLocales();
+  const en = locales.en;
+  const footerKeys = [
+    'footerDisclaimer', 'footerAbout', 'footerContact', 'footerCopyright',
+    'footerInitiativeBefore', 'footerInitiativeAfter', 'footerLinksLabel', 'footerSiteName',
+  ];
+  assert.equal(en.footerDisclaimer, 'Educational tool only — not medical advice.');
+  assert.equal(en.footerAbout, 'About Us');
+  assert.equal(en.footerContact, 'Contact');
+  assert.equal(en.footerCopyright, '© 2024–2026 DMDWarrior. All rights reserved.');
+  assert.equal(en.footerInitiativeBefore, 'An initiative of ');
+  assert.equal(en.footerInitiativeAfter, ' — Independent Global Duchenne Platform.');
+  assert.equal(en.footerLinksLabel, 'DMD Warrior links');
+  assert.equal(en.footerSiteName, 'DMDWarrior.com');
+  const localizedKeys = footerKeys.filter((key) => key !== 'footerSiteName');
+  for (const locale of SUPPORTED_LOCALES) {
+    const data = locales[locale];
+    for (const key of footerKeys) {
+      assert.equal(typeof data[key], 'string', `${locale}.${key}`);
+      assert.ok(data[key].trim().length > 0, `${locale}.${key} non-empty`);
+      assert.equal(data[key].includes('<'), false, `${locale}.${key} has no raw HTML`);
+    }
+    assert.equal(data.footerSiteName, 'DMDWarrior.com', `${locale} brand name unchanged`);
+    assert.equal(Object.hasOwn(data, 'footerDataNote'), false, `${locale} legacy footerDataNote removed`);
+    if (locale !== 'en') {
+      for (const key of localizedKeys) {
+        // French "Contact" is the correct localized label and matches English.
+        if (locale === 'fr' && key === 'footerContact') continue;
+        assert.notEqual(data[key], en[key], `${locale}.${key} should be localized`);
+      }
+    }
+  }
+});

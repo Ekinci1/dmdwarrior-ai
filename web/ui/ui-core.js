@@ -62,60 +62,80 @@ export const MAIN_SITE_ORIGIN = 'https://dmdwarrior.com';
 export const MAIN_SITE_NAV_URLS = {
   en: {
     home: 'https://dmdwarrior.com/',
+    aboutUs: 'https://dmdwarrior.com/about-us/',
+    contact: 'https://dmdwarrior.com/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/',
   },
   tr: {
     home: 'https://dmdwarrior.com/tr/',
+    aboutUs: 'https://dmdwarrior.com/tr/about-us/',
+    contact: 'https://dmdwarrior.com/tr/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/tr',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/tr',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/tr',
   },
   zh: {
     home: 'https://dmdwarrior.com/zh/',
+    aboutUs: 'https://dmdwarrior.com/zh/about-us/',
+    contact: 'https://dmdwarrior.com/zh/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/zh',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/zh',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/zh',
   },
   hi: {
     home: 'https://dmdwarrior.com/hi/',
+    aboutUs: 'https://dmdwarrior.com/hi/about-us/',
+    contact: 'https://dmdwarrior.com/hi/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/hi',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/hi',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/hi',
   },
   es: {
     home: 'https://dmdwarrior.com/es/',
+    aboutUs: 'https://dmdwarrior.com/es/about-us/',
+    contact: 'https://dmdwarrior.com/es/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/es',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/es',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/es',
   },
   fr: {
     home: 'https://dmdwarrior.com/fr/',
+    aboutUs: 'https://dmdwarrior.com/fr/about-us/',
+    contact: 'https://dmdwarrior.com/fr/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/fr',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/fr',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/fr',
   },
   de: {
     home: 'https://dmdwarrior.com/de/',
+    aboutUs: 'https://dmdwarrior.com/de/about-us/',
+    contact: 'https://dmdwarrior.com/de/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/de',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/de',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/de',
   },
   pt: {
     home: 'https://dmdwarrior.com/pt/',
+    aboutUs: 'https://dmdwarrior.com/pt/about-us/',
+    contact: 'https://dmdwarrior.com/pt/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/pt',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/pt',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/pt',
   },
   ru: {
     home: 'https://dmdwarrior.com/ru/',
+    aboutUs: 'https://dmdwarrior.com/ru/about-us/',
+    contact: 'https://dmdwarrior.com/ru/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/ru',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/ru',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/ru',
   },
   ar: {
     home: 'https://dmdwarrior.com/ar/',
+    aboutUs: 'https://dmdwarrior.com/ar/about-us/',
+    contact: 'https://dmdwarrior.com/ar/contact/',
     clinicalTrials: 'https://dmdwarrior.com/clinical-trials/ar',
     dictionary: 'https://dmdwarrior.com/duchenne-dictionary/ar',
     exonTool: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/ar',
@@ -129,6 +149,11 @@ export function localeRoute(locale) {
 
 export function mainSiteNavUrls(locale) {
   return MAIN_SITE_NAV_URLS[normalizeLocale(locale)] || MAIN_SITE_NAV_URLS.en;
+}
+
+export function mainSiteFooterUrls(locale) {
+  const urls = mainSiteNavUrls(locale);
+  return { home: urls.home, aboutUs: urls.aboutUs, contact: urls.contact };
 }
 
 export function languageLinkLabel(locale) {

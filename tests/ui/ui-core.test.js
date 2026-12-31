@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   normalizeLocale, detectBrowserLocale, localeDirection, validateQuery, interpolate, message,
   typeLabel, trialStatusLabel, isSafeResultUrl, formatDate, mapResults, classifyHttpError,
-  errorMessageKey, parseRetryAfterMs, preparingRetryDelayMs, SUPPORTED_LOCALES, LOCALE_ROUTES, mainSiteNavUrls, headerNavItems,
+  errorMessageKey, parseRetryAfterMs, preparingRetryDelayMs, SUPPORTED_LOCALES, LOCALE_ROUTES, mainSiteNavUrls, mainSiteFooterUrls, headerNavItems,
   WHATSAPP_CHANNEL_URL, languageLinkLabel,
 } from '../../web/ui/ui-core.js';
 
@@ -162,6 +162,23 @@ test('header navigation uses verified localized DMDWarrior links in fixed order'
   assert.equal(languageLinkLabel('zh'), 'ZH');
   assert.equal(languageLinkLabel('ar'), 'AR');
   assert.deepEqual(Object.keys(LOCALE_ROUTES), SUPPORTED_LOCALES);
+});
+
+test('footer links use verified localized DMDWarrior URLs and fall back to English canonical URLs', () => {
+  const en = mainSiteFooterUrls('en');
+  assert.deepEqual(en, {
+    home: 'https://dmdwarrior.com/',
+    aboutUs: 'https://dmdwarrior.com/about-us/',
+    contact: 'https://dmdwarrior.com/contact/',
+  });
+  for (const locale of SUPPORTED_LOCALES) {
+    const urls = mainSiteFooterUrls(locale);
+    if (locale === 'en') continue;
+    assert.equal(urls.home, `https://dmdwarrior.com/${locale}/`, `${locale} home`);
+    assert.equal(urls.aboutUs, `https://dmdwarrior.com/${locale}/about-us/`, `${locale} about`);
+    assert.equal(urls.contact, `https://dmdwarrior.com/${locale}/contact/`, `${locale} contact`);
+  }
+  assert.deepEqual(mainSiteFooterUrls('xx-YY'), en, 'unknown locale falls back to English canonical URLs');
 });
 
 test('HTTP error classification maps validation, rate limit and server errors', () => {
