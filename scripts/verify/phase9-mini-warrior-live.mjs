@@ -28,8 +28,10 @@ const ARTIFACTS = path.join(ROOT, 'docs', 'phases', 'artifacts');
 const BASE = (process.env.AI_BASE_URL || 'https://ai.dmdwarrior.com').replace(/\/+$/, '');
 const EXPECTED_INDEX_VERSION = process.env.EXPECTED_INDEX_VERSION
   || (BASE === 'https://ai.dmdwarrior.com' ? 'live-20261231T063806Z' : null);
-const COLD_START = process.argv.includes('--cold-start');
+const COLD_START = process.argv.includes('--cold-start') || process.argv.includes('--watch-deploy');
+const WATCH_DEPLOY = process.argv.includes('--watch-deploy');
 const COLD_START_WAIT_MS = Number(process.env.COLD_START_WAIT_MS || 360000);
+const DEPLOY_WATCH_TIMEOUT_MS = Number(process.env.DEPLOY_WATCH_TIMEOUT_MS || 180000);
 const USER_AGENT = 'DMDWarriorAI-mini-warrior-live-smoke/1.0 (+https://ai.dmdwarrior.com)';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -788,14 +790,42 @@ async function runColdStart() {
     generatedAt: new Date().toISOString(),
     baseUrl: BASE,
     mode: 'cold-start',
-    waitMs: COLD_START_WAIT_MS,
+    trigger: WATCH_DEPLOY ? 'deploy-restart' : 'idle-wait',
+    waitMs: WATCH_DEPLOY ? 0 : COLD_START_WAIT_MS,
     checks: tracker.checks,
     failures: tracker.failures,
   };
-  console.log(JSON.stringify({ phase: 'waiting-for-idle', waitMs: COLD_START_WAIT_MS }));
-  await sleep(COLD_START_WAIT_MS);
-
-  const browser = await launchBrowser();
+  let browser;
+  if (WATCH_DEPLOY) {
+    browser = await launchBrowser();
+    console.log(JSON.stringify({ phase: 'watching-for-deploy-restart', timeoutMs: DEPLOY_WATCH_TIMEOUT_MS }));
+    const started = Date.now();
+    let detected = null;
+    while (Date.now() - started < DEPLOY_WATCH_TIMEOUT_MS) {
+      const h = await req('/health');
+      if (h.http === 503) {
+        const probe = await req('/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Origin: 'https://dmdwarrior.com' },
+          body: JSON.stringify({ query: 'NCT04906460', locale: 'en', limit: 1 }),
+        });
+        detected = {
+          http: h.http,
+          json: h.json,
+          retryAfter: h.headers.get('retry-after'),
+          search: { http: probe.http, json: probe.json, retryAfter: probe.headers.get('retry-after') },
+          elapsedMs: Date.now() - started,
+        };
+        break;
+      }
+      await sleep(1000);
+    }
+    report.deployWatch = { detected: Boolean(detected), elapsedMs: Date.now() - started, ...(detected ? { health: detected } : {}) };
+  } else {
+    console.log(JSON.stringify({ phase: 'waiting-for-idle', waitMs: COLD_START_WAIT_MS }));
+    await sleep(COLD_START_WAIT_MS);
+    browser = await launchBrowser();
+  }
   const { cdp } = browser;
   const pageExceptions = [];
   const cspErrors = [];
@@ -881,13 +911,20 @@ async function runColdStart() {
       cspErrors: cspErrors.slice(0, 5),
     };
 
-    const coldObserved = healthCold.http === 503 || searchCold.http === 503 || Boolean(uiInitializing);
+    const initHealth = report.deployWatch?.health || {
+      http: healthCold.http, json: healthCold.json, retryAfter: healthCold.headers.get('retry-after'),
+    };
+    const initSearch = report.deployWatch?.health?.search || {
+      http: searchCold.http, json: searchCold.json, retryAfter: searchCold.headers.get('retry-after'),
+    };
+    const coldObserved = initHealth.http === 503 || initSearch.http === 503 || Boolean(uiInitializing);
+    if (WATCH_DEPLOY) check('cold:deploy-restart-detected', report.deployWatch?.detected === true, report.deployWatch);
     check('cold:observed-service-initializing', coldObserved, report.observed);
-    check('cold:health-503-during-init', healthCold.http === 503 && healthCold.json?.status === 'initializing'
-      && /loading_model|loading_index/.test(healthCold.json?.phase || '')
-      && Boolean(healthCold.headers.get('retry-after')), report.observed.healthCold);
-    check('cold:api-503-service-initializing', searchCold.http === 503 && searchCold.json?.error === 'service_initializing'
-      && Boolean(searchCold.headers.get('retry-after')), report.observed.searchCold);
+    check('cold:health-503-during-init', initHealth.http === 503 && initHealth.json?.status === 'initializing'
+      && /loading_model|loading_index/.test(initHealth.json?.phase || '')
+      && Boolean(initHealth.retryAfter), initHealth);
+    check('cold:api-503-service-initializing', initSearch.http === 503 && initSearch.json?.error === 'service_initializing'
+      && Boolean(initSearch.retryAfter), initSearch);
     check('cold:ui-initializing-state', Boolean(uiInitializing) && uiInitializing.state === 'initializing'
       && uiInitializing.active && uiInitializing.preparing?.exists
       && uiInitializing.preparing?.dataState === 'preparing'

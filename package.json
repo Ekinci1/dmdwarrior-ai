@@ -52,6 +52,7 @@
     "verify:live:relevance": "node scripts/verify/phase9-relevance-live-smoke.mjs",
     "verify:live:mini-warrior": "node scripts/verify/phase9-mini-warrior-live.mjs",
     "verify:live:mini-warrior:cold-start": "node scripts/verify/phase9-mini-warrior-live.mjs --cold-start",
+    "verify:live:mini-warrior:deploy-cold-start": "node scripts/verify/phase9-mini-warrior-live.mjs --watch-deploy",
     "verify:e2e": "node scripts/verify/phase7-e2e.mjs",
     "benchmark:ui": "node scripts/benchmark/ui-benchmark.mjs --write-docs",
     "benchmark:phase6": "node scripts/benchmark/phase6-benchmark.mjs --write-docs",
