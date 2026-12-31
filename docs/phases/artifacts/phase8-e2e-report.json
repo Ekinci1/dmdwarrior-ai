@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T09:55:24.254Z",
+  "generatedAt": "2026-12-31T12:42:18.343Z",
   "indexVersion": "phase9-relevance-local-v1",
   "modelReady": true,
   "summary": {
@@ -148,25 +148,25 @@
   "performance": {
     "landingRequests": {
       "count": 30,
-      "p50Ms": 15.3,
-      "p95Ms": 17.1,
-      "maxMs": 17.2
+      "p50Ms": 14.8,
+      "p95Ms": 17,
+      "maxMs": 17.1
     },
     "apiRequests": {
       "count": 10,
-      "p50Ms": 15.2,
-      "p95Ms": 25.8,
-      "maxMs": 25.8
+      "p50Ms": 16.1,
+      "p95Ms": 32.8,
+      "maxMs": 32.8
     },
     "cpu": {
-      "userMs": 1422,
-      "systemMs": 15,
-      "wallMs": 586
+      "userMs": 1734,
+      "systemMs": 47,
+      "wallMs": 530
     },
     "memory": {
-      "rssMB": 696.3,
-      "heapUsedMB": 159.9,
-      "maxRssMB": 707.2
+      "rssMB": 721.2,
+      "heapUsedMB": 188.3,
+      "maxRssMB": 721.2
     },
     "ssrHtml": {
       "rawBytes": 14409,
@@ -1268,15 +1268,15 @@
         },
         "landing": {
           "count": 30,
-          "p50Ms": 15.3,
-          "p95Ms": 17.1,
-          "maxMs": 17.2
+          "p50Ms": 14.8,
+          "p95Ms": 17,
+          "maxMs": 17.1
         },
         "api": {
           "count": 10,
-          "p50Ms": 15.2,
-          "p95Ms": 25.8,
-          "maxMs": 25.8
+          "p50Ms": 16.1,
+          "p95Ms": 32.8,
+          "maxMs": 32.8
         }
       }
     }

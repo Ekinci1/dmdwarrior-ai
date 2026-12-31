@@ -27,7 +27,8 @@ import { detectNotices } from './guardrails.js';
 import { isDefinitionQuery, isExonToolIntent, classifyQueryIntent } from './intents.js';
 import { resolveSearchPolicy, docVerifiedCountries, PATIENT_STORY_DOC_RE } from './source-policy.js';
 import { expandQuery } from './expansions.js';
-import { analyzeQueryFocus, createFocusMatcher, titleSpecificityPenalty } from './query-focus.js';
+import { analyzeQueryFocus, createFocusMatcher, titleSpecificityPenalty, stripDomainPhrases } from './query-focus.js';
+import { analyzeQueryConcepts, createConceptMatcher, combineFamilyEvidence } from './concepts.js';
 import { readExcerptDocumentChunks, selectAnswerPassage, detectMedicalContextQuery } from './excerpts.js';
 import { ALLOWED_SOURCE_TYPES } from './text.js';
 
@@ -187,6 +188,10 @@ export const DEFAULT_SEARCH_OPTIONS = {
   shortEntityFocusFloor: 0.7,
   shortEntityMaxTokens: 2,
   focusMinScore: 0.1,
+  conceptMinEvidence: 0.3,
+  conceptTitleTieMargin: 0.93,
+  conceptVectorCacheMax: 512,
+  conceptScanLimit: 20,
   semanticWeightRerank: 0.5,
   lexicalWeightRerank: 0.08,
   focusWeightRerank: 0.55,
@@ -219,6 +224,9 @@ export class SearchEngine {
 
     // Chunk ranges per document (chunks are contiguous per document in all snapshots).
     this.docRanges = new Map();
+    // Bounded cache of canonical concept vectors only (never raw user queries).
+    this._conceptVectorCache = new Map();
+    this._conceptVectorCacheModel = null;
     const hasRanges = documents.every((d) => Number.isInteger(d.chunk_start) && Number.isInteger(d.chunk_count));
     if (hasRanges) {
       let expectedNext = 0;
@@ -301,6 +309,47 @@ export class SearchEngine {
     return Boolean(this.compactLexical);
   }
 
+  conceptCacheStats() {
+    return { size: this._conceptVectorCache.size, max: this.options.conceptVectorCacheMax, modelKey: this._conceptVectorCacheModel };
+  }
+
+  /**
+   * Return canonical concept vectors, embedding only cache misses. Keys include
+   * locale and embedding model/dimension; the cache is cleared when the model
+   * key changes and never stores raw query text.
+   */
+  async _conceptVectorsFor(texts, locale) {
+    const modelKey = `${this.embedder?.modelId || this.manifest?.embedding_model || 'model'}:${this.dimension}`;
+    if (this._conceptVectorCacheModel !== modelKey) {
+      this._conceptVectorCache.clear();
+      this._conceptVectorCacheModel = modelKey;
+    }
+    const keys = texts.map((text) => `${modelKey}:${locale}:${String(text).normalize('NFKC').toLowerCase()}`);
+    const out = new Array(keys.length);
+    const missingIdx = [];
+    const missingTexts = [];
+    keys.forEach((key, i) => {
+      if (this._conceptVectorCache.has(key)) out[i] = this._conceptVectorCache.get(key);
+      else { missingIdx.push(i); missingTexts.push(texts[i]); }
+    });
+    if (missingTexts.length > 0) {
+      const embedded = await this.embedder.embedQueries(missingTexts);
+      const max = Math.max(1, Number(this.options.conceptVectorCacheMax) || 512);
+      missingIdx.forEach((originalIdx, j) => {
+        const vec = embedded[j];
+        if (!vec) return;
+        if (!this._conceptVectorCache.has(keys[originalIdx]) && this._conceptVectorCache.size >= max) {
+          const oldest = this._conceptVectorCache.keys().next().value;
+          if (oldest !== undefined) this._conceptVectorCache.delete(oldest);
+        }
+        const safeVec = vec instanceof Float32Array ? vec : Float32Array.from(vec);
+        this._conceptVectorCache.set(keys[originalIdx], safeVec);
+        out[originalIdx] = safeVec;
+      });
+    }
+    return out.filter(Boolean);
+  }
+
   /**
    * @param {string} rawQuery
    * @param {{locale?: string, limit?: number, mode?: 'hybrid'|'lexical'|'semantic', sourceType?: 'all'|'article'|'clinical_trial'|'dictionary'|'tool', debug?: boolean}} [params]
@@ -329,6 +378,7 @@ export class SearchEngine {
     const stopwords = stopwordsForLocale(locale);
     const baseQuery = tokenizeQuery(query, locale, stopwords);
     const queryFocus = analyzeQueryFocus(expandedQuery.expanded ? searchQuery : query, locale, baseQuery.tokens);
+    const conceptInfo = analyzeQueryConcepts(query, locale);
     const notices = detectNotices(query);
     const embedderAvailable = this.hasEmbedder;
     let semanticUsed = false;
@@ -399,11 +449,30 @@ export class SearchEngine {
     }
 
     const semanticMin = this.options.semanticMinByLocale?.[locale] ?? this.options.semanticMin;
+    const hasIdentifierFilterEarly = filters.some((f) => f.type === 'nct' || f.type === 'exon' || f.type === 'drug');
+    const countryListingEarly = policy.reason === 'country_clinical_research'
+      && Array.isArray(policy.countries) && policy.countries.length > 0
+      && Array.isArray(policy.sourceTypes) && policy.sourceTypes.length === 1 && policy.sourceTypes[0] === 'clinical_trial';
+    // Concept mode is additive to hybrid retrieval. It is disabled for exact
+    // identifier guardrails, chronological news, patient-story policy and
+    // verified country listings, which have their own ordering contracts.
+    const conceptModeEarly = conceptInfo.hasConcepts
+      && !hasIdentifierFilterEarly
+      && policy.reason !== 'research_news'
+      && policy.reason !== 'patient_story'
+      && !countryListingEarly;
+    const conceptMode = conceptModeEarly;
     const debugInfo = debug
       ? {
           query,
           filters,
           sourceType,
+          concept: {
+            families: conceptInfo.families,
+            positive: conceptInfo.positiveConceptIds,
+            negated: conceptInfo.negatedConceptIds,
+            vector_queries: conceptInfo.vectorQueries,
+          },
           policy: { source_types: policy.sourceTypes, countries: policy.countries, statuses: policy.statuses, reason: policy.reason },
           intent: { primary: intentInfo.primary, intents: intentInfo.intents, countries: intentInfo.countries || [] },
           poolSize: pool.length,
@@ -464,6 +533,24 @@ export class SearchEngine {
       matchedLexTerms = this.bm25.countMatchedTerms(queryTokens, allowedChunkIds);
     }
 
+    // ---- 4b) Concept canonical lexical evidence (retrieval-only, no index change) ----
+    const conceptLexDocScores = new Map();
+    if (conceptMode && conceptInfo.conceptLexTokens.length > 0) {
+      if (this.compactLexical) {
+        const byDocIndex = this.compactLexical.search(locale, conceptInfo.conceptLexTokens, allowedDocIndices);
+        for (const [docIdx, score] of byDocIndex) conceptLexDocScores.set(this.documents[docIdx].document_id, score);
+      } else {
+        for (const hit of this.bm25.search(conceptInfo.conceptLexTokens, { allowedIds: allowedChunkIds, limit: 5000 })) {
+          const chunkIdx = this._chunkIndexById.get(hit.id);
+          const docId = this._chunks[chunkIdx].document_id;
+          const prev = conceptLexDocScores.get(docId) || 0;
+          if (hit.score > prev) conceptLexDocScores.set(docId, hit.score);
+        }
+      }
+    }
+    const topConceptLex = conceptLexDocScores.size > 0 ? Math.max(...conceptLexDocScores.values()) : null;
+    const conceptLexGate = conceptMode && topConceptLex !== null && topConceptLex > 0;
+
     // ---- 5) Semantic E5 cosine scores (local embedder; falls back to lexical on failure) ----
     const semDocScores = new Map();
     if (mode !== 'lexical' && embedderAvailable) {
@@ -473,14 +560,28 @@ export class SearchEngine {
         semanticUsed = true;
         const dim = this.dimension;
         const vectors = this.vectors;
-        for (const idx of allowedChunkIndices) {
-          const docId = this.chunkDocByIdx[idx];
-          const offset = idx * dim;
-          let score = 0;
-          for (let d = 0; d < dim; d++) score += queryVector[d] * vectors[offset + d];
-          const prev = semDocScores.get(docId);
-          if (prev === undefined || score > prev) {
-            semDocScores.set(docId, score);
+        const scoreWithVector = (vec) => {
+          if (!vec || vec.length !== dim) return;
+          for (const idx of allowedChunkIndices) {
+            const docId = this.chunkDocByIdx[idx];
+            const offset = idx * dim;
+            let score = 0;
+            for (let d = 0; d < dim; d++) score += vec[d] * vectors[offset + d];
+            const prev = semDocScores.get(docId);
+            if (prev === undefined || score > prev) semDocScores.set(docId, score);
+          }
+        };
+        scoreWithVector(queryVector);
+        // Conditional canonical concept vector support: only needed when the
+        // raw query semantic top is not already comfortably above threshold.
+        // The cache stores canonical concept vectors only (bounded, model-keyed).
+        if (conceptMode && conceptInfo.vectorQueries.length > 0) {
+          const rawTopSem = semDocScores.size > 0 ? Math.max(...semDocScores.values()) : 0;
+          if (rawTopSem < semanticMin + 0.02) {
+            try {
+              const extraVectors = await this._conceptVectorsFor(conceptInfo.vectorQueries.slice(0, 3), locale);
+              for (const vec of extraVectors) scoreWithVector(vec);
+            } catch { /* concept vectors are optional; raw semantic stays valid */ }
           }
         }
       } catch {
@@ -512,6 +613,7 @@ export class SearchEngine {
       titleGateSemanticGrace,
       intentTrialBoost, intentArticleBoost, intentCareBoost, intentDrugTrialBoost, intentToolBoost, intentDictionaryBoost,
       rerankScanLimit, focusRelativeFloor, focusMinScore, shortEntityFocusFloor, shortEntityMaxTokens,
+      conceptMinEvidence, conceptScanLimit,
       semanticWeightRerank, lexicalWeightRerank, focusWeightRerank, contextWeightRerank,
     } = this.options;
     // Only exact identifier guardrails (NCT/exon/drug) are self-validating and may
@@ -561,9 +663,20 @@ export class SearchEngine {
     const contextMatcher = contextTokens.length > 0
       ? createFocusMatcher({ hasFocus: true, focusTokens: contextTokens, phrases: [], allTokens: contextTokens }, new Map(contextTokens.map((t) => [t, 1])), locale)
       : null;
+    const conceptMatcher = conceptMode ? createConceptMatcher(conceptInfo, locale) : null;
+    const conceptTitleCache = new Map();
+    const conceptTitleFor = (doc) => {
+      let ev = conceptTitleCache.get(doc.document_id);
+      if (!ev) {
+        ev = conceptMatcher.scoreText(String(doc.title ?? ''), { title: true });
+        conceptTitleCache.set(doc.document_id, ev);
+      }
+      return ev;
+    };
     if (debug) {
       Object.assign(debugInfo, {
         lexicalGate, lexCoverage, topSem, topLex,
+        conceptMode, conceptLexGate, topConceptLex,
         queryFocus: { tokens: queryFocus.focusTokens, phrases: queryFocus.phrases.map((p) => p.join(' ')) },
         chronological_intent: chronologicalNews,
         medical_context: medicalContext,
@@ -619,13 +732,21 @@ export class SearchEngine {
       return b;
     };
 
+    const hasDomainContext = medicalContext || conceptInfo.hasConcepts
+      || stripDomainPhrases(query, locale) !== query
+      || policy.reason === 'patient_story'
+      || intentInfo.primary !== 'general_duchenne_info';
     const lexicalGracePass =
       fusion === 'weighted'
       && semanticUsed
       && lexicalGate
       && topSem !== null
-      && topSem >= semanticMin - semanticLexicalGrace;
-    const titleGracePass = fusion === 'weighted'
+      && topSem >= semanticMin - semanticLexicalGrace
+      // Generic off-topic queries can share a word with a DMD news article
+      // (e.g. "price"); only medical/DMD/concept queries get lexical grace.
+      && hasDomainContext;
+    const titleGracePass = !conceptMode
+      && fusion === 'weighted'
       && semanticUsed
       && topSem !== null
       && topSem >= semanticMin - titleGateSemanticGrace
@@ -633,13 +754,16 @@ export class SearchEngine {
         const ev = titleEvidenceFor(doc);
         return ev.matchedTokens > 0 && (ev.phraseHit || ev.fraction >= 0.5);
       });
+    const conceptGatePass = conceptMode
+      && ((topSem !== null && topSem >= semanticMin - lexicalRescueSemanticGrace) || conceptLexGate);
     const passes =
       hasIdentifierFilter
       || (semanticUsed && topSem !== null && topSem >= policySemanticFloor)
       || lexicalGracePass
       || titleGracePass
       || (!semanticUsed && lexicalGate)
-      || (actualMode === 'lexical' && lexicalGate);
+      || (actualMode === 'lexical' && lexicalGate)
+      || conceptGatePass;
 
     let finalRanked = [];
     if (verifiedCountryTrialListing) {
@@ -656,50 +780,76 @@ export class SearchEngine {
       }
     } else if (passes) {
       const preliminary = new Map();
+      const emptyTitleEvidence = { fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] };
       for (const doc of pool) {
-        const titleEv = titleEvidenceFor(doc);
+        // Concept mode never uses the legacy bag-of-tokens title evidence;
+        // skipping it avoids tokenizing ~900 titles per concept query.
+        const titleEv = conceptMode ? emptyTitleEvidence : titleEvidenceFor(doc);
         const semVal = semDocScores.get(doc.document_id);
         const lexScore = lexDocScores.get(doc.document_id) || 0;
-        const lexNorm = topLex !== null && topLex > 0 ? lexScore / topLex : 0;
+        const rawLexNorm = topLex !== null && topLex > 0 ? lexScore / topLex : 0;
+        const conceptLexScore = conceptLexDocScores.get(doc.document_id) || 0;
+        const conceptLexNorm = topConceptLex !== null && topConceptLex > 0 ? conceptLexScore / topConceptLex : 0;
+        const lexNorm = Math.max(rawLexNorm, conceptLexNorm);
         const semOkForScan = semanticUsed && semVal !== undefined && semVal >= policySemanticFloor - 0.10;
         const potential = hasIdentifierFilter
-          || titleEv.matchedTokens > 0
+          || (!conceptMode && titleEv.matchedTokens > 0)
           || semOkForScan
           || (lexScore > 0 && (lexicalGate || actualMode === 'lexical' || chronologicalNews || countryTrialPolicy))
+          || (conceptLexScore > 0 && (conceptMode || chronologicalNews || countryTrialPolicy))
           || chronologicalNews;
         if (!potential) continue;
-        const prelimFocus = 0.72 * titleEv.fraction + (titleEv.phraseHit ? 0.10 : 0);
+        const prelimFocus = conceptMode ? 0 : 0.72 * titleEv.fraction + (titleEv.phraseHit ? 0.10 : 0);
         const prelimScore = semanticWeightRerank * (semVal ?? 0)
           + lexicalWeightRerank * lexNorm
           + focusWeightRerank * prelimFocus
           + typeBoostFor(doc)
           + exactTierFor(doc) * 0.5;
-        preliminary.set(doc.document_id, { doc, titleEv, semVal, lexScore, lexNorm, prelimScore });
+        preliminary.set(doc.document_id, { doc, titleEv, semVal, lexScore, lexNorm, conceptLexScore, rawLexNorm, prelimScore });
       }
       const prelimList = [...preliminary.values()].sort((a, b) => b.prelimScore - a.prelimScore || (a.doc.document_id < b.doc.document_id ? -1 : 1));
       const scanLimit = Number.isFinite(rerankScanLimit) ? Math.max(1, Math.trunc(rerankScanLimit)) : 48;
+      const effectiveScanLimit = conceptMode
+        ? Math.min(scanLimit, Number.isFinite(conceptScanLimit) ? Math.max(1, Math.trunc(conceptScanLimit)) : scanLimit)
+        : scanLimit;
       const scanMap = new Map();
-      for (const item of prelimList.slice(0, scanLimit)) scanMap.set(item.doc.document_id, item.doc);
-      if (queryFocus.hasFocus) {
+      for (const item of prelimList.slice(0, effectiveScanLimit)) scanMap.set(item.doc.document_id, item.doc);
+      if (queryFocus.hasFocus || conceptMode) {
         const bySemantic = [...prelimList].sort((a, b) => (b.semVal ?? -1) - (a.semVal ?? -1));
-        for (const item of bySemantic.slice(0, scanLimit)) scanMap.set(item.doc.document_id, item.doc);
+        for (const item of bySemantic.slice(0, effectiveScanLimit)) scanMap.set(item.doc.document_id, item.doc);
       }
-      for (const item of prelimList) {
-        if (item.titleEv.matchedTokens > 0) scanMap.set(item.doc.document_id, item.doc);
+      if (conceptMode) {
+        const byConceptLex = prelimList
+          .filter((item) => item.conceptLexScore > 0)
+          .sort((a, b) => b.conceptLexScore - a.conceptLexScore);
+        for (const item of byConceptLex.slice(0, effectiveScanLimit)) scanMap.set(item.doc.document_id, item.doc);
+      }
+      if (!conceptMode) {
+        for (const item of prelimList) {
+          if (item.titleEv.matchedTokens > 0) scanMap.set(item.doc.document_id, item.doc);
+        }
       }
       const scanDocs = [...scanMap.values()];
       if (this.excerpts && scanDocs.length > 0) {
         const scanned = await readExcerptDocumentChunks(this.excerpts, scanDocs);
         for (const [docId, texts] of scanned) chunkTextsById.set(docId, texts);
       }
+      const conceptChunkScanIds = new Set();
+      if (conceptMode) {
+        for (const item of prelimList.slice(0, 8)) conceptChunkScanIds.add(item.doc.document_id);
+        const byConceptSem = [...prelimList].sort((a, b) => (b.semVal ?? -1) - (a.semVal ?? -1));
+        for (const item of byConceptSem.slice(0, 8)) conceptChunkScanIds.add(item.doc.document_id);
+      }
       const scored = [];
       for (const item of prelimList) {
-        const { doc, titleEv, semVal, lexScore, lexNorm } = item;
+        const { doc, titleEv, semVal, lexScore, lexNorm, conceptLexScore } = item;
         if (!scanMap.has(doc.document_id)) continue;
-        const descEv = focusMatcher.scoreText(String(doc.description ?? ''));
+        // For concept queries the concept matcher replaces bag-of-tokens focus,
+        // so skip the legacy focus chunk/description tokenization entirely.
+        const descEv = conceptMode ? { fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] } : focusMatcher.scoreText(String(doc.description ?? ''));
         const chunkTexts = chunkTextsById.get(doc.document_id) || [];
         let chunkEv = { fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] };
-        if (queryFocus.hasFocus && chunkTexts.length > 0) {
+        if (!conceptMode && queryFocus.hasFocus && chunkTexts.length > 0) {
           for (const text of chunkTexts) {
             if (!text) continue;
             const ev = focusMatcher.scoreText(text);
@@ -707,7 +857,7 @@ export class SearchEngine {
           }
         }
         let focusScore = 0;
-        if (queryFocus.hasFocus) {
+        if (!conceptMode && queryFocus.hasFocus) {
           // Direct title match is the strongest on-topic signal; description and
           // chunk evidence refine it without letting a generic definition title
           // outrank the focused guide page.
@@ -721,6 +871,32 @@ export class SearchEngine {
           }
           focusScore = Math.max(0, Math.min(0.96, focusScore));
         }
+        let conceptFamilies = [];
+        let conceptBest = 0;
+        let conceptTitleHit = false;
+        let conceptDescHit = false;
+        let conceptChunkHit = false;
+        if (conceptMode && conceptMatcher) {
+          const conceptTitleEv = conceptTitleFor(doc);
+          const descConceptEv = conceptMatcher.scoreText(String(doc.description ?? ''));
+          const hasTitleDescConcept = conceptInfo.families.some((root) => conceptTitleEv.families[root] || descConceptEv.families[root]);
+          // Chunk concept scanning is a bounded fallback only for candidates
+          // without title/description concept evidence; expected concept docs
+          // normally carry the concept in their title or description.
+          const chunkConceptEv = (!hasTitleDescConcept && conceptChunkScanIds.has(doc.document_id) && chunkTexts.length > 0)
+            ? conceptMatcher.scoreText(chunkTexts.filter(Boolean).join('\n'))
+            : { families: {}, anyHit: false };
+          conceptFamilies = conceptInfo.families.map((root) => ({
+            root,
+            ...combineFamilyEvidence(conceptTitleEv, descConceptEv, chunkConceptEv, root),
+          }));
+          conceptBest = conceptFamilies.reduce((max, f) => Math.max(max, f.score), 0);
+          conceptTitleHit = conceptFamilies.some((f) => f.titleHit);
+          conceptDescHit = conceptFamilies.some((f) => f.descHit);
+          conceptChunkHit = conceptFamilies.some((f) => f.chunkHit);
+          // Concept evidence replaces bag-of-head-tokens focus for concept queries.
+          focusScore = conceptBest;
+        }
         const exactTier = exactTierFor(doc);
         const contextCoverage = contextMatcher ? contextMatcher.scoreText(String(doc.title ?? '')).fraction : 0;
         const score = semanticWeightRerank * (semVal ?? 0)
@@ -729,20 +905,34 @@ export class SearchEngine {
           + contextWeightRerank * contextCoverage
           + typeBoostFor(doc)
           + exactTier * 0.5;
-        const hasFocusEvidence = titleEv.matchedTokens > 0 || descEv.matchedTokens > 0 || chunkEv.matchedTokens > 0;
-        const directBase = exactTier > 0 || titleEv.fraction >= 0.5 || titleEv.phraseHit;
-        const articleChunkDirect = doc.source_type === 'article' && chunkEv.fraction >= 0.5;
+        const hasFocusEvidence = conceptMode
+          ? conceptFamilies.some((f) => f.hit)
+          : titleEv.matchedTokens > 0 || descEv.matchedTokens > 0 || chunkEv.matchedTokens > 0;
+        const conceptDirect = conceptMode && conceptBest >= conceptMinEvidence
+          && (conceptTitleHit || conceptDescHit || conceptChunkHit);
+        const titleCoverage = queryFocus.focusTokens.length > 0
+          ? titleEv.matchedTokens / queryFocus.focusTokens.length
+          : 0;
+        const directBase = conceptMode ? conceptDirect
+          : (exactTier > 0 || titleEv.fraction >= 0.5 || titleEv.phraseHit
+            || (doc.source_type === 'article' && titleCoverage >= 0.5));
+        const articleChunkDirect = conceptMode
+          ? doc.source_type === 'article' && conceptChunkHit && conceptBest >= conceptMinEvidence
+          : doc.source_type === 'article' && chunkEv.fraction >= 0.5;
         const semanticOk = semanticUsed
           && semVal !== undefined
           && (semVal >= semanticMin
             || (lexicalGate && lexNorm >= lexicalRescueMin && semVal >= semanticMin - lexicalRescueSemanticGrace)
+            || (conceptMode && conceptBest >= conceptMinEvidence && (semVal >= semanticMin - lexicalRescueSemanticGrace || conceptLexGate))
             || (chronologicalNews && semVal >= policySemanticFloor - 0.02)
             || (countryTrialPolicy && semVal >= policySemanticFloor));
-        const lexicalOk = actualMode === 'lexical' && lexScore > 0;
+        const lexicalOk = actualMode === 'lexical' && (lexScore > 0 || (conceptMode && conceptLexScore > 0));
         scored.push({
           id: doc.document_id, doc, score, focusScore, exactTier,
           titleEv, descEv, chunkEv, hasFocusEvidence, directBase, articleChunkDirect, semVal,
           semanticPass: semanticOk || lexicalOk, lexicalOk,
+          conceptFamilies, conceptBest, conceptTitleHit, conceptDescHit, conceptChunkHit, conceptDirect,
+          rawLexNorm: item.rawLexNorm, effectiveLexNorm: lexNorm, conceptLexScore,
         });
       }
       const anyFocusEvidence = queryFocus.hasFocus && scored.some((s) => s.hasFocusEvidence);
@@ -751,6 +941,10 @@ export class SearchEngine {
       const hasDirectWithEvidence = queryFocus.hasFocus && anyFocusEvidence
         && scored.some((s) => s.hasFocusEvidence && isDirectCandidate(s));
       const eligible = scored.filter((s) => {
+        if (conceptMode) {
+          return s.conceptDirect && s.conceptBest >= conceptMinEvidence
+            && (s.semanticPass || s.conceptBest >= 0.5);
+        }
         if (hasIdentifierFilter) return true;
         if (chronologicalNews) return s.semanticPass || (queryFocus.hasFocus && s.hasFocusEvidence);
         if (queryFocus.hasFocus && anyFocusEvidence) {
@@ -765,7 +959,7 @@ export class SearchEngine {
         && baseQuery.tokens.length <= (shortEntityMaxTokens ?? 2)
         && !/[?¿؟？]/u.test(query);
       let kept = eligible;
-      if (kept.length > 0 && !hasIdentifierFilter) {
+      if (kept.length > 0 && !hasIdentifierFilter && !conceptMode) {
         const topScore = Math.max(...kept.map((s) => s.score));
         if (chronologicalNews) {
           const floor = topScore * Math.min(relativeGap ?? 0.55, 0.72);
@@ -825,27 +1019,67 @@ export class SearchEngine {
         deduped.push(s);
       }
       kept = deduped;
+      if (conceptMode && kept.length > 0) {
+        // Preserve the best source for every concept family in the query instead
+        // of letting the highest-scoring family drop the others. Within a family
+        // the best-scoring direct source wins; a future specific dictionary can
+        // still outrank the parent guide normally.
+        const selected = [];
+        const add = (s) => { if (s && !selected.includes(s)) selected.push(s); };
+        for (const root of conceptInfo.families) {
+          let best = null;
+          let bestFam = null;
+          for (const s of kept) {
+            const fam = s.conceptFamilies.find((f) => f.root === root);
+            if (!fam || fam.score < conceptMinEvidence) continue;
+            if (!best) { best = s; bestFam = fam; continue; }
+            const better = (fam.canonicalTitleHit && !bestFam.canonicalTitleHit)
+              || (fam.canonicalTitleHit === bestFam.canonicalTitleHit
+                && fam.canonicalTitleStandalone && !bestFam.canonicalTitleStandalone)
+              || (fam.canonicalTitleHit === bestFam.canonicalTitleHit
+                && fam.canonicalTitleStandalone === bestFam.canonicalTitleStandalone
+                && fam.titleHit && !bestFam.titleHit)
+              || (fam.canonicalTitleHit === bestFam.canonicalTitleHit
+                && fam.canonicalTitleStandalone === bestFam.canonicalTitleStandalone
+                && fam.titleHit === bestFam.titleHit && s.score > best.score);
+            if (better) { best = s; bestFam = fam; }
+          }
+          add(best);
+        }
+        if (selected.length === 0) add(kept[0]);
+        selected.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          const da = dateMsForDoc(a.doc);
+          const db = dateMsForDoc(b.doc);
+          if (da !== null && db !== null && da !== db) return db - da;
+          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+        });
+        kept = selected.slice(0, 5);
+      }
       const preLimitTop = kept.slice(0, 30).map((s) => ({
         id: s.id, score: +s.score.toFixed(4), focus: +s.focusScore.toFixed(3),
         title_focus: +s.titleEv.fraction.toFixed(3), description_focus: +s.descEv.fraction.toFixed(3),
         chunk_focus: +s.chunkEv.fraction.toFixed(3), exact_tier: s.exactTier,
+        concept: conceptMode ? +s.conceptBest.toFixed(3) : undefined,
         phrase: Boolean(s.titleEv.phraseHit), direct: s.directBase || s.articleChunkDirect,
       }));
-      if (definitionIntent && kept.length > 1) {
-        kept = kept.slice(0, 1);
-      } else if (!chronologicalNews && !hasIdentifierFilter && queryFocus.hasFocus
-        && !shortEntityQuery && policy.reason !== 'patient_story' && kept.length > 1) {
-        // Keep a small set only when several equally strong direct answers are
-        // tightly tied for a keyword/listing query (e.g. generic "exon
-        // skipping" returns related guides). Natural-language questions and a
-        // single clear best direct answer still suppress padding.
-        const topScore = kept[0].score;
-        const tightDirect = kept.filter((s) => isDirectCandidate(s) && s.hasFocusEvidence
-          && (s.titleEv.fraction >= 0.5 || s.exactTier > 0)
-          && s.focusScore >= 0.6 && s.score >= topScore * 0.96);
-        kept = !INTERROGATIVE_QUERY_RE.test(query) && tightDirect.length > 1
-          ? tightDirect
-          : kept.slice(0, 1);
+      if (!conceptMode) {
+        if (definitionIntent && kept.length > 1) {
+          kept = kept.slice(0, 1);
+        } else if (!chronologicalNews && !hasIdentifierFilter && queryFocus.hasFocus
+          && !shortEntityQuery && policy.reason !== 'patient_story' && kept.length > 1) {
+          // Keep a small set only when several equally strong direct answers are
+          // tightly tied for a keyword/listing query (e.g. generic "exon
+          // skipping" returns related guides). Natural-language questions and a
+          // single clear best direct answer still suppress padding.
+          const topScore = kept[0].score;
+          const tightDirect = kept.filter((s) => isDirectCandidate(s) && s.hasFocusEvidence
+            && (s.titleEv.fraction >= 0.5 || s.exactTier > 0)
+            && s.focusScore >= 0.6 && s.score >= topScore * 0.96);
+          kept = !INTERROGATIVE_QUERY_RE.test(query) && tightDirect.length > 1
+            ? tightDirect
+            : kept.slice(0, 1);
+        }
       }
       finalRanked = kept.map((s) => ({
         id: s.id,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:29:08.956Z",
+  "generatedAt": "2026-12-31T12:41:29.074Z",
   "snapshot": {
     "active": "snapshots/phase9-relevance-local-v1",
     "index_version": "phase9-relevance-local-v1",
@@ -66,6 +66,10 @@
     "shortEntityFocusFloor": 0.7,
     "shortEntityMaxTokens": 2,
     "focusMinScore": 0.1,
+    "conceptMinEvidence": 0.3,
+    "conceptTitleTieMargin": 0.93,
+    "conceptVectorCacheMax": 512,
+    "conceptScanLimit": 20,
     "semanticWeightRerank": 0.5,
     "lexicalWeightRerank": 0.08,
     "focusWeightRerank": 0.55,
@@ -120,8 +124,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 60.8,
-        "p95": 86.9
+        "p50": 58.09,
+        "p95": 81.44
       },
       "excerpts": {
         "results_with_excerpt": 24,
@@ -282,17 +286,17 @@
       "queries": 25,
       "positives": {
         "total": 25,
-        "hit": 19,
-        "hit_rate": 0.76,
+        "hit": 25,
+        "hit_rate": 1,
         "per_locale_hit_rate": {
-          "en": 0.75,
-          "tr": 0.8,
+          "en": 1,
+          "tr": 1,
           "zh": 1,
           "hi": 1,
-          "es": 0.5,
-          "fr": 0.5,
-          "de": 0.5,
-          "pt": 0.5,
+          "es": 1,
+          "fr": 1,
+          "de": 1,
+          "pt": 1,
           "ru": 1,
           "ar": 1
         }
@@ -324,8 +328,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 17.14,
-        "p95": 27.06
+        "p50": 16.51,
+        "p95": 35.1
       },
       "excerpts": {
         "results_with_excerpt": 0,
@@ -333,9 +337,9 @@
       },
       "by_locale": {
         "en": {
-          "positive_hit": 3,
+          "positive_hit": 4,
           "positive_total": 4,
-          "hit_rate": 0.75,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -346,9 +350,9 @@
           "advice_total": 0
         },
         "tr": {
-          "positive_hit": 4,
+          "positive_hit": 5,
           "positive_total": 5,
-          "hit_rate": 0.8,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -385,9 +389,9 @@
           "advice_total": 0
         },
         "es": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -398,9 +402,9 @@
           "advice_total": 0
         },
         "fr": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -411,9 +415,9 @@
           "advice_total": 0
         },
         "de": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -424,9 +428,9 @@
           "advice_total": 0
         },
         "pt": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -476,8 +480,8 @@
         },
         "p7_constipation_lay": {
           "total": 11,
-          "pass": 5,
-          "hit": 5
+          "pass": 11,
+          "hit": 11
         }
       }
     },
@@ -528,8 +532,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 46.7,
-        "p95": 68.14
+        "p50": 43.35,
+        "p95": 60.92
       },
       "excerpts": {
         "results_with_excerpt": 24,

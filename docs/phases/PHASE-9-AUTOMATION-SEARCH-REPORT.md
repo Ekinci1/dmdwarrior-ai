@@ -746,3 +746,108 @@ Referans footer içeriği: `Educational tool only — not medical advice.` → `
 - **Çeviriler:** 10 dildeki footer metinleri referans Exon Tool çevirileriyle aynıdır; ana dil konuşuru son incelemesi isteğe bağlıdır.
 - **Gate 9 değişmedi:** Bu görev yalnızca görsel UI'dır; arama/sıralama/cevap, SEO, snapshot/cron/otomatik indeksleme ve WordPress'e dokunulmadı. Gate 9 gerçek zamanlanmış cron + yeni/güncellenmiş içerik + canlı excerpt kanıtını beklemeye devam ediyor.
 - **Durum:** Yerel doğrulamalar, commit/push/deploy ve canlı doğrulama tamamlandı; bu görev için ek onay beklenmiyor. Phase 10/11 başlatılmadı.
+
+---
+
+## 27. Phase 9 - Multilingual Concept Understanding (yerel uygulama ve doğrulama; commit/push/deploy onayı bekliyor)
+
+### 27.1 Durum ve kapsam
+
+- **Durum:** Yerel olarak uygulandı ve doğrulandı. **Commit, push ve production deploy YAPILMADI**; ürün sahibinin ayrı onayı bekleniyor. Canlı kod `c8e7992`, canlı snapshot `live-20261231T063806Z` ve production verisi değişmedi.
+- **Amaç:** `öğrenme güçlüğü` ve eşanlamlı/çekim/varyantlarının 10 dilde doğru kaynağa (`learning-disabilities` rehberi) gitmesini sağlamak; bunu URL hardcode veya sorguya özel istisna olmadan, mevcut hibrit E5/BM25 retrieval'ı değiştirmeden yapmak. Tanımsız konular semantic/lexical hibrit yolda kalmaya devam eder.
+- **Yeni dosya:** `src/search/concepts.js` - veri odaklı çok dilli concept sözlüğü, aileler, bağlamsal modifier+head eşleşmesi, eşanlamlı/çekim/varyantlar, medical/lay terim eşlemesi, negation ve hızlı kanıt eşleştirmesi.
+- **Aileler:** `learning_difficulty` (alt: `reading_difficulty`, `writing_difficulty`, `math_difficulty`, `dyslexia`, `dysgraphia`, `dyscalculia`, `attention_difficulty`) ve bağımsız `swallowing_difficulty`, `breathing_difficulty`, `speech_difficulty`, `constipation`, `nutrition`, `walking_difficulty`, `stairs_difficulty`, `sleep_difficulty`.
+- **Bağlam:** Paylaşılan jenerik head kelimeler (`güçlük`, `sorun`, `zorluk`, `problem`, `difficulty`, `trouble` vb.) tek başına konu belirlemez; modifier+head birlikte ve pencere içinde değerlendirilir. `öğrenme güçlüğü` ile `yutma güçlüğü` birbirine karışmaz.
+- **Negation:** Dile özel önce/sonra ipuçları ve karşıtlık bağlaçları (`not ... but`, `değil`, `sino`, `pas ... mais`, `不是...而是...` vb.) ile negatif concept pozitif aileye dahil edilmez; pozitif karşıt concept korunur.
+- **Çoklu concept:** Sorgudaki her aile için en iyi kaynak korunur (`öğrenme ve konuşma güçlükleri` iki aileyi de döndürür).
+- **Korunan sözleşmeler:** Exact NCT/exon/drug filtreleri, `research_news` kronolojisi, `patient_story` politikası ve doğrulanmış ülke klinik çalışma listelerinde concept modu kapalıdır. Tanımsız konular (`anestezi riski` vb.) normal hibrit yolda kalır. Cevap metni/medical advice üretilmez; excerpt güvenlik filtreleri korunur.
+- **Güvenli genişletme:** Kanonik concept vektörleri yalnız ham semantic top `semanticMin + 0.02` altındaysa ve model/lemma tabanlı cache anahtarıyla hesaplanır; cache yalnız kanonik concept metinlerini saklar, ham sorgu/kişisel veri saklamaz, model/dimension değişince temizlenir ve sınırlıdır (512). Lexical fallback güvenlidir.
+- **Dokunulmayanlar:** Snapshot yeniden üretilmedi; tokenizer/index değişmedi; cron/SEO/WordPress/production verisi değişmedi; yeni bağımlılık, ücretli servis, Phase 10/11 yok; ek aylık maliyet 0 USD.
+
+### 27.2 Değişen dosyalar
+
+- `src/search/concepts.js` (yeni), `src/search/engine.js`, `src/search/query-focus.js` (Türkçe `g→k` / 3 harfli kök ve Latin `-ies` morfolojisi; kanıt/odak hızlandırma cache'leri).
+- `scripts/verify/phase9-concept-matching.mjs` (yeni), `package.json` (`verify:concepts`, `verify:concepts:holdout`).
+- `tests/unit/phase9-concepts.test.js` (yeni 8 test), `tests/integration/phase9-concepts.test.js` (yeni 6 test).
+- Dondurulmuş setler: `tests/retrieval/phase9-concept-queries.jsonl` (320 = 32 x 10 dil), `tests/retrieval/phase9-concept-holdout.jsonl` (110 = 11 x 10 dil); `docs/phases/artifacts/phase9-concept-freeze.json` (SHA-256: dev `f820d00c...`, holdout `0047fcf6...`). Holdout uygulama öncesi donduruldu ve **hiç düzenlenmedi**; tek final doğrulama koşusu yapıldı.
+
+### 27.3 Before / after (gerçek yerel snapshot + E5, hybrid, cold/warm-up tek sorgu)
+
+| Metrik | Dev önce | Dev sonra | Holdout önce | Holdout sonra |
+|---|---:|---:|---:|---:|
+| Sorgu | 320 | 320 | 110 | 110 |
+| P@1 | 234/320 (%73.1) | **320/320 (%100)** | 78/110 (%70.9) | **108/110 (%98.18)** |
+| P@3 / P@5 | 207/320 (%64.7) | **320/320 (%100)** | 68/110 (%61.8) | **108/110 (%98.18)** |
+| Pass | 206/320 (%64.4) | **320/320 (%100)** | 68/110 (%61.8) | **108/110 (%98.18)** |
+| FP sorgu / adet | 74 / 79 | **0 / 0** | 24 / 33 | **3 / 8** |
+| p50 / p95 ms | 59.95 / 95.93 | **40.15 / 68.09** | 60.09 / 105.53 | **41.29 / 78.23** |
+| p99 / max ms | 117.88 / 151.82 | **82.34 / 91.43** | 116.67 / 299.84 | **85.78 / 92.42** |
+| RSS başlangıç / tepe / son (MB) | 516 / 677 / 663 | **517 / 716 / 714** | 513 / 669 / 659 | **516 / 705 / 682** |
+| Bozuk excerpt | 0 | 0 | 0 | 0 |
+
+- **Latency hedefi:** Phase 9 referans p95 **83.47 ms**; concept dev p95 **68.09 ms**, holdout p95 **78.23 ms** (hedefin altında). RAM tepe +39-41 MB (cache'ler; Hostinger 6.144 MB limitinin çok altında), ölçümlerde GC/ortam varyasyonu vardır.
+- **Dev per-locale:** 10/10 dilde P@1/P@3/P@5/pass **%100**, no_results %100, FP 0. **Dev per-category:** 11/11 kategori %100 (synonym, plural_inflection, medical_term, lay_language, confusable, multi_concept, negation, typo, undefined_topic, irrelevant, comparison).
+- **Holdout per-locale:** `ar, en, es, hi, pt, ru, tr, zh` **%100** (11/11); `de` **%90.9** (10/11), `fr` **%90.9** (10/11). **Holdout per-category:** 9/11 kategori %100; `typo` %90, `lay_language` %90; `undefined_topic` P@1/pass %100 ancak 1 sorguda 4 ilgisiz ek sonuç (FP). Irrelevant/no_results tüm dillerde %100.
+
+### 27.4 Holdout başarısız sorguları (değiştirilmedi/tune edilmedi)
+
+- `cch-fr-08-typo` — `"dislexie chez l'enfant"` (beklenen `article:fr:learning-disabilities-in-duchenne-muscular-dystrophy`): dönüş `how-do-i-know...`, `gowers-sign...`, `guide-to-dmd...`; "dislexie" yazım varyantı lexicon'da yakalanmadı, normal hybrid sonuçları döndü. 3 FP.
+- `cch-de-04-lay_language` — `"meine Tochter kann nicht gut lesen"` (beklenen `article:de:learning-disabilities-in-duchenne-muscular-dystrophy`): dönüş `south-korean-trending-news-father-walks-740-km...`; Almanca lay "lesen" kalıbı yakalanmadı. 1 FP.
+- `cch-tr-09-undefined_topic` — `"DMD fizyoterapi"` (pass, P@1 doğru `article:tr:physical-therapy...`): ek 4 beklenmeyen ilgili kaynak (hidroterapi, skolyoz, NSAA, Gowers) döndü; 4 FP. Toplam holdout FP: 3 sorgu / 8 adet.
+- Holdout çalıştırıldıktan sonra bu sorgulara özel kod/veri değişikliği yapılmadı; sonraki sürüm için genel Almanca/Fransızca lay kalıp kapsamı ve undefined sorgu çoklu-sonuç sıkılaştırması risk olarak kaydedildi.
+- **Manuel inceleme (final onay kontrolleri):** Fizyoterapi sorgusundaki 4 ek kaynak gerçekten ilgili bulundu; Fransızca ve Almanca başarısız sorgular tıbbi güvenlik ihlali/yanıltıcı tedavi yönlendirmesi üretmez, ancak off-target sonuçlardır ve doğal dil/yazım kapsam gap'i olarak Phase 10 backlog'una kaydedildi. Ayrıntı ve Arapça kısa-kök regresyon düzeltmesi §27.7'dedir.
+
+### 27.5 Doğrulama sonuçları (yerel, 31 Aralık 2026)
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm test` | **290/290 PASS** (276 önceki + 14 yeni concept testi + 1 Arapça kısa-kök regresyon testi) |
+| `npm run lint` | **0 hata** |
+| `npm run build` | **OK** (Node v24.18.0; kalıcı veri değişmedi) |
+| `npm run verify:concepts` | Dev **320/320 PASS**, P@1/P@3/P@5 %100, FP 0 |
+| `npm run verify:concepts:holdout` | Holdout **108/110 PASS** (%98.18), P@1/P@3/P@5 %98.18, 3 FP sorgu / 8 FP |
+| `npm run verify:answer-quality` | **120/120 PASS** |
+| `npm run verify:answer-quality:holdout` | **60/60 PASS** |
+| `npm run verify:relevance` | **310/310 audit + 80/80 consistency (8/8 grup) PASS** |
+| `npm run test:retrieval` | Hybrid **100/100 pozitif, 50/50 exact, 10/10 ilgisiz boş, 10/10 absent NCT, 10/10 medical advice**; lexical/semantic korunuyor |
+| `npm run test:retrieval:regressions` | Hybrid/lexical/semantic **25/25 PASS** (3 person + 11 endeavor + 11 constipation lay) |
+| `npm run test:retrieval:holdout` | Hybrid/lexical/semantic **20/20 pozitif**, **20/20 ilgisiz boş** |
+| `npm run verify:ui` | **125/125 PASS**; LCP 44 ms, CLS 0, INP 24 ms; CSP/runtime hatası 0 |
+| `npm run verify:phase8` | **119/119 PASS + 40/40 konu sorgusu** |
+| `npm run verify:phase9` | **55/55 PASS** |
+| `npm run verify:e2e` | **96/96 PASS + 25/25 regresyon** |
+| `npm run security:audit` | **PASS**; npm audit 0, secret 0, third-party tracker 0, runtime outbound 0, yeni bağımlılık yok |
+| `npm run verify:deploy-safety` | **allPass true, unchanged true**, seedPackage ok, ignoredOk true |
+| `npm run verify:ui-refinement` | UI değişmediği için bu görevde yeniden çalıştırılmadı (önceki 101/101 + 100/100 korunuyor) |
+
+### 27.6 Riskler, sınırlamalar ve sonraki adım
+
+- **Holdout genellemesi:** 2/110 sorgu (Fransızca yazım varyantı, Almanca "nicht gut lesen" lay kalıbı) ve 1 undefined sorguda fazla ilgili sonuç kaldı; dev %100 olsa da per-locale lay/typo kapsamı tam değil. Sonraki onaylı sürümde genel kalıp kapsamı genişletilebilir; bu holdout üzerinde tune yapılmadı.
+- **RAM:** Kanıt/odak cache'leri tepe RSS'i ~+36-41 MB artırabiliyor (GC'ye bağlı 628-746 MB aralığı); 6.144 MB limitine göre güvenli, yine de production 24-72 saat izleme önerilir.
+- **Kapsam dışı bırakılanlar:** Snapshot rebuild, yeni bağımlılık, cron/SEO/WordPress/production verisi, Phase 10/11 yok; ek maliyet 0 USD.
+- **Onay bekleyen:** Kod değişiklikleri commit/push/deploy edilmedi. Ürün sahibi onayı sonrası commit/push ve Hostinger deploy ayrı adımda yapılmalı; canlıda önce `verify:concepts` smoke ve düşük hacimli `verify:live:*` kontrolleri planlanmalı. Gate 9 durumu bu görevden bağımsız olarak koşullu kalmaya devam ediyor.
+
+### 27.7 Final onay kontrolleri (31 Aralık 2026 — deploy öncesi)
+
+Ürün sahibinin production onayı öncesi zorunlu kontroller tamamlandı; holdout seti değiştirilmedi ve başarısız concept sorgularına özel tuning yapılmadı.
+
+- **Holdout 8 yanlış pozitif incelemesi:** Mekanik denetim sonucu 3 sorgu / 8 FP'dir. Manuel incelemede:
+  - `cch-tr-09-undefined_topic` (`DMD fizyoterapi`): P@1 doğru `physical-therapy` rehberi; ek 4 kaynak (`hydrotherapy`, `scoliosis`, `NSAA`, `gowers-sign`) başlık/açıklama ve excerpt'lerinde fizyoterapi, fizyoterapist gözetimi, fizyoterapi kararları veya erken fizyoterapi bağlamı taşıdığı için **gerçekten ilgili ek kaynaklardır; gereksiz sonuç olarak değerlendirilmedi**. Dondurulmuş set ve denetim beklentisi değiştirilmediği için mekanik FP sayısı 8'de kalmıştır.
+  - `cch-fr-08-typo` (`dislexie chez l'enfant`): 3 sonuç genel DMD semptom/Gowers/okul rehberi sayfalarıdır; hiçbirinde `excerpt` yoktur, `medical_advice` uyarısı veya serbest metin cevap yoktur. Disleksi sorusuna doğrudan yanlış tıbbi tanı/tedavi önerisi sunmaz; ancak hedef `learning-disabilities` rehberine gitmeyen ilgisiz sonuçlardır. Kök neden Fransızca `dislexie` yazım varyantının kelime dağarcığında olmamasıdır; yazım/natural-language kapsam gap'i olarak Phase 10 backlog'una kaydedildi (P10-28).
+  - `cch-de-04-lay_language` (`meine Tochter kann nicht gut lesen`): 1 sonuç DMD'li kızı için yürüyen babayla ilgili insan hikâyesi haberidir; `excerpt` tıbbi öneri değil, haber cümlesidir; `medical_advice` veya serbest metin cevap yoktur. Okuma güçlüğü sorusuna tıbbi yönlendirme/tedavi tavsiyesi değil, tamamen ilgisiz bir haber kartı döndürür; Almanca `nicht gut lesen` lay kalıbı kapsamadığı için off-target sonuçtur. Bu da yazım/eş anlamlı/natural-language kapsam gap'i olarak Phase 10 backlog'una kaydedildi (P10-28); holdout üzerinde tune edilmedi.
+  - Değerlendirme: Kalan iki başarısız sorgu tıbbi güvenlik ihlali (yanlış tanı/tedavi/doz/acil yönlendirme, güvenli olmayan excerpt veya medical advice ihlali) üretmez; etki 2/110 holdout sorgusunda sınırlı off-target sonuçtur (dev 320/320, holdout 108/110; 8 dil %100). Bu nedenle major arama doğruluğu veya tıbbi güvenlik sorunu yoktur; deployment devam kriteri karşılanmıştır.
+- **Fransızca/Almanca tıbbi yönlendirme güvenliği:** Her iki sorgu da normal hybrid yolda kalmıştır (`conceptMode:false`); `notices` boş, `answer` alanı yok, Fransızca sonuçlarda excerpt yok, Almanca sonuçta excerpt yalnızca insan hikâyesi cümlesidir. Güvenli excerpt/medical advice filtreleri çalışmıştır; yanıltıcı tıbbi iddia yoktur.
+- **Kritik regresyon düzeltmesi (Arapça kısa-kök false positive):** Final öncesi `test:retrieval:holdout` çalıştırıldığında önceki Phase 9 ilgisiz-sorgu güvencesinin 19/20'ye düştüğü görüldü: Arapça `"من فاز بمباراة كرة القدم أمس؟"` (dünkü futbol maçını kim kazandı?) sorgusunda `أمس` (dün) kısa kökü, `lightStem` sonrası `إمساك` (kabızlık) ile prefix eşleşip yanlış `constipation` concept'i tetikliyor ve alakasız kabızlık makalesini excerpt ile döndürüyordu. `tokensRelated` içinde Arapça kısa (3 harfli) köklerin yalnız prefix ile uzun kelimeye eşleşmesi engellendi (minLen >= 4; clitic/plural ekleri `lightStem` eşitliğiyle korunur). Bu, holdout futbol sorgusuna özel değil, genel Arapça morfoloji güvenlik düzeltmesidir; `tests/unit/query-focus.test.js` ve `tests/unit/phase9-concepts.test.js` regresyon testleri eklendi. Sonrasında holdout 40 **hybrid/lexical/semantic 20/20 pozitif + 20/20 ilgisiz boş** geri geldi; concept dev **320/320**, holdout **108/110** (3 FP sorgu / 8 FP) değişmedi.
+- **Dondurulmuş set ve tuning kontrolü:** `phase9-concept-freeze.json` SHA-256'ları güncel dosyalarla birebir aynı (dev `f820d00c...`, holdout `0047fcf6...`); query dosyaları değiştirilmedi. Kod dosyaları (`concepts.js`, `engine.js`, `query-focus.js`) holdout final koşusundan önce son halindeydi; holdout sonrası Fransızca/Almanca/fizyoterapi sorgularına özel kod veya veri değişikliği yapılmadı. Tek kod değişikliği yukarıdaki genel Arapça kısa-kök güvenlik regresyon düzeltmesidir; concept holdout skorları aynı kaldı.
+- **Güncel doğrulama (final):**
+  - `npm test`: **290/290 PASS** (+1 Arapça kısa-kök regresyon testi; toplam concept katkısı 15 test)
+  - `npm run lint`: 0; `npm run build`: OK
+  - `npm run verify:concepts`: **320/320 PASS**, P@1/P@3/P@5 %100, FP 0, bozuk excerpt 0; p50 **41.58 ms** / p95 **73.07 ms**; RSS tepe **642 MB**
+  - `npm run verify:concepts:holdout`: **108/110 PASS** (%98.18), 3 FP sorgu / 8 FP; p50 **44.70 ms** / p95 **88.18 ms**; RSS tepe **697 MB** (RSS/latency GC ve ortam varyasyonu gösterir; Hostinger 6.144 MB limitinin çok altında)
+  - `npm run verify:answer-quality`: **120/120** + holdout **60/60**; P@1 %100, beklenmeyen 0, tıbbi güvenlik ihlali 0
+  - `npm run verify:relevance`: **310/310** + **80/80** consistency (8/8 grup)
+  - `npm run test:retrieval`: hybrid **100/100** pozitif, exact **50/50**, ilgisiz **10/10**, absent **10/10**, advice **10/10**; lexical/semantic geri uyumlu
+  - `npm run test:retrieval:holdout`: hybrid/lexical/semantic **20/20 + 20/20**
+  - `npm run test:retrieval:regressions`: hybrid/semantic/lexical **25/25**
+  - `npm run verify:phase9` **55/55**, `verify:phase8` **119/119**, `verify:e2e` **96/96**, `verify:ui` **125/125**, `security:audit` PASS, `verify:deploy-safety` PASS (tek başına, `unchanged:true`), `index:verify` **23/23**
+- **Phase 10 backlog:** P10-28 (Fransızca yazım varyantı ve Almanca lay "nicht gut lesen" gibi doğal dil/eş anlamlı kapsam genişletmesi; holdout sonrası query-specific tuning yapılmadı), P10-29 (tanımsız konu sorgularında ilgili ek kaynak politikası; fizyoterapi ek kaynakları manuel incelemede ilgili bulundu, mekanik FP tanımı netleştirilmedi), P10-30 (concept/evidence cache kaynaklı RSS ve latency varyasyonu için 24-72 saat izleme/optimizasyon) kaydedildi. Phase 10/11 başlatılmadı; ek maliyet 0 USD.

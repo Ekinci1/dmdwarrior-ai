@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T09:54:59.237Z",
+  "generatedAt": "2026-12-31T12:42:32.546Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:59778",
+  "baseUrl": "http://127.0.0.1:58040",
   "modelReady": true,
   "indexVersion": "phase9-relevance-local-v1",
   "checks": [
@@ -1850,7 +1850,7 @@
       "name": "conversation:first-request-is-post-no-query-url",
       "ok": true,
       "detail": {
-        "url": "http://127.0.0.1:59778/api/search",
+        "url": "http://127.0.0.1:58040/api/search",
         "body": {
           "query": "What is exon skipping in Duchenne muscular dystrophy?",
           "locale": "en",
@@ -2329,23 +2329,23 @@
       "detail": {
         "welcome": {
           "fcpMs": 40,
-          "lcpMs": 48,
+          "lcpMs": 40,
           "cls": 0,
           "inpMs": 0,
           "eventCount": 0,
-          "domContentLoadedMs": 15,
-          "loadMs": 18,
+          "domContentLoadedMs": 16,
+          "loadMs": 19,
           "csp": [],
           "errors": []
         },
         "afterInteraction": {
           "fcpMs": 40,
-          "lcpMs": 48,
+          "lcpMs": 40,
           "cls": 0,
           "inpMs": 16,
-          "eventCount": 23,
-          "domContentLoadedMs": 15,
-          "loadMs": 18,
+          "eventCount": 37,
+          "domContentLoadedMs": 16,
+          "loadMs": 19,
           "csp": [],
           "errors": []
         }
@@ -2393,7 +2393,7 @@
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BHcYpCSARGeDvrer1H_qpokEShCl8ns80RhYqmEx0_S4R0qDuLyRRQ3b0NICrP7S9aXU95fvDS8CKXSxpsd-UaA/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BFqTfAtgTLdpe5x3aGr3_grh0BfV9OKxC3Z4AMixBod0N0OSNkp5BXJtrEKXQFyTIakfA9WPwRHVKG0u2HT9fKw/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico"
@@ -2438,7 +2438,7 @@
           "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BHcYpCSARGeDvrer1H_qpokEShCl8ns80RhYqmEx0_S4R0qDuLyRRQ3b0NICrP7S9aXU95fvDS8CKXSxpsd-UaA/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BFqTfAtgTLdpe5x3aGr3_grh0BfV9OKxC3Z4AMixBod0N0OSNkp5BXJtrEKXQFyTIakfA9WPwRHVKG0u2HT9fKw/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico",
@@ -2536,7 +2536,7 @@
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-ar-conversation.png",
-      "bytes": 95111
+      "bytes": 95118
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-tr-mobile.png",
@@ -3490,7 +3490,7 @@
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BHcYpCSARGeDvrer1H_qpokEShCl8ns80RhYqmEx0_S4R0qDuLyRRQ3b0NICrP7S9aXU95fvDS8CKXSxpsd-UaA/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BFqTfAtgTLdpe5x3aGr3_grh0BfV9OKxC3Z4AMixBod0N0OSNkp5BXJtrEKXQFyTIakfA9WPwRHVKG0u2HT9fKw/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico"
@@ -3500,7 +3500,7 @@
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BHcYpCSARGeDvrer1H_qpokEShCl8ns80RhYqmEx0_S4R0qDuLyRRQ3b0NICrP7S9aXU95fvDS8CKXSxpsd-UaA/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BFqTfAtgTLdpe5x3aGr3_grh0BfV9OKxC3Z4AMixBod0N0OSNkp5BXJtrEKXQFyTIakfA9WPwRHVKG0u2HT9fKw/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico",
@@ -3529,29 +3529,29 @@
   "performance": {
     "welcome": {
       "fcpMs": 40,
-      "lcpMs": 48,
+      "lcpMs": 40,
       "cls": 0,
       "inpMs": 0,
       "eventCount": 0,
-      "domContentLoadedMs": 15,
-      "loadMs": 18,
+      "domContentLoadedMs": 16,
+      "loadMs": 19,
       "csp": [],
       "errors": []
     },
     "afterInteraction": {
       "fcpMs": 40,
-      "lcpMs": 48,
+      "lcpMs": 40,
       "cls": 0,
       "inpMs": 16,
-      "eventCount": 23,
-      "domContentLoadedMs": 15,
-      "loadMs": 18,
+      "eventCount": 37,
+      "domContentLoadedMs": 16,
+      "loadMs": 19,
       "csp": [],
       "errors": []
     },
     "resourcesInitial": [
-      "/ui/app.css",
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/ui/app.css",
       "/ui/page.js",
       "/ui/brand/dmdwarrior-logo-light.png",
       "/ui/brand/dmdwarrior-logo-dark.png",
@@ -3562,8 +3562,8 @@
       "/ui/locales/en.json"
     ],
     "resourcesAfterInteraction": [
-      "/ui/app.css",
       "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
+      "/ui/app.css",
       "/ui/page.js",
       "/ui/brand/dmdwarrior-logo-light.png",
       "/ui/brand/dmdwarrior-logo-dark.png",

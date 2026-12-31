@@ -41,6 +41,12 @@ test('domain phrase stripping fixes Chinese nutrition focus and keeps the topic 
   assert.equal(news.focusTokens.some((t) => t === '营养'), false);
 });
 
+test('Arabic short words do not prefix-match unrelated longer stems', () => {
+  assert.equal(tokensRelated('أمس', 'الإمساك', 'ar'), false);
+  assert.equal(tokensRelated('أمس', 'إمساك', 'ar'), false);
+  assert.equal(tokensRelated('الإمساك', 'إمساك', 'ar'), true);
+});
+
 test('Arabic clitics/hamza and Russian inflection match evidence without exact surface equality', () => {
   const ar = focusFor('كيف يمكن التعامل مع الإمساك في ضمور دوشين العضلي؟', 'ar').focus;
   assert.deepEqual(ar.focusTokens, ['الإمساك']);

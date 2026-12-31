@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:28:52.972Z",
+  "generatedAt": "2026-12-31T12:41:23.955Z",
   "snapshot": {
     "active": "snapshots/phase9-relevance-local-v1",
     "index_version": "phase9-relevance-local-v1",
@@ -66,6 +66,10 @@
     "shortEntityFocusFloor": 0.7,
     "shortEntityMaxTokens": 2,
     "focusMinScore": 0.1,
+    "conceptMinEvidence": 0.3,
+    "conceptTitleTieMargin": 0.93,
+    "conceptVectorCacheMax": 512,
+    "conceptScanLimit": 20,
     "semanticWeightRerank": 0.5,
     "lexicalWeightRerank": 0.08,
     "focusWeightRerank": 0.55,
@@ -120,8 +124,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 38.83,
-        "p95": 102.8
+        "p50": 45.52,
+        "p95": 131.15
       },
       "excerpts": {
         "results_with_excerpt": 197,
@@ -399,8 +403,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 9.25,
-        "p95": 71.59
+        "p50": 28.12,
+        "p95": 89.87
       },
       "excerpts": {
         "results_with_excerpt": 0,
@@ -678,8 +682,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 36.14,
-        "p95": 100.45
+        "p50": 44.29,
+        "p95": 129.01
       },
       "excerpts": {
         "results_with_excerpt": 197,

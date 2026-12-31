@@ -42,6 +42,8 @@
     "verify:relevance": "node scripts/verify/phase9-relevance-audit.mjs --write-docs && node scripts/verify/phase9-relevance-consistency.mjs --write-docs",
     "verify:answer-quality": "node scripts/verify/phase9-answer-quality.mjs --queries tests/retrieval/phase9-answer-quality-queries.jsonl --artifact docs/phases/artifacts/phase9-answer-quality.json",
     "verify:answer-quality:holdout": "node scripts/verify/phase9-answer-quality.mjs --queries tests/retrieval/phase9-answer-quality-holdout.jsonl --artifact docs/phases/artifacts/phase9-answer-quality-holdout.json",
+    "verify:concepts": "node scripts/verify/phase9-concept-matching.mjs --queries tests/retrieval/phase9-concept-queries.jsonl --artifact docs/phases/artifacts/phase9-concept-matching-after-dev.json",
+    "verify:concepts:holdout": "node scripts/verify/phase9-concept-matching.mjs --queries tests/retrieval/phase9-concept-holdout.jsonl --artifact docs/phases/artifacts/phase9-concept-matching-after-holdout.json",
     "benchmark:answer-quality": "node scripts/benchmark/phase9-answer-quality-benchmark.mjs",
     "verify:deploy-safety": "node scripts/verify/phase9-deployment-safety.mjs",
     "verify:live:phase8": "node scripts/verify/phase8-live-smoke.mjs",

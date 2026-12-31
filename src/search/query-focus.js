@@ -49,6 +49,10 @@ function stripOneSuffix(token, suffixes, { minRoot = 3, minToken = 4 } = {}) {
   for (const suffix of suffixes) {
     if (suffix.length === 1 && token.length < 6) continue;
     const rootLen = token.length - suffix.length;
+    // Keep noun lemmas ending in -un/-in (e.g. Turkish "sorun") from being
+    // reduced to an ambiguous 3-letter root; genitive/possessive forms still
+    // reach the same stem through their own suffix (sorunu -> sorun).
+    if ((suffix === 'un' || suffix === 'in') && rootLen === 3) continue;
     const needsLongRoot = suffix === 'da' || suffix === 'de' || suffix === 'ta' || suffix === 'te';
     if (rootLen >= minRoot && (!needsLongRoot || rootLen >= 4) && token.endsWith(suffix)) {
       return token.slice(0, -suffix.length);
@@ -66,8 +70,22 @@ const RU_SUFFIXES = [
 const AR_PREFIXES = ['وال', 'بال', 'فال', 'كال', 'لل', 'ال', 'و', 'ب', 'ل', 'ك'];
 const AR_SUFFIXES = ['ات', 'ون', 'ين', 'ها', 'هم', 'هن', 'نا', 'كم', 'ه', 'ة'];
 
+const LIGHT_STEM_CACHE = new Map();
+const LIGHT_STEM_CACHE_MAX = 6000;
 /** Light deterministic stem used only for evidence/passage matching, never guardrails. */
 export function lightStem(token, locale = 'en') {
+  const raw = String(token ?? '');
+  let cache = LIGHT_STEM_CACHE.get(locale);
+  if (!cache) { cache = new Map(); LIGHT_STEM_CACHE.set(locale, cache); }
+  const hit = cache.get(raw);
+  if (hit !== undefined) return hit;
+  const stem = computeLightStem(raw, locale);
+  if (cache.size >= LIGHT_STEM_CACHE_MAX) cache.delete(cache.keys().next().value);
+  cache.set(raw, stem);
+  return stem;
+}
+
+function computeLightStem(token, locale = 'en') {
   let t = foldToken(String(token ?? ''));
   if (!t) return t;
   if (locale === 'tr') {
@@ -77,7 +95,10 @@ export function lightStem(token, locale = 'en') {
       t = next;
       if (t.length <= 4) break;
     }
-    return t.replace(/['’]+$/u, '');
+    // Turkish consonant alternation (güçlüğü -> guclug -> gucluk) must not
+    // separate a word from its k-final lemma (güçlük / güçlükleri).
+    t = t.replace(/['’]+$/u, '').replace(/g$/u, 'k');
+    return t;
   }
   if (locale === 'ru') {
     for (let i = 0; i < 3; i++) {
@@ -119,6 +140,10 @@ export function lightStem(token, locale = 'en') {
   }
   if (locale === 'zh' || locale === 'hi') return t;
   if (locale === 'fr') t = t.replace(FR_ELISION_RE, '');
+  // English/Latin "disabilities" -> "disability", "difficulties" -> "difficulty".
+  // Replacing -ies with -y keeps singular/plural pairs together before the
+  // generic suffix pass.
+  if (t.endsWith('ies') && t.length > 4) t = `${t.slice(0, -3)}y`;
   for (let i = 0; i < 2; i++) {
     const next = stripOneSuffix(t, LATIN_SUFFIXES, { minRoot: 4, minToken: 5 });
     if (next === t) break;
@@ -180,6 +205,10 @@ export function tokensRelated(a, b, locale = 'en') {
     const sb = lightStem(tb, locale);
     if (sa === sb) return true;
     const minLen = Math.min(sa.length, sb.length);
+    // Arabic clitics/plurals are already normalised by lightStem; allowing a
+    // 3-letter stem to prefix-match any longer word creates false positives
+    // (e.g. "أمس" yesterday vs "إمساك" constipation).
+    if (locale === 'ar') return minLen >= 4 && (sa.startsWith(sb) || sb.startsWith(sa));
     return minLen >= 3 && (sa.startsWith(sb) || sb.startsWith(sa));
   }
   const sa = lightStem(ta, locale);
@@ -298,6 +327,46 @@ export function scoreFocusTokens(docTokens, focusInfo, tokenWeights, locale = 'e
   };
 }
 
+function normalizeFocusText(text, locale) {
+  // Domain phrases are background, not focus evidence. In particular this
+  // stops Chinese "营养不良" (nutrition) from matching inside "进行性肌营养不良"
+  // (muscular dystrophy) in a candidate sentence/title/chunk.
+  const s = stripDomainPhrases(String(text ?? ''), locale);
+  if (locale === 'ar') {
+    return s.replace(/[\u064B-\u0652\u0670\u0640]/gu, '')
+      .replace(/[أإآ]/gu, 'ا').replace(/ى/gu, 'ي').replace(/ة/gu, 'ه')
+      .replace(/['’`]/g, ' ').toLowerCase().normalize('NFKC');
+  }
+  if (locale === 'hi' || locale === 'ru' || locale === 'zh') {
+    return s.replace(/['’`]/g, ' ').toLowerCase().normalize('NFKC');
+  }
+  return foldText(s.replace(/['’`]/g, ' '));
+}
+
+const FOCUS_TEXT_CACHE = new Map();
+const FOCUS_TEXT_CACHE_MAX = 4000;
+function focusTextData(text, locale) {
+  const str = String(text ?? '');
+  if (!str) return { normalized: '', words: [] };
+  if (str.length > 2500) {
+    const normalized = normalizeFocusText(str, locale);
+    return { normalized, words: locale === 'zh' ? [] : (normalized.match(/[\p{L}\p{N}\p{M}]+/gu) || []) };
+  }
+  const key = `${locale}\u0000${str}`;
+  const cached = FOCUS_TEXT_CACHE.get(key);
+  if (cached) return cached;
+  const normalized = normalizeFocusText(str, locale);
+  const data = {
+    normalized,
+    words: locale === 'zh' || !normalized ? [] : (normalized.match(/[\p{L}\p{N}\p{M}]+/gu) || []),
+  };
+  if (FOCUS_TEXT_CACHE.size >= FOCUS_TEXT_CACHE_MAX) {
+    FOCUS_TEXT_CACHE.delete(FOCUS_TEXT_CACHE.keys().next().value);
+  }
+  FOCUS_TEXT_CACHE.set(key, data);
+  return data;
+}
+
 /**
  * Precompute focus descriptors once per query. Reusing this matcher avoids
  * re-tokenizing/re-stemming query tokens for every candidate document/chunk.
@@ -323,21 +392,6 @@ export function createFocusMatcher(focusInfo, tokenWeights, locale = 'en') {
     .map((phrase) => ({ phrase, descs: phrase.map((q) => descriptorByToken.get(q)) }))
     .filter(({ phrase, descs }) => descs.length === phrase.length && descs.length >= 2)
     .map(({ descs }) => descs);
-  const normaliseForLocale = (text) => {
-    // Domain phrases are background, not focus evidence. In particular this
-    // stops Chinese "营养" (nutrition) from matching inside "肌营养不良"
-    // (muscular dystrophy) in a candidate sentence/title/chunk.
-    let s = stripDomainPhrases(String(text ?? ''), locale);
-    if (locale === 'ar') {
-      return s.replace(/[\u064B-\u0652\u0670\u0640]/gu, '')
-        .replace(/[أإآ]/gu, 'ا').replace(/ى/gu, 'ي').replace(/ة/gu, 'ه')
-        .replace(/['’`]/g, ' ').toLowerCase().normalize('NFKC');
-    }
-    if (locale === 'hi' || locale === 'ru' || locale === 'zh') {
-      return s.replace(/['’`]/g, ' ').toLowerCase().normalize('NFKC');
-    }
-    return foldText(s.replace(/['’`]/g, ' '));
-  };
   const matchesWord = (word, d) => {
     if (word.length < 2 && d.qn.length > 1) return false;
     if (word === d.qn || word === d.root) return true;
@@ -367,7 +421,8 @@ export function createFocusMatcher(focusInfo, tokenWeights, locale = 'en') {
   return {
     scoreText(text, { includePhrases = false } = {}) {
       if (typeof text !== 'string' || !text) return { fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] };
-      const normalized = normaliseForLocale(text);
+      const data = focusTextData(text, locale);
+      const normalized = data.normalized;
       if (!normalized) return { fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] };
       const matched = [];
       let matchedWeight = 0;
@@ -377,7 +432,7 @@ export function createFocusMatcher(focusInfo, tokenWeights, locale = 'en') {
         }
         return { fraction: totalWeight > 0 ? matchedWeight / totalWeight : 0, matchedTokens: matched.length, phraseHit: false, matches: matched };
       }
-      const words = normalized.match(/[\p{L}\p{N}\p{M}]+/gu) || [];
+      const words = data.words;
       for (const d of descriptors) {
         if (words.some((word) => matchesWord(word, d))) { matched.push(d.q); matchedWeight += d.w; }
       }

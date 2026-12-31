@@ -1,0 +1,65 @@
+{
+  "frozenAt": "2026-12-31T10:25:32.038Z",
+  "files": {
+    "dev": {
+      "path": "tests/retrieval/phase9-concept-queries.jsonl",
+      "rows": 320,
+      "sha256": "f820d00cf1497fe5b4821c2a5837339ed6024115a932550304a05bac6ab65e01",
+      "byLocale": {
+        "en": 32,
+        "tr": 32,
+        "zh": 32,
+        "hi": 32,
+        "es": 32,
+        "fr": 32,
+        "de": 32,
+        "pt": 32,
+        "ru": 32,
+        "ar": 32
+      },
+      "byCategory": {
+        "synonym": 30,
+        "plural_inflection": 30,
+        "medical_term": 30,
+        "lay_language": 30,
+        "confusable": 30,
+        "multi_concept": 30,
+        "negation": 30,
+        "typo": 30,
+        "undefined_topic": 30,
+        "irrelevant": 30,
+        "comparison": 20
+      }
+    },
+    "holdout": {
+      "path": "tests/retrieval/phase9-concept-holdout.jsonl",
+      "rows": 110,
+      "sha256": "0047fcf607c8690a8c5487ed1e4995174f18f73044b0b085094858d28e322da6",
+      "byLocale": {
+        "en": 11,
+        "tr": 11,
+        "zh": 11,
+        "hi": 11,
+        "es": 11,
+        "fr": 11,
+        "de": 11,
+        "pt": 11,
+        "ru": 11,
+        "ar": 11
+      },
+      "byCategory": {
+        "synonym": 10,
+        "plural_inflection": 10,
+        "medical_term": 10,
+        "lay_language": 10,
+        "confusable": 10,
+        "multi_concept": 10,
+        "negation": 10,
+        "typo": 10,
+        "undefined_topic": 10,
+        "irrelevant": 10,
+        "comparison": 10
+      }
+    }
+  }
+}
