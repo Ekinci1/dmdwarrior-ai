@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T15:45:31.290Z",
+  "generatedAt": "2026-12-31T16:33:01.688Z",
   "baseUrl": "https://ai.dmdwarrior.com",
   "mode": "full",
   "expectedIndexVersion": "live-20261231T063806Z",
@@ -29,30 +29,33 @@
       }
     },
     {
-      "name": "asset:live-mini-warrior-eyes-sprite",
+      "name": "asset:live-mini-warrior-face-atlas",
       "ok": true,
       "detail": {
         "http": 200,
-        "bytes": 71872,
-        "sha256": "25697f7d6f6f80fc0ddaac4ce90588a93a4253c8e333e9f34d84adc8a41fa60e"
+        "bytes": 128898,
+        "sha256": "ddb9c3393573f0b6a36a96b4d0c5628d5d0fcc2d640ad368b33d9805aa801fa3"
       }
     },
     {
-      "name": "asset:live-mini-warrior-eyebrows-sprite",
+      "name": "asset:live-old-removed-mini-warrior-ai-eyes-sprite.png",
       "ok": true,
       "detail": {
-        "http": 200,
-        "bytes": 19266,
-        "sha256": "06501ec02437f5770e888865fd155a8f154eed4b3386c009fc0eb6cf74242269"
+        "status": 404
       }
     },
     {
-      "name": "asset:live-mini-warrior-mouth-sprite",
+      "name": "asset:live-old-removed-mini-warrior-ai-eyebrows-sprite.png",
       "ok": true,
       "detail": {
-        "http": 200,
-        "bytes": 14431,
-        "sha256": "76dc1c1aa6fabe0a3a3229c526f1c2bec98c04c60c72bd81c034a286bd725579"
+        "status": 404
+      }
+    },
+    {
+      "name": "asset:live-old-removed-mini-warrior-ai-mouth-sprite.png",
+      "ok": true,
+      "detail": {
+        "status": 404
       }
     },
     {
@@ -60,21 +63,21 @@
       "ok": true,
       "detail": {
         "http": 200,
-        "bytes": 3899
+        "bytes": 4130
       }
     },
     {
       "name": "code:live-css-mini-avatar",
       "ok": true,
       "detail": {
-        "bytes": 62865
+        "bytes": 56176
       }
     },
     {
       "name": "code:live-ui-app-mini-avatar",
       "ok": true,
       "detail": {
-        "bytes": 51051
+        "bytes": 50732
       }
     },
     {
@@ -131,117 +134,18 @@
       "detail": {
         "wrapper": "ddw-hero-float",
         "body": "ddw-hero-sway",
-        "layers": {
-          "eyes": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "ddw-avatar-blink",
-            "animationDuration": "15s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-gaze-left": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "ddw-avatar-gaze-left",
-            "animationDuration": "13s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "60%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-gaze-right": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "ddw-avatar-gaze-right",
-            "animationDuration": "13s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "80%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-squint": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "ddw-face-squint",
-            "animationDuration": "15s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "brows": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "brows-both": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "ddw-face-brows-both",
-            "animationDuration": "15s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "50%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "brows-one": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth-wide": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "ddw-face-smile-wide",
-            "animationDuration": "15s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "50%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth-thinking": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          }
+        "face": {
+          "exists": true,
+          "display": "block",
+          "opacity": "1",
+          "zIndex": "4",
+          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundSize": "900% 100%",
+          "backgroundPositionX": "0%",
+          "animationName": "ddw-face-active",
+          "animationDuration": "15s",
+          "animationDelay": "0s",
+          "animationPlayState": "running"
         },
         "orbit": {
           "exists": true,
@@ -252,7 +156,7 @@
         },
         "glow": {
           "exists": true,
-          "opacity": "0.385924",
+          "opacity": "0.386635",
           "animationName": "ddw-hero-glow",
           "animationPlayState": "running",
           "afterAnimationName": "ddw-hero-eye-light"
@@ -264,18 +168,21 @@
       "ok": true,
       "detail": {
         "found": true,
-        "animationName": "ddw-avatar-blink",
+        "animationName": "ddw-face-active",
         "duration": 15000,
         "frames": {
           "open1": "0%",
-          "half1": "20%",
-          "closed1": "40%",
-          "half2": "20%",
+          "half1": "12.5%",
+          "closed1": "25%",
+          "half2": "12.5%",
           "open2": "0%",
-          "half2nd": "20%",
-          "closed2nd": "40%",
-          "half3rd": "20%",
-          "closed3rd": "40%",
+          "half2nd": "12.5%",
+          "closed2nd": "25%",
+          "half2nd2": "12.5%",
+          "open2nd": "0%",
+          "half3rd": "12.5%",
+          "closed3rd": "25%",
+          "half3rd2": "12.5%",
           "open3rd": "0%"
         }
       }
@@ -285,37 +192,17 @@
       "ok": true,
       "detail": {
         "found": true,
+        "animationName": "ddw-face-active",
+        "duration": 15000,
         "frames": {
-          "normal": {
-            "wide": 0,
-            "brows": 0,
-            "squint": 0,
-            "eyeFrame": "0%"
-          },
-          "smileBrowsSquint": {
-            "wide": 1,
-            "brows": 1,
-            "squint": 0.988438,
-            "eyeFrame": "0%"
-          },
-          "coordinatedBlink": {
-            "wide": 1,
-            "brows": 1,
-            "squint": 1,
-            "eyeFrame": "40%"
-          },
-          "hold": {
-            "wide": 1,
-            "brows": 1,
-            "squint": 1,
-            "eyeFrame": "0%"
-          },
-          "backToNormal": {
-            "wide": 0,
-            "brows": 0,
-            "squint": 0,
-            "eyeFrame": "0%"
-          }
+          "normal": "0%",
+          "smile": "37.5%",
+          "browsRaised": "50%",
+          "squint": "62.5%",
+          "blinkClosed": "25%",
+          "gazeLeft": "87.5%",
+          "gazeRight": "100%",
+          "backNormal": "0%"
         }
       }
     },
@@ -337,15 +224,7 @@
             "state": "paused"
           },
           {
-            "s": ".ddw-hero-avatar .ddw-mini-avatar__eyes",
-            "state": "paused"
-          },
-          {
-            "s": ".ddw-hero-avatar .ddw-mini-avatar__brows-both",
-            "state": "paused"
-          },
-          {
-            "s": ".ddw-hero-avatar .ddw-mini-avatar__mouth-wide",
+            "s": ".ddw-hero-avatar .ddw-mini-avatar__face",
             "state": "paused"
           },
           {
@@ -377,7 +256,7 @@
             "state": "running"
           },
           {
-            "s": ".ddw-hero-avatar .ddw-mini-avatar__eyes",
+            "s": ".ddw-hero-avatar .ddw-mini-avatar__face",
             "state": "running"
           }
         ]
@@ -469,117 +348,18 @@
       "detail": {
         "wrapper": "none",
         "body": "none",
-        "layers": {
-          "eyes": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-gaze-left": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "60%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-gaze-right": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "80%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-squint": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "brows": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "brows-both": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "50%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "brows-one": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth-wide": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "50%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth-thinking": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          }
+        "face": {
+          "exists": true,
+          "display": "block",
+          "opacity": "1",
+          "zIndex": "4",
+          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundSize": "900% 100%",
+          "backgroundPositionX": "0%",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationPlayState": "running"
         },
         "glow": {
           "exists": true,
@@ -621,7 +401,7 @@
         "offscreen": true,
         "wrapper": "paused",
         "body": "paused",
-        "eyes": "paused"
+        "face": "paused"
       }
     },
     {
@@ -642,20 +422,22 @@
           "animationDuration": "4.8s",
           "animationPlayState": "paused"
         },
-        "eyes": {
+        "face": {
           "exists": true,
+          "display": "block",
           "opacity": "1",
-          "animationName": "ddw-avatar-blink",
+          "zIndex": "4",
+          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundSize": "900% 100%",
+          "backgroundPositionX": "50%",
+          "animationName": "ddw-face-active",
           "animationDuration": "15s",
-          "animationPlayState": "paused",
-          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-          "backgroundPositionX": "0%",
-          "backgroundSize": "600% 100%",
-          "display": "block"
+          "animationDelay": "-1.3s",
+          "animationPlayState": "paused"
         },
         "glow": {
           "exists": true,
-          "opacity": "0.486717",
+          "opacity": "0.488788",
           "animationName": "ddw-avatar-idle-glow",
           "animationPlayState": "paused"
         }
@@ -679,16 +461,18 @@
           "animationDuration": "4.8s",
           "animationPlayState": "running"
         },
-        "eyes": {
+        "face": {
           "exists": true,
+          "display": "block",
           "opacity": "1",
-          "animationName": "ddw-avatar-blink",
+          "zIndex": "4",
+          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundSize": "900% 100%",
+          "backgroundPositionX": "62.5%",
+          "animationName": "ddw-face-active",
           "animationDuration": "15s",
-          "animationPlayState": "running",
-          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-          "backgroundPositionX": "0%",
-          "backgroundSize": "600% 100%",
-          "display": "block"
+          "animationDelay": "-1.3s",
+          "animationPlayState": "running"
         }
       }
     },
@@ -698,117 +482,18 @@
       "detail": {
         "wrapper": "none",
         "body": "none",
-        "layers": {
-          "eyes": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-gaze-left": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "60%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-gaze-right": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "80%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "eyes-squint": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "600% 100%",
-            "display": "block"
-          },
-          "brows": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "brows-both": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "50%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "brows-one": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth": {
-            "exists": true,
-            "opacity": "1",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "0%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth-wide": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "50%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          },
-          "mouth-thinking": {
-            "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "animationDuration": "0s",
-            "animationPlayState": "running",
-            "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png\")",
-            "backgroundPositionX": "100%",
-            "backgroundSize": "300% 100%",
-            "display": "block"
-          }
+        "face": {
+          "exists": true,
+          "display": "block",
+          "opacity": "1",
+          "zIndex": "4",
+          "backgroundImage": "url(\"https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-face-atlas.png\")",
+          "backgroundSize": "900% 100%",
+          "backgroundPositionX": "0%",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationDelay": "0s",
+          "animationPlayState": "running"
         },
         "glow": "none",
         "orbit": "none"
@@ -818,83 +503,27 @@
       "name": "animation:processing-live",
       "ok": true,
       "detail": {
-        "note": "processing state observed via mutation trace (response completed quickly)",
-        "trace": [
-          {
-            "state": "processing",
-            "active": true,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "processing",
-            "active": true,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "processing",
-            "active": true,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "idle",
-            "active": false,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "idle",
-            "active": false,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "idle",
-            "active": false,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "ready",
-            "active": true,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "ready",
-            "active": true,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "ready",
-            "active": true,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "idle",
-            "active": true,
-            "static": false,
-            "fallback": false
-          },
-          {
-            "state": "idle",
-            "active": true,
-            "static": false,
-            "fallback": false
-          }
-        ]
+        "state": "processing",
+        "active": true,
+        "calm": false,
+        "bodyAnimation": "ddw-avatar-think",
+        "imageAnimation": "ddw-avatar-eye-pulse",
+        "glowAnimation": "ddw-avatar-pulse",
+        "orbitAnimation": "ddw-avatar-orbit",
+        "width": "48px",
+        "imageComplete": true,
+        "faceBackgroundPositionX": "75%",
+        "faceAnimationName": "none",
+        "faceLayerCount": 1,
+        "oldLayerCount": 0
       }
     },
     {
       "name": "performance:live-cls",
       "ok": true,
       "detail": {
-        "cls": 0.000011076439751519098,
-        "lcp": 92
+        "cls": 0.000010110791524251304,
+        "lcp": 256
       }
     },
     {
@@ -903,9 +532,7 @@
       "detail": [
         "https://ai.dmdwarrior.com/ui/avatar-core.js",
         "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-512.png",
-        "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png",
-        "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png",
-        "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png"
+        "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-face-atlas.png"
       ]
     },
     {
@@ -1257,7 +884,7 @@
         "naturalWidth": 64,
         "state": "idle",
         "fallback": true,
-        "faceLayersHidden": true
+        "faceHidden": true
       }
     },
     {
@@ -1275,47 +902,47 @@
   "screenshots": [
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-hero-desktop.png",
-      "bytes": 206213
+      "bytes": 206479
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-hero-dark.png",
-      "bytes": 235966
+      "bytes": 236285
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-hero-mobile.png",
-      "bytes": 110012
+      "bytes": 110267
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-reduced-motion.png",
-      "bytes": 191790
+      "bytes": 191666
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-desktop.png",
-      "bytes": 211727
+      "bytes": 211708
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-dark.png",
-      "bytes": 251750
+      "bytes": 251764
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-mobile.png",
-      "bytes": 60298
+      "bytes": 60244
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-no-results.png",
-      "bytes": 79466
+      "bytes": 79452
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-tr-light.png",
-      "bytes": 216979
+      "bytes": 217069
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-ar-rtl.png",
-      "bytes": 211029
+      "bytes": 211057
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-live-fallback.png",
-      "bytes": 75408
+      "bytes": 75327
     }
   ],
   "locales": {
@@ -1614,20 +1241,32 @@
       "viewport": 1920
     }
   },
-  "processingSample": null,
+  "processingSample": {
+    "state": "processing",
+    "active": true,
+    "calm": false,
+    "bodyAnimation": "ddw-avatar-think",
+    "imageAnimation": "ddw-avatar-eye-pulse",
+    "glowAnimation": "ddw-avatar-pulse",
+    "orbitAnimation": "ddw-avatar-orbit",
+    "width": "48px",
+    "imageComplete": true,
+    "faceBackgroundPositionX": "75%",
+    "faceAnimationName": "none",
+    "faceLayerCount": 1,
+    "oldLayerCount": 0
+  },
   "performance": {
     "vitals": {
-      "cls": 0.000011076439751519098,
-      "lcp": 92
+      "cls": 0.000010110791524251304,
+      "lcp": 256
     },
     "resources": [
       "https://ai.dmdwarrior.com/ui/avatar-core.js",
       "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-512.png",
-      "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyes-sprite.png",
-      "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-eyebrows-sprite.png",
-      "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-mouth-sprite.png"
+      "https://ai.dmdwarrior.com/ui/brand/mini-warrior-ai-face-atlas.png"
     ],
-    "networkRequests": 195,
+    "networkRequests": 170,
     "firstTraceStates": [
       "processing",
       "idle",
@@ -1661,7 +1300,7 @@
     "naturalWidth": 64,
     "state": "idle",
     "fallback": true,
-    "faceLayersHidden": true
+    "faceHidden": true
   },
   "firstEn": {
     "state": "idle",
@@ -1676,8 +1315,8 @@
       "failed": 0
     },
     "asset": {
-      "total": 5,
-      "passed": 5,
+      "total": 6,
+      "passed": 6,
       "failed": 0
     },
     "code": {
@@ -1747,8 +1386,8 @@
     }
   },
   "summary": {
-    "checks": 62,
-    "passed": 62,
+    "checks": 63,
+    "passed": 63,
     "failed": 0,
     "allPass": true
   }
