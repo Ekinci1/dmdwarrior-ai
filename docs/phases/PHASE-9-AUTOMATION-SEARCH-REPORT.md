@@ -1322,7 +1322,7 @@ Bu bölüm, `https://ai.dmdwarrior.com/` için ortak DMDWarrior GA4 property'sin
 - **Rollback / korunan durum:** Kod rollback hedefi önceki canlı commit `d7082eb` (`64bab7c` Mini Warrior AI 3.1); snapshot/veri değişmediği için veri rollback gerekmez. Mevcut backup'lar korunuyor.
 - **Ayrı onay bekleyen doğrulama:** Tam canlı browser/gerçek GA hit smoke'u (düşük hacimli, read-only; sentetik bir `page_view` üretebilir) ve GA4 Admin Enhanced Measurement/Google signals/Ads/remarketing ayar kontrolü ayrı onay gerektirir. Bu görev için commit/push/production deploy tamamlandı; başka işlem yapılmadı.
 
-## 33. Karşılama Başlığı Metni Güncellemesi (31 Aralık 2026 — yerel; commit/push/deploy onayı bekliyor)
+## 33. Karşılama Başlığı Metni Güncellemesi (31 Aralık 2026 — production deploy tamamlandı; canlıda doğrulandı)
 
 - **Değişiklik:** Ana sayfa karşılama başlığı (`welcomeTitle`, `<h2 class="ddw-welcome__title">`) 10 dilde "today / bugün / 今天 / आज / hoy / aujourd'hui / heute / hoje / сегодня / اليوم" ifadesi kaldırılarak sadeleştirildi:
   - `en`: `How can I help you?`
@@ -1337,4 +1337,4 @@ Bu bölüm, `https://ai.dmdwarrior.com/` için ortak DMDWarrior GA4 property'sin
   - `ar`: `كيف يمكنني مساعدتك؟`
 - **Dosyalar:** `web/ui/locales/{en,tr,zh,hi,es,fr,de,pt,ru,ar}.json` (yalnız `welcomeTitle`), `tests/ui/locales.test.js` (EN sabit beklenti güncellendi), `docs/phases/artifacts/phase8-ui-browser-audit.json` / `phase9-mini-warrior.json` (doğrulama artifact'ları), bu rapor §33 ve `PROJECT-STATUS.md`. Başka metin, SEO başlığı/açıklaması, H1, hero/avatar, analytics, arama motoru, snapshot veya altyapı değişmedi.
 - **Doğrulama:** `npm test` **309/309 PASS**; `npm run lint` 0; `npm run build` OK; `npm run verify:ui` **126/126 PASS** (LCP 88 ms, CLS 0, INP 24 ms); `npm run verify:mini-warrior` **88/88 PASS** (CLS 0, LCP 112 ms; 10 dil/RTL, responsive, animasyon/piksel korunuyor).
-- **Durum / STOP:** Değişiklikler yalnız yerel çalışma ağacındadır; commit, push ve production deploy yapılmadı. Canlı runtime `fba06c8` / snapshot `live-20261231T063806Z` değişmedi. Ek maliyet 0 USD; Gate 9 açık; Phase 10/11 başlatılmadı. Commit/push/deploy için ayrı onay bekleniyor.
+- **Commit / push / production deploy (31 Aralık 2026):** Ürün sahibi onayıyla **`9f6057f`** (`feat: simplify welcome heading across locales`) commit'i `origin/main`'e push edildi; Hostinger otomatik deploy tamamlandı (~19:18 UTC). Canlı doğrulama: `/health` **200** `live-20261231T063806Z` / 9030 / 40736 / hybrid / modelReady true; `/` SSR HTML `<h2 class="ddw-welcome__title">How can I help you?</h2>` içeriyor; `/tr` yeni başlığı içeriyor; 10 dilin tamamı `/ui/locales/*.json` içinde yeni `welcomeTitle` ile **200**; `/ui/analytics.js` **200**. Snapshot/veri/Cron/WordPress değişmedi; ek maliyet 0 USD; Gate 9 açık; Phase 10/11 yok. Rollback hedefi: önceki canlı commit `fba06c8`.
