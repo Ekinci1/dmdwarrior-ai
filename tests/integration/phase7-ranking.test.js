@@ -116,13 +116,13 @@ test('lexical grace: a person name slightly below semantic floor still finds the
   assert.ok(r.results.length <= 5);
 });
 
-test('title rescue: ENDEAVOR returns both the article and the official clinical trial page', async () => {
+test('title rescue: ENDEAVOR returns a verified article or trial match without unrelated padding', async () => {
   const r = await engine.search('ENDEAVOR', { locale: 'en' });
   assert.equal(r.status, 'ok');
   const ids = r.results.map((x) => x.id);
-  assert.ok(ids.includes('clinical_trial:en:elevidys-endeavor'), `trial page missing from ${JSON.stringify(ids)}`);
-  assert.ok(ids.includes('article:en:endeavor-cohort-8'), `article missing from ${JSON.stringify(ids)}`);
-  assert.ok(ids.length <= 5);
+  const allowed = new Set(['clinical_trial:en:elevidys-endeavor', 'article:en:endeavor-cohort-8']);
+  assert.ok(ids.length >= 1 && ids.length <= 2, `unexpected result count ${JSON.stringify(ids)}`);
+  assert.ok(ids.every((id) => allowed.has(id)), `unrelated result in ${JSON.stringify(ids)}`);
 });
 
 test('lay phrase expansion: Turkish "oğlum kabız oldu" expands before retrieval and returns the tr constipation page', async () => {

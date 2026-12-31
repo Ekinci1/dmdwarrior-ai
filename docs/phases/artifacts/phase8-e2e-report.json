@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T16:50:09.386Z",
-  "indexVersion": "phase4-full-v1",
+  "generatedAt": "2026-12-31T08:29:20.834Z",
+  "indexVersion": "phase9-relevance-local-v1",
   "modelReady": true,
   "summary": {
     "checks": 119,
@@ -15,9 +15,9 @@
       "lang": "en",
       "dir": "ltr",
       "http": 200,
-      "bytes": 13939,
-      "title": "DMDWarrior AI — Duchenne Research, Trials & Care Assistant",
-      "description": "Ask about Duchenne muscular dystrophy and explore published research, treatments, clinical trials and everyday care in 10 languages with DMDWarrior AI.",
+      "bytes": 13894,
+      "title": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
+      "description": "Free AI assistant for Duchenne muscular dystrophy (DMD). Explore articles, clinical trials, a dictionary and the exon deletion tool in 10 languages.",
       "h1": "AI-Powered Duchenne Information Assistant",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -28,9 +28,9 @@
       "lang": "tr",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14218,
-      "title": "DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı",
-      "description": "Duchenne kas distrofisi hakkında sorun; DMDWarrior'da yayımlanmış araştırmaları, tedavileri, klinik çalışmaları ve günlük bakım bilgilerini 10 dilde keşfedin.",
+      "bytes": 14124,
+      "title": "Duchenne Musküler Distrofi: Yapay Zekâ Asistanı | DMDWarrior",
+      "description": "Duchenne musküler distrofi (DMD) için ücretsiz yapay zekâ asistanı. 10 dilde makaleleri, klinik araştırmaları, sözlüğü ve ekzon delesyon aracını keşfedin.",
       "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -41,9 +41,9 @@
       "lang": "zh-Hans",
       "dir": "ltr",
       "http": 200,
-      "bytes": 13882,
-      "title": "DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手",
-      "description": "用 DMDWarrior AI 询问杜氏肌营养不良症，探索以 10 种语言发布的科研、治疗、临床试验和日常护理内容。",
+      "bytes": 13894,
+      "title": "杜氏肌营养不良（DMD）AI助手 | DMDWarrior",
+      "description": "免费的杜氏肌营养不良（DMD）AI信息助手。支持10种语言，查找相关文章、临床试验、医学术语及外显子缺失分析工具。",
       "h1": "AI 驱动的杜氏肌营养不良信息助手",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -54,9 +54,9 @@
       "lang": "hi",
       "dir": "ltr",
       "http": 200,
-      "bytes": 16709,
-      "title": "DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक",
-      "description": "ड्यूशेन मस्कुलर डिस्ट्रॉफी के बारे में पूछें और DMDWarrior पर 10 भाषाओं में प्रकाशित शोध, उपचार, क्लिनिकल ट्रायल और दैनिक देखभाल की जानकारी पाएँ।",
+      "bytes": 16436,
+      "title": "ड्यूशेन मस्कुलर डिस्ट्रॉफी AI सहायक | DMDWarrior",
+      "description": "ड्यूशेन मस्कुलर डिस्ट्रॉफी (DMD) के लिए मुफ़्त AI सहायक। 10 भाषाओं में लेख, क्लिनिकल ट्रायल, शब्दकोश और एक्सॉन डिलीशन टूल खोजें।",
       "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -67,9 +67,9 @@
       "lang": "es",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14256,
-      "title": "DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne",
-      "description": "Pregunta sobre la distrofia muscular de Duchenne y explora investigación, tratamientos, ensayos clínicos y cuidado diario publicados en DMDWarrior en 10 idiomas.",
+      "bytes": 14164,
+      "title": "Asistente de IA: distrofia muscular de Duchenne | DMDWarrior",
+      "description": "IA gratuita para la distrofia muscular de Duchenne (DMD). Artículos, ensayos clínicos, diccionario y herramienta de deleción de exones en 10 idiomas.",
       "h1": "Asistente de información sobre Duchenne impulsado por IA",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -80,9 +80,9 @@
       "lang": "fr",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14388,
-      "title": "DMDWarrior AI — Assistant de recherche, essais et soins Duchenne",
-      "description": "Posez vos questions sur la dystrophie musculaire de Duchenne et explorez recherches, traitements, essais cliniques et soins quotidiens publiés sur DMDWarrior en 10 langues.",
+      "bytes": 14319,
+      "title": "Assistant IA – Dystrophie musculaire de Duchenne | DMDWarrior",
+      "description": "Assistant IA gratuit pour la dystrophie musculaire de Duchenne (DMD). Articles, essais cliniques, dictionnaire et outil de délétion d’exons en 10 langues.",
       "h1": "Assistant d'information sur Duchenne propulsé par l'IA",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -93,9 +93,9 @@
       "lang": "de",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14219,
-      "title": "DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag",
-      "description": "Fragen Sie zu Duchenne-Muskeldystrophie und entdecken Sie veröffentlichte Forschung, Behandlungen, klinische Studien und Alltagshilfen auf DMDWarrior in 10 Sprachen.",
+      "bytes": 14078,
+      "title": "KI-Assistent für Duchenne-Muskeldystrophie | DMDWarrior",
+      "description": "Kostenloser KI-Assistent für Duchenne-Muskeldystrophie (DMD). Artikel, klinische Studien, Wörterbuch und Exon-Deletions-Tool in 10 Sprachen.",
       "h1": "KI-gestützter Duchenne-Informationsassistent",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -106,9 +106,9 @@
       "lang": "pt-BR",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14244,
-      "title": "DMDWarrior AI — Assistente de pesquisa, ensaios e cuidados em Duchenne",
-      "description": "Pergunte sobre a distrofia muscular de Duchenne e explore pesquisas, tratamentos, ensaios clínicos e cuidados diários publicados no DMDWarrior em 10 idiomas.",
+      "bytes": 14187,
+      "title": "Assistente de IA: distrofia muscular de Duchenne | DMDWarrior",
+      "description": "IA gratuita para distrofia muscular de Duchenne (DMD). Explore artigos, ensaios clínicos, dicionário e ferramenta de deleção de éxons em 10 idiomas.",
       "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -119,9 +119,9 @@
       "lang": "ru",
       "dir": "ltr",
       "http": 200,
-      "bytes": 16115,
-      "title": "DMDWarrior AI — ассистент по исследованиям, лечению и уходу при миодистрофии Дюшенна",
-      "description": "Задавайте вопросы о мышечной дистрофии Дюшенна и изучайте опубликованные исследования, методы лечения, клинические испытания и повседневный уход на DMDWarrior на 10 языках.",
+      "bytes": 15763,
+      "title": "ИИ-ассистент по миодистрофии Дюшенна | DMDWarrior",
+      "description": "Бесплатный ИИ-ассистент по миодистрофии Дюшенна (ДМД). Статьи, клинические исследования, словарь и инструмент анализа делеций экзонов на 10 языках.",
       "h1": "ИИ-ассистент по информации о Дюшенне",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -132,9 +132,9 @@
       "lang": "ar",
       "dir": "rtl",
       "http": 200,
-      "bytes": 15138,
-      "title": "DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني",
-      "description": "اسأل عن ضمور العضلات الدوشيني واستكشف الأبحاث المنشورة والعلاجات والتجارب السريرية والرعاية اليومية على DMDWarrior بعشر لغات.",
+      "bytes": 15151,
+      "title": "مساعد الذكاء الاصطناعي للحثل العضلي الدوشيني | DMDWarrior",
+      "description": "مساعد ذكاء اصطناعي مجاني للحثل العضلي الدوشيني (DMD). استكشف المقالات والتجارب السريرية والقاموس وأداة تحليل حذف الإكسونات بـ10 لغات.",
       "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
       "robots": "index, follow",
       "cache": "public, max-age=300"
@@ -148,35 +148,35 @@
   "performance": {
     "landingRequests": {
       "count": 30,
-      "p50Ms": 2.4,
-      "p95Ms": 15.8,
-      "maxMs": 16.1
+      "p50Ms": 15.4,
+      "p95Ms": 17.9,
+      "maxMs": 18.5
     },
     "apiRequests": {
       "count": 10,
-      "p50Ms": 15.7,
-      "p95Ms": 27.2,
-      "maxMs": 27.2
+      "p50Ms": 16.6,
+      "p95Ms": 27.5,
+      "maxMs": 27.5
     },
     "cpu": {
-      "userMs": 1687,
-      "systemMs": 63,
-      "wallMs": 317
+      "userMs": 1625,
+      "systemMs": 0,
+      "wallMs": 631
     },
     "memory": {
-      "rssMB": 656.8,
-      "heapUsedMB": 130.8,
-      "maxRssMB": 659.5
+      "rssMB": 696.7,
+      "heapUsedMB": 159.9,
+      "maxRssMB": 699.6
     },
     "ssrHtml": {
-      "rawBytes": 13939,
-      "gzipBytes": 3957
+      "rawBytes": 13894,
+      "gzipBytes": 3983
     },
     "assets": [
       {
         "route": "/ui/app.css",
-        "rawBytes": 31435,
-        "gzipBytes": 6191
+        "rawBytes": 31880,
+        "gzipBytes": 6235
       },
       {
         "route": "/ui/page.js",
@@ -185,23 +185,23 @@
       },
       {
         "route": "/ui/ui-app.js",
-        "rawBytes": 36839,
-        "gzipBytes": 9428
+        "rawBytes": 39464,
+        "gzipBytes": 10009
       },
       {
         "route": "/ui/ui-core.js",
-        "rawBytes": 12140,
-        "gzipBytes": 3276
+        "rawBytes": 13566,
+        "gzipBytes": 3772
       },
       {
         "route": "/ui/conversation-core.js",
-        "rawBytes": 26556,
-        "gzipBytes": 8850
+        "rawBytes": 26867,
+        "gzipBytes": 8982
       },
       {
         "route": "/ui/locales/en.json",
-        "rawBytes": 6771,
-        "gzipBytes": 2451
+        "rawBytes": 7144,
+        "gzipBytes": 2596
       },
       {
         "route": "/embed/loader.js",
@@ -229,7 +229,7 @@
       "detail": {
         "status": "ok",
         "service": "dmdwarrior-ai",
-        "index_version": "phase4-full-v1",
+        "index_version": "phase9-relevance-local-v1",
         "documents": 9030,
         "chunks": 40736,
         "mode": "hybrid",
@@ -833,7 +833,7 @@
       "detail": {
         "query": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -843,7 +843,7 @@
       "detail": {
         "query": "Viltolarsen RACER53-X phase 3 results",
         "status": "ok",
-        "count": 5,
+        "count": 3,
         "topType": "article"
       }
     },
@@ -853,7 +853,7 @@
       "detail": {
         "query": "What is exon skipping in Duchenne muscular dystrophy?",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -863,7 +863,7 @@
       "detail": {
         "query": "my son is constipated",
         "status": "ok",
-        "count": 2,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -873,7 +873,7 @@
       "detail": {
         "query": "WVE-N531 FORWARD-53 ekzon 53 atlama çalışması nasıl işliyor?",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -883,7 +883,7 @@
       "detail": {
         "query": "Viltolarsen RACER53-X faz 3 sonuçları",
         "status": "ok",
-        "count": 5,
+        "count": 2,
         "topType": "article"
       }
     },
@@ -893,7 +893,7 @@
       "detail": {
         "query": "Duchenne kas distrofisinde ekzon atlama nedir?",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -903,7 +903,7 @@
       "detail": {
         "query": "oğlum kabız oldu",
         "status": "ok",
-        "count": 3,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -913,7 +913,7 @@
       "detail": {
         "query": "WVE-N531 FORWARD-53 外显子53跳跃试验是如何进行的？",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -923,7 +923,7 @@
       "detail": {
         "query": "Viltolarsen RACER53-X 3期结果",
         "status": "ok",
-        "count": 5,
+        "count": 3,
         "topType": "article"
       }
     },
@@ -933,7 +933,7 @@
       "detail": {
         "query": "杜兴氏肌营养不良中的外显子跳跃是什么？",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -943,7 +943,7 @@
       "detail": {
         "query": "我的儿子便秘",
         "status": "ok",
-        "count": 2,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -953,7 +953,7 @@
       "detail": {
         "query": "WVE-N531 FORWARD-53 एक्सॉन 53 स्किपिंग ट्रायल कैसे काम करता है?",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -963,7 +963,7 @@
       "detail": {
         "query": "Viltolarsen RACER53-X चरण 3 परिणाम",
         "status": "ok",
-        "count": 5,
+        "count": 2,
         "topType": "article"
       }
     },
@@ -973,7 +973,7 @@
       "detail": {
         "query": "ड्यूशेन मस्कुलर डिस्ट्रॉफी में एक्सॉन स्किपिंग क्या है?",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -983,7 +983,7 @@
       "detail": {
         "query": "मेरा बेटा कब्ज से पीड़ित है",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -993,7 +993,7 @@
       "detail": {
         "query": "¿Cómo funciona el ensayo de salto del exón 53 WVE-N531 FORWARD-53?",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -1003,7 +1003,7 @@
       "detail": {
         "query": "Resultados de fase 3 de Viltolarsen RACER53-X",
         "status": "ok",
-        "count": 5,
+        "count": 2,
         "topType": "article"
       }
     },
@@ -1013,7 +1013,7 @@
       "detail": {
         "query": "¿Qué es el salto de exón en la distrofia muscular de Duchenne?",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -1023,7 +1023,7 @@
       "detail": {
         "query": "mi hijo está estreñido",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -1033,7 +1033,7 @@
       "detail": {
         "query": "Comment fonctionne l'essai de saut de l'exon 53 WVE-N531 FORWARD-53 ?",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -1043,7 +1043,7 @@
       "detail": {
         "query": "Résultats de phase 3 de Viltolarsen RACER53-X",
         "status": "ok",
-        "count": 5,
+        "count": 2,
         "topType": "article"
       }
     },
@@ -1053,7 +1053,7 @@
       "detail": {
         "query": "Qu'est-ce que le saut d'exon dans la dystrophie musculaire de Duchenne ?",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -1063,7 +1063,7 @@
       "detail": {
         "query": "mon fils est constipé",
         "status": "ok",
-        "count": 2,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -1073,7 +1073,7 @@
       "detail": {
         "query": "Wie funktioniert die WVE-N531 FORWARD-53 Exon-53-Skipping-Studie?",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -1083,7 +1083,7 @@
       "detail": {
         "query": "Viltolarsen RACER53-X Phase-3-Ergebnisse",
         "status": "ok",
-        "count": 5,
+        "count": 2,
         "topType": "article"
       }
     },
@@ -1093,7 +1093,7 @@
       "detail": {
         "query": "Was ist Exon-Skipping bei Duchenne-Muskeldystrophie?",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -1103,7 +1103,7 @@
       "detail": {
         "query": "mein Sohn ist verstopft",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -1113,7 +1113,7 @@
       "detail": {
         "query": "Como funciona o estudo de salto do éxon 53 WVE-N531 FORWARD-53?",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -1123,7 +1123,7 @@
       "detail": {
         "query": "Resultados da fase 3 do Viltolarsen RACER53-X",
         "status": "ok",
-        "count": 5,
+        "count": 2,
         "topType": "article"
       }
     },
@@ -1133,7 +1133,7 @@
       "detail": {
         "query": "O que é salto de éxon na distrofia muscular de Duchenne?",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -1143,7 +1143,7 @@
       "detail": {
         "query": "meu filho está constipado",
         "status": "ok",
-        "count": 4,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -1153,7 +1153,7 @@
       "detail": {
         "query": "Как работает исследование WVE-N531 FORWARD-53 по пропуску экзона 53?",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -1163,7 +1163,7 @@
       "detail": {
         "query": "Вилтоларсен RACER53-X результаты фазы 3",
         "status": "ok",
-        "count": 5,
+        "count": 2,
         "topType": "article"
       }
     },
@@ -1173,7 +1173,7 @@
       "detail": {
         "query": "Что такое пропуск экзона при мышечной дистрофии Дюшенна?",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -1183,7 +1183,7 @@
       "detail": {
         "query": "мой сын страдает запором",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -1193,7 +1193,7 @@
       "detail": {
         "query": "كيف تعمل تجربة WVE-N531 FORWARD-53 لتخطي الإكسون 53؟",
         "status": "ok",
-        "count": 3,
+        "count": 2,
         "topType": "clinical_trial"
       }
     },
@@ -1203,7 +1203,7 @@
       "detail": {
         "query": "نتائج المرحلة الثالثة من Viltolarsen RACER53-X",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -1213,7 +1213,7 @@
       "detail": {
         "query": "ما هو تخطي الإكسونات في ضمور العضلات الدوشيني؟",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "dictionary"
       }
     },
@@ -1223,7 +1223,7 @@
       "detail": {
         "query": "ابني يعاني من الإمساك",
         "status": "ok",
-        "count": 5,
+        "count": 1,
         "topType": "article"
       }
     },
@@ -1231,9 +1231,9 @@
       "name": "conversation:followup-real-engine",
       "ok": true,
       "detail": {
-        "resolvedQuery": "exon skipping exon 44",
+        "resolvedQuery": "Exon Skipping exon 44",
         "status": "ok",
-        "count": 5
+        "count": 1
       }
     },
     {
@@ -1244,11 +1244,7 @@
           "query": "my son has exon 44 deletion",
           "locale": "en",
           "resultIds": [
-            "tool:en:exon-44-deletion",
-            "article:en:mutations-and-deletions-amenable-to-exon-44-skipping-therapies-dmd",
-            "dictionary:en:exon-44-skipping",
-            "article:en:avidity-biosciences-announces-u-s-managed-access-program-map-for-investigational-therapy-del-zota-in-dmd44",
-            "clinical_trial:en:entrada-therapeutics-exon-44-skipping-entr-601-44-elevate-44-phase-1-2-clinical-trial"
+            "tool:en:exon-44-deletion"
           ],
           "type": "tool",
           "topicTerms": null,
@@ -1267,20 +1263,20 @@
       "ok": true,
       "detail": {
         "ssr": {
-          "rawBytes": 13939,
-          "gzipBytes": 3957
+          "rawBytes": 13894,
+          "gzipBytes": 3983
         },
         "landing": {
           "count": 30,
-          "p50Ms": 2.4,
-          "p95Ms": 15.8,
-          "maxMs": 16.1
+          "p50Ms": 15.4,
+          "p95Ms": 17.9,
+          "maxMs": 18.5
         },
         "api": {
           "count": 10,
-          "p50Ms": 15.7,
-          "p95Ms": 27.2,
-          "maxMs": 27.2
+          "p50Ms": 16.6,
+          "p95Ms": 27.5,
+          "maxMs": 27.5
         }
       }
     }

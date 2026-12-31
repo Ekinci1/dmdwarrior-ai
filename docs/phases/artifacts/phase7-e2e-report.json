@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T16:50:35.136Z",
-  "indexVersion": "phase4-full-v1",
+  "generatedAt": "2026-12-31T08:29:28.429Z",
+  "indexVersion": "phase9-relevance-local-v1",
   "modelReady": true,
   "summary": {
     "checks": 96,
@@ -31,7 +31,7 @@
       "query": "ali taghizadeh",
       "http": 200,
       "status": "ok",
-      "ms": 40.2,
+      "ms": 47.4,
       "count": 1,
       "top": "article:en:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
       "hit": true,
@@ -43,7 +43,7 @@
       "query": "Ali Taghizadeh",
       "http": 200,
       "status": "ok",
-      "ms": 45.1,
+      "ms": 49.5,
       "count": 1,
       "top": "article:en:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
       "hit": true,
@@ -55,7 +55,7 @@
       "query": "ali taghizadeh",
       "http": 200,
       "status": "ok",
-      "ms": 42,
+      "ms": 72,
       "count": 1,
       "top": "article:tr:ali-taghizadeh-announces-dmd-anka-mrna-therapy-currently-in-clinical-trial-in-turkiye",
       "hit": true,
@@ -67,8 +67,8 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 42.7,
-      "count": 3,
+      "ms": 50.7,
+      "count": 2,
       "top": "article:en:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
       "pass": true
@@ -79,7 +79,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 17.6,
+      "ms": 63.3,
       "count": 2,
       "top": "article:tr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -91,8 +91,8 @@
       "query": "ENDEAVOR klinik çalışması",
       "http": 200,
       "status": "ok",
-      "ms": 17.7,
-      "count": 5,
+      "ms": 57.8,
+      "count": 1,
       "top": "clinical_trial:tr:elevidys-endeavor-phase-1-clinical-trial",
       "hit": true,
       "pass": true
@@ -103,9 +103,9 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 15.1,
+      "ms": 36.1,
       "count": 2,
-      "top": "clinical_trial:zh:elevidys-endeavor-phase-1-clinical-trial",
+      "top": "article:zh:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
       "pass": true
     },
@@ -115,8 +115,8 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 16.9,
-      "count": 3,
+      "ms": 45.1,
+      "count": 1,
       "top": "clinical_trial:hi:elevidys-endeavor-phase-1-clinical-trial",
       "hit": true,
       "pass": true
@@ -127,7 +127,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 14.6,
+      "ms": 52.3,
       "count": 2,
       "top": "article:es:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -139,7 +139,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 15.5,
+      "ms": 56,
       "count": 2,
       "top": "article:fr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -151,7 +151,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 15,
+      "ms": 63.5,
       "count": 2,
       "top": "article:de:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -163,7 +163,7 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 15,
+      "ms": 64.8,
       "count": 2,
       "top": "article:pt:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
@@ -175,8 +175,8 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 39.1,
-      "count": 4,
+      "ms": 54.3,
+      "count": 2,
       "top": "article:ru:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
       "pass": true
@@ -187,9 +187,9 @@
       "query": "ENDEAVOR",
       "http": 200,
       "status": "ok",
-      "ms": 42.3,
-      "count": 3,
-      "top": "clinical_trial:ar:elevidys-endeavor-phase-1-clinical-trial",
+      "ms": 52.8,
+      "count": 2,
+      "top": "article:ar:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
       "hit": true,
       "pass": true
     },
@@ -199,8 +199,8 @@
       "query": "oğlum kabız oldu",
       "http": 200,
       "status": "ok",
-      "ms": 45.8,
-      "count": 3,
+      "ms": 94,
+      "count": 1,
       "top": "article:tr:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
@@ -211,7 +211,7 @@
       "query": "kabızlığın çözümü",
       "http": 200,
       "status": "ok",
-      "ms": 17.7,
+      "ms": 75.9,
       "count": 1,
       "top": "article:tr:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
@@ -223,8 +223,8 @@
       "query": "my son is constipated",
       "http": 200,
       "status": "ok",
-      "ms": 17.6,
-      "count": 2,
+      "ms": 56.6,
+      "count": 1,
       "top": "article:en:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
@@ -235,8 +235,8 @@
       "query": "我的儿子便秘",
       "http": 200,
       "status": "ok",
-      "ms": 13.7,
-      "count": 2,
+      "ms": 27.8,
+      "count": 1,
       "top": "article:zh:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
@@ -247,8 +247,8 @@
       "query": "मेरा बेटा कब्ज से पीड़ित है",
       "http": 200,
       "status": "ok",
-      "ms": 15.3,
-      "count": 5,
+      "ms": 45.3,
+      "count": 1,
       "top": "article:hi:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
@@ -259,8 +259,8 @@
       "query": "mi hijo está estreñido",
       "http": 200,
       "status": "ok",
-      "ms": 15.2,
-      "count": 5,
+      "ms": 55.8,
+      "count": 1,
       "top": "article:es:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
@@ -271,8 +271,8 @@
       "query": "mon fils est constipé",
       "http": 200,
       "status": "ok",
-      "ms": 17.7,
-      "count": 2,
+      "ms": 103.7,
+      "count": 1,
       "top": "article:fr:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
@@ -283,9 +283,9 @@
       "query": "mein Sohn ist verstopft",
       "http": 200,
       "status": "ok",
-      "ms": 17.1,
-      "count": 5,
-      "top": "article:de:does-my-child-have-duchenne-muscular-dystrophy-dmd",
+      "ms": 56.7,
+      "count": 1,
+      "top": "article:de:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
     },
@@ -295,8 +295,8 @@
       "query": "meu filho está constipado",
       "http": 200,
       "status": "ok",
-      "ms": 12.3,
-      "count": 4,
+      "ms": 80,
+      "count": 1,
       "top": "article:pt:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
@@ -307,9 +307,9 @@
       "query": "мой сын страдает запором",
       "http": 200,
       "status": "ok",
-      "ms": 11.3,
-      "count": 5,
-      "top": "article:ru:does-my-child-have-duchenne-muscular-dystrophy-dmd",
+      "ms": 62.4,
+      "count": 1,
+      "top": "article:ru:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
     },
@@ -319,8 +319,8 @@
       "query": "ابني يعاني من الإمساك",
       "http": 200,
       "status": "ok",
-      "ms": 10.6,
-      "count": 5,
+      "ms": 56.8,
+      "count": 1,
       "top": "article:ar:constipation-in-duchenne-muscular-dystrophy",
       "hit": true,
       "pass": true
@@ -334,7 +334,7 @@
       "detail": {
         "status": "ok",
         "service": "dmdwarrior-ai",
-        "index_version": "phase4-full-v1",
+        "index_version": "phase9-relevance-local-v1",
         "documents": 9030,
         "chunks": 40736,
         "mode": "hybrid",
@@ -453,70 +453,70 @@
       "name": "locale-file:en",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:tr",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:zh",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:hi",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:es",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:fr",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:de",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:pt",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:ru",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
       "name": "locale-file:ar",
       "ok": true,
       "detail": {
-        "keys": 77
+        "keys": 82
       }
     },
     {
@@ -637,9 +637,9 @@
       "ok": true,
       "detail": {
         "top": {
-          "id": "dictionary:hi:exon-45-55-skipping",
+          "id": "dictionary:hi:exon-skipping",
           "type": "dictionary",
-          "url": "https://dmdwarrior.com/duchenne-dictionary/hi/exon-45-55-skipping"
+          "url": "https://dmdwarrior.com/duchenne-dictionary/hi/exon-skipping"
         }
       }
     },
@@ -869,8 +869,7 @@
         "locale": "en",
         "ids": [
           "article:en:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
-          "clinical_trial:en:elevidys-endeavor-phase-1-clinical-trial",
-          "article:en:elevidys-dmd-2026-wms-data"
+          "clinical_trial:en:elevidys-endeavor-phase-1-clinical-trial"
         ]
       }
     },
@@ -893,11 +892,7 @@
         "query": "ENDEAVOR klinik çalışması",
         "locale": "tr",
         "ids": [
-          "clinical_trial:tr:elevidys-endeavor-phase-1-clinical-trial",
-          "clinical_trial:tr:elevidys-envision-phase-3-clinical-trial",
-          "article:tr:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
-          "clinical_trial:tr:elevidys-endure-observational-clinical-trial",
-          "clinical_trial:tr:avidity-biosciences-exon-44-skipping-safari44-phase-3-clinical-trial"
+          "clinical_trial:tr:elevidys-endeavor-phase-1-clinical-trial"
         ]
       }
     },
@@ -908,8 +903,8 @@
         "query": "ENDEAVOR",
         "locale": "zh",
         "ids": [
-          "clinical_trial:zh:elevidys-endeavor-phase-1-clinical-trial",
-          "article:zh:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study"
+          "article:zh:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
+          "clinical_trial:zh:elevidys-endeavor-phase-1-clinical-trial"
         ]
       }
     },
@@ -920,9 +915,7 @@
         "query": "ENDEAVOR",
         "locale": "hi",
         "ids": [
-          "clinical_trial:hi:elevidys-endeavor-phase-1-clinical-trial",
-          "article:hi:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
-          "article:hi:elevidys-dmd-2026-wms-data"
+          "clinical_trial:hi:elevidys-endeavor-phase-1-clinical-trial"
         ]
       }
     },
@@ -982,9 +975,7 @@
         "locale": "ru",
         "ids": [
           "article:ru:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
-          "clinical_trial:ru:elevidys-endeavor-phase-1-clinical-trial",
-          "clinical_trial:ru:elevidys-envol-phase-2-clinical-trial",
-          "clinical_trial:ru:elevidys-endure-observational-clinical-trial"
+          "clinical_trial:ru:elevidys-endeavor-phase-1-clinical-trial"
         ]
       }
     },
@@ -995,9 +986,8 @@
         "query": "ENDEAVOR",
         "locale": "ar",
         "ids": [
-          "clinical_trial:ar:elevidys-endeavor-phase-1-clinical-trial",
           "article:ar:elevidys-gene-therapy-for-non-ambulant-children-with-dmd-fda-oks-endeavor-cohort-8-immunosuppression-study",
-          "article:ar:elevidys-dmd-2026-wms-data"
+          "clinical_trial:ar:elevidys-endeavor-phase-1-clinical-trial"
         ]
       }
     },
@@ -1008,9 +998,7 @@
         "query": "oğlum kabız oldu",
         "locale": "tr",
         "ids": [
-          "article:tr:constipation-in-duchenne-muscular-dystrophy",
-          "article:tr:does-my-child-have-duchenne-muscular-dystrophy-dmd",
-          "article:tr:sarepta-dmd-exon-skipping-therapies-fail-confirmatory-study-stock-price-down"
+          "article:tr:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1032,8 +1020,7 @@
         "query": "my son is constipated",
         "locale": "en",
         "ids": [
-          "article:en:constipation-in-duchenne-muscular-dystrophy",
-          "article:en:does-my-child-have-duchenne-muscular-dystrophy-dmd"
+          "article:en:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1044,8 +1031,7 @@
         "query": "我的儿子便秘",
         "locale": "zh",
         "ids": [
-          "article:zh:constipation-in-duchenne-muscular-dystrophy",
-          "article:zh:does-my-child-have-duchenne-muscular-dystrophy-dmd"
+          "article:zh:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1056,11 +1042,7 @@
         "query": "मेरा बेटा कब्ज से पीड़ित है",
         "locale": "hi",
         "ids": [
-          "article:hi:constipation-in-duchenne-muscular-dystrophy",
-          "article:hi:signs-of-duchenne-muscular-dystrophy",
-          "article:hi:satellos-receives-fda-and-international-clearance-to-commence-pediatric-phase-2-testing-of-sat-3247-for-duchenne-muscular-dystrophy",
-          "article:hi:fda-grants-rare-pediatric-disease-designation-to-nippon-shinyakus-exon-51-skipping-study-ns-051-ncnp-04",
-          "article:hi:sixteen-year-old-dies-after-receiving-sareptas-duchenne-gene-therapy-elevidys"
+          "article:hi:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1071,11 +1053,7 @@
         "query": "mi hijo está estreñido",
         "locale": "es",
         "ids": [
-          "article:es:constipation-in-duchenne-muscular-dystrophy",
-          "article:es:the-story-of-aziz-dmd-warrior-from-turkey",
-          "clinical_trial:es:prednisolone-once-weekly-phase-4",
-          "clinical_trial:es:elevidys-endure-observational-clinical-trial",
-          "article:es:fda-investigating-death-of-8-year-old-brazilian-boy-who-received-elevidys"
+          "article:es:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1086,8 +1064,7 @@
         "query": "mon fils est constipé",
         "locale": "fr",
         "ids": [
-          "article:fr:constipation-in-duchenne-muscular-dystrophy",
-          "article:fr:does-my-child-have-duchenne-muscular-dystrophy-dmd"
+          "article:fr:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1098,11 +1075,7 @@
         "query": "mein Sohn ist verstopft",
         "locale": "de",
         "ids": [
-          "article:de:does-my-child-have-duchenne-muscular-dystrophy-dmd",
-          "article:de:constipation-in-duchenne-muscular-dystrophy",
-          "article:de:signs-of-duchenne-muscular-dystrophy",
-          "article:de:the-story-of-aziz-dmd-warrior-from-turkey",
-          "article:de:significant-improvements-seen-in-3-children-receiving-dystrogen-therapeutics-dt-dec01-cell-therapy"
+          "article:de:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1113,10 +1086,7 @@
         "query": "meu filho está constipado",
         "locale": "pt",
         "ids": [
-          "article:pt:constipation-in-duchenne-muscular-dystrophy",
-          "article:pt:the-story-of-aziz-dmd-warrior-from-turkey",
-          "article:pt:signs-of-duchenne-muscular-dystrophy",
-          "article:pt:does-my-child-have-duchenne-muscular-dystrophy-dmd"
+          "article:pt:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1127,10 +1097,6 @@
         "query": "мой сын страдает запором",
         "locale": "ru",
         "ids": [
-          "article:ru:does-my-child-have-duchenne-muscular-dystrophy-dmd",
-          "article:ru:sixteen-year-old-dies-after-receiving-sareptas-duchenne-gene-therapy-elevidys",
-          "article:ru:zydus-lifesciences-receives-fda-approval-for-deflazacort-to-treat-dmd",
-          "article:ru:prenatal-testing-for-duchenne-muscular-dystrophy",
           "article:ru:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
@@ -1142,11 +1108,7 @@
         "query": "ابني يعاني من الإمساك",
         "locale": "ar",
         "ids": [
-          "article:ar:constipation-in-duchenne-muscular-dystrophy",
-          "article:ar:does-my-child-have-duchenne-muscular-dystrophy-dmd",
-          "article:ar:the-story-of-aziz-dmd-warrior-from-turkey",
-          "article:ar:signs-of-duchenne-muscular-dystrophy",
-          "article:ar:south-korean-trending-news-father-walks-740-km-for-daughter-with-duchenne-muscular-dystrophy"
+          "article:ar:constipation-in-duchenne-muscular-dystrophy"
         ]
       }
     },
@@ -1175,8 +1137,8 @@
       "name": "rollback:list-snapshots",
       "ok": true,
       "detail": {
-        "current": "snapshots/phase4-full-v1",
-        "count": 6
+        "current": "snapshots/phase9-relevance-local-v1",
+        "count": 7
       }
     },
     {

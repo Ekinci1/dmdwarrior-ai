@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T16:50:07.903Z",
+  "generatedAt": "2026-12-31T08:29:34.577Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:61393",
+  "baseUrl": "http://127.0.0.1:51345",
   "modelReady": true,
-  "indexVersion": "phase4-full-v1",
+  "indexVersion": "phase9-relevance-local-v1",
   "checks": [
     {
       "name": "locale:en:localized-hydrated",
@@ -1822,32 +1822,23 @@
         "conversationHidden": false,
         "newConversationVisible": true,
         "userText": "What is exon skipping in Duchenne muscular dystrophy?",
-        "intro": "I found the following information in DMDWarrior's published content.",
-        "snippet": "Exon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.",
+        "intro": "Based on DMDWarrior's published content:",
+        "snippet": "This distinguishes conventional RNA-directed exon skipping from approaches intended to permanently modify genomic DNA.",
         "sourcesHeading": "Sources",
-        "cardCount": 5,
+        "cardCount": 1,
         "cardTitles": [
-          "What does Exon Skipping mean in Duchenne (DMD)?",
-          "What does Exon 45–55 Skipping mean in Duchenne (DMD)?",
-          "What does Exon 53 Skipping mean in Duchenne (DMD)?",
-          "What does Exon 45 Skipping mean in Duchenne (DMD)?",
-          "What does Exon 44 Skipping mean in Duchenne (DMD)?"
+          "What does Exon Skipping mean in Duchenne (DMD)?"
         ],
         "badges": [
-          "Duchenne Dictionary",
-          "Duchenne Dictionary",
-          "Duchenne Dictionary",
-          "Duchenne Dictionary",
           "Duchenne Dictionary"
         ],
-        "links": [
-          "https://dmdwarrior.com/duchenne-dictionary/exon-skipping",
-          "https://dmdwarrior.com/duchenne-dictionary/exon-45-55-skipping",
-          "https://dmdwarrior.com/duchenne-dictionary/exon-53-skipping",
-          "https://dmdwarrior.com/duchenne-dictionary/exon-45-skipping",
-          "https://dmdwarrior.com/duchenne-dictionary/exon-44-skipping"
+        "bestLabels": [
+          "Best matching source"
         ],
-        "firstDescription": "Exon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.",
+        "links": [
+          "https://dmdwarrior.com/duchenne-dictionary/exon-skipping"
+        ],
+        "firstDescription": "This distinguishes conventional RNA-directed exon skipping from approaches intended to permanently modify genomic DNA.",
         "firstTitle": "What does Exon Skipping mean in Duchenne (DMD)?",
         "firstType": "dictionary",
         "snippetMatchesSource": true,
@@ -1859,7 +1850,7 @@
       "name": "conversation:first-request-is-post-no-query-url",
       "ok": true,
       "detail": {
-        "url": "http://127.0.0.1:61393/api/search",
+        "url": "http://127.0.0.1:51345/api/search",
         "body": {
           "query": "What is exon skipping in Duchenne muscular dystrophy?",
           "locale": "en",
@@ -1883,8 +1874,8 @@
         "query": "Exon Skipping exon 44",
         "state": {
           "userText": "What about exon 44?",
-          "cardCount": 5,
-          "intro": "I found the following information in DMDWarrior's published content."
+          "cardCount": 1,
+          "intro": "Based on DMDWarrior's published content:"
         }
       }
     },
@@ -1898,16 +1889,9 @@
           "limit": 5
         },
         "state": {
-          "cardCount": 2,
+          "cardCount": 1,
           "ncts": [
-            "NCT04906460",
-            "NCT04906460",
-            "NCT05524883",
-            "NCT05670730",
-            "NCT05753462",
-            "NCT05996003",
-            "NCT06053814",
-            "NCT06280209"
+            "NCT04906460"
           ],
           "firstType": "clinical_trial",
           "firstBadge": "Clinical Trials",
@@ -1945,7 +1929,7 @@
         },
         "retryState": {
           "errorGone": true,
-          "cardCount": 5
+          "cardCount": 1
         }
       }
     },
@@ -2011,13 +1995,12 @@
         },
         "cardState": {
           "userText": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
-          "cardCount": 3,
+          "cardCount": 2,
           "firstType": "clinical_trial",
           "firstBadge": "Clinical Trials",
           "cardTypes": [
             "clinical_trial",
-            "clinical_trial",
-            "article"
+            "clinical_trial"
           ]
         }
       }
@@ -2033,15 +2016,13 @@
         },
         "cardState": {
           "userText": "Viltolarsen RACER53-X phase 3 results",
-          "cardCount": 5,
+          "cardCount": 3,
           "firstType": "article",
           "firstBadge": "Articles & News",
           "cardTypes": [
             "article",
             "clinical_trial",
-            "dictionary",
-            "dictionary",
-            "dictionary"
+            "article"
           ]
         }
       }
@@ -2057,14 +2038,10 @@
         },
         "cardState": {
           "userText": "What is exon skipping in Duchenne muscular dystrophy?",
-          "cardCount": 5,
+          "cardCount": 1,
           "firstType": "dictionary",
           "firstBadge": "Duchenne Dictionary",
           "cardTypes": [
-            "dictionary",
-            "dictionary",
-            "dictionary",
-            "dictionary",
             "dictionary"
           ]
         }
@@ -2081,11 +2058,10 @@
         },
         "cardState": {
           "userText": "my son is constipated",
-          "cardCount": 2,
+          "cardCount": 1,
           "firstType": "article",
           "firstBadge": "Articles & News",
           "cardTypes": [
-            "article",
             "article"
           ]
         }
@@ -2122,14 +2098,10 @@
         "filterResult": {
           "url": "/",
           "cards": [
-            "dictionary",
-            "dictionary",
-            "dictionary",
-            "dictionary",
             "dictionary"
           ],
           "followUps": [
-            "What is exon 45 skipping?",
+            "What is exon 44 skipping?",
             "Which exon skipping therapies are approved?",
             "Are there ongoing exon skipping clinical trials?"
           ],
@@ -2184,7 +2156,7 @@
       "ok": true,
       "detail": {
         "followUps": [
-          "What is exon 45 skipping?",
+          "What is exon 44 skipping?",
           "Which exon skipping therapies are approved?",
           "Are there ongoing exon skipping clinical trials?"
         ]
@@ -2195,7 +2167,7 @@
       "ok": true,
       "detail": {
         "body": {
-          "query": "What is exon 45 skipping?",
+          "query": "What is exon 44 skipping?",
           "locale": "en",
           "limit": 5,
           "sourceType": "dictionary"
@@ -2318,8 +2290,8 @@
           "dir": "rtl",
           "direction": "rtl",
           "welcomeHidden": true,
-          "cardCount": 5,
-          "intro": "وجدت المعلومات التالية في المحتوى المنشور على DMDWarrior.",
+          "cardCount": 1,
+          "intro": "استنادًا إلى المحتوى المنشور على DMDWarrior:",
           "userText": "ما هو تخطي الإكسونات في ضمور العضلات الدوشيني؟",
           "csp": []
         },
@@ -2356,24 +2328,24 @@
       "ok": true,
       "detail": {
         "welcome": {
-          "fcpMs": 32,
-          "lcpMs": 32,
+          "fcpMs": 44,
+          "lcpMs": 44,
           "cls": 0,
           "inpMs": 0,
           "eventCount": 0,
-          "domContentLoadedMs": 12,
-          "loadMs": 14,
+          "domContentLoadedMs": 21,
+          "loadMs": 23,
           "csp": [],
           "errors": []
         },
         "afterInteraction": {
-          "fcpMs": 32,
-          "lcpMs": 32,
+          "fcpMs": 44,
+          "lcpMs": 44,
           "cls": 0,
-          "inpMs": 16,
-          "eventCount": 28,
-          "domContentLoadedMs": 12,
-          "loadMs": 14,
+          "inpMs": 24,
+          "eventCount": 37,
+          "domContentLoadedMs": 21,
+          "loadMs": 23,
           "csp": [],
           "errors": []
         }
@@ -2383,7 +2355,7 @@
       "name": "performance:ssr-html-under-20kb",
       "ok": true,
       "detail": {
-        "rawBytes": 13939
+        "rawBytes": 13894
       }
     },
     {
@@ -2417,11 +2389,11 @@
           "url": "/preview/wordpress"
         },
         "resourcesPreviewInitial": [
-          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.css",
+          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOO-3IbjFIJNIxg-d51SuxvNQcfIl63154jHpCnefgDeYSFGyn5kYvrDQwS2QXGPfCL93ZF4mndX1lnkcJXGnFA/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOgbc3_PkWnqqlABr31LUx9UcScRFtUuZwYVxoY9lw_a5OLA6il7j3x-2XqKjWyn8sZhkYYMZcwMa2sko9r97Vg/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico"
@@ -2462,11 +2434,11 @@
         "widgetAssetsLoaded": true,
         "tagsUntouched": true,
         "resourcesPreviewAfter": [
-          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.css",
+          "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
           "/embed/preview.js",
           "/embed/loader.js",
-          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOO-3IbjFIJNIxg-d51SuxvNQcfIl63154jHpCnefgDeYSFGyn5kYvrDQwS2QXGPfCL93ZF4mndX1lnkcJXGnFA/init",
+          "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOgbc3_PkWnqqlABr31LUx9UcScRFtUuZwYVxoY9lw_a5OLA6il7j3x-2XqKjWyn8sZhkYYMZcwMa2sko9r97Vg/init",
           "/embed/launcher.css",
           "/ui/brand/favicon-32.png",
           "/favicon.ico",
@@ -2486,7 +2458,7 @@
       "ok": true,
       "detail": {
         "url": "/preview/wordpress",
-        "cardCount": 5,
+        "cardCount": 1,
         "firstType": "tool",
         "firstBadge": "Exon Deletion Tool",
         "firstTitle": "DMD Exon 44 Deletion | Out-Of-Frame, Exon 45 Skip",
@@ -2552,11 +2524,11 @@
   "screenshots": [
     {
       "path": "docs/phases/artifacts/phase8-preview-conversation-desktop.png",
-      "bytes": 173666
+      "bytes": 174317
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-dark.png",
-      "bytes": 212058
+      "bytes": 212605
     },
     {
       "path": "docs/phases/artifacts/phase8-preview-ar-rtl.png",
@@ -3226,32 +3198,23 @@
       "conversationHidden": false,
       "newConversationVisible": true,
       "userText": "What is exon skipping in Duchenne muscular dystrophy?",
-      "intro": "I found the following information in DMDWarrior's published content.",
-      "snippet": "Exon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.",
+      "intro": "Based on DMDWarrior's published content:",
+      "snippet": "This distinguishes conventional RNA-directed exon skipping from approaches intended to permanently modify genomic DNA.",
       "sourcesHeading": "Sources",
-      "cardCount": 5,
+      "cardCount": 1,
       "cardTitles": [
-        "What does Exon Skipping mean in Duchenne (DMD)?",
-        "What does Exon 45–55 Skipping mean in Duchenne (DMD)?",
-        "What does Exon 53 Skipping mean in Duchenne (DMD)?",
-        "What does Exon 45 Skipping mean in Duchenne (DMD)?",
-        "What does Exon 44 Skipping mean in Duchenne (DMD)?"
+        "What does Exon Skipping mean in Duchenne (DMD)?"
       ],
       "badges": [
-        "Duchenne Dictionary",
-        "Duchenne Dictionary",
-        "Duchenne Dictionary",
-        "Duchenne Dictionary",
         "Duchenne Dictionary"
       ],
-      "links": [
-        "https://dmdwarrior.com/duchenne-dictionary/exon-skipping",
-        "https://dmdwarrior.com/duchenne-dictionary/exon-45-55-skipping",
-        "https://dmdwarrior.com/duchenne-dictionary/exon-53-skipping",
-        "https://dmdwarrior.com/duchenne-dictionary/exon-45-skipping",
-        "https://dmdwarrior.com/duchenne-dictionary/exon-44-skipping"
+      "bestLabels": [
+        "Best matching source"
       ],
-      "firstDescription": "Exon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.",
+      "links": [
+        "https://dmdwarrior.com/duchenne-dictionary/exon-skipping"
+      ],
+      "firstDescription": "This distinguishes conventional RNA-directed exon skipping from approaches intended to permanently modify genomic DNA.",
       "firstTitle": "What does Exon Skipping mean in Duchenne (DMD)?",
       "firstType": "dictionary",
       "snippetMatchesSource": true,
@@ -3271,8 +3234,8 @@
       },
       "state": {
         "userText": "What about exon 44?",
-        "cardCount": 5,
-        "intro": "I found the following information in DMDWarrior's published content."
+        "cardCount": 1,
+        "intro": "Based on DMDWarrior's published content:"
       }
     },
     "nct": {
@@ -3282,16 +3245,9 @@
         "limit": 5
       },
       "state": {
-        "cardCount": 2,
+        "cardCount": 1,
         "ncts": [
-          "NCT04906460",
-          "NCT04906460",
-          "NCT05524883",
-          "NCT05670730",
-          "NCT05753462",
-          "NCT05996003",
-          "NCT06053814",
-          "NCT06280209"
+          "NCT04906460"
         ],
         "firstType": "clinical_trial",
         "firstBadge": "Clinical Trials",
@@ -3317,7 +3273,7 @@
       },
       "retryState": {
         "errorGone": true,
-        "cardCount": 5
+        "cardCount": 1
       }
     },
     "newConversation": {
@@ -3353,13 +3309,12 @@
       },
       "cardState": {
         "userText": "How does the WVE-N531 FORWARD-53 exon 53 skipping trial work?",
-        "cardCount": 3,
+        "cardCount": 2,
         "firstType": "clinical_trial",
         "firstBadge": "Clinical Trials",
         "cardTypes": [
           "clinical_trial",
-          "clinical_trial",
-          "article"
+          "clinical_trial"
         ]
       }
     },
@@ -3372,15 +3327,13 @@
       },
       "cardState": {
         "userText": "Viltolarsen RACER53-X phase 3 results",
-        "cardCount": 5,
+        "cardCount": 3,
         "firstType": "article",
         "firstBadge": "Articles & News",
         "cardTypes": [
           "article",
           "clinical_trial",
-          "dictionary",
-          "dictionary",
-          "dictionary"
+          "article"
         ]
       }
     },
@@ -3393,14 +3346,10 @@
       },
       "cardState": {
         "userText": "What is exon skipping in Duchenne muscular dystrophy?",
-        "cardCount": 5,
+        "cardCount": 1,
         "firstType": "dictionary",
         "firstBadge": "Duchenne Dictionary",
         "cardTypes": [
-          "dictionary",
-          "dictionary",
-          "dictionary",
-          "dictionary",
           "dictionary"
         ]
       }
@@ -3414,11 +3363,10 @@
       },
       "cardState": {
         "userText": "my son is constipated",
-        "cardCount": 2,
+        "cardCount": 1,
         "firstType": "article",
         "firstBadge": "Articles & News",
         "cardTypes": [
-          "article",
           "article"
         ]
       }
@@ -3512,7 +3460,7 @@
     },
     "afterResult": {
       "url": "/preview/wordpress",
-      "cardCount": 5,
+      "cardCount": 1,
       "firstType": "tool",
       "firstBadge": "Exon Deletion Tool",
       "firstTitle": "DMD Exon 44 Deletion | Out-Of-Frame, Exon 45 Skip",
@@ -3538,21 +3486,21 @@
       ]
     },
     "resourcesInitial": [
-      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.css",
+      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOO-3IbjFIJNIxg-d51SuxvNQcfIl63154jHpCnefgDeYSFGyn5kYvrDQwS2QXGPfCL93ZF4mndX1lnkcJXGnFA/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOgbc3_PkWnqqlABr31LUx9UcScRFtUuZwYVxoY9lw_a5OLA6il7j3x-2XqKjWyn8sZhkYYMZcwMa2sko9r97Vg/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico"
     ],
     "resourcesAfter": [
-      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.css",
+      "/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js",
       "/embed/preview.js",
       "/embed/loader.js",
-      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOO-3IbjFIJNIxg-d51SuxvNQcfIl63154jHpCnefgDeYSFGyn5kYvrDQwS2QXGPfCL93ZF4mndX1lnkcJXGnFA/init",
+      "/7D8B79A2-8974-4D7B-A76A-F4F29624C06BOgbc3_PkWnqqlABr31LUx9UcScRFtUuZwYVxoY9lw_a5OLA6il7j3x-2XqKjWyn8sZhkYYMZcwMa2sko9r97Vg/init",
       "/embed/launcher.css",
       "/ui/brand/favicon-32.png",
       "/favicon.ico",
@@ -3580,24 +3528,24 @@
   },
   "performance": {
     "welcome": {
-      "fcpMs": 32,
-      "lcpMs": 32,
+      "fcpMs": 44,
+      "lcpMs": 44,
       "cls": 0,
       "inpMs": 0,
       "eventCount": 0,
-      "domContentLoadedMs": 12,
-      "loadMs": 14,
+      "domContentLoadedMs": 21,
+      "loadMs": 23,
       "csp": [],
       "errors": []
     },
     "afterInteraction": {
-      "fcpMs": 32,
-      "lcpMs": 32,
+      "fcpMs": 44,
+      "lcpMs": 44,
       "cls": 0,
-      "inpMs": 16,
-      "eventCount": 28,
-      "domContentLoadedMs": 12,
-      "loadMs": 14,
+      "inpMs": 24,
+      "eventCount": 37,
+      "domContentLoadedMs": 21,
+      "loadMs": 23,
       "csp": [],
       "errors": []
     },
@@ -3631,14 +3579,14 @@
       {
         "asset": "SSR /",
         "type": "text/html",
-        "rawBytes": 13939,
-        "gzipBytes": 3957
+        "rawBytes": 13894,
+        "gzipBytes": 3983
       },
       {
         "asset": "/ui/app.css",
         "type": "text/css",
-        "rawBytes": 31435,
-        "gzipBytes": 6191
+        "rawBytes": 31880,
+        "gzipBytes": 6235
       },
       {
         "asset": "/ui/page.js",
@@ -3649,26 +3597,26 @@
       {
         "asset": "/ui/ui-app.js",
         "type": "text/javascript",
-        "rawBytes": 36839,
-        "gzipBytes": 9428
+        "rawBytes": 39464,
+        "gzipBytes": 10009
       },
       {
         "asset": "/ui/ui-core.js",
         "type": "text/javascript",
-        "rawBytes": 12140,
-        "gzipBytes": 3276
+        "rawBytes": 13566,
+        "gzipBytes": 3772
       },
       {
         "asset": "/ui/conversation-core.js",
         "type": "text/javascript",
-        "rawBytes": 26556,
-        "gzipBytes": 8850
+        "rawBytes": 26867,
+        "gzipBytes": 8982
       },
       {
         "asset": "/ui/locales/en.json",
         "type": "application/json",
-        "rawBytes": 6771,
-        "gzipBytes": 2451
+        "rawBytes": 7144,
+        "gzipBytes": 2596
       },
       {
         "asset": "/ui/brand/dmdwarrior-logo-light.png",
@@ -3719,21 +3667,17 @@
         "gzipBytes": 480
       }
     ],
-    "ssrHtmlRawBytes": 13939,
-    "ssrHtmlGzipBytes": 3957
+    "ssrHtmlRawBytes": 13894,
+    "ssrHtmlGzipBytes": 3983
   },
   "phase9": {
     "filterResult": {
       "url": "/",
       "cards": [
-        "dictionary",
-        "dictionary",
-        "dictionary",
-        "dictionary",
         "dictionary"
       ],
       "followUps": [
-        "What is exon 45 skipping?",
+        "What is exon 44 skipping?",
         "Which exon skipping therapies are approved?",
         "Are there ongoing exon skipping clinical trials?"
       ],
@@ -3782,7 +3726,7 @@
       ]
     },
     "followUpClickBody": {
-      "query": "What is exon 45 skipping?",
+      "query": "What is exon 44 skipping?",
       "locale": "en",
       "limit": 5,
       "sourceType": "dictionary"

@@ -34,11 +34,45 @@ const CONSTIPATION_PATTERNS = [
   /कब्ज/u, // Hindi कब्ज
 ];
 
+// Lay swimming verbs/adjectives often differ lexically from the published
+// hydrotherapy terminology (e.g. French "nager" vs "natation", Spanish "nadar"
+// vs "natación"). Append the published canonical terms for retrieval only.
+const SWIMMING_CANONICAL = {
+  en: ['hydrotherapy', 'swimming'],
+  tr: ['hidroterapi', 'yüzme'],
+  zh: ['水疗法', '游泳'],
+  hi: ['हाइड्रोथेरेपी', 'तैराकी'],
+  es: ['hidroterapia', 'natación'],
+  fr: ['hydrothérapie', 'natation'],
+  de: ['Hydrotherapie', 'Schwimmen'],
+  pt: ['hidroterapia', 'natação'],
+  ru: ['гидротерапия', 'плавание'],
+  ar: ['العلاج المائي', 'السباحة'],
+};
+
+const SWIMMING_PATTERNS = [
+  /\bswim(?:ming|s)?\b/iu,
+  /\b(?:yüz|yuz)(?:me|mek|ebilir|abilir|er|ar|üyor|uyor|ıyor|iyor|dürme|durma)\p{L}*/iu,
+  /游泳/u,
+  /तैर/u,
+  /\b(?:nadar|nadando|nataci[oó]n)\b/iu,
+  /\b(?:nager|nage|natation)\b/iu,
+  /\bschwimm\p{L}*/iu,
+  /\b(?:nadar|nadando|nata[çc][ãa]o)\b/iu,
+  /плава\p{L}*|плавание/iu,
+  /السباحة|سباحة|يسبح|سباح/u,
+];
+
 function normalizeLocaleKey(locale) {
   const raw = String(locale ?? '').trim().toLowerCase();
   if (CONSTIPATION_CANONICAL[raw]) return raw;
   const base = raw.split(/[-_]/)[0];
   return CONSTIPATION_CANONICAL[base] ? base : 'en';
+}
+
+function hasStandaloneTerm(query, term) {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^\\p{L}])${escaped}($|[^\\p{L}])`, 'iu').test(query);
 }
 
 /**
@@ -51,12 +85,17 @@ export function expandQuery(query, locale = 'en') {
   const matchesConstipation = CONSTIPATION_PATTERNS.some((re) => re.test(query))
     // Portuguese "constipado" = constipated; Spanish "constipado" means a cold, so only expand it for pt.
     || (localeKey === 'pt' && /constipad/iu.test(query));
-  if (!matchesConstipation) return { query, expanded: false, extraTerms: [] };
-  const canonical = CONSTIPATION_CANONICAL[localeKey];
-  // Only skip expansion when the canonical term is actually present as a word
-  // (not merely a substring of an inflected form such as Russian "запором").
-  const escaped = canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const alreadyPresent = new RegExp(`(^|[^\\p{L}])${escaped}($|[^\\p{L}])`, 'iu').test(query);
-  if (alreadyPresent) return { query, expanded: false, extraTerms: [] };
-  return { query: `${query} ${canonical}`, expanded: true, extraTerms: [canonical] };
+  if (matchesConstipation) {
+    const canonical = CONSTIPATION_CANONICAL[localeKey];
+    // Only skip expansion when the canonical term is actually present as a word
+    // (not merely a substring of an inflected form such as Russian "запором").
+    if (hasStandaloneTerm(query, canonical)) return { query, expanded: false, extraTerms: [] };
+    return { query: `${query} ${canonical}`, expanded: true, extraTerms: [canonical] };
+  }
+  if (SWIMMING_PATTERNS.some((re) => re.test(query))) {
+    const terms = SWIMMING_CANONICAL[localeKey].filter((term) => !hasStandaloneTerm(query, term));
+    if (terms.length === 0) return { query, expanded: false, extraTerms: [] };
+    return { query: `${query} ${terms.join(' ')}`, expanded: true, extraTerms: terms };
+  }
+  return { query, expanded: false, extraTerms: [] };
 }

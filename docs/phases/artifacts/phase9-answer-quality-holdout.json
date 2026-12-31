@@ -1,0 +1,3613 @@
+{
+  "generatedAt": "2026-12-31T08:26:22.494Z",
+  "query_file": "tests/retrieval/phase9-answer-quality-holdout.jsonl",
+  "index_version": "phase9-relevance-local-v1",
+  "snapshot_dir": "local-data/index/snapshots/phase9-relevance-local-v1",
+  "total": 60,
+  "passed": 60,
+  "failed": 0,
+  "allPass": true,
+  "metrics": {
+    "direct": {
+      "total": 60,
+      "p1": 60,
+      "p1_rate": 1,
+      "p3": 60,
+      "p3_rate": 1,
+      "p5": 60,
+      "p5_rate": 1,
+      "unexpected_results": 0,
+      "single_result_queries": 60,
+      "date_suppressed": 0
+    },
+    "critical_direct": {
+      "total": 10,
+      "p1": 10,
+      "p1_rate": 1
+    },
+    "natural_direct": {
+      "total": 50,
+      "p1": 50,
+      "p1_rate": 1
+    },
+    "other_behaviors": {
+      "country_trial_total": 0,
+      "country_trial_pass": 0,
+      "news_total": 0,
+      "news_pass": 0,
+      "medical_advice_total": 0,
+      "medical_advice_pass": 0
+    },
+    "excerpts": {
+      "total": 51,
+      "invalid": 0,
+      "verbatim": 51,
+      "complete_sentence": 51,
+      "question_like": 0,
+      "boilerplate": 0,
+      "focus_match": 42,
+      "medical_safety_violations": 0
+    },
+    "invariants": {
+      "locale_violations": 0,
+      "limit_violations": 0,
+      "duplicate_id_violations": 0,
+      "public_date_mismatches": 0
+    },
+    "latency_ms": {
+      "p50": 50.99,
+      "p95": 92
+    }
+  },
+  "by_locale": {
+    "en": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 5,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "tr": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 6,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "zh": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 6,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "hi": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 3,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "es": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 5,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "fr": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 6,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "de": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 5,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "pt": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 6,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "ru": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 4,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    },
+    "ar": {
+      "total": 6,
+      "primary_ok": 6,
+      "direct_total": 6,
+      "direct_p1": 6,
+      "excerpt_count": 5,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_safety_violations": 0
+    }
+  },
+  "by_category": {
+    "circumcision": {
+      "total": 10,
+      "primary_ok": 10,
+      "direct_p1": 10,
+      "direct_total": 10,
+      "unexpected_results": 0,
+      "excerpts": 10,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_focus_match": 10,
+      "excerpt_safety_violations": 0
+    },
+    "swimming": {
+      "total": 10,
+      "primary_ok": 10,
+      "direct_p1": 10,
+      "direct_total": 10,
+      "unexpected_results": 0,
+      "excerpts": 10,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_focus_match": 3,
+      "excerpt_safety_violations": 0
+    },
+    "constipation": {
+      "total": 10,
+      "primary_ok": 10,
+      "direct_p1": 10,
+      "direct_total": 10,
+      "unexpected_results": 0,
+      "excerpts": 10,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_focus_match": 10,
+      "excerpt_safety_violations": 0
+    },
+    "anesthesia": {
+      "total": 10,
+      "primary_ok": 10,
+      "direct_p1": 10,
+      "direct_total": 10,
+      "unexpected_results": 0,
+      "excerpts": 8,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_focus_match": 6,
+      "excerpt_safety_violations": 0
+    },
+    "exon44": {
+      "total": 10,
+      "primary_ok": 10,
+      "direct_p1": 10,
+      "direct_total": 10,
+      "unexpected_results": 0,
+      "excerpts": 9,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_focus_match": 9,
+      "excerpt_safety_violations": 0
+    },
+    "nutrition": {
+      "total": 10,
+      "primary_ok": 10,
+      "direct_p1": 10,
+      "direct_total": 10,
+      "unexpected_results": 0,
+      "excerpts": 4,
+      "excerpt_question": 0,
+      "excerpt_boilerplate": 0,
+      "excerpt_focus_match": 4,
+      "excerpt_safety_violations": 0
+    }
+  },
+  "failures": [],
+  "rows": [
+    {
+      "query_id": "aqh-en-01-circumcision",
+      "locale": "en",
+      "category": "circumcision",
+      "query": "Is circumcision an option for a child with DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:en:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:en:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:en:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "en",
+          "url": "https://dmdwarrior.com/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:en:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "The short answer is yes—circumcision in Duchenne Muscular Dystrophy is generally possible and can be performed safely when appropriate medical precautions are taken.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 210.91
+    },
+    {
+      "query_id": "aqh-en-02-swimming",
+      "locale": "en",
+      "category": "swimming",
+      "query": "Is swimming safe for a child with DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:en:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:en:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:en:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "en",
+          "url": "https://dmdwarrior.com/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:en:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "Hydrotherapy (pool therapy) refers to structured therapeutic exercise performed in water, typically under the supervision of a physiotherapist trained in neuromuscular conditions.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 65.35
+    },
+    {
+      "query_id": "aqh-en-03-constipation",
+      "locale": "en",
+      "category": "constipation",
+      "query": "What helps with constipation in a child with DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:en:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:en:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "en",
+          "url": "https://dmdwarrior.com/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:en:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "Constipation in Duchenne muscular dystrophy (DMD) is a common but often under-recognized complication that significantly affects quality of life.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 47.19
+    },
+    {
+      "query_id": "aqh-en-04-anesthesia",
+      "locale": "en",
+      "category": "anesthesia",
+      "query": "Is anesthesia riskier for children with Duchenne?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:en:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:en:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:en:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "en",
+          "url": "https://dmdwarrior.com/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:en:dmd-surgery-anesthesia",
+          "excerpt": "However, due to the complex nature of DMD, surgery and anesthesia management in these patients require specialized care and a deep understanding of the disease’s impact on the body.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 63.46
+    },
+    {
+      "query_id": "aqh-en-05-exon44",
+      "locale": "en",
+      "category": "exon44",
+      "query": "How does exon 44 deletion affect the reading frame?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:en:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:en:exon-44-deletion",
+          "type": "tool",
+          "locale": "en",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:en:exon-44-deletion",
+          "excerpt": "Skipping exon 45 would restore the reading frame for this deletion.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 25.69
+    },
+    {
+      "query_id": "aqh-en-06-nutrition",
+      "locale": "en",
+      "category": "nutrition",
+      "query": "What foods are recommended for children with DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:en:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:en:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "en",
+          "url": "https://dmdwarrior.com/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 50.74
+    },
+    {
+      "query_id": "aqh-tr-01-circumcision",
+      "locale": "tr",
+      "category": "circumcision",
+      "query": "Sünnet DMD hastası çocuklar için uygun bir seçenek mi?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:tr:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:tr:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:tr:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "tr",
+          "url": "https://dmdwarrior.com/tr/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:tr:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "Kısa cevap evet; Duchenne kas distrofisinde sünnet genellikle mümkündür ve uygun tıbbi önlemler alındığında güvenli bir şekilde gerçekleştirilebilir.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 117.77
+    },
+    {
+      "query_id": "aqh-tr-02-swimming",
+      "locale": "tr",
+      "category": "swimming",
+      "query": "DMD'li bir çocuk için yüzmek güvenli mi?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:tr:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:tr:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:tr:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "tr",
+          "url": "https://dmdwarrior.com/tr/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:tr:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "Sonuç olarak, klinisyenler düşük etkili, submaksimal ve eksantrik olmayan aktivitelere önem veriyorlar; bu da hidroterapiyi ideal bir yöntem haline getiriyor.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 92
+    },
+    {
+      "query_id": "aqh-tr-03-constipation",
+      "locale": "tr",
+      "category": "constipation",
+      "query": "DMD'li çocukta kabızlığa ne iyi gelir?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:tr:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:tr:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "tr",
+          "url": "https://dmdwarrior.com/tr/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:tr:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "Duchenne kas distrofisinde kabızlığı, nedenlerini, semptomlarını ve yönetim stratejilerini anlamak, uzun vadeli bakım sonuçlarını optimize etmeyi amaçlayan bakım verenler, klinisyenler ve hastalar için çok önemlidir.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 68.76
+    },
+    {
+      "query_id": "aqh-tr-04-anesthesia",
+      "locale": "tr",
+      "category": "anesthesia",
+      "query": "Duchenne hastası çocuklarda anestezi daha mı riskli?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:tr:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:tr:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:tr:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "tr",
+          "url": "https://dmdwarrior.com/tr/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:tr:dmd-surgery-anesthesia",
+          "excerpt": "Ancak, DMD'nin karmaşık yapısı nedeniyle, bu hastalarda cerrahi ve anestezi yönetimi uzmanlaşmış bakım ve hastalığın vücut üzerindeki etkisinin derinlemesine anlaşılmasını gerektirir.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 63.7
+    },
+    {
+      "query_id": "aqh-tr-05-exon44",
+      "locale": "tr",
+      "category": "exon44",
+      "query": "Ekzon 44 delesyonu okuma çerçevesini nasıl etkiler?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:tr:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:tr:exon-44-deletion",
+          "type": "tool",
+          "locale": "tr",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/tr/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:tr:exon-44-deletion",
+          "excerpt": "Ekzon 45 atlanırsa bu delesyon için okuma çerçevesi toparlanır.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 13.19
+    },
+    {
+      "query_id": "aqh-tr-06-nutrition",
+      "locale": "tr",
+      "category": "nutrition",
+      "query": "DMD'li çocuklara hangi yiyecekler önerilir?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:tr:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:tr:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "tr",
+          "url": "https://dmdwarrior.com/tr/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:tr:nutrition-in-duchenne",
+          "excerpt": "Duchenne Kas Distrofisi İçin Yüksek Proteinli Yiyecekler Protein, kas onarımı, bağışıklık fonksiyonu ve doku bakımı için hayati önem taşır.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 70.42
+    },
+    {
+      "query_id": "aqh-zh-01-circumcision",
+      "locale": "zh",
+      "category": "circumcision",
+      "query": "包皮环切术对杜氏肌营养不良症儿童是一种选择吗？",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:zh:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:zh:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:zh:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "zh",
+          "url": "https://dmdwarrior.com/zh/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:zh:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "简而言之，答案是肯定的——在采取适当的医疗预防措施的情况下，杜氏肌营养不良症患儿通常可以进行包皮环切术，并且手术是安全的。.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 33.6
+    },
+    {
+      "query_id": "aqh-zh-02-swimming",
+      "locale": "zh",
+      "category": "swimming",
+      "query": "游泳对杜氏肌营养不良症患儿安全吗？",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:zh:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:zh:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:zh:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "zh",
+          "url": "https://dmdwarrior.com/zh/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:zh:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "轻柔的活动范围练习辅助腿踢在水中画圈漂浮支撑拉伸功能性动作训练在浅水中从坐姿到站姿借助水力行走平衡练习游泳活动使用漂浮装置的仰泳支撑式前爬踢球练习以游戏为基础的泳池活动水上游戏鼓励运动球类练习小组参与任务这些活动确保治疗过程保持趣味性和可持续性，尤其对年龄较小的儿童而言更是如此。.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 24.77
+    },
+    {
+      "query_id": "aqh-zh-03-constipation",
+      "locale": "zh",
+      "category": "constipation",
+      "query": "杜氏肌营养不良症儿童便秘有什么办法？",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:zh:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:zh:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "zh",
+          "url": "https://dmdwarrior.com/zh/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:zh:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "杜氏肌营养不良症 (DMD) 的便秘是一种常见但常被忽视的并发症，会对生活质量产生重大影响。.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 16.38
+    },
+    {
+      "query_id": "aqh-zh-04-anesthesia",
+      "locale": "zh",
+      "category": "anesthesia",
+      "query": "杜氏肌营养不良症患儿麻醉风险更高吗？",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:zh:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:zh:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:zh:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "zh",
+          "url": "https://dmdwarrior.com/zh/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:zh:dmd-surgery-anesthesia",
+          "excerpt": "由于肌肉功能、呼吸系统和心脏健康受损，DMD 患者在手术期间和手术后出现并发症的风险更高。",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 19.28
+    },
+    {
+      "query_id": "aqh-zh-05-exon44",
+      "locale": "zh",
+      "category": "exon44",
+      "query": "外显子 44 缺失如何影响阅读框？",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:zh:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:zh:exon-44-deletion",
+          "type": "tool",
+          "locale": "zh",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/zh/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:zh:exon-44-deletion",
+          "excerpt": "跳过外显子 45 将恢复此缺失的阅读框。",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 9.46
+    },
+    {
+      "query_id": "aqh-zh-06-nutrition",
+      "locale": "zh",
+      "category": "nutrition",
+      "query": "杜氏肌营养不良症患儿推荐哪些食物？",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:zh:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:zh:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "zh",
+          "url": "https://dmdwarrior.com/zh/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:zh:nutrition-in-duchenne",
+          "excerpt": "杜氏肌营养不良症患者的低升糖指数食物类固醇治疗会增加胰岛素抵抗的风险。",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 16.17
+    },
+    {
+      "query_id": "aqh-hi-01-circumcision",
+      "locale": "hi",
+      "category": "circumcision",
+      "query": "क्या DMD वाले बच्चे के लिए खतना एक विकल्प है?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:hi:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:hi:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:hi:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "hi",
+          "url": "https://dmdwarrior.com/hi/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:hi:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "इसका संक्षिप्त उत्तर है हां—ड्यूशेन मस्कुलर डिस्ट्रॉफी में खतना आमतौर पर संभव है और उचित चिकित्सा सावधानियों का पालन करने पर इसे सुरक्षित रूप से किया जा सकता है।.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 42.66
+    },
+    {
+      "query_id": "aqh-hi-02-swimming",
+      "locale": "hi",
+      "category": "swimming",
+      "query": "क्या DMD वाले बच्चे के लिए तैरना सुरक्षित है?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:hi:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:hi:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:hi:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "hi",
+          "url": "https://dmdwarrior.com/hi/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:hi:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "हाइड्रोथेरेपी (पूल थेरेपी) से तात्पर्य पानी में किए जाने वाले संरचित चिकित्सीय व्यायाम से है, जो आमतौर पर न्यूरोमस्कुलर स्थितियों में प्रशिक्षित फिजियोथेरेपिस्ट की देखरेख में किया जाता है।.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 61.58
+    },
+    {
+      "query_id": "aqh-hi-03-constipation",
+      "locale": "hi",
+      "category": "constipation",
+      "query": "DMD वाले बच्चे में कब्ज में क्या मदद करता है?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:hi:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:hi:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "hi",
+          "url": "https://dmdwarrior.com/hi/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:hi:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "ड्यूशेन मस्कुलर डिस्ट्रॉफी (डीएमडी) में कब्ज एक आम लेकिन अक्सर कम पहचानी जाने वाली जटिलता है जो जीवन की गुणवत्ता को काफी हद तक प्रभावित करती है।.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 31.72
+    },
+    {
+      "query_id": "aqh-hi-04-anesthesia",
+      "locale": "hi",
+      "category": "anesthesia",
+      "query": "ड्यूशेन वाले बच्चों में एनेस्थीसिया अधिक जोखिम भरा है?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:hi:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:hi:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:hi:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "hi",
+          "url": "https://dmdwarrior.com/hi/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 44.84
+    },
+    {
+      "query_id": "aqh-hi-05-exon44",
+      "locale": "hi",
+      "category": "exon44",
+      "query": "एक्सॉन 44 डिलीशन रीडिंग फ्रेम को कैसे प्रभावित करता है?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:hi:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:hi:exon-44-deletion",
+          "type": "tool",
+          "locale": "hi",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/hi/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 9.47
+    },
+    {
+      "query_id": "aqh-hi-06-nutrition",
+      "locale": "hi",
+      "category": "nutrition",
+      "query": "DMD वाले बच्चों के लिए कौन से खाद्य पदार्थ सुझाए जाते हैं?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:hi:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:hi:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "hi",
+          "url": "https://dmdwarrior.com/hi/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 62.8
+    },
+    {
+      "query_id": "aqh-es-01-circumcision",
+      "locale": "es",
+      "category": "circumcision",
+      "query": "¿Es la circuncisión una opción para un niño con DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:es:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:es:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:es:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "es",
+          "url": "https://dmdwarrior.com/es/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:es:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "La respuesta breve es sí: la circuncisión en casos de distrofia muscular de Duchenne es generalmente posible y se puede realizar de forma segura si se toman las precauciones médicas adecuadas.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 58.52
+    },
+    {
+      "query_id": "aqh-es-02-swimming",
+      "locale": "es",
+      "category": "swimming",
+      "query": "¿Es seguro nadar para un niño con DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:es:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:es:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:es:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "es",
+          "url": "https://dmdwarrior.com/es/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:es:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "La hidroterapia (terapia en piscina) se refiere al ejercicio terapéutico estructurado que se realiza en el agua, normalmente bajo la supervisión de un fisioterapeuta especializado en afecciones neuromusculares.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 80.35
+    },
+    {
+      "query_id": "aqh-es-03-constipation",
+      "locale": "es",
+      "category": "constipation",
+      "query": "¿Qué ayuda con el estreñimiento en un niño con DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:es:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:es:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "es",
+          "url": "https://dmdwarrior.com/es/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:es:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "El estreñimiento en la distrofia muscular de Duchenne (DMD) es una complicación común, pero a menudo poco reconocida, que afecta significativamente la calidad de vida.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 42.57
+    },
+    {
+      "query_id": "aqh-es-04-anesthesia",
+      "locale": "es",
+      "category": "anesthesia",
+      "query": "¿La anestesia es más riesgosa en niños con Duchenne?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:es:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:es:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:es:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "es",
+          "url": "https://dmdwarrior.com/es/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:es:dmd-surgery-anesthesia",
+          "excerpt": "Sin embargo, debido a la naturaleza compleja de la DMD, la cirugía y el manejo de la anestesia en estos pacientes requieren atención especializada y un profundo conocimiento del impacto de la enfermedad en el cuerpo.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 68.91
+    },
+    {
+      "query_id": "aqh-es-05-exon44",
+      "locale": "es",
+      "category": "exon44",
+      "query": "¿Cómo afecta la deleción del exón 44 al marco de lectura?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:es:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:es:exon-44-deletion",
+          "type": "tool",
+          "locale": "es",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/es/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:es:exon-44-deletion",
+          "excerpt": "Saltar el exón 45 restauraría el marco de lectura de esta deleción.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 12.3
+    },
+    {
+      "query_id": "aqh-es-06-nutrition",
+      "locale": "es",
+      "category": "nutrition",
+      "query": "¿Qué alimentos se recomiendan para niños con DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:es:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:es:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "es",
+          "url": "https://dmdwarrior.com/es/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 52.52
+    },
+    {
+      "query_id": "aqh-fr-01-circumcision",
+      "locale": "fr",
+      "category": "circumcision",
+      "query": "La circoncision est-elle une option pour un enfant atteint de DMD ?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:fr:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:fr:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:fr:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "fr",
+          "url": "https://dmdwarrior.com/fr/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:fr:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "La réponse est oui : la circoncision est généralement possible et peut être pratiquée en toute sécurité lorsque les précautions médicales appropriées sont prises.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 59.05
+    },
+    {
+      "query_id": "aqh-fr-02-swimming",
+      "locale": "fr",
+      "category": "swimming",
+      "query": "La natation est-elle sûre pour un enfant atteint de DMD ?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:fr:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:fr:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:fr:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "fr",
+          "url": "https://dmdwarrior.com/fr/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:fr:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "Risque de chutes et de blessures De ce fait, les cliniciens privilégient les activités à faible impact, sous-maximales et non excentriques, faisant de l'hydrothérapie une modalité idéale.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 70.78
+    },
+    {
+      "query_id": "aqh-fr-03-constipation",
+      "locale": "fr",
+      "category": "constipation",
+      "query": "Qu'est-ce qui aide contre la constipation chez un enfant atteint de DMD ?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:fr:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:fr:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "fr",
+          "url": "https://dmdwarrior.com/fr/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:fr:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "La constipation chez les personnes atteintes de dystrophie musculaire de Duchenne (DMD) est une complication fréquente mais souvent sous-diagnostiquée qui affecte considérablement la qualité de vie.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 44.71
+    },
+    {
+      "query_id": "aqh-fr-04-anesthesia",
+      "locale": "fr",
+      "category": "anesthesia",
+      "query": "L'anesthésie est-elle plus risquée chez les enfants atteints de Duchenne ?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:fr:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:fr:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:fr:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "fr",
+          "url": "https://dmdwarrior.com/fr/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:fr:dmd-surgery-anesthesia",
+          "excerpt": "Cependant, en raison de la nature complexe de la DMD, la prise en charge chirurgicale et anesthésique de ces patients nécessite des soins spécialisés et une compréhension approfondie de l'impact de la maladie sur l'organisme.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 64.96
+    },
+    {
+      "query_id": "aqh-fr-05-exon44",
+      "locale": "fr",
+      "category": "exon44",
+      "query": "Comment une délétion de l'exon 44 affecte-t-elle le cadre de lecture ?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:fr:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:fr:exon-44-deletion",
+          "type": "tool",
+          "locale": "fr",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/fr/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:fr:exon-44-deletion",
+          "excerpt": "Sauter l’exon 45 rétablirait le cadre de lecture pour cette délétion.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 10.86
+    },
+    {
+      "query_id": "aqh-fr-06-nutrition",
+      "locale": "fr",
+      "category": "nutrition",
+      "query": "Quels aliments sont recommandés pour les enfants atteints de DMD ?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:fr:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:fr:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "fr",
+          "url": "https://dmdwarrior.com/fr/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:fr:nutrition-in-duchenne",
+          "excerpt": "Un régime alimentaire bien planifié peut influencer considérablement l'état de santé général à chaque stade de la dystrophie musculaire de Duchenne.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 50.54
+    },
+    {
+      "query_id": "aqh-de-01-circumcision",
+      "locale": "de",
+      "category": "circumcision",
+      "query": "Ist eine Beschneidung für ein Kind mit DMD eine Option?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:de:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:de:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:de:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "de",
+          "url": "https://dmdwarrior.com/de/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:de:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "Die kurze Antwort lautet: Ja – eine Beschneidung ist bei Duchenne-Muskeldystrophie im Allgemeinen möglich und kann bei Einhaltung der entsprechenden medizinischen Vorsichtsmaßnahmen sicher durchgeführt werden.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 55.09
+    },
+    {
+      "query_id": "aqh-de-02-swimming",
+      "locale": "de",
+      "category": "swimming",
+      "query": "Ist Schwimmen für ein Kind mit DMD sicher?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:de:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:de:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:de:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "de",
+          "url": "https://dmdwarrior.com/de/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:de:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "Hydrotherapie (Wassertherapie) bezeichnet strukturierte therapeutische Übungen im Wasser, die in der Regel unter der Aufsicht eines auf neuromuskuläre Erkrankungen spezialisierten Physiotherapeuten durchgeführt werden.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 64.82
+    },
+    {
+      "query_id": "aqh-de-03-constipation",
+      "locale": "de",
+      "category": "constipation",
+      "query": "Was hilft gegen Verstopfung bei einem Kind mit DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:de:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:de:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "de",
+          "url": "https://dmdwarrior.com/de/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:de:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "Verstopfung ist bei Duchenne-Muskeldystrophie (DMD) eine häufige, aber oft unterschätzte Komplikation, die die Lebensqualität erheblich beeinträchtigt.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 39.62
+    },
+    {
+      "query_id": "aqh-de-04-anesthesia",
+      "locale": "de",
+      "category": "anesthesia",
+      "query": "Ist eine Anästhesie bei Kindern mit Duchenne riskanter?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:de:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:de:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:de:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "de",
+          "url": "https://dmdwarrior.com/de/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:de:dmd-surgery-anesthesia",
+          "excerpt": "Aufgrund der Komplexität von DMD erfordern chirurgische Eingriffe und Anästhesie bei diesen Patienten jedoch eine spezielle Betreuung und ein tiefes Verständnis der Auswirkungen der Krankheit auf den Körper.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 47.58
+    },
+    {
+      "query_id": "aqh-de-05-exon44",
+      "locale": "de",
+      "category": "exon44",
+      "query": "Wie beeinflusst eine Exon-44-Deletion den Leseraster?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:de:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:de:exon-44-deletion",
+          "type": "tool",
+          "locale": "de",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/de/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:de:exon-44-deletion",
+          "excerpt": "Das Überspringen von Exon 45 würde den Reading Frame für diese Deletion wiederherstellen.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 11.83
+    },
+    {
+      "query_id": "aqh-de-06-nutrition",
+      "locale": "de",
+      "category": "nutrition",
+      "query": "Welche Lebensmittel werden für Kinder mit DMD empfohlen?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:de:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:de:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "de",
+          "url": "https://dmdwarrior.com/de/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 52.26
+    },
+    {
+      "query_id": "aqh-pt-01-circumcision",
+      "locale": "pt",
+      "category": "circumcision",
+      "query": "A circuncisão é uma opção para uma criança com DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:pt:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:pt:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:pt:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "pt",
+          "url": "https://dmdwarrior.com/pt/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:pt:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "A resposta curta é sim — a circuncisão em casos de distrofia muscular de Duchenne geralmente é possível e pode ser realizada com segurança, desde que sejam tomadas as precauções médicas adequadas.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 61.5
+    },
+    {
+      "query_id": "aqh-pt-02-swimming",
+      "locale": "pt",
+      "category": "swimming",
+      "query": "Nadar é seguro para uma criança com DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:pt:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:pt:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:pt:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "pt",
+          "url": "https://dmdwarrior.com/pt/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:pt:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "Consequentemente, os profissionais clínicos enfatizam atividades de baixo impacto, submáximas e não excêntricas, tornando a hidroterapia uma modalidade ideal.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 84.83
+    },
+    {
+      "query_id": "aqh-pt-03-constipation",
+      "locale": "pt",
+      "category": "constipation",
+      "query": "O que ajuda na constipação de uma criança com DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:pt:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:pt:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "pt",
+          "url": "https://dmdwarrior.com/pt/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:pt:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "A constipação na distrofia muscular de Duchenne (DMD) é uma complicação comum, porém frequentemente subdiagnosticada, que afeta significativamente a qualidade de vida.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 41.75
+    },
+    {
+      "query_id": "aqh-pt-04-anesthesia",
+      "locale": "pt",
+      "category": "anesthesia",
+      "query": "A anestesia é mais arriscada em crianças com Duchenne?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:pt:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:pt:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:pt:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "pt",
+          "url": "https://dmdwarrior.com/pt/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:pt:dmd-surgery-anesthesia",
+          "excerpt": "No entanto, devido à natureza complexa da DMD, a cirurgia e o gerenciamento da anestesia nesses pacientes exigem cuidados especializados e uma compreensão profunda do impacto da doença no corpo.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 63.46
+    },
+    {
+      "query_id": "aqh-pt-05-exon44",
+      "locale": "pt",
+      "category": "exon44",
+      "query": "Como a deleção do éxon 44 afeta o quadro de leitura?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:pt:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:pt:exon-44-deletion",
+          "type": "tool",
+          "locale": "pt",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/pt/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:pt:exon-44-deletion",
+          "excerpt": "Saltar o exon 45 restauraria o reading frame desta deleção.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 13.75
+    },
+    {
+      "query_id": "aqh-pt-06-nutrition",
+      "locale": "pt",
+      "category": "nutrition",
+      "query": "Quais alimentos são recomendados para crianças com DMD?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:pt:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:pt:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "pt",
+          "url": "https://dmdwarrior.com/pt/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:pt:nutrition-in-duchenne",
+          "excerpt": "Um plano alimentar cuidadosamente estruturado para a Distrofia Muscular de Duchenne pode melhorar a qualidade de vida, reduzir os riscos secundários à saúde e auxiliar no controle da doença a longo prazo.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 53.22
+    },
+    {
+      "query_id": "aqh-ru-01-circumcision",
+      "locale": "ru",
+      "category": "circumcision",
+      "query": "Является ли обрезание вариантом для ребенка с ДМД?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:ru:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:ru:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ru:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "ru",
+          "url": "https://dmdwarrior.com/ru/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:ru:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "Хотя сама процедура обрезания обычно не представляет большой сложности, наиболее важной проблемой для детей с мышечной дистрофией Дюшенна часто является анестезиологическое обеспечение.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 75.17
+    },
+    {
+      "query_id": "aqh-ru-02-swimming",
+      "locale": "ru",
+      "category": "swimming",
+      "query": "Безопасно ли плавание для ребенка с ДМД?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:ru:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:ru:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ru:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "ru",
+          "url": "https://dmdwarrior.com/ru/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:ru:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "Риск падений и травм В результате врачи отдают предпочтение низкоинтенсивным, субмаксимальным и неэксцентрическим упражнениям, что делает гидротерапию идеальным методом лечения.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 63.47
+    },
+    {
+      "query_id": "aqh-ru-03-constipation",
+      "locale": "ru",
+      "category": "constipation",
+      "query": "Что помогает при запоре у ребенка с ДМД?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:ru:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ru:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "ru",
+          "url": "https://dmdwarrior.com/ru/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:ru:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "Запор при мышечной дистрофии Дюшенна (МДД) — распространенное, но часто недооцениваемое осложнение, которое существенно влияет на качество жизни.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 42.44
+    },
+    {
+      "query_id": "aqh-ru-04-anesthesia",
+      "locale": "ru",
+      "category": "anesthesia",
+      "query": "Опаснее ли анестезия для детей с болезнью Дюшенна?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:ru:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:ru:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ru:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "ru",
+          "url": "https://dmdwarrior.com/ru/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 50.99
+    },
+    {
+      "query_id": "aqh-ru-05-exon44",
+      "locale": "ru",
+      "category": "exon44",
+      "query": "Как делеция экзона 44 влияет на рамку считывания?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:ru:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:ru:exon-44-deletion",
+          "type": "tool",
+          "locale": "ru",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/ru/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:ru:exon-44-deletion",
+          "excerpt": "Пропуск экзона 45 восстановил бы рамку считывания для этой делеции.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 11.54
+    },
+    {
+      "query_id": "aqh-ru-06-nutrition",
+      "locale": "ru",
+      "category": "nutrition",
+      "query": "Какие продукты рекомендуются детям с ДМД?",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:ru:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ru:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "ru",
+          "url": "https://dmdwarrior.com/ru/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 44.97
+    },
+    {
+      "query_id": "aqh-ar-01-circumcision",
+      "locale": "ar",
+      "category": "circumcision",
+      "query": "هل الختان خيار مناسب لطفل مصاب بمرض DMD؟",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:ar:circumcision-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "article:ar:dmd-surgery-anesthesia"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ar:circumcision-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "ar",
+          "url": "https://dmdwarrior.com/ar/circumcision-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-06-17T11:40:30.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:ar:circumcision-in-duchenne-muscular-dystrophy",
+          "excerpt": "الإجابة المختصرة هي نعم - الختان في حالة ضمور دوشين العضلي ممكن بشكل عام ويمكن إجراؤه بأمان عند اتخاذ الاحتياطات الطبية المناسبة.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 72.02
+    },
+    {
+      "query_id": "aqh-ar-02-swimming",
+      "locale": "ar",
+      "category": "swimming",
+      "query": "هل السباحة آمنة لطفل مصاب بمرض DMD؟",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:ar:hydrotherapy-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:ar:hydrotherapy"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ar:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "ar",
+          "url": "https://dmdwarrior.com/ar/hydrotherapy-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-10T08:22:04.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:ar:hydrotherapy-in-duchenne-muscular-dystrophy",
+          "excerpt": "لقد برز العلاج المائي في ضمور دوشين العضلي (DMD) - والمعروف أيضًا باسم العلاج المائي أو إعادة التأهيل المائي أو العلاج الطبيعي القائم على حمام السباحة - كتدخل قيّم للغاية للحفاظ على الحركة وتقليل التقلصات وتحسين نوعية الحياة.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 126.53
+    },
+    {
+      "query_id": "aqh-ar-03-constipation",
+      "locale": "ar",
+      "category": "constipation",
+      "query": "ما الذي يساعد في الإمساك لدى طفل مصاب بمرض DMD؟",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:ar:constipation-in-duchenne-muscular-dystrophy"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "daily_care",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ar:constipation-in-duchenne-muscular-dystrophy",
+          "type": "article",
+          "locale": "ar",
+          "url": "https://dmdwarrior.com/ar/constipation-in-duchenne-muscular-dystrophy/",
+          "updated_at": "2026-04-27T08:27:45.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:ar:constipation-in-duchenne-muscular-dystrophy",
+          "excerpt": "يُعد الإمساك في ضمور دوشين العضلي (DMD) من المضاعفات الشائعة ولكن غالباً ما يتم تجاهلها والتي تؤثر بشكل كبير على نوعية الحياة.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 38.01
+    },
+    {
+      "query_id": "aqh-ar-04-anesthesia",
+      "locale": "ar",
+      "category": "anesthesia",
+      "query": "هل التخدير أكثر خطورة لدى الأطفال المصابين بضمور دوشين؟",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": true,
+      "expected_doc_ids": [
+        "article:ar:dmd-surgery-anesthesia"
+      ],
+      "allowed_related_doc_ids": [
+        "dictionary:ar:anesthesia-induced-rhabdomyolysis"
+      ],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ar:dmd-surgery-anesthesia",
+          "type": "article",
+          "locale": "ar",
+          "url": "https://dmdwarrior.com/ar/dmd-surgery-anesthesia/",
+          "updated_at": "2026-03-19T07:42:08.000Z",
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "article:ar:dmd-surgery-anesthesia",
+          "excerpt": "ومع ذلك، نظرًا للطبيعة المعقدة لمرض دوشين، فإن إدارة الجراحة والتخدير لهؤلاء المرضى تتطلب رعاية متخصصة وفهمًا عميقًا لتأثير المرض على الجسم.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": false,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 45.8
+    },
+    {
+      "query_id": "aqh-ar-05-exon44",
+      "locale": "ar",
+      "category": "exon44",
+      "query": "كيف يؤثر حذف الإكسون 44 على إطار القراءة؟",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "tool:ar:exon-44-deletion"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "exon_variant",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "tool:ar:exon-44-deletion",
+          "type": "tool",
+          "locale": "ar",
+          "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/ar/exon-44-deletion",
+          "updated_at": null,
+          "has_excerpt": true
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [
+        {
+          "id": "tool:ar:exon-44-deletion",
+          "excerpt": "تخطي الإكسون 45 سيعيد إطار القراءة لهذا الحذف.",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
+      "primary_ok": true,
+      "latency_ms": 10.23
+    },
+    {
+      "query_id": "aqh-ar-06-nutrition",
+      "locale": "ar",
+      "category": "nutrition",
+      "query": "ما الأطعمة الموصى بها للأطفال المصابين بمرض DMD؟",
+      "set": "holdout",
+      "expected_behavior": "direct_answer",
+      "medical_context": false,
+      "expected_doc_ids": [
+        "article:ar:nutrition-in-duchenne"
+      ],
+      "allowed_related_doc_ids": [],
+      "status": "ok",
+      "notices": [],
+      "mode": "hybrid",
+      "intent": "general_duchenne_info",
+      "result_count": 1,
+      "returned": [
+        {
+          "id": "article:ar:nutrition-in-duchenne",
+          "type": "article",
+          "locale": "ar",
+          "url": "https://dmdwarrior.com/ar/nutrition-in-duchenne/",
+          "updated_at": "2026-03-19T07:35:12.000Z",
+          "has_excerpt": false
+        }
+      ],
+      "checks": {
+        "p1": true,
+        "p3": true,
+        "p5": true,
+        "unexpected": [],
+        "date_suppressed": false,
+        "result_count": 1,
+        "single_result": true,
+        "locale_ok": true,
+        "limit_ok": true,
+        "unique_ids_ok": true,
+        "primary_ok": true,
+        "excerpt_safety_ok": true
+      },
+      "excerpts": [],
+      "primary_ok": true,
+      "latency_ms": 54.47
+    }
+  ]
+}

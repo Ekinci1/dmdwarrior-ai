@@ -144,5 +144,8 @@
     "exonTrials": "¿Hay ensayos clínicos en curso de skipping de exones?",
     "trialRecruiting": "¿Qué ensayos clínicos de Duchenne están reclutando?",
     "dailyCare": "¿Cómo pueden las familias con Duchenne manejar el cuidado diario?"
-  }
+  },
+  "bestMatchingSource": "Fuente más relevante",
+  "answerLead": "Según el contenido publicado de DMDWarrior:",
+  "answerNoPassage": "No encontré un pasaje directo seguro. Consulte la fuente más relevante a continuación."
 }

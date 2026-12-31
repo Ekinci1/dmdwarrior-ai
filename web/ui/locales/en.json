@@ -144,5 +144,8 @@
     "exonTrials": "Are there ongoing exon skipping clinical trials?",
     "trialRecruiting": "Which Duchenne clinical trials are recruiting?",
     "dailyCare": "How can Duchenne families manage daily care?"
-  }
+  },
+  "bestMatchingSource": "Best matching source",
+  "answerLead": "Based on DMDWarrior's published content:",
+  "answerNoPassage": "I couldn't find a safe direct passage. Please review the best matching source below."
 }

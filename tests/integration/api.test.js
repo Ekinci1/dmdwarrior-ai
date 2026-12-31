@@ -360,7 +360,7 @@ test('buildRuntime (no model) serves lexical fallback over a compact snapshot an
       assert.equal(body.status, 'ok');
       assert.equal(body.mode, 'lexical');
       assert.equal(body.modelFallback, true);
-      assert.equal(body.results.length, 3);
+      assert.ok(body.results.length >= 1 && body.results.length <= 3, `no-padding result count: ${body.results.length}`);
       for (const r of body.results) {
         assert.equal(r.type, 'article');
         assert.equal(r.locale, 'en');

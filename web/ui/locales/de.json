@@ -144,5 +144,8 @@
     "exonTrials": "Laufen klinische Studien zum Exon-Skipping?",
     "trialRecruiting": "Welche Duchenne-Studien rekrutieren Teilnehmende?",
     "dailyCare": "Wie können Duchenne-Familien den Alltag meistern?"
-  }
+  },
+  "bestMatchingSource": "Bestpassende Quelle",
+  "answerLead": "Laut den veröffentlichten Inhalten von DMDWarrior:",
+  "answerNoPassage": "Ich konnte keinen sicheren direkten Auszug finden. Bitte prüfen Sie die bestpassende Quelle unten."
 }

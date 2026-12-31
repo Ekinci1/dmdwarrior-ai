@@ -437,12 +437,18 @@ export async function runLiveSync({
 
     if (!snapshotNeeded) {
       report.status = jobResult.interrupted ? 'interrupted' : 'success';
-      if (report.status === 'interrupted') report.error_class = 'deadline_exceeded';
+      if (report.status === 'interrupted') {
+        report.deadline.exceeded = true;
+        report.deadline.exceeded_phase = report.deadline.exceeded_phase || 'fetch';
+        report.error_class = 'deadline_exceeded';
+      }
       return await finalize();
     }
 
     if (jobResult.interrupted) {
       report.status = 'interrupted';
+      report.deadline.exceeded = true;
+      report.deadline.exceeded_phase = report.deadline.exceeded_phase || 'fetch';
       report.error_class = 'deadline_exceeded';
       return await finalize();
     }

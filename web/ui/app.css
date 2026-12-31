@@ -1060,6 +1060,19 @@ body.ddw-standalone {
   line-height: 1.35;
 }
 
+.ddw-card__best {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--ddw-primary);
+  border-radius: 999px;
+  background: var(--ddw-surface-subtle);
+  color: var(--ddw-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .ddw-card[data-type="clinical_trial"] .ddw-badge {
   border-color: var(--ddw-trial-border);
   background: var(--ddw-trial-bg);

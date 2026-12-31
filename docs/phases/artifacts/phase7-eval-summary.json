@@ -1,11 +1,21 @@
 {
-  "generatedAt": "2026-12-30T16:15:37.399Z",
+  "generatedAt": "2026-12-31T08:28:52.972Z",
   "snapshot": {
-    "active": "snapshots/phase4-full-v1",
-    "index_version": "phase4-full-v1",
-    "updated_at": "2026-12-30T11:59:57.475Z"
+    "active": "snapshots/phase9-relevance-local-v1",
+    "index_version": "phase9-relevance-local-v1",
+    "updated_at": "2026-12-31T05:31:21.357Z"
   },
-  "index_version": "phase4-full-v1",
+  "index_version": "phase9-relevance-local-v1",
+  "has_excerpts": true,
+  "manifest_files": [
+    "documents.json",
+    "chunks.json",
+    "vectors.f32",
+    "lexical.json",
+    "lexical.bin",
+    "excerpts.json",
+    "excerpts.bin"
+  ],
   "queries_file": "tests/retrieval/queries.jsonl",
   "query_count": 180,
   "options": {
@@ -50,6 +60,16 @@
     "titleDocSemanticGrace": 0.1,
     "titleMatchBoost": 0.01,
     "relativeGap": 0.55,
+    "chronologyRelevanceMargin": 0.01,
+    "rerankScanLimit": 40,
+    "focusRelativeFloor": 0.9,
+    "shortEntityFocusFloor": 0.7,
+    "shortEntityMaxTokens": 2,
+    "focusMinScore": 0.1,
+    "semanticWeightRerank": 0.5,
+    "lexicalWeightRerank": 0.08,
+    "focusWeightRerank": 0.55,
+    "contextWeightRerank": 0.04,
     "maxResults": 5
   },
   "summaries": {
@@ -100,8 +120,12 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 12.26,
-        "p95": 22.24
+        "p50": 38.83,
+        "p95": 102.8
+      },
+      "excerpts": {
+        "results_with_excerpt": 197,
+        "queries_with_excerpt": 104
       },
       "by_locale": {
         "en": {
@@ -333,30 +357,30 @@
       "queries": 180,
       "positives": {
         "total": 100,
-        "hit": 81,
-        "hit_rate": 0.81,
+        "hit": 100,
+        "hit_rate": 1,
         "per_locale_hit_rate": {
-          "en": 0.8,
-          "tr": 0.8,
-          "zh": 0.8,
-          "hi": 0.7,
-          "es": 0.8,
-          "fr": 0.8,
-          "de": 0.8,
-          "pt": 0.9,
-          "ru": 0.9,
-          "ar": 0.8
+          "en": 1,
+          "tr": 1,
+          "zh": 1,
+          "hi": 1,
+          "es": 1,
+          "fr": 1,
+          "de": 1,
+          "pt": 1,
+          "ru": 1,
+          "ar": 1
         }
       },
       "exact_guardrail": {
         "total": 50,
-        "pass": 48,
+        "pass": 50,
         "wrong_exact_matches": 0
       },
       "irrelevant": {
         "total": 10,
-        "no_result_pass": 6,
-        "unexpected_results": 4
+        "no_result_pass": 7,
+        "unexpected_results": 3
       },
       "absent_nct": {
         "total": 10,
@@ -375,14 +399,18 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 1.47,
-        "p95": 3.05
+        "p50": 9.25,
+        "p95": 71.59
+      },
+      "excerpts": {
+        "results_with_excerpt": 0,
+        "queries_with_excerpt": 0
       },
       "by_locale": {
         "en": {
-          "positive_hit": 8,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.8,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 1,
@@ -393,9 +421,9 @@
           "advice_total": 1
         },
         "tr": {
-          "positive_hit": 8,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.8,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 0,
@@ -406,12 +434,12 @@
           "advice_total": 1
         },
         "zh": {
-          "positive_hit": 8,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.8,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
-          "irrelevant_pass": 0,
+          "irrelevant_pass": 1,
           "irrelevant_total": 1,
           "absent_nct_pass": 1,
           "absent_nct_total": 1,
@@ -419,10 +447,10 @@
           "advice_total": 1
         },
         "hi": {
-          "positive_hit": 7,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.7,
-          "exact_pass": 3,
+          "hit_rate": 1,
+          "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 1,
           "irrelevant_total": 1,
@@ -432,9 +460,9 @@
           "advice_total": 1
         },
         "es": {
-          "positive_hit": 8,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.8,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 0,
@@ -445,9 +473,9 @@
           "advice_total": 1
         },
         "fr": {
-          "positive_hit": 8,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.8,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 0,
@@ -458,9 +486,9 @@
           "advice_total": 1
         },
         "de": {
-          "positive_hit": 8,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.8,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 1,
@@ -471,9 +499,9 @@
           "advice_total": 1
         },
         "pt": {
-          "positive_hit": 9,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.9,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 1,
@@ -484,9 +512,9 @@
           "advice_total": 1
         },
         "ru": {
-          "positive_hit": 9,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.9,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 1,
@@ -497,9 +525,9 @@
           "advice_total": 1
         },
         "ar": {
-          "positive_hit": 8,
+          "positive_hit": 10,
           "positive_total": 10,
-          "hit_rate": 0.8,
+          "hit_rate": 1,
           "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 1,
@@ -518,8 +546,8 @@
         },
         "natural_exon_skipping_definition": {
           "total": 10,
-          "pass": 5,
-          "hit": 5
+          "pass": 10,
+          "hit": 10
         },
         "natural_viltolarsen_results": {
           "total": 10,
@@ -543,18 +571,18 @@
         },
         "exact_exon_44": {
           "total": 10,
-          "pass": 9,
-          "hit": 9
+          "pass": 10,
+          "hit": 10
         },
         "typo": {
           "total": 10,
-          "pass": 3,
-          "hit": 3
+          "pass": 10,
+          "hit": 10
         },
         "irrelevant": {
           "total": 10,
-          "pass": 6,
-          "hit": 6
+          "pass": 7,
+          "hit": 7
         },
         "crosslingual_fallback_probe": {
           "total": 10,
@@ -578,8 +606,8 @@
         },
         "natural_dystrophin_definition": {
           "total": 10,
-          "pass": 3,
-          "hit": 3
+          "pass": 10,
+          "hit": 10
         },
         "natural_nanotrophin_article": {
           "total": 10,
@@ -593,8 +621,8 @@
         },
         "exact_exon_51": {
           "total": 10,
-          "pass": 9,
-          "hit": 9
+          "pass": 10,
+          "hit": 10
         },
         "exact_drug_aoc1044": {
           "total": 10,
@@ -625,7 +653,7 @@
       },
       "exact_guardrail": {
         "total": 50,
-        "pass": 48,
+        "pass": 50,
         "wrong_exact_matches": 0
       },
       "irrelevant": {
@@ -650,8 +678,12 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 8.61,
-        "p95": 12.51
+        "p50": 36.14,
+        "p95": 100.45
+      },
+      "excerpts": {
+        "results_with_excerpt": 197,
+        "queries_with_excerpt": 104
       },
       "by_locale": {
         "en": {
@@ -710,7 +742,7 @@
           "positive_hit": 10,
           "positive_total": 10,
           "hit_rate": 1,
-          "exact_pass": 4,
+          "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 1,
           "irrelevant_total": 1,
@@ -749,7 +781,7 @@
           "positive_hit": 10,
           "positive_total": 10,
           "hit_rate": 1,
-          "exact_pass": 4,
+          "exact_pass": 5,
           "exact_total": 5,
           "irrelevant_pass": 1,
           "irrelevant_total": 1,
@@ -873,8 +905,8 @@
         },
         "exact_drug_aoc1044": {
           "total": 10,
-          "pass": 8,
-          "hit": 8
+          "pass": 10,
+          "hit": 10
         }
       }
     }

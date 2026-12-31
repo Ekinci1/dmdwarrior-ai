@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T06:21:30.109Z",
+  "generatedAt": "2026-12-31T08:29:15.104Z",
   "index_version": "phase9-relevance-local-v1",
   "summary": {
     "checks": 55,
@@ -309,7 +309,7 @@
       "name": "api:sourceType-dictionary-definition",
       "ok": true,
       "detail": {
-        "count": 5
+        "count": 1
       }
     },
     {

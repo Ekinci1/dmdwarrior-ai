@@ -1,11 +1,21 @@
 {
-  "generatedAt": "2026-12-30T16:15:34.389Z",
+  "generatedAt": "2026-12-31T08:29:08.956Z",
   "snapshot": {
-    "active": "snapshots/phase4-full-v1",
-    "index_version": "phase4-full-v1",
-    "updated_at": "2026-12-30T11:59:57.475Z"
+    "active": "snapshots/phase9-relevance-local-v1",
+    "index_version": "phase9-relevance-local-v1",
+    "updated_at": "2026-12-31T05:31:21.357Z"
   },
-  "index_version": "phase4-full-v1",
+  "index_version": "phase9-relevance-local-v1",
+  "has_excerpts": true,
+  "manifest_files": [
+    "documents.json",
+    "chunks.json",
+    "vectors.f32",
+    "lexical.json",
+    "lexical.bin",
+    "excerpts.json",
+    "excerpts.bin"
+  ],
   "queries_file": "tests/retrieval/phase7-regressions.jsonl",
   "query_count": 25,
   "options": {
@@ -50,6 +60,16 @@
     "titleDocSemanticGrace": 0.1,
     "titleMatchBoost": 0.01,
     "relativeGap": 0.55,
+    "chronologyRelevanceMargin": 0.01,
+    "rerankScanLimit": 40,
+    "focusRelativeFloor": 0.9,
+    "shortEntityFocusFloor": 0.7,
+    "shortEntityMaxTokens": 2,
+    "focusMinScore": 0.1,
+    "semanticWeightRerank": 0.5,
+    "lexicalWeightRerank": 0.08,
+    "focusWeightRerank": 0.55,
+    "contextWeightRerank": 0.04,
     "maxResults": 5
   },
   "summaries": {
@@ -100,8 +120,12 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 20.34,
-        "p95": 30.87
+        "p50": 60.8,
+        "p95": 86.9
+      },
+      "excerpts": {
+        "results_with_excerpt": 24,
+        "queries_with_excerpt": 24
       },
       "by_locale": {
         "en": {
@@ -258,8 +282,8 @@
       "queries": 25,
       "positives": {
         "total": 25,
-        "hit": 18,
-        "hit_rate": 0.72,
+        "hit": 19,
+        "hit_rate": 0.76,
         "per_locale_hit_rate": {
           "en": 0.75,
           "tr": 0.8,
@@ -269,7 +293,7 @@
           "fr": 0.5,
           "de": 0.5,
           "pt": 0.5,
-          "ru": 0.5,
+          "ru": 1,
           "ar": 1
         }
       },
@@ -300,8 +324,12 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 3.43,
-        "p95": 7.67
+        "p50": 17.14,
+        "p95": 27.06
+      },
+      "excerpts": {
+        "results_with_excerpt": 0,
+        "queries_with_excerpt": 0
       },
       "by_locale": {
         "en": {
@@ -409,9 +437,9 @@
           "advice_total": 0
         },
         "ru": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -448,8 +476,8 @@
         },
         "p7_constipation_lay": {
           "total": 11,
-          "pass": 4,
-          "hit": 4
+          "pass": 5,
+          "hit": 5
         }
       }
     },
@@ -458,19 +486,19 @@
       "queries": 25,
       "positives": {
         "total": 25,
-        "hit": 11,
-        "hit_rate": 0.44,
+        "hit": 25,
+        "hit_rate": 1,
         "per_locale_hit_rate": {
-          "en": 0.25,
-          "tr": 0.2,
-          "zh": 0.5,
-          "hi": 0.5,
-          "es": 0.5,
-          "fr": 0.5,
-          "de": 0.5,
-          "pt": 0.5,
+          "en": 1,
+          "tr": 1,
+          "zh": 1,
+          "hi": 1,
+          "es": 1,
+          "fr": 1,
+          "de": 1,
+          "pt": 1,
           "ru": 1,
-          "ar": 0.5
+          "ar": 1
         }
       },
       "exact_guardrail": {
@@ -500,14 +528,18 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 20.02,
-        "p95": 28.8
+        "p50": 46.7,
+        "p95": 68.14
+      },
+      "excerpts": {
+        "results_with_excerpt": 24,
+        "queries_with_excerpt": 24
       },
       "by_locale": {
         "en": {
-          "positive_hit": 1,
+          "positive_hit": 4,
           "positive_total": 4,
-          "hit_rate": 0.25,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -518,9 +550,9 @@
           "advice_total": 0
         },
         "tr": {
-          "positive_hit": 1,
+          "positive_hit": 5,
           "positive_total": 5,
-          "hit_rate": 0.2,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -531,9 +563,9 @@
           "advice_total": 0
         },
         "zh": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -544,9 +576,9 @@
           "advice_total": 0
         },
         "hi": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -557,9 +589,9 @@
           "advice_total": 0
         },
         "es": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -570,9 +602,9 @@
           "advice_total": 0
         },
         "fr": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -583,9 +615,9 @@
           "advice_total": 0
         },
         "de": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -596,9 +628,9 @@
           "advice_total": 0
         },
         "pt": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -622,9 +654,9 @@
           "advice_total": 0
         },
         "ar": {
-          "positive_hit": 1,
+          "positive_hit": 2,
           "positive_total": 2,
-          "hit_rate": 0.5,
+          "hit_rate": 1,
           "exact_pass": 0,
           "exact_total": 0,
           "irrelevant_pass": 0,
@@ -638,18 +670,18 @@
       "by_group": {
         "p7_person_name": {
           "total": 3,
-          "pass": 0,
-          "hit": 0
+          "pass": 3,
+          "hit": 3
         },
         "p7_endeavor_trial": {
           "total": 11,
-          "pass": 2,
-          "hit": 2
+          "pass": 11,
+          "hit": 11
         },
         "p7_constipation_lay": {
           "total": 11,
-          "pass": 9,
-          "hit": 9
+          "pass": 11,
+          "hit": 11
         }
       }
     }

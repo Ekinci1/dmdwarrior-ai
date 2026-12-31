@@ -747,6 +747,7 @@ async function main() {
         cardCount: cards.length,
         cardTitles: cards.map((c) => c.querySelector('.ddw-card__link')?.textContent?.trim() || ''),
         badges: cards.map((c) => c.querySelector('.ddw-badge')?.textContent?.trim() || ''),
+        bestLabels: cards.map((c) => c.querySelector('.ddw-card__best')?.textContent?.trim() || ''),
         links: cards.map((c) => c.querySelector('.ddw-card__link')?.getAttribute('href') || ''),
         firstDescription,
         firstTitle: cards[0]?.querySelector('.ddw-card__link')?.textContent?.trim() || '',
@@ -758,7 +759,7 @@ async function main() {
     })()`);
     const firstRequest = apiRequests.at(-1);
     const firstBody = firstRequest?.postData ? JSON.parse(firstRequest.postData) : null;
-    check('conversation:grounded-reply-with-source-cards', firstReply.url === '/' && firstReply.welcomeHidden === true && firstReply.conversationHidden === false && firstReply.newConversationVisible === true && firstReply.userText === en.topics.understand.query && firstReply.intro === en.assistantIntro && firstReply.sourcesHeading === en.sourcesHeading && firstReply.cardCount >= 1 && firstReply.cardCount <= 5 && firstReply.snippetMatchesSource && firstReply.roleCount === en.assistantMessageLabel && firstReply.links.every((u) => u.startsWith('https://dmdwarrior.com/')) && firstReply.badges[0] === en.typeLabels.dictionary && firstReply.firstType === 'dictionary', firstReply);
+    check('conversation:grounded-reply-with-source-cards', firstReply.url === '/' && firstReply.welcomeHidden === true && firstReply.conversationHidden === false && firstReply.newConversationVisible === true && firstReply.userText === en.topics.understand.query && [en.answerLead, en.answerNoPassage].includes(firstReply.intro) && firstReply.sourcesHeading === en.sourcesHeading && firstReply.cardCount >= 1 && firstReply.cardCount <= 5 && firstReply.snippetMatchesSource && firstReply.roleCount === en.assistantMessageLabel && firstReply.links.every((u) => u.startsWith('https://dmdwarrior.com/')) && firstReply.badges[0] === en.typeLabels.dictionary && firstReply.bestLabels[0] === en.bestMatchingSource && firstReply.firstType === 'dictionary', firstReply);
     check('conversation:first-request-is-post-no-query-url', firstRequest && firstRequest.method === 'POST' && firstRequest.url.endsWith('/api/search') && !firstRequest.url.includes('?') && firstBody?.query === en.topics.understand.query && firstBody?.locale === 'en' && firstBody?.limit === 5, { url: firstRequest?.url, body: firstBody });
 
     // Clarification: ambiguous follow-up makes no API request.
@@ -794,7 +795,7 @@ async function main() {
       };
     })()`);
     const followupQuery = followupBody?.query || '';
-    check('conversation:followup-context-exact-exon', followupReq && followupReq.method === 'POST' && followupBody?.query !== 'What about exon 44?' && followupQuery.includes('exon 44') && /exon skipping/i.test(followupQuery) && followupBody?.locale === 'en' && followupState.userText === 'What about exon 44?' && followupState.cardCount >= 1 && followupState.cardCount <= 5 && followupState.intro === en.assistantIntro, { query: followupQuery, state: followupState });
+    check('conversation:followup-context-exact-exon', followupReq && followupReq.method === 'POST' && followupBody?.query !== 'What about exon 44?' && followupQuery.includes('exon 44') && /exon skipping/i.test(followupQuery) && followupBody?.locale === 'en' && followupState.userText === 'What about exon 44?' && followupState.cardCount >= 1 && followupState.cardCount <= 5 && [en.answerLead, en.answerNoPassage].includes(followupState.intro), { query: followupQuery, state: followupState });
 
     // New topic with exact NCT resets context and preserves exact identifier.
     const beforeNctRequests = apiRequests.length;
@@ -1094,7 +1095,7 @@ async function main() {
       };
     })()`);
     const arConversationOverflow = await overflowReport(cdp);
-    check('rtl:arabic-conversation', arConversation.dir === 'rtl' && arConversation.direction === 'rtl' && arConversation.welcomeHidden === true && arConversation.cardCount >= 1 && arConversation.cardCount <= 5 && arConversation.intro === localeData.ar.assistantIntro && arConversation.userText === localeData.ar.topics.understand.query && arConversation.csp.length === 0 && arConversationOverflow.docOverflow === false && arConversationOverflow.offenders.length === 0, { arConversation, arConversationOverflow });
+    check('rtl:arabic-conversation', arConversation.dir === 'rtl' && arConversation.direction === 'rtl' && arConversation.welcomeHidden === true && arConversation.cardCount >= 1 && arConversation.cardCount <= 5 && [localeData.ar.answerLead, localeData.ar.answerNoPassage].includes(arConversation.intro) && arConversation.userText === localeData.ar.topics.understand.query && arConversation.csp.length === 0 && arConversationOverflow.docOverflow === false && arConversationOverflow.offenders.length === 0, { arConversation, arConversationOverflow });
     await sleep(350);
     screenshots.push(await captureScreenshot(cdp, 'phase8-preview-ar-conversation.png', { fullPage: false }));
 

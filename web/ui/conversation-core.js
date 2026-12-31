@@ -85,7 +85,10 @@ export function buildAssistantReply(response, locale = 'en', messages = {}, opti
 
   const primary = models[0];
   const excerpt = typeof primary.excerpt === 'string' && primary.excerpt.trim() ? primary.excerpt : '';
-  const snippet = truncateSourceSnippet(excerpt || primary.description || '');
+  // Contextual answer: only a verified answer passage from the best source is
+  // quoted. Never present a generic article description as the answer; when no
+  // safe direct passage exists, direct the user to the best matching source.
+  const snippet = excerpt ? truncateSourceSnippet(excerpt) : '';
   const followUps = buildFollowUpSuggestions({
     response,
     results: rawResults,
@@ -95,7 +98,8 @@ export function buildAssistantReply(response, locale = 'en', messages = {}, opti
   });
   return {
     kind: 'ok',
-    intro: message(messages, 'assistantIntro'),
+    intro: message(messages, snippet ? 'answerLead' : 'answerNoPassage'),
+    bestSourceLabel: message(messages, 'bestMatchingSource'),
     snippet,
     snippetSourceId: snippet ? primary.id : null,
     snippetFromExcerpt: Boolean(excerpt && snippet),

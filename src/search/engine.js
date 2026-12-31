@@ -27,7 +27,8 @@ import { detectNotices } from './guardrails.js';
 import { isDefinitionQuery, isExonToolIntent, classifyQueryIntent } from './intents.js';
 import { resolveSearchPolicy, docVerifiedCountries, PATIENT_STORY_DOC_RE } from './source-policy.js';
 import { expandQuery } from './expansions.js';
-import { readExcerptChunk, selectSafeExcerpt } from './excerpts.js';
+import { analyzeQueryFocus, createFocusMatcher, titleSpecificityPenalty } from './query-focus.js';
+import { readExcerptDocumentChunks, selectAnswerPassage, detectMedicalContextQuery } from './excerpts.js';
 import { ALLOWED_SOURCE_TYPES } from './text.js';
 
 export { ALLOWED_SOURCE_TYPES };
@@ -52,6 +53,11 @@ function tokensLooselyEqual(a, b) {
   if (a.length < 3 || b.length < 3) return false;
   return a.startsWith(b) || b.startsWith(a);
 }
+
+// Natural-language interrogatives ask for the single best direct answer rather
+// than a list of related sources; short keyword/listing queries (e.g. "exon
+// skipping", "DMD nutrition") may return several tightly tied direct sources.
+const INTERROGATIVE_QUERY_RE = /[?¿؟？]|\b(?:what|how|why|when|where|which|who|can|could|is|are|does|do|should|did|will|would)\b|(?:nedir|nasıl|nasil|neden|niçin|nicin|hangi|neler|nelere|kim|kaç)\b|(?:qué|cuál|cómo|quién|cuándo|dónde)\b|(?:qu'est-ce|comment|pourquoi|quel|quelle|quels|quelles|quand|où|qui)\b|(?:was|wie|warum|wann|wo|wer|welche|welcher|welches)\b|(?:o que|como|qual|quais|quem|onde|quando|por que)\b|(?:что|как|почему|когда|где|кто|какой|какая|какое|какие)\b|(?:ما|ماذا|كيف|لماذا|متى|أين|هل|أي)\b|(?:क्या|कैसे|क्यों|कब|कहाँ|कौन)\b|(?:什么|怎么|为什么|何时|哪里|哪个|是否|哪些|如何|吗)/iu;
 
 /**
  * When a patient-story query names a person (e.g. "Aziz'in hikayesi"), keep
@@ -175,6 +181,16 @@ export const DEFAULT_SEARCH_OPTIONS = {
   // This prevents newer, only loosely related pages from burying the strongest
   // matches while still sorting the relevant set chronologically.
   chronologyRelevanceMargin: 0.01,
+  // Phase 9 answer quality: bounded rerank scan + focus-aware relevance-first cutoff.
+  rerankScanLimit: 40,
+  focusRelativeFloor: 0.9,
+  shortEntityFocusFloor: 0.7,
+  shortEntityMaxTokens: 2,
+  focusMinScore: 0.1,
+  semanticWeightRerank: 0.5,
+  lexicalWeightRerank: 0.08,
+  focusWeightRerank: 0.55,
+  contextWeightRerank: 0.04,
   maxResults: 5,
 };
 
@@ -195,12 +211,10 @@ export class SearchEngine {
     this.docById = new Map();
     this.docIndexById = new Map();
     this.docByUrlKey = new Map();
-    this.titleTokensByDoc = new Map();
     documents.forEach((doc, idx) => {
       this.docById.set(doc.document_id, doc);
       this.docIndexById.set(doc.document_id, idx);
       this.docByUrlKey.set(String(doc.url).replace(/\/+$/, ''), doc);
-      this.titleTokensByDoc.set(doc.document_id, new Set(tokenize(String(doc.title ?? ''), doc.locale)));
     });
 
     // Chunk ranges per document (chunks are contiguous per document in all snapshots).
@@ -312,6 +326,9 @@ export class SearchEngine {
     // Phase 7: lay-phrase expansion for retrieval only (never for answers/guardrails).
     const expandedQuery = expandQuery(query, locale);
     const searchQuery = expandedQuery.query;
+    const stopwords = stopwordsForLocale(locale);
+    const baseQuery = tokenizeQuery(query, locale, stopwords);
+    const queryFocus = analyzeQueryFocus(expandedQuery.expanded ? searchQuery : query, locale, baseQuery.tokens);
     const notices = detectNotices(query);
     const embedderAvailable = this.hasEmbedder;
     let semanticUsed = false;
@@ -429,7 +446,6 @@ export class SearchEngine {
     }
 
     // ---- 4) Lexical BM25 scores ----
-    const stopwords = stopwordsForLocale(locale);
     const { tokens: queryTokens } = tokenizeQuery(searchQuery, locale, stopwords);
     const lexDocScores = new Map();
     let matchedLexTerms;
@@ -450,7 +466,6 @@ export class SearchEngine {
 
     // ---- 5) Semantic E5 cosine scores (local embedder; falls back to lexical on failure) ----
     const semDocScores = new Map();
-    const bestChunkByDoc = new Map();
     if (mode !== 'lexical' && embedderAvailable) {
       try {
         const [queryVector] = await this.embedder.embedQueries([searchQuery]);
@@ -466,7 +481,6 @@ export class SearchEngine {
           const prev = semDocScores.get(docId);
           if (prev === undefined || score > prev) {
             semDocScores.set(docId, score);
-            bestChunkByDoc.set(docId, idx);
           }
         }
       } catch {
@@ -480,7 +494,7 @@ export class SearchEngine {
       actualMode = mode;
     }
 
-    // ---- 6) Rankings ----
+    // ---- 6) Relevance-first candidate reranking (Phase 9 answer quality) ----
     const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     const semRanked = [...pool]
       .filter((d) => semDocScores.has(d.document_id))
@@ -490,20 +504,18 @@ export class SearchEngine {
       .filter((d) => (lexDocScores.get(d.document_id) || 0) > 0)
       .map((d) => ({ id: d.document_id, score: lexDocScores.get(d.document_id) }))
       .sort((a, b) => b.score - a.score || byId(a, b));
-
-    const semRank = new Map(semRanked.map((r, i) => [r.id, i + 1]));
-    const lexRank = new Map(lexRanked.map((r, i) => [r.id, i + 1]));
     const {
-      fusion, lexicalBoostAlpha, rrfK, wLexical, wSemantic, lexicalMin,
+      fusion, lexicalMin,
       lexicalMinTerms, lexicalMinCoverage, lexicalMinTermsLarge, lexicalMinCoverageLarge,
       filterTrialBoost, definitionBoost, exonToolBoost, maxRelatedLinks, relativeGap,
       semanticLexicalGrace, lexicalRescueMin, lexicalRescueSemanticGrace,
-      titleMatchMaxDocs, titleGateSemanticGrace, titleDocSemanticGrace, titleMatchBoost,
+      titleGateSemanticGrace,
       intentTrialBoost, intentArticleBoost, intentCareBoost, intentDrugTrialBoost, intentToolBoost, intentDictionaryBoost,
+      rerankScanLimit, focusRelativeFloor, focusMinScore, shortEntityFocusFloor, shortEntityMaxTokens,
+      semanticWeightRerank, lexicalWeightRerank, focusWeightRerank, contextWeightRerank,
     } = this.options;
     // Only exact identifier guardrails (NCT/exon/drug) are self-validating and may
-    // bypass the semantic/lexical relevance gate. Intent source/country/status
-    // constraints narrow the pool but still require relevance.
+    // bypass the semantic/lexical relevance gate.
     const hasIdentifierFilter = filters.some((f) => f.type === 'nct' || f.type === 'exon' || f.type === 'drug');
     // Verified country clinical-research queries are deterministic listings of
     // verified trials for that country (+ optional verified status filter):
@@ -511,22 +523,15 @@ export class SearchEngine {
     const verifiedCountryTrialListing = !hasIdentifierFilter
       && policy.reason === 'country_clinical_research'
       && Array.isArray(policy.sourceTypes) && policy.sourceTypes.length === 1 && policy.sourceTypes[0] === 'clinical_trial';
-    // Type-aware ranking cues (Phase 4): prefer the relevant DMDWarrior app page for
-    // the query intent, without excluding other sources from the candidate pool.
+    const chronologicalNews = !hasIdentifierFilter && !verifiedCountryTrialListing && policy.reason === 'research_news';
     const hasTrialPriorityFilter = filters.some((f) => f.type === 'drug' || f.type === 'nct');
     const hasExonFilter = filters.some((f) => f.type === 'exon');
-    const definitionIntent = !hasIdentifierFilter && isDefinitionQuery(query);
+    const definitionIntent = !hasIdentifierFilter && !chronologicalNews && isDefinitionQuery(query, locale);
     const exonToolIntent = hasExonFilter && isExonToolIntent(query);
     const queryTermCount = new Set(queryTokens).size;
     const lexCoverage = queryTermCount > 0 ? matchedLexTerms / queryTermCount : 0;
     const topSem = semRanked[0]?.score ?? null;
     const topLex = lexRanked[0]?.score ?? null;
-    // Country clinical-trial queries have already been hard-filtered to verified
-    // trial pages in the requested country, but localized phrasing (e.g. Turkish
-    // "klinik araştırmalar" vs page "klinik denemesi", Russian "в Грузии", Arabic
-    // country page) can sit slightly under the global semantic floor. Reuse the
-    // calibrated Phase 7 semantic grace window (lexicalRescueSemanticGrace 0.05)
-    // for this tightly constrained verified-country trial pool only.
     const countryTrialPolicy = policy.reason === 'country_clinical_research'
       && Array.isArray(policy.countries) && policy.countries.length > 0
       && Array.isArray(policy.sourceTypes) && policy.sourceTypes.length === 1 && policy.sourceTypes[0] === 'clinical_trial';
@@ -537,138 +542,106 @@ export class SearchEngine {
       ((matchedLexTerms >= lexicalMinTerms && lexCoverage >= lexicalMinCoverage) ||
         (matchedLexTerms >= lexicalMinTermsLarge && lexCoverage >= lexicalMinCoverageLarge) ||
         (matchedLexTerms === 1 && queryTermCount === 1));
-    if (debug) Object.assign(debugInfo, { lexicalGate, lexCoverage, topSem, topLex });
-
-    // Phase 7: rare query-token matches in page titles are strong entity signals
-    // (e.g. "ENDEAVOR", "Ali Taghizadeh", expanded "kabızlık"). Only tokens that
-    // occur in at most titleMatchMaxDocs titles of the locale pool qualify.
-    const maxTitleDocs = Number.isFinite(titleMatchMaxDocs) ? titleMatchMaxDocs : 5;
-    const titleCandidateTokens = new Set([...queryTokens].filter((t) => (
-      [...t].length >= 3 || (locale === 'zh' && [...t].length >= 2)
-    )));
-    const titleTokenCounts = new Map();
-    if (titleCandidateTokens.size > 0) {
-      for (const doc of pool) {
-        const titleTokens = this.titleTokensByDoc.get(doc.document_id);
-        if (!titleTokens) continue;
-        for (const token of titleCandidateTokens) {
-          if (titleTokens.has(token)) titleTokenCounts.set(token, (titleTokenCounts.get(token) || 0) + 1);
+    const medicalContext = detectMedicalContextQuery(query);
+    const chunkTextsById = new Map();
+    const focusTokenWeights = new Map();
+    if (queryFocus.hasFocus) {
+      for (const token of queryFocus.focusTokens) {
+        const singleFocus = { hasFocus: true, focusTokens: [token], phrases: [], allTokens: [token] };
+        const singleMatcher = createFocusMatcher(singleFocus, new Map([[token, 1]]), locale);
+        let df = 0;
+        for (const doc of pool) {
+          if (singleMatcher.scoreText(String(doc.title ?? '')).matchedTokens > 0) df++;
         }
+        focusTokenWeights.set(token, Math.log((pool.length + 1) / (df + 1)) + 1);
       }
     }
-    const rareTitleTokens = new Set(
-      [...titleTokenCounts.entries()].filter(([, count]) => count > 0 && count <= maxTitleDocs).map(([token]) => token),
-    );
-    const docHasTitleEvidence = (doc) => {
-      if (rareTitleTokens.size === 0) return false;
-      const titleTokens = this.titleTokensByDoc.get(doc.document_id);
-      if (!titleTokens) return false;
-      for (const token of rareTitleTokens) if (titleTokens.has(token)) return true;
-      return false;
+    const focusMatcher = createFocusMatcher(queryFocus, focusTokenWeights, locale);
+    const contextTokens = [...new Set(baseQuery.tokens)];
+    const contextMatcher = contextTokens.length > 0
+      ? createFocusMatcher({ hasFocus: true, focusTokens: contextTokens, phrases: [], allTokens: contextTokens }, new Map(contextTokens.map((t) => [t, 1])), locale)
+      : null;
+    if (debug) {
+      Object.assign(debugInfo, {
+        lexicalGate, lexCoverage, topSem, topLex,
+        queryFocus: { tokens: queryFocus.focusTokens, phrases: queryFocus.phrases.map((p) => p.join(' ')) },
+        chronological_intent: chronologicalNews,
+        medical_context: medicalContext,
+      });
+    }
+
+    const queryNumbers = new Set((String(query).match(/\d{1,3}/g) || []).map(Number));
+    const titleEvidenceCache = new Map();
+    const titleEvidenceFor = (doc) => {
+      let ev = titleEvidenceCache.get(doc.document_id);
+      if (!ev) {
+        ev = focusMatcher.scoreText(String(doc.title ?? ''), { includePhrases: true });
+        titleEvidenceCache.set(doc.document_id, ev);
+      }
+      return ev;
     };
-    // For a title-match gate (not just a boost), require a page title to contain
-    // all query tokens; this keeps generic weather/time words from passing the gate.
-    const hasFullTitleMatch = queryTokens.length > 0 && pool.some((doc) => {
-      const titleTokens = this.titleTokensByDoc.get(doc.document_id);
-      if (!titleTokens) return false;
-      for (const token of queryTokens) if (!titleTokens.has(token)) return false;
-      return true;
-    });
+    const extraNumberPenaltyFor = (doc) => {
+      if (queryNumbers.size > 0) return 0;
+      const nums = String(doc.source_id ?? '').match(/\d{1,3}/g) || [];
+      if (nums.length === 0) return 0;
+      return Math.min(0.04, new Set(nums).size * 0.012);
+    };
+    const exactTierFor = (doc) => {
+      if (nctIds.length > 0) return (doc.nct_ids || []).some((n) => nctIds.includes(n)) ? 2 : 0;
+      if (drugGroups.length > 0) return 2;
+      if (exonRanges.length > 0 && exonRanges.every((r) => r.start === r.end)) {
+        const text = `${doc.source_id || ''} ${doc.title || ''}`;
+        const matches = [...text.matchAll(/(?:exon|ekzon|ekson|ex[oó]n|эксон|إكسون|اكسون|外显子|एक्सॉन)[\s_-]*(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?/gi)];
+        let tier = 0;
+        for (const r of exonRanges) {
+          if (matches.some((m) => Number(m[1]) === r.start && (!m[2] || Number(m[2]) === r.start))) { tier = 2; break; }
+          if (matches.some((m) => Number(m[1]) === r.start || Number(m[2]) === r.start)) tier = Math.max(tier, 1);
+          else if ((this.docMeta.get(doc.document_id)?.exonNumbers || []).includes(r.start)) tier = Math.max(tier, 1);
+        }
+        return tier;
+      }
+      return 0;
+    };
+    const typeBoostFor = (doc) => {
+      let b = 0;
+      if (hasTrialPriorityFilter && doc.source_type === 'clinical_trial') b += filterTrialBoost;
+      if (definitionIntent && doc.source_type === 'dictionary') b += definitionBoost + 0.012;
+      if (exonToolIntent && doc.source_type === 'tool') b += exonToolBoost + 0.02;
+      if ((intentInfo.primary === 'country_clinical_research' || intentInfo.primary === 'clinical_trial_search' || intentInfo.intents.includes('clinical_trial_search')) && doc.source_type === 'clinical_trial') {
+        b += intentTrialBoost;
+      }
+      if (intentInfo.intents.includes('research_news') && doc.source_type === 'article') b += intentArticleBoost;
+      if (intentInfo.intents.includes('daily_care') && doc.source_type === 'article') b += intentCareBoost;
+      if (intentInfo.primary === 'drug_treatment_search' && doc.source_type === 'clinical_trial') b += intentDrugTrialBoost;
+      if (intentInfo.primary === 'exon_variant' && !hasExonFilter && doc.source_type === 'tool') b += intentToolBoost;
+      if (intentInfo.primary === 'medical_term' && !definitionIntent && doc.source_type === 'dictionary') b += intentDictionaryBoost;
+      if (!definitionIntent && !hasIdentifierFilter && !chronologicalNews && doc.source_type === 'article') b += 0.03;
+      return b;
+    };
+
+    const lexicalGracePass =
+      fusion === 'weighted'
+      && semanticUsed
+      && lexicalGate
+      && topSem !== null
+      && topSem >= semanticMin - semanticLexicalGrace;
+    const titleGracePass = fusion === 'weighted'
+      && semanticUsed
+      && topSem !== null
+      && topSem >= semanticMin - titleGateSemanticGrace
+      && pool.some((doc) => {
+        const ev = titleEvidenceFor(doc);
+        return ev.matchedTokens > 0 && (ev.phraseHit || ev.fraction >= 0.5);
+      });
+    const passes =
+      hasIdentifierFilter
+      || (semanticUsed && topSem !== null && topSem >= policySemanticFloor)
+      || lexicalGracePass
+      || titleGracePass
+      || (!semanticUsed && lexicalGate)
+      || (actualMode === 'lexical' && lexicalGate);
 
     let finalRanked = [];
-
-    if (actualMode === 'lexical') {
-      const countryTrialLexicalFallback = countryTrialPolicy && topLex !== null && topLex >= lexicalMin;
-      if (hasIdentifierFilter || lexicalGate || countryTrialLexicalFallback) {
-        finalRanked = lexRanked.filter((r) => r.score >= topLex * relativeGap);
-      }
-    } else if (actualMode === 'semantic') {
-      if (hasIdentifierFilter) {
-        finalRanked = semRanked;
-      } else if (topSem !== null && topSem >= policySemanticFloor) {
-        finalRanked = semRanked.filter((r) => r.score >= policySemanticFloor);
-      }
-    } else {
-      // Hybrid gate: exact-identifier filters are self-validating; otherwise the
-      // semantic score must clear the calibrated locale floor. Phase 7 adds narrow
-      // lexical/title grace windows for names, acronyms and lay phrases.
-      const lexicalGracePass =
-        fusion === 'weighted' &&
-        semanticUsed &&
-        lexicalGate &&
-        topSem !== null &&
-        topSem >= semanticMin - semanticLexicalGrace;
-      const titleGracePass =
-        fusion === 'weighted' &&
-        semanticUsed &&
-        hasFullTitleMatch &&
-        topSem !== null &&
-        topSem >= semanticMin - titleGateSemanticGrace;
-      const passes =
-        hasIdentifierFilter ||
-        (semanticUsed && topSem !== null && topSem >= policySemanticFloor) ||
-        lexicalGracePass ||
-        titleGracePass ||
-        (!semanticUsed && lexicalGate);
-      if (passes) {
-        const fused = [];
-        if (fusion === 'weighted') {
-          // Measured fusion (Phase 3): semantic cosine is the primary relevance
-          // signal; lexical BM25 adds only a small bounded tie-breaker so noisy
-          // lexical hits (e.g. cross-word CJK bigrams) cannot outrank the best
-          // semantic matches. Hard identifier filters still restrict the pool.
-          const lexDenom = topLex !== null && topLex > 0 ? topLex : 1;
-          for (const doc of pool) {
-            const id = doc.document_id;
-            const sem = semDocScores.get(id);
-            const lexNorm = (lexDocScores.get(id) || 0) / lexDenom;
-            if (!hasIdentifierFilter && semanticUsed) {
-              const semanticPass = (sem ?? -1) >= semanticMin;
-              const lexicalRescue =
-                lexicalGate &&
-                lexNorm >= lexicalRescueMin &&
-                (sem ?? -1) >= semanticMin - lexicalRescueSemanticGrace;
-              const titleRescue =
-                docHasTitleEvidence(doc) &&
-                (sem ?? -1) >= semanticMin - titleDocSemanticGrace;
-              const countryTrialRescue = countryTrialPolicy && (sem ?? -1) >= policySemanticFloor;
-              if (!semanticPass && !lexicalRescue && !titleRescue && !countryTrialRescue) continue;
-            }
-            let typeBoost = 0;
-            if (hasTrialPriorityFilter && doc.source_type === 'clinical_trial') typeBoost += filterTrialBoost;
-            if (definitionIntent && doc.source_type === 'dictionary') typeBoost += definitionBoost;
-            if (exonToolIntent && doc.source_type === 'tool') typeBoost += exonToolBoost;
-            // Phase 9: bounded intent-aware source selection (ranking only, never excludes sources).
-            if ((intentInfo.primary === 'country_clinical_research' || intentInfo.primary === 'clinical_trial_search' || intentInfo.intents.includes('clinical_trial_search')) && doc.source_type === 'clinical_trial') {
-              typeBoost += intentTrialBoost;
-            }
-            if (intentInfo.intents.includes('research_news') && doc.source_type === 'article') typeBoost += intentArticleBoost;
-            if (intentInfo.intents.includes('daily_care') && doc.source_type === 'article') typeBoost += intentCareBoost;
-            if (intentInfo.primary === 'drug_treatment_search' && doc.source_type === 'clinical_trial') typeBoost += intentDrugTrialBoost;
-            if (intentInfo.primary === 'exon_variant' && !hasExonFilter && doc.source_type === 'tool') typeBoost += intentToolBoost;
-            if (intentInfo.primary === 'medical_term' && !definitionIntent && doc.source_type === 'dictionary') typeBoost += intentDictionaryBoost;
-            const titleBoost = docHasTitleEvidence(doc) ? titleMatchBoost : 0;
-            const score = (sem ?? 0) + lexicalBoostAlpha * lexNorm + typeBoost + titleBoost;
-            if (score > 0) fused.push({ id, score });
-          }
-        } else {
-          for (const doc of pool) {
-            const id = doc.document_id;
-            if (!hasIdentifierFilter && semanticUsed && (semDocScores.get(id) ?? -1) < semanticMin) continue;
-            let score = 0;
-            if (semRank.has(id)) score += wSemantic / (rrfK + semRank.get(id));
-            if (lexRank.has(id)) score += wLexical / (rrfK + lexRank.get(id));
-            if (score > 0) fused.push({ id, score });
-          }
-        }
-        fused.sort((a, b) => b.score - a.score || byId(a, b));
-        if (fused.length > 0) {
-          const top = fused[0].score;
-          finalRanked = fused.filter((r) => r.score >= top * relativeGap);
-        }
-      }
-    }
-
     if (verifiedCountryTrialListing) {
       const listingDocs = orderVerifiedCountryTrials(pool);
       finalRanked = listingDocs.map((doc) => ({
@@ -680,6 +653,222 @@ export class SearchEngine {
           verified_country_trial_listing: true,
           listing_ids: finalRanked.map((r) => r.id),
         });
+      }
+    } else if (passes) {
+      const preliminary = new Map();
+      for (const doc of pool) {
+        const titleEv = titleEvidenceFor(doc);
+        const semVal = semDocScores.get(doc.document_id);
+        const lexScore = lexDocScores.get(doc.document_id) || 0;
+        const lexNorm = topLex !== null && topLex > 0 ? lexScore / topLex : 0;
+        const semOkForScan = semanticUsed && semVal !== undefined && semVal >= policySemanticFloor - 0.10;
+        const potential = hasIdentifierFilter
+          || titleEv.matchedTokens > 0
+          || semOkForScan
+          || (lexScore > 0 && (lexicalGate || actualMode === 'lexical' || chronologicalNews || countryTrialPolicy))
+          || chronologicalNews;
+        if (!potential) continue;
+        const prelimFocus = 0.72 * titleEv.fraction + (titleEv.phraseHit ? 0.10 : 0);
+        const prelimScore = semanticWeightRerank * (semVal ?? 0)
+          + lexicalWeightRerank * lexNorm
+          + focusWeightRerank * prelimFocus
+          + typeBoostFor(doc)
+          + exactTierFor(doc) * 0.5;
+        preliminary.set(doc.document_id, { doc, titleEv, semVal, lexScore, lexNorm, prelimScore });
+      }
+      const prelimList = [...preliminary.values()].sort((a, b) => b.prelimScore - a.prelimScore || (a.doc.document_id < b.doc.document_id ? -1 : 1));
+      const scanLimit = Number.isFinite(rerankScanLimit) ? Math.max(1, Math.trunc(rerankScanLimit)) : 48;
+      const scanMap = new Map();
+      for (const item of prelimList.slice(0, scanLimit)) scanMap.set(item.doc.document_id, item.doc);
+      if (queryFocus.hasFocus) {
+        const bySemantic = [...prelimList].sort((a, b) => (b.semVal ?? -1) - (a.semVal ?? -1));
+        for (const item of bySemantic.slice(0, scanLimit)) scanMap.set(item.doc.document_id, item.doc);
+      }
+      for (const item of prelimList) {
+        if (item.titleEv.matchedTokens > 0) scanMap.set(item.doc.document_id, item.doc);
+      }
+      const scanDocs = [...scanMap.values()];
+      if (this.excerpts && scanDocs.length > 0) {
+        const scanned = await readExcerptDocumentChunks(this.excerpts, scanDocs);
+        for (const [docId, texts] of scanned) chunkTextsById.set(docId, texts);
+      }
+      const scored = [];
+      for (const item of prelimList) {
+        const { doc, titleEv, semVal, lexScore, lexNorm } = item;
+        if (!scanMap.has(doc.document_id)) continue;
+        const descEv = focusMatcher.scoreText(String(doc.description ?? ''));
+        const chunkTexts = chunkTextsById.get(doc.document_id) || [];
+        let chunkEv = { fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] };
+        if (queryFocus.hasFocus && chunkTexts.length > 0) {
+          for (const text of chunkTexts) {
+            if (!text) continue;
+            const ev = focusMatcher.scoreText(text);
+            if (ev.fraction > chunkEv.fraction) chunkEv = ev;
+          }
+        }
+        let focusScore = 0;
+        if (queryFocus.hasFocus) {
+          // Direct title match is the strongest on-topic signal; description and
+          // chunk evidence refine it without letting a generic definition title
+          // outrank the focused guide page.
+          focusScore = 0.45 * titleEv.fraction + 0.15 * descEv.fraction + 0.20 * chunkEv.fraction;
+          if (titleEv.phraseHit) focusScore += 0.08;
+          if (descEv.phraseHit) focusScore += 0.03;
+          if (chunkEv.phraseHit) focusScore += 0.04;
+          focusScore -= extraNumberPenaltyFor(doc);
+          if (doc.source_type === 'dictionary' || doc.source_type === 'tool') {
+            focusScore -= titleSpecificityPenalty(doc.title, queryFocus, locale);
+          }
+          focusScore = Math.max(0, Math.min(0.96, focusScore));
+        }
+        const exactTier = exactTierFor(doc);
+        const contextCoverage = contextMatcher ? contextMatcher.scoreText(String(doc.title ?? '')).fraction : 0;
+        const score = semanticWeightRerank * (semVal ?? 0)
+          + lexicalWeightRerank * lexNorm
+          + focusWeightRerank * focusScore
+          + contextWeightRerank * contextCoverage
+          + typeBoostFor(doc)
+          + exactTier * 0.5;
+        const hasFocusEvidence = titleEv.matchedTokens > 0 || descEv.matchedTokens > 0 || chunkEv.matchedTokens > 0;
+        const directBase = exactTier > 0 || titleEv.fraction >= 0.5 || titleEv.phraseHit;
+        const articleChunkDirect = doc.source_type === 'article' && chunkEv.fraction >= 0.5;
+        const semanticOk = semanticUsed
+          && semVal !== undefined
+          && (semVal >= semanticMin
+            || (lexicalGate && lexNorm >= lexicalRescueMin && semVal >= semanticMin - lexicalRescueSemanticGrace)
+            || (chronologicalNews && semVal >= policySemanticFloor - 0.02)
+            || (countryTrialPolicy && semVal >= policySemanticFloor));
+        const lexicalOk = actualMode === 'lexical' && lexScore > 0;
+        scored.push({
+          id: doc.document_id, doc, score, focusScore, exactTier,
+          titleEv, descEv, chunkEv, hasFocusEvidence, directBase, articleChunkDirect, semVal,
+          semanticPass: semanticOk || lexicalOk, lexicalOk,
+        });
+      }
+      const anyFocusEvidence = queryFocus.hasFocus && scored.some((s) => s.hasFocusEvidence);
+      const hasStrongTitleDirect = scored.some((s) => s.hasFocusEvidence && s.directBase);
+      const isDirectCandidate = (s) => s.directBase || (!hasStrongTitleDirect && s.articleChunkDirect);
+      const hasDirectWithEvidence = queryFocus.hasFocus && anyFocusEvidence
+        && scored.some((s) => s.hasFocusEvidence && isDirectCandidate(s));
+      const eligible = scored.filter((s) => {
+        if (hasIdentifierFilter) return true;
+        if (chronologicalNews) return s.semanticPass || (queryFocus.hasFocus && s.hasFocusEvidence);
+        if (queryFocus.hasFocus && anyFocusEvidence) {
+          if (!s.hasFocusEvidence || s.focusScore < focusMinScore) return false;
+          if (hasDirectWithEvidence && !isDirectCandidate(s)) return false;
+          return s.titleEv.matchedTokens > 0 || s.descEv.matchedTokens > 0 || s.semanticPass || (s.semVal ?? 0) >= policySemanticFloor - 0.08;
+        }
+        return s.semanticPass || (queryFocus.hasFocus && s.hasFocusEvidence);
+      });
+      const shortEntityQuery = queryFocus.hasFocus
+        && queryFocus.focusTokens.length === 1
+        && baseQuery.tokens.length <= (shortEntityMaxTokens ?? 2)
+        && !/[?¿؟？]/u.test(query);
+      let kept = eligible;
+      if (kept.length > 0 && !hasIdentifierFilter) {
+        const topScore = Math.max(...kept.map((s) => s.score));
+        if (chronologicalNews) {
+          const floor = topScore * Math.min(relativeGap ?? 0.55, 0.72);
+          kept = kept.filter((s) => s.score >= floor);
+        } else if (queryFocus.hasFocus && anyFocusEvidence) {
+          // Patient-story listings are already narrowed to story articles (and
+          // to a specific person when one is named); do not discard one of two
+          // genuine stories because its semantic score is lower.
+          const floor = topScore * (policy.reason === 'patient_story'
+            ? 0
+            : shortEntityQuery ? shortEntityFocusFloor : focusRelativeFloor);
+          kept = kept.filter((s) => s.score >= floor);
+        } else if (queryFocus.hasFocus) {
+          const floor = topScore * 0.92;
+          kept = kept.filter((s) => s.score >= floor);
+        } else {
+          const floor = topScore * Math.max(relativeGap ?? 0.55, 0.78);
+          kept = kept.filter((s) => s.score >= floor);
+        }
+      }
+      const dateMsForDoc = (doc) => verifiedDocDateMs(doc);
+      if (chronologicalNews) {
+        kept.sort((a, b) => {
+          const da = dateMsForDoc(a.doc);
+          const db = dateMsForDoc(b.doc);
+          if ((da !== null) !== (db !== null)) return da !== null ? -1 : 1;
+          if (da !== null && db !== null && da !== db) return db - da;
+          if (b.score !== a.score) return b.score - a.score;
+          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+        });
+      } else if (hasIdentifierFilter) {
+        kept.sort((a, b) => {
+          if (b.exactTier !== a.exactTier) return b.exactTier - a.exactTier;
+          if (b.score !== a.score) return b.score - a.score;
+          const da = dateMsForDoc(a.doc);
+          const db = dateMsForDoc(b.doc);
+          if (da !== null && db !== null && da !== db) return db - da;
+          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+        });
+      } else {
+        kept.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          const da = dateMsForDoc(a.doc);
+          const db = dateMsForDoc(b.doc);
+          if (da !== null && db !== null && da !== db) return db - da;
+          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+        });
+      }
+      // Never repeat the same verified NCT across multiple result cards.
+      const deduped = [];
+      const seenNct = new Set();
+      for (const s of kept) {
+        const doc = this.docById.get(s.id);
+        const ncts = Array.isArray(doc?.nct_ids) ? doc.nct_ids : [];
+        if (ncts.some((n) => seenNct.has(n))) continue;
+        for (const n of ncts) seenNct.add(n);
+        deduped.push(s);
+      }
+      kept = deduped;
+      const preLimitTop = kept.slice(0, 30).map((s) => ({
+        id: s.id, score: +s.score.toFixed(4), focus: +s.focusScore.toFixed(3),
+        title_focus: +s.titleEv.fraction.toFixed(3), description_focus: +s.descEv.fraction.toFixed(3),
+        chunk_focus: +s.chunkEv.fraction.toFixed(3), exact_tier: s.exactTier,
+        phrase: Boolean(s.titleEv.phraseHit), direct: s.directBase || s.articleChunkDirect,
+      }));
+      if (definitionIntent && kept.length > 1) {
+        kept = kept.slice(0, 1);
+      } else if (!chronologicalNews && !hasIdentifierFilter && queryFocus.hasFocus
+        && !shortEntityQuery && policy.reason !== 'patient_story' && kept.length > 1) {
+        // Keep a small set only when several equally strong direct answers are
+        // tightly tied for a keyword/listing query (e.g. generic "exon
+        // skipping" returns related guides). Natural-language questions and a
+        // single clear best direct answer still suppress padding.
+        const topScore = kept[0].score;
+        const tightDirect = kept.filter((s) => isDirectCandidate(s) && s.hasFocusEvidence
+          && (s.titleEv.fraction >= 0.5 || s.exactTier > 0)
+          && s.focusScore >= 0.6 && s.score >= topScore * 0.96);
+        kept = !INTERROGATIVE_QUERY_RE.test(query) && tightDirect.length > 1
+          ? tightDirect
+          : kept.slice(0, 1);
+      }
+      finalRanked = kept.map((s) => ({
+        id: s.id,
+        score: s.score,
+        focusScore: s.focusScore,
+        exactTier: s.exactTier,
+        titleFocus: s.titleEv.fraction,
+        descriptionFocus: s.descEv.fraction,
+        chunkFocus: s.chunkEv.fraction,
+      }));
+      if (debug) {
+        debugInfo.rerank = {
+          focus_tokens: queryFocus.focusTokens,
+          focus_weights: Object.fromEntries(focusTokenWeights),
+          any_focus_evidence: anyFocusEvidence,
+          scored_count: scored.length,
+          kept_count: kept.length,
+          pre_limit_top: preLimitTop,
+          top: finalRanked.slice(0, 10).map((r) => ({
+            id: r.id, score: +r.score.toFixed(4), focus: +r.focusScore.toFixed(3),
+            title_focus: +r.titleFocus.toFixed(3), chunk_focus: +r.chunkFocus.toFixed(3), exact_tier: r.exactTier,
+          })),
+        };
       }
     }
 
@@ -694,47 +883,21 @@ export class SearchEngine {
           queryTokens,
           semanticScores: semRanked.slice(0, 10),
           lexicalScores: lexRanked.slice(0, 10),
-          reason: 'relevance_gate',
+          reason: passes ? 'relevance_gate' : 'relevance_gate',
         },
       });
     }
 
-    // ---- 7) Chronological ordering of relevant candidates (Phase 9) ----
-    // Remove loosely related newer candidates that pass the semantic/lexical
-    // floor only marginally; keep the top relevance band plus rare title/entity
-    // matches. Exact identifier guardrail results are never narrowed here.
-    const chronologyMargin = Number.isFinite(this.options.chronologyRelevanceMargin)
-      ? Math.max(0, this.options.chronologyRelevanceMargin)
-      : 0.02;
-    if (!verifiedCountryTrialListing && finalRanked.length > 1 && !hasIdentifierFilter && chronologyMargin > 0) {
-      const topRelevance = Math.max(...finalRanked.map((r) => r.score));
-      finalRanked = finalRanked.filter((r) => {
-        if (r.score >= topRelevance - chronologyMargin) return true;
-        const doc = this.docById.get(r.id);
-        return Boolean(doc && docHasTitleEvidence(doc));
-      });
+    const selectedDocs = finalRanked.slice(0, effectiveLimit).map((r) => this.docById.get(r.id)).filter(Boolean);
+    if (this.excerpts && semanticUsed && selectedDocs.length > 0) {
+      const missingChunks = selectedDocs.filter((doc) => !chunkTextsById.has(doc.document_id));
+      if (missingChunks.length > 0) {
+        try {
+          const extra = await readExcerptDocumentChunks(this.excerpts, missingChunks);
+          for (const [docId, texts] of extra) chunkTextsById.set(docId, texts);
+        } catch { /* excerpt is optional */ }
+      }
     }
-    // Newest verified source date first; undated items after dated items;
-    // equal dates keep relevance score order; then deterministic id tie-break.
-    // Verified country trial listings already have deterministic date+identity order.
-    if (!verifiedCountryTrialListing) {
-      const dateMsById = new Map();
-      const dateMsFor = (id) => {
-        if (!dateMsById.has(id)) dateMsById.set(id, verifiedDocDateMs(this.docById.get(id)));
-        return dateMsById.get(id);
-      };
-      finalRanked.sort((a, b) => {
-        const da = dateMsFor(a.id);
-        const db = dateMsFor(b.id);
-        const ha = da !== null;
-        const hb = db !== null;
-        if (ha !== hb) return ha ? -1 : 1;
-        if (ha && da !== db) return db - da;
-        if (b.score !== a.score) return b.score - a.score;
-        return byId(a, b);
-      });
-    }
-
     const results = await Promise.all(finalRanked.slice(0, effectiveLimit).map(async (r) => {
       const doc = this.docById.get(r.id);
       const result = {
@@ -748,15 +911,20 @@ export class SearchEngine {
       };
       if (doc.modified_at || doc.published_at) result.updatedAt = doc.modified_at || doc.published_at;
       if (doc.nct_ids && doc.nct_ids.length > 0) result.nctIds = doc.nct_ids;
-      // Phase 9: safe source excerpt from the best-matching verified chunk.
-      if (this.excerpts && semanticUsed) {
-        const bestChunkIdx = bestChunkByDoc.get(doc.document_id);
-        if (Number.isInteger(bestChunkIdx)) {
-          try {
-            const chunkText = await readExcerptChunk(this.excerpts, bestChunkIdx);
-            const excerpt = selectSafeExcerpt(chunkText, queryTokens);
-            if (excerpt) result.excerpt = excerpt;
-          } catch { /* excerpt is optional; fall back to description */ }
+      // Phase 9: safe answer passage from all verified chunks of this source.
+      // Chronological news / verified country trial lists are multi-card
+      // listings, not a single direct answer; skip passage selection there.
+      if (this.excerpts && semanticUsed && !chronologicalNews && !verifiedCountryTrialListing) {
+        const chunkTexts = chunkTextsById.get(doc.document_id) || [];
+        if (chunkTexts.length > 0) {
+          const excerpt = selectAnswerPassage(chunkTexts, queryFocus, {
+            locale,
+            tokenWeights: focusTokenWeights,
+            medicalContext,
+            definitionQuery: definitionIntent,
+            fallbackTokens: baseQuery.tokens,
+          });
+          if (excerpt) result.excerpt = excerpt;
         }
       }
       // Phase 4 app integration fields (only from published, verified source metadata).

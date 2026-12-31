@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-31T08:30:00.009Z",
+  "index_version": "phase9-relevance-local-v1",
+  "snapshot_dir": "local-data/index/snapshots/phase9-relevance-local-v1",
+  "loader": "loadRuntimeSnapshot (file-backed excerpts; server memory profile)",
+  "query_file": "tests/retrieval/phase9-answer-quality-queries.jsonl",
+  "queries": 120,
+  "warm": true,
+  "elapsed_ms": 5863.4,
+  "latency_ms": {
+    "min": 6.54,
+    "p50": 50.9,
+    "p95": 83.47,
+    "p99": 152.9,
+    "max": 224.46,
+    "mean": 48.84
+  },
+  "rss_mb": {
+    "start": 513,
+    "peak": 675,
+    "end": 675,
+    "heap_used_end": 144,
+    "external_end": 197
+  }
+}

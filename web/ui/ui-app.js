@@ -659,11 +659,14 @@ export async function mountSearchWidget(container, options = {}) {
     return wrap;
   }
 
-  function createCard(model) {
+  function createCard(model, isBest = false) {
     const card = createEl(doc, 'li', 'ddw-card');
     card.setAttribute('data-type', model.type);
     const top = createEl(doc, 'div', 'ddw-card__top');
     top.appendChild(createEl(doc, 'span', 'ddw-badge', model.typeLabel));
+    if (isBest) {
+      top.appendChild(createEl(doc, 'span', 'ddw-card__best', message(messages, 'bestMatchingSource')));
+    }
     if (model.isLanguageFallback) {
       top.appendChild(createEl(doc, 'span', 'ddw-card__fallback', message(messages, 'languageFallback')));
     }
@@ -739,7 +742,7 @@ export async function mountSearchWidget(container, options = {}) {
       }
       bubble.appendChild(createEl(doc, 'h2', 'ddw-sources__heading', message(messages, 'sourcesHeading')));
       const list = createEl(doc, 'ol', 'ddw-sources');
-      for (const model of reply.models) list.appendChild(createCard(model));
+      reply.models.forEach((model, index) => list.appendChild(createCard(model, index === 0)));
       bubble.appendChild(list);
       const followUpList = createFollowUpList(reply.followUps);
       if (followUpList) bubble.appendChild(followUpList);

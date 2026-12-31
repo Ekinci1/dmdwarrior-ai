@@ -145,7 +145,7 @@ test('follow-up suggestions: max 3, localized across 10 locales, derived from ve
   }
 });
 
-test('assistant reply prefers safe excerpt over description and keeps description fallback', async () => {
+test('assistant reply quotes a safe excerpt and directs to the source when no passage exists', async () => {
   const en = JSON.parse(await readFile(path.join('web', 'ui', 'locales', 'en.json'), 'utf8'));
   const base = {
     id: 'dictionary:en:exon-skipping', type: 'dictionary', locale: 'en', title: 'Exon skipping',
@@ -153,10 +153,15 @@ test('assistant reply prefers safe excerpt over description and keeps descriptio
     termName: 'Exon Skipping',
   };
   const withExcerpt = buildAssistantReply({ status: 'ok', results: [{ ...base, excerpt: 'Exon skipping restores the reading frame.' }] }, 'en', en, { query: 'What is exon skipping?' });
+  assert.equal(withExcerpt.intro, en.answerLead);
+  assert.equal(withExcerpt.bestSourceLabel, en.bestMatchingSource);
   assert.equal(withExcerpt.snippet, 'Exon skipping restores the reading frame.');
   assert.equal(withExcerpt.snippetFromExcerpt, true);
   assert.ok(withExcerpt.followUps.length <= 3);
   const withoutExcerpt = buildAssistantReply({ status: 'ok', results: [base] }, 'en', en);
-  assert.equal(withoutExcerpt.snippet, 'Short published description.');
+  assert.equal(withoutExcerpt.intro, en.answerNoPassage);
+  assert.equal(withoutExcerpt.snippet, '');
+  assert.equal(withoutExcerpt.snippetSourceId, null);
   assert.equal(withoutExcerpt.snippetFromExcerpt, false);
+  assert.equal(withoutExcerpt.models.length, 1);
 });

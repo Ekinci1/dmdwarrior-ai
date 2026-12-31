@@ -13,13 +13,14 @@ const DEFINITION_PATTERNS = [
   /tan[ıi]m[ıi]/,
   /qu[eé]\s+es/,
   /significa/,
-  /qu['’]est-ce/,
+  /qu['’]est-ce\s+(?:que|qu['’])/,
   /signifie/,
   /que\s+veut\s+dire/,
   /was\s+ist/,
   /bedeutet/,
   /o\s+que\s+[eé]/,
   /что\s+такое/,
+  /что\s+значит/,
   /означает/,
   /ما\s+(?:هو|هي)/,
   /ما\s+معنى/,
@@ -42,6 +43,8 @@ const EXON_TOOL_PATTERNS = [
 
 import { detectDrugGroups, extractExonRanges, extractNctIds } from './identifiers.js';
 import { detectCountries } from './countries.js';
+import { tokenize } from './text.js';
+import { analyzeQueryFocus } from './query-focus.js';
 
 export const QUERY_INTENTS = [
   'general_duchenne_info',
@@ -58,41 +61,26 @@ export const QUERY_INTENTS = [
   'exact_drug_treatment',
 ];
 
-export function isDefinitionQuery(query) {
+const NON_DEFINITION_CONTEXT_RE = /(?:latest|news|updates?|developments?|breaking|guidance|advice|precautions?|recommendations?|son\s+gel[ıi][şs]me|haber|g[üu]ncel|最新|新闻|进展|消息|建议|方法|怎么|如何|处理|管理|注意事项?|症状|原因|风险|预防|护理|ताज़ा|खबर|अपडेट|últimas?|noticias?|novedades?|derni[èe]res?|actualit[ée]s|neueste|nachrichten|neuigkeiten|not[íi]cias|atualiza|последн\S*\s+новост|новост|обновлен|أحدث|أخبار|تحديث)/iu;
+
+export function isDefinitionQuery(query, locale = 'en') {
   const q = String(query ?? '').toLowerCase();
-  return DEFINITION_PATTERNS.some((re) => re.test(q));
+  if (!DEFINITION_PATTERNS.some((re) => re.test(q))) return false;
+  if (NON_DEFINITION_CONTEXT_RE.test(String(query ?? ''))) return false;
+  // Generic English "what are ..." is a definition only for a single focus term
+  // (e.g. "What are corticosteroids in DMD?"), not for "What are the anesthesia
+  // precautions ...?" or "What are the latest news ...?".
+  if (/^\s*what\s+are\b/i.test(q)) {
+    const tokens = tokenize(String(query), locale);
+    return analyzeQueryFocus(String(query), locale, tokens).focusTokens.length === 1;
+  }
+  return true;
 }
 
 export function isExonToolIntent(query) {
   const q = String(query ?? '').toLowerCase();
   return EXON_TOOL_PATTERNS.some((re) => re.test(q));
 }
-
-const MEDICAL_TERM_PATTERNS = [
-  /what\s+(?:is|are|does|do|is)\b/i,
-  /\bdefine\b/i,
-  /\bmeaning\b/i,
-  /\bnedir\b/i,
-  /ne\s+demek/i,
-  /ne\s+anlama/i,
-  /tan[ıi]m[ıi]/i,
-  /qu[eé]\s+es/i,
-  /qu[eé]\s+significa/i,
-  /qu['’]est-ce/i,
-  /signifie/i,
-  /que\s+veut\s+dire/i,
-  /was\s+ist/i,
-  /was\s+bedeutet/i,
-  /o\s+que\s+[eé]/i,
-  /что\s+такое/i,
-  /что\s+значит/i,
-  /ما\s+(?:هو|هي)/i,
-  /ما\s+معنى/i,
-  /是什么|是什麼|什麽是|什么是|甚麼是/,
-  /什么意思|什麼意思/,
-  /क्या\s+है/,
-  /क्या\s+मतलब/,
-];
 
 const CLINICAL_TRIAL_PATTERNS = [
   /\bclinical\s+(?:trials?|studies|research)\b/i,
@@ -251,7 +239,7 @@ export function classifyQueryIntent(rawQuery, locale = 'en') {
   if (exactDrugs.length > 0) add('exact_drug_treatment');
   if (exactExons.length > 0) add('exon_variant');
   if (matchesAny(EXON_VARIANT_PATTERNS, lower) || isExonToolIntent(query)) add('exon_variant');
-  if (isDefinitionQuery(query) || matchesAny(MEDICAL_TERM_PATTERNS, lower)) add('medical_term');
+  if (isDefinitionQuery(query, locale)) add('medical_term');
   if (matchesAny(CLINICAL_TRIAL_PATTERNS, lower)) add('clinical_trial_search');
   if (countries.length > 0 && (matched.includes('clinical_trial_search') || /research|trial|study|center|site|çalışma|araştırma|deneme|merkez|研究|试验|परीक्षण|ट्रायल|अनुसंधान|ensayo|estudio|essai|étude|studie|ensaio|estudo|исследован|испытан|центр|تجارب|دراس/.test(lower))) {
     add('clinical_trial_search');

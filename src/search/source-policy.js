@@ -200,4 +200,4 @@ export function docVerifiedCountries(doc) {
 
 // Patient-story articles are narrowed to story-titled posts across locales (the
 // Aziz and Mark Penzes pages etc.). Only applied when the pool is non-empty.
-export const PATIENT_STORY_DOC_RE = /(?:story|stories|hik[âa]ye|öykü|historia|histoire|geschichte|hist[óo]ria|истори|قصة|قصص|حكاية|故事|कहानी|कहानिय)/iu;
+export const PATIENT_STORY_DOC_RE = /(?:(?<![\p{L}])(?:story|stories)(?![\p{L}])|hik[âa]ye|öykü|historia|histoire|geschichte|hist[óo]ria|истори|قصة|قصص|حكاية|故事|कहानी|कहानिय)/iu;

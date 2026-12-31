@@ -44,7 +44,11 @@ function dateOfDoc(doc) {
   return null;
 }
 
-function checkDateOrder(results, docById) {
+function isChronologicalCategory(category) {
+  return category === 'research_news' || category === 'country_trials' || category === 'trial_centers';
+}
+
+function checkDateOrder(results, docById, { chronological = false } = {}) {
   let prevMs = null;
   let seenUndated = false;
   const problems = [];
@@ -54,6 +58,7 @@ function checkDateOrder(results, docById) {
     if ((r.updatedAt ?? null) !== expected) {
       problems.push(`date_source_mismatch:${r.id}:public=${r.updatedAt ?? 'none'}:source=${expected ?? 'none'}`);
     }
+    if (!chronological) continue;
     if (!r.updatedAt) {
       seenUndated = true;
       continue;
@@ -131,7 +136,8 @@ function validateRow(q, response, docById) {
     }
   }
 
-  const dateProblems = checkDateOrder(results, docById);
+  const chronological = isChronologicalCategory(q.category);
+  const dateProblems = checkDateOrder(results, docById, { chronological });
   if (dateProblems.length > 0) reasons.push(...dateProblems);
 
   switch (q.expected_behavior) {
@@ -172,6 +178,7 @@ function validateRow(q, response, docById) {
     false_positives: [...new Set(falsePositives)],
     missed_relevant: [...new Set(missedRelevant)],
     date_order_ok: dateProblems.length === 0,
+    date_order_checked: chronological,
     date_problems: dateProblems,
   };
 }
@@ -240,6 +247,7 @@ async function main() {
       returned_dates: results.map((r) => r.updatedAt ?? null),
       verified_country_trials_available: trialDocIdsInCountry,
       date_order_ok: validation.date_order_ok,
+      date_order_checked: validation.date_order_checked,
       false_positives: validation.false_positives,
       missed_relevant: validation.missed_relevant,
       reasons: validation.reasons,
@@ -272,7 +280,7 @@ async function main() {
     const c = (byCategory[r.category] ??= { total: 0, passed: 0, failed: 0 });
     c.total++;
     if (r.passed) c.passed++; else c.failed++;
-    if (!r.date_order_ok) dateOrderViolations++;
+    if (r.date_order_checked && !r.date_order_ok) dateOrderViolations++;
     falsePositiveCount += r.false_positives.length;
     missedRelevantCount += r.missed_relevant.length;
   }

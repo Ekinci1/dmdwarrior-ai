@@ -144,5 +144,8 @@
     "exonTrials": "Existe-t-il des essais cliniques en cours sur le saut d’exon ?",
     "trialRecruiting": "Quels essais cliniques Duchenne recrutent ?",
     "dailyCare": "Comment les familles concernées par Duchenne peuvent-elles gérer les soins quotidiens ?"
-  }
+  },
+  "bestMatchingSource": "Source la plus pertinente",
+  "answerLead": "D'après le contenu publié de DMDWarrior :",
+  "answerNoPassage": "Je n'ai pas trouvé de passage direct sûr. Veuillez consulter la source la plus pertinente ci-dessous."
 }

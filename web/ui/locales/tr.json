@@ -144,5 +144,8 @@
     "exonTrials": "Devam eden ekzon atlama klinik araştırmaları var mı?",
     "trialRecruiting": "Hangi Duchenne klinik araştırmaları katılımcı alıyor?",
     "dailyCare": "Duchenne aileleri günlük bakımı nasıl yönetebilir?"
-  }
+  },
+  "bestMatchingSource": "En ilgili kaynak",
+  "answerLead": "DMDWarrior'ın yayımlanmış içeriğine göre:",
+  "answerNoPassage": "Güvenli bir doğrudan pasaj bulamadım. Lütfen aşağıdaki en ilgili kaynağı inceleyin."
 }

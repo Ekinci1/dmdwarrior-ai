@@ -144,5 +144,8 @@
     "exonTrials": "是否有正在进行的外显子跳跃临床试验？",
     "trialRecruiting": "哪些杜氏肌营养不良临床试验正在招募？",
     "dailyCare": "杜氏肌营养不良家庭如何管理日常护理？"
-  }
+  },
+  "bestMatchingSource": "最匹配的来源",
+  "answerLead": "根据 DMDWarrior 已发布的内容：",
+  "answerNoPassage": "未找到可安全直接引用的段落，请查看下方最匹配的来源。"
 }

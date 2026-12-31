@@ -58,14 +58,16 @@ test('truncateSourceSnippet keeps exact source wording and truncates at safe bou
   assert.ok(emojiCut.endsWith('…'));
 });
 
-test('buildAssistantReply quotes only the top published description and keeps at most 5 sources', () => {
+test('buildAssistantReply quotes only the top safe excerpt, labels the best source and keeps at most 5 cards', () => {
+  const publishedExcerpt = 'Exon skipping is a published approach. It is described in Duchenne research. ' + 'Additional context. '.repeat(30);
   const results = [
     sampleResult({
-      description: 'Exon skipping is a published approach. It is described in Duchenne research. ' + 'Additional context. '.repeat(30),
+      excerpt: publishedExcerpt,
+      description: 'A generic description that must not become the answer.',
       nctIds: ['NCT04906460'],
       updatedAt: '2026-12-17',
     }),
-    sampleResult({ id: 'article:en:second', type: 'article', title: 'Second article', description: 'Second description only.', url: 'https://dmdwarrior.com/second' }),
+    sampleResult({ id: 'article:en:second', type: 'article', title: 'Second article', description: 'Second description only.', excerpt: 'Second excerpt must not be merged.', url: 'https://dmdwarrior.com/second' }),
     sampleResult({ id: 'article:en:third', type: 'article', title: 'Third', url: 'https://dmdwarrior.com/third' }),
     sampleResult({ id: 'tool:en:fourth', type: 'tool', title: 'Fourth', url: 'https://dmdwarrior.com/fourth' }),
     sampleResult({ id: 'clinical_trial:en:fifth', type: 'clinical_trial', title: 'Fifth', url: 'https://dmdwarrior.com/fifth' }),
@@ -74,12 +76,13 @@ test('buildAssistantReply quotes only the top published description and keeps at
   ];
   const reply = buildAssistantReply({ status: 'ok', locale: 'en', mode: 'hybrid', results }, 'en', en);
   assert.equal(reply.kind, 'ok');
-  assert.equal(reply.intro, en.assistantIntro);
+  assert.equal(reply.intro, en.answerLead);
+  assert.equal(reply.bestSourceLabel, en.bestMatchingSource);
   assert.equal(reply.models.length, 5, 'maximum 5 source cards');
   assert.equal(reply.snippetSourceId, 'dictionary:en:exon-skipping');
   assert.ok(Array.from(reply.snippet).length <= SNIPPET_MAX_CODE_POINTS);
-  assert.ok(results[0].description.startsWith(reply.snippet.replace(/…$/u, '')), 'snippet is verbatim from the primary source');
-  assert.equal(reply.snippet.includes('Second description'), false, 'does not merge unrelated source descriptions');
+  assert.ok(publishedExcerpt.startsWith(reply.snippet.replace(/…$/u, '')), 'snippet is verbatim from the primary excerpt');
+  assert.equal(reply.snippet.includes('Second excerpt'), false, 'does not merge unrelated source passages');
   assert.equal(reply.models[0].typeLabel, 'Duchenne Dictionary');
   assert.deepEqual(reply.models[0].nctIds, ['NCT04906460']);
   assert.equal(reply.models.some((m) => m.url.includes('evil.example')), false);
@@ -96,8 +99,19 @@ test('buildAssistantReply handles no results, medical advice, model fallback and
 
     const one = buildAssistantReply({ status: 'ok', results: [sampleResult()] }, locale, messages);
     assert.equal(one.kind, 'ok', locale);
-    assert.equal(one.intro, messages.assistantIntro, locale);
+    assert.equal(one.intro, messages.answerNoPassage, locale);
+    assert.equal(one.bestSourceLabel, messages.bestMatchingSource, locale);
+    assert.equal(one.snippet, '', locale);
     assert.equal(one.models[0].typeLabel, messages.typeLabels.dictionary, locale);
+
+    const withPassage = buildAssistantReply({
+      status: 'ok',
+      results: [sampleResult({ excerpt: 'Exon skipping is a verified published passage in DMD.' })],
+    }, locale, messages);
+    assert.equal(withPassage.intro, messages.answerLead, locale);
+    assert.equal(withPassage.bestSourceLabel, messages.bestMatchingSource, locale);
+    assert.equal(withPassage.snippet, 'Exon skipping is a verified published passage in DMD.', locale);
+    assert.equal(withPassage.snippetFromExcerpt, true, locale);
   }
   const advice = buildAssistantReply({
     status: 'ok',
