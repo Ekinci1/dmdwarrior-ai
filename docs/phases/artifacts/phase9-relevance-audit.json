@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:42:00.518Z",
+  "generatedAt": "2026-12-31T12:51:47.337Z",
   "data_dir": "local-data",
   "index_version": "phase9-relevance-local-v1",
   "snapshot_dir": "local-data/index/snapshots/phase9-relevance-local-v1",
@@ -297,7 +297,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 132.21
+      "latency_ms": 118.18
     },
     {
       "query_id": "en-02-country_trials",
@@ -459,7 +459,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 45.5
+      "latency_ms": 51.64
     },
     {
       "query_id": "en-03-country_trials",
@@ -617,7 +617,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 65.2
+      "latency_ms": 62.98
     },
     {
       "query_id": "en-04-country_trials",
@@ -780,7 +780,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 47.89
+      "latency_ms": 44.19
     },
     {
       "query_id": "en-05-country_trials",
@@ -828,7 +828,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 17.84
+      "latency_ms": 17.9
     },
     {
       "query_id": "en-06-trial_centers",
@@ -956,7 +956,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.41
+      "latency_ms": 37.06
     },
     {
       "query_id": "en-07-trial_centers",
@@ -1062,7 +1062,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.15
+      "latency_ms": 43.96
     },
     {
       "query_id": "en-08-active_recruiting",
@@ -1173,7 +1173,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.99
+      "latency_ms": 45.75
     },
     {
       "query_id": "en-09-active_recruiting",
@@ -1343,7 +1343,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 50.56
+      "latency_ms": 49.4
     },
     {
       "query_id": "en-10-active_recruiting",
@@ -1412,7 +1412,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 37.12
+      "latency_ms": 37.99
     },
     {
       "query_id": "en-11-exact_nct",
@@ -1483,7 +1483,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.39
+      "latency_ms": 27.16
     },
     {
       "query_id": "en-12-exact_nct",
@@ -1558,7 +1558,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 18.98
+      "latency_ms": 19.54
     },
     {
       "query_id": "en-13-exact_nct",
@@ -1605,7 +1605,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 5.72
+      "latency_ms": 5.3
     },
     {
       "query_id": "en-14-drugs_treatments",
@@ -1724,7 +1724,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 51.82
+      "latency_ms": 50.72
     },
     {
       "query_id": "en-15-drugs_treatments",
@@ -1829,7 +1829,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 46.09
+      "latency_ms": 46.34
     },
     {
       "query_id": "en-16-drugs_treatments",
@@ -1975,7 +1975,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.85
+      "latency_ms": 21.97
     },
     {
       "query_id": "en-17-research_news",
@@ -2096,7 +2096,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 50.65
+      "latency_ms": 58.65
     },
     {
       "query_id": "en-18-research_news",
@@ -2218,7 +2218,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 46.24
+      "latency_ms": 52.62
     },
     {
       "query_id": "en-19-medical_term",
@@ -2278,7 +2278,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 47.66
+      "latency_ms": 52.54
     },
     {
       "query_id": "en-20-medical_term",
@@ -2338,7 +2338,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 63.72
+      "latency_ms": 62.97
     },
     {
       "query_id": "en-21-medical_term",
@@ -2398,7 +2398,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 52.55
+      "latency_ms": 69.4
     },
     {
       "query_id": "en-22-exon_deletion",
@@ -2463,7 +2463,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.66
+      "latency_ms": 15.36
     },
     {
       "query_id": "en-23-exon_deletion",
@@ -2554,7 +2554,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.94
+      "latency_ms": 15.72
     },
     {
       "query_id": "en-24-daily_care",
@@ -2605,7 +2605,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 69.53
+      "latency_ms": 76.26
     },
     {
       "query_id": "en-25-daily_care",
@@ -2662,7 +2662,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.88
+      "latency_ms": 39.92
     },
     {
       "query_id": "en-26-daily_care",
@@ -2721,7 +2721,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 29.5
+      "latency_ms": 32.91
     },
     {
       "query_id": "en-27-patient_story",
@@ -2793,7 +2793,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.82
+      "latency_ms": 22.23
     },
     {
       "query_id": "en-28-patient_story",
@@ -2872,7 +2872,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 19.8
+      "latency_ms": 33.41
     },
     {
       "query_id": "en-29-irrelevant",
@@ -2903,7 +2903,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.35
+      "latency_ms": 38.8
     },
     {
       "query_id": "en-30-ambiguous_general",
@@ -3007,7 +3007,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 36.29
+      "latency_ms": 36.76
     },
     {
       "query_id": "en-31-medical_advice",
@@ -3122,7 +3122,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 82.28
+      "latency_ms": 82.83
     },
     {
       "query_id": "tr-01-country_trials",
@@ -3285,7 +3285,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 29.93
+      "latency_ms": 35.6
     },
     {
       "query_id": "tr-02-country_trials",
@@ -3466,7 +3466,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.47
+      "latency_ms": 38.09
     },
     {
       "query_id": "tr-03-country_trials",
@@ -3628,7 +3628,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 19.95
+      "latency_ms": 16.19
     },
     {
       "query_id": "tr-04-country_trials",
@@ -3801,7 +3801,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 32.47
+      "latency_ms": 27.9
     },
     {
       "query_id": "tr-05-country_trials",
@@ -3849,7 +3849,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.92
+      "latency_ms": 8.17
     },
     {
       "query_id": "tr-06-trial_centers",
@@ -4023,7 +4023,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27.4
+      "latency_ms": 32.2
     },
     {
       "query_id": "tr-07-trial_centers",
@@ -4191,7 +4191,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 26.97
+      "latency_ms": 32.17
     },
     {
       "query_id": "tr-08-active_recruiting",
@@ -4302,7 +4302,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 37.32
+      "latency_ms": 38.69
     },
     {
       "query_id": "tr-09-active_recruiting",
@@ -4495,7 +4495,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 29.5
+      "latency_ms": 27.79
     },
     {
       "query_id": "tr-10-active_recruiting",
@@ -4574,7 +4574,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 38.14
+      "latency_ms": 42.62
     },
     {
       "query_id": "tr-11-exact_nct",
@@ -4653,7 +4653,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 11.09
+      "latency_ms": 16.35
     },
     {
       "query_id": "tr-12-exact_nct",
@@ -4735,7 +4735,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.65
+      "latency_ms": 11.71
     },
     {
       "query_id": "tr-13-exact_nct",
@@ -4782,7 +4782,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 3.79
+      "latency_ms": 4.04
     },
     {
       "query_id": "tr-14-drugs_treatments",
@@ -4904,7 +4904,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 54.36
+      "latency_ms": 55.31
     },
     {
       "query_id": "tr-15-drugs_treatments",
@@ -4995,7 +4995,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.41
+      "latency_ms": 35.72
     },
     {
       "query_id": "tr-16-drugs_treatments",
@@ -5132,7 +5132,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 36.47
+      "latency_ms": 38.95
     },
     {
       "query_id": "tr-17-research_news",
@@ -5267,7 +5267,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 49.72
+      "latency_ms": 57.89
     },
     {
       "query_id": "tr-18-research_news",
@@ -5384,7 +5384,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 72.48
+      "latency_ms": 72.04
     },
     {
       "query_id": "tr-19-medical_term",
@@ -5444,7 +5444,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 43.74
+      "latency_ms": 47.82
     },
     {
       "query_id": "tr-20-medical_term",
@@ -5504,7 +5504,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.33
+      "latency_ms": 43.85
     },
     {
       "query_id": "tr-21-medical_term",
@@ -5563,7 +5563,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 42.74
+      "latency_ms": 48.33
     },
     {
       "query_id": "tr-22-exon_deletion",
@@ -5628,7 +5628,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 17.21
+      "latency_ms": 16.62
     },
     {
       "query_id": "tr-23-exon_deletion",
@@ -5719,7 +5719,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 17.38
+      "latency_ms": 21.27
     },
     {
       "query_id": "tr-24-daily_care",
@@ -5778,7 +5778,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 57.33
+      "latency_ms": 61.74
     },
     {
       "query_id": "tr-25-daily_care",
@@ -5835,7 +5835,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 71.82
+      "latency_ms": 46.19
     },
     {
       "query_id": "tr-26-daily_care",
@@ -5894,7 +5894,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 32.51
+      "latency_ms": 47
     },
     {
       "query_id": "tr-27-patient_story",
@@ -5966,7 +5966,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.49
+      "latency_ms": 21.8
     },
     {
       "query_id": "tr-28-patient_story",
@@ -6045,7 +6045,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.12
+      "latency_ms": 21.22
     },
     {
       "query_id": "tr-29-irrelevant",
@@ -6076,7 +6076,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 36.04
+      "latency_ms": 37.51
     },
     {
       "query_id": "tr-30-ambiguous_general",
@@ -6188,7 +6188,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 68.34
+      "latency_ms": 67.8
     },
     {
       "query_id": "tr-31-medical_advice",
@@ -6251,7 +6251,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 78.12
+      "latency_ms": 78.3
     },
     {
       "query_id": "zh-01-country_trials",
@@ -6388,7 +6388,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20
+      "latency_ms": 17.33
     },
     {
       "query_id": "zh-02-country_trials",
@@ -6561,7 +6561,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 9.76
+      "latency_ms": 7.61
     },
     {
       "query_id": "zh-03-country_trials",
@@ -6735,7 +6735,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 12
+      "latency_ms": 9.65
     },
     {
       "query_id": "zh-04-country_trials",
@@ -6841,7 +6841,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 12.26
+      "latency_ms": 6.71
     },
     {
       "query_id": "zh-05-country_trials",
@@ -6889,7 +6889,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 4.59
+      "latency_ms": 1.39
     },
     {
       "query_id": "zh-06-trial_centers",
@@ -6995,7 +6995,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 7.84
+      "latency_ms": 5.64
     },
     {
       "query_id": "zh-07-trial_centers",
@@ -7101,7 +7101,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 8.66
+      "latency_ms": 6.19
     },
     {
       "query_id": "zh-08-active_recruiting",
@@ -7229,7 +7229,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 11.74
+      "latency_ms": 6.7
     },
     {
       "query_id": "zh-09-active_recruiting",
@@ -7415,7 +7415,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 9.77
+      "latency_ms": 8.04
     },
     {
       "query_id": "zh-10-active_recruiting",
@@ -7485,7 +7485,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.46
+      "latency_ms": 13.34
     },
     {
       "query_id": "zh-11-exact_nct",
@@ -7560,7 +7560,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 9.4
+      "latency_ms": 9.06
     },
     {
       "query_id": "zh-12-exact_nct",
@@ -7633,7 +7633,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 12.83
+      "latency_ms": 8.3
     },
     {
       "query_id": "zh-13-exact_nct",
@@ -7680,7 +7680,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 2.06
+      "latency_ms": 2.59
     },
     {
       "query_id": "zh-14-drugs_treatments",
@@ -7828,7 +7828,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.48
+      "latency_ms": 24.69
     },
     {
       "query_id": "zh-15-drugs_treatments",
@@ -7932,7 +7932,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 30.34
+      "latency_ms": 34.13
     },
     {
       "query_id": "zh-16-drugs_treatments",
@@ -8074,7 +8074,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 12.08
+      "latency_ms": 12.87
     },
     {
       "query_id": "zh-17-research_news",
@@ -8200,7 +8200,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27.14
+      "latency_ms": 32.31
     },
     {
       "query_id": "zh-18-research_news",
@@ -8331,7 +8331,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.44
+      "latency_ms": 22.28
     },
     {
       "query_id": "zh-19-medical_term",
@@ -8391,7 +8391,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.29
+      "latency_ms": 29.32
     },
     {
       "query_id": "zh-20-medical_term",
@@ -8451,7 +8451,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 30.2
+      "latency_ms": 33.34
     },
     {
       "query_id": "zh-21-medical_term",
@@ -8511,7 +8511,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 24.31
+      "latency_ms": 26.51
     },
     {
       "query_id": "zh-22-exon_deletion",
@@ -8576,7 +8576,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 8.31
+      "latency_ms": 8.32
     },
     {
       "query_id": "zh-23-exon_deletion",
@@ -8667,7 +8667,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 8.17
+      "latency_ms": 10.95
     },
     {
       "query_id": "zh-24-daily_care",
@@ -8726,7 +8726,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 28.26
+      "latency_ms": 32.93
     },
     {
       "query_id": "zh-25-daily_care",
@@ -8783,7 +8783,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 24.24
+      "latency_ms": 27.18
     },
     {
       "query_id": "zh-26-daily_care",
@@ -8842,7 +8842,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.49
+      "latency_ms": 23.39
     },
     {
       "query_id": "zh-27-patient_story",
@@ -8915,7 +8915,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 16.97
+      "latency_ms": 16.45
     },
     {
       "query_id": "zh-28-patient_story",
@@ -9004,7 +9004,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 16.1
+      "latency_ms": 16.91
     },
     {
       "query_id": "zh-29-irrelevant",
@@ -9035,7 +9035,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 14.06
+      "latency_ms": 14.85
     },
     {
       "query_id": "zh-30-ambiguous_general",
@@ -9095,7 +9095,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27.47
+      "latency_ms": 29.08
     },
     {
       "query_id": "zh-31-medical_advice",
@@ -9149,7 +9149,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.45
+      "latency_ms": 39.03
     },
     {
       "query_id": "hi-01-country_trials",
@@ -9307,7 +9307,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 32.73
+      "latency_ms": 39.29
     },
     {
       "query_id": "hi-02-country_trials",
@@ -9469,7 +9469,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 21.29
+      "latency_ms": 25.41
     },
     {
       "query_id": "hi-03-country_trials",
@@ -9644,7 +9644,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 16
+      "latency_ms": 16.3
     },
     {
       "query_id": "hi-04-country_trials",
@@ -9760,7 +9760,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 16.18
+      "latency_ms": 16.27
     },
     {
       "query_id": "hi-05-country_trials",
@@ -9808,7 +9808,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 8.72
+      "latency_ms": 8.98
     },
     {
       "query_id": "hi-06-trial_centers",
@@ -9974,7 +9974,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 21.86
+      "latency_ms": 20.78
     },
     {
       "query_id": "hi-07-trial_centers",
@@ -10149,7 +10149,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 19.82
+      "latency_ms": 20.76
     },
     {
       "query_id": "hi-08-active_recruiting",
@@ -10300,7 +10300,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27.78
+      "latency_ms": 29.65
     },
     {
       "query_id": "hi-09-active_recruiting",
@@ -10474,7 +10474,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 28.71
+      "latency_ms": 27.55
     },
     {
       "query_id": "hi-10-active_recruiting",
@@ -10543,7 +10543,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.32
+      "latency_ms": 23.48
     },
     {
       "query_id": "hi-11-exact_nct",
@@ -10625,7 +10625,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 7.76
+      "latency_ms": 10.02
     },
     {
       "query_id": "hi-12-exact_nct",
@@ -10696,7 +10696,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 8.52
+      "latency_ms": 7.98
     },
     {
       "query_id": "hi-13-exact_nct",
@@ -10743,7 +10743,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 3.78
+      "latency_ms": 3.29
     },
     {
       "query_id": "hi-14-drugs_treatments",
@@ -10870,7 +10870,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.14
+      "latency_ms": 27.94
     },
     {
       "query_id": "hi-15-drugs_treatments",
@@ -10961,7 +10961,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.08
+      "latency_ms": 19.74
     },
     {
       "query_id": "hi-16-drugs_treatments",
@@ -11099,7 +11099,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.47
+      "latency_ms": 15.07
     },
     {
       "query_id": "hi-17-research_news",
@@ -11216,7 +11216,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 42.79
+      "latency_ms": 47.23
     },
     {
       "query_id": "hi-18-research_news",
@@ -11340,7 +11340,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 42.91
+      "latency_ms": 43.41
     },
     {
       "query_id": "hi-19-medical_term",
@@ -11400,7 +11400,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 37.56
+      "latency_ms": 39.15
     },
     {
       "query_id": "hi-20-medical_term",
@@ -11459,7 +11459,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 31.11
+      "latency_ms": 38.91
     },
     {
       "query_id": "hi-21-medical_term",
@@ -11519,7 +11519,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.89
+      "latency_ms": 39.42
     },
     {
       "query_id": "hi-22-exon_deletion",
@@ -11584,7 +11584,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.79
+      "latency_ms": 12.4
     },
     {
       "query_id": "hi-23-exon_deletion",
@@ -11675,7 +11675,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.52
+      "latency_ms": 14.86
     },
     {
       "query_id": "hi-24-daily_care",
@@ -11734,7 +11734,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 48.09
+      "latency_ms": 50.79
     },
     {
       "query_id": "hi-25-daily_care",
@@ -11791,7 +11791,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.04
+      "latency_ms": 42.76
     },
     {
       "query_id": "hi-26-daily_care",
@@ -11850,7 +11850,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.62
+      "latency_ms": 26.55
     },
     {
       "query_id": "hi-27-patient_story",
@@ -11922,7 +11922,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 14.15
+      "latency_ms": 17.6
     },
     {
       "query_id": "hi-28-patient_story",
@@ -11988,7 +11988,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 13.51
+      "latency_ms": 12.9
     },
     {
       "query_id": "hi-29-irrelevant",
@@ -12019,7 +12019,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27.7
+      "latency_ms": 26.14
     },
     {
       "query_id": "hi-30-ambiguous_general",
@@ -12123,7 +12123,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 31.39
+      "latency_ms": 27.96
     },
     {
       "query_id": "hi-31-medical_advice",
@@ -12186,7 +12186,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 53.15
+      "latency_ms": 57.81
     },
     {
       "query_id": "es-01-country_trials",
@@ -12348,7 +12348,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 37.49
+      "latency_ms": 35.43
     },
     {
       "query_id": "es-02-country_trials",
@@ -12506,7 +12506,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 42.96
+      "latency_ms": 44.51
     },
     {
       "query_id": "es-03-country_trials",
@@ -12575,7 +12575,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 46.82
+      "latency_ms": 50.59
     },
     {
       "query_id": "es-04-country_trials",
@@ -12738,7 +12738,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 26.93
+      "latency_ms": 31.74
     },
     {
       "query_id": "es-05-country_trials",
@@ -12786,7 +12786,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 21.6
+      "latency_ms": 21.95
     },
     {
       "query_id": "es-06-trial_centers",
@@ -12855,7 +12855,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 54.49
+      "latency_ms": 56.59
     },
     {
       "query_id": "es-07-trial_centers",
@@ -13017,7 +13017,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 45.63
+      "latency_ms": 52.29
     },
     {
       "query_id": "es-08-active_recruiting",
@@ -13196,7 +13196,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 52.15
+      "latency_ms": 52.7
     },
     {
       "query_id": "es-09-active_recruiting",
@@ -13371,7 +13371,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 39.26
+      "latency_ms": 49.67
     },
     {
       "query_id": "es-10-active_recruiting",
@@ -13440,7 +13440,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 44.83
+      "latency_ms": 52.45
     },
     {
       "query_id": "es-11-exact_nct",
@@ -13513,7 +13513,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 11.18
+      "latency_ms": 17.09
     },
     {
       "query_id": "es-12-exact_nct",
@@ -13592,7 +13592,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 12.99
+      "latency_ms": 21
     },
     {
       "query_id": "es-13-exact_nct",
@@ -13639,7 +13639,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 3.63
+      "latency_ms": 7.6
     },
     {
       "query_id": "es-14-drugs_treatments",
@@ -13761,7 +13761,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 58.38
+      "latency_ms": 84.4
     },
     {
       "query_id": "es-15-drugs_treatments",
@@ -13852,7 +13852,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 30.37
+      "latency_ms": 33.38
     },
     {
       "query_id": "es-16-drugs_treatments",
@@ -13990,7 +13990,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 28.38
+      "latency_ms": 39.72
     },
     {
       "query_id": "es-17-research_news",
@@ -14121,7 +14121,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 69.34
+      "latency_ms": 98.02
     },
     {
       "query_id": "es-18-research_news",
@@ -14238,7 +14238,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 100.34
+      "latency_ms": 129.22
     },
     {
       "query_id": "es-19-medical_term",
@@ -14298,7 +14298,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 52.1
+      "latency_ms": 90.64
     },
     {
       "query_id": "es-20-medical_term",
@@ -14357,7 +14357,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.28
+      "latency_ms": 59.97
     },
     {
       "query_id": "es-21-medical_term",
@@ -14417,7 +14417,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 48.16
+      "latency_ms": 68.85
     },
     {
       "query_id": "es-22-exon_deletion",
@@ -14482,7 +14482,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 16.81
+      "latency_ms": 25.93
     },
     {
       "query_id": "es-23-exon_deletion",
@@ -14573,7 +14573,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 18.77
+      "latency_ms": 26.72
     },
     {
       "query_id": "es-24-daily_care",
@@ -14632,7 +14632,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 44.23
+      "latency_ms": 61.47
     },
     {
       "query_id": "es-25-daily_care",
@@ -14689,7 +14689,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 42.87
+      "latency_ms": 49.74
     },
     {
       "query_id": "es-26-daily_care",
@@ -14748,7 +14748,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.95
+      "latency_ms": 39.84
     },
     {
       "query_id": "es-27-patient_story",
@@ -14820,7 +14820,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.78
+      "latency_ms": 28.13
     },
     {
       "query_id": "es-28-patient_story",
@@ -14907,7 +14907,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 25.88
+      "latency_ms": 35
     },
     {
       "query_id": "es-29-irrelevant",
@@ -14938,7 +14938,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 45.21
+      "latency_ms": 52.23
     },
     {
       "query_id": "es-30-ambiguous_general",
@@ -15042,7 +15042,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 32.4
+      "latency_ms": 39.61
     },
     {
       "query_id": "es-31-medical_advice",
@@ -15105,7 +15105,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 70.93
+      "latency_ms": 80.22
     },
     {
       "query_id": "fr-01-country_trials",
@@ -15277,7 +15277,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 36.11
+      "latency_ms": 35.5
     },
     {
       "query_id": "fr-02-country_trials",
@@ -15451,7 +15451,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27.95
+      "latency_ms": 30.99
     },
     {
       "query_id": "fr-03-country_trials",
@@ -15619,7 +15619,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.24
+      "latency_ms": 22
     },
     {
       "query_id": "fr-04-country_trials",
@@ -15785,7 +15785,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 28.48
+      "latency_ms": 31.13
     },
     {
       "query_id": "fr-05-country_trials",
@@ -15833,7 +15833,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.23
+      "latency_ms": 22.24
     },
     {
       "query_id": "fr-06-trial_centers",
@@ -16007,7 +16007,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.51
+      "latency_ms": 24.69
     },
     {
       "query_id": "fr-07-trial_centers",
@@ -16175,7 +16175,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27.02
+      "latency_ms": 31.96
     },
     {
       "query_id": "fr-08-active_recruiting",
@@ -16333,7 +16333,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.83
+      "latency_ms": 39.01
     },
     {
       "query_id": "fr-09-active_recruiting",
@@ -16519,7 +16519,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.15
+      "latency_ms": 34.24
     },
     {
       "query_id": "fr-10-active_recruiting",
@@ -16588,7 +16588,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 37.95
+      "latency_ms": 38.71
     },
     {
       "query_id": "fr-11-exact_nct",
@@ -16659,7 +16659,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 8.57
+      "latency_ms": 13.28
     },
     {
       "query_id": "fr-12-exact_nct",
@@ -16734,7 +16734,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 9.1
+      "latency_ms": 8.73
     },
     {
       "query_id": "fr-13-exact_nct",
@@ -16781,7 +16781,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 3
+      "latency_ms": 3.84
     },
     {
       "query_id": "fr-14-drugs_treatments",
@@ -16899,7 +16899,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 48.09
+      "latency_ms": 50.7
     },
     {
       "query_id": "fr-15-drugs_treatments",
@@ -16991,7 +16991,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 24.13
+      "latency_ms": 30.88
     },
     {
       "query_id": "fr-16-drugs_treatments",
@@ -17134,7 +17134,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 24.38
+      "latency_ms": 27.01
     },
     {
       "query_id": "fr-17-research_news",
@@ -17265,7 +17265,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 71.94
+      "latency_ms": 83
     },
     {
       "query_id": "fr-18-research_news",
@@ -17380,7 +17380,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 103.66
+      "latency_ms": 136.68
     },
     {
       "query_id": "fr-19-medical_term",
@@ -17440,7 +17440,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 49.49
+      "latency_ms": 65.7
     },
     {
       "query_id": "fr-20-medical_term",
@@ -17499,7 +17499,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 169.8
+      "latency_ms": 217.48
     },
     {
       "query_id": "fr-21-medical_term",
@@ -17559,7 +17559,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.48
+      "latency_ms": 57.23
     },
     {
       "query_id": "fr-22-exon_deletion",
@@ -17624,7 +17624,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.52
+      "latency_ms": 20.91
     },
     {
       "query_id": "fr-23-exon_deletion",
@@ -17715,7 +17715,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 18.33
+      "latency_ms": 20.27
     },
     {
       "query_id": "fr-24-daily_care",
@@ -17766,7 +17766,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 61.33
+      "latency_ms": 78.18
     },
     {
       "query_id": "fr-25-daily_care",
@@ -17823,7 +17823,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 45.94
+      "latency_ms": 56.03
     },
     {
       "query_id": "fr-26-daily_care",
@@ -17882,7 +17882,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 36.13
+      "latency_ms": 41.93
     },
     {
       "query_id": "fr-27-patient_story",
@@ -17954,7 +17954,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 17.78
+      "latency_ms": 23.21
     },
     {
       "query_id": "fr-28-patient_story",
@@ -18033,7 +18033,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 23.27
+      "latency_ms": 27.73
     },
     {
       "query_id": "fr-29-irrelevant",
@@ -18064,7 +18064,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 25.55
+      "latency_ms": 30.83
     },
     {
       "query_id": "fr-30-ambiguous_general",
@@ -18168,7 +18168,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 32.97
+      "latency_ms": 38.92
     },
     {
       "query_id": "fr-31-medical_advice",
@@ -18231,7 +18231,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 70.56
+      "latency_ms": 82.08
     },
     {
       "query_id": "de-01-country_trials",
@@ -18412,7 +18412,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 30.16
+      "latency_ms": 29.06
     },
     {
       "query_id": "de-02-country_trials",
@@ -18581,7 +18581,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 23.18
+      "latency_ms": 26.33
     },
     {
       "query_id": "de-03-country_trials",
@@ -18654,7 +18654,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 13.26
+      "latency_ms": 15.51
     },
     {
       "query_id": "de-04-country_trials",
@@ -18817,7 +18817,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 16.5
+      "latency_ms": 18.58
     },
     {
       "query_id": "de-05-country_trials",
@@ -18865,7 +18865,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 25.19
+      "latency_ms": 25.32
     },
     {
       "query_id": "de-06-trial_centers",
@@ -18935,7 +18935,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 13.85
+      "latency_ms": 17.32
     },
     {
       "query_id": "de-07-trial_centers",
@@ -19010,7 +19010,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.92
+      "latency_ms": 13.48
     },
     {
       "query_id": "de-08-active_recruiting",
@@ -19122,7 +19122,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.8
+      "latency_ms": 36.91
     },
     {
       "query_id": "de-09-active_recruiting",
@@ -19297,7 +19297,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.57
+      "latency_ms": 24.46
     },
     {
       "query_id": "de-10-active_recruiting",
@@ -19366,7 +19366,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 34.38
+      "latency_ms": 37.71
     },
     {
       "query_id": "de-11-exact_nct",
@@ -19445,7 +19445,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.8
+      "latency_ms": 12.49
     },
     {
       "query_id": "de-12-exact_nct",
@@ -19527,7 +19527,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 13.96
+      "latency_ms": 15.53
     },
     {
       "query_id": "de-13-exact_nct",
@@ -19574,7 +19574,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 2.64
+      "latency_ms": 5.35
     },
     {
       "query_id": "de-14-drugs_treatments",
@@ -19695,7 +19695,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 38.61
+      "latency_ms": 48.67
     },
     {
       "query_id": "de-15-drugs_treatments",
@@ -19787,7 +19787,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 25.56
+      "latency_ms": 29.14
     },
     {
       "query_id": "de-16-drugs_treatments",
@@ -19925,7 +19925,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 31.56
+      "latency_ms": 34.18
     },
     {
       "query_id": "de-17-research_news",
@@ -20040,7 +20040,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 69.6
+      "latency_ms": 88.69
     },
     {
       "query_id": "de-18-research_news",
@@ -20160,7 +20160,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 59.12
+      "latency_ms": 75.24
     },
     {
       "query_id": "de-19-medical_term",
@@ -20220,7 +20220,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 43.99
+      "latency_ms": 50.23
     },
     {
       "query_id": "de-20-medical_term",
@@ -20280,7 +20280,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 36.64
+      "latency_ms": 46.92
     },
     {
       "query_id": "de-21-medical_term",
@@ -20340,7 +20340,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 46.68
+      "latency_ms": 50.03
     },
     {
       "query_id": "de-22-exon_deletion",
@@ -20405,7 +20405,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 17.26
+      "latency_ms": 17.84
     },
     {
       "query_id": "de-23-exon_deletion",
@@ -20496,7 +20496,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.55
+      "latency_ms": 24.72
     },
     {
       "query_id": "de-24-daily_care",
@@ -20555,7 +20555,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 43.77
+      "latency_ms": 45.11
     },
     {
       "query_id": "de-25-daily_care",
@@ -20612,7 +20612,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 38.49
+      "latency_ms": 40.72
     },
     {
       "query_id": "de-26-daily_care",
@@ -20671,7 +20671,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 28.73
+      "latency_ms": 25.98
     },
     {
       "query_id": "de-27-patient_story",
@@ -20743,7 +20743,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 23.3
+      "latency_ms": 22.76
     },
     {
       "query_id": "de-28-patient_story",
@@ -20830,7 +20830,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 24.25
+      "latency_ms": 22.14
     },
     {
       "query_id": "de-29-irrelevant",
@@ -20861,7 +20861,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 24.1
+      "latency_ms": 25.78
     },
     {
       "query_id": "de-30-ambiguous_general",
@@ -20965,7 +20965,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 34.17
+      "latency_ms": 36.18
     },
     {
       "query_id": "de-31-medical_advice",
@@ -21028,7 +21028,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 61.71
+      "latency_ms": 66.1
     },
     {
       "query_id": "pt-01-country_trials",
@@ -21191,7 +21191,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 30.89
+      "latency_ms": 29.15
     },
     {
       "query_id": "pt-02-country_trials",
@@ -21349,7 +21349,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.05
+      "latency_ms": 37.28
     },
     {
       "query_id": "pt-03-country_trials",
@@ -21511,7 +21511,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 31.41
+      "latency_ms": 30.7
     },
     {
       "query_id": "pt-04-country_trials",
@@ -21692,7 +21692,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.44
+      "latency_ms": 24.48
     },
     {
       "query_id": "pt-05-country_trials",
@@ -21740,7 +21740,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 17.33
+      "latency_ms": 18.15
     },
     {
       "query_id": "pt-06-trial_centers",
@@ -21902,7 +21902,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 38.66
+      "latency_ms": 37.37
     },
     {
       "query_id": "pt-07-trial_centers",
@@ -22060,7 +22060,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 50.29
+      "latency_ms": 50.5
     },
     {
       "query_id": "pt-08-active_recruiting",
@@ -22239,7 +22239,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.91
+      "latency_ms": 44.15
     },
     {
       "query_id": "pt-09-active_recruiting",
@@ -22409,7 +22409,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.11
+      "latency_ms": 42.98
     },
     {
       "query_id": "pt-10-active_recruiting",
@@ -22478,7 +22478,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.38
+      "latency_ms": 43
     },
     {
       "query_id": "pt-11-exact_nct",
@@ -22553,7 +22553,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 8.33
+      "latency_ms": 12.7
     },
     {
       "query_id": "pt-12-exact_nct",
@@ -22626,7 +22626,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 7.98
+      "latency_ms": 10.53
     },
     {
       "query_id": "pt-13-exact_nct",
@@ -22673,7 +22673,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 3.05
+      "latency_ms": 3.37
     },
     {
       "query_id": "pt-14-drugs_treatments",
@@ -22795,7 +22795,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 51.88
+      "latency_ms": 64.45
     },
     {
       "query_id": "pt-15-drugs_treatments",
@@ -22886,7 +22886,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 26.98
+      "latency_ms": 32.31
     },
     {
       "query_id": "pt-16-drugs_treatments",
@@ -23024,7 +23024,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 32.13
+      "latency_ms": 29.67
     },
     {
       "query_id": "pt-17-research_news",
@@ -23147,7 +23147,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 59.99
+      "latency_ms": 68.23
     },
     {
       "query_id": "pt-18-research_news",
@@ -23264,7 +23264,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 99.05
+      "latency_ms": 90.79
     },
     {
       "query_id": "pt-19-medical_term",
@@ -23323,7 +23323,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 44.01
+      "latency_ms": 49.1
     },
     {
       "query_id": "pt-20-medical_term",
@@ -23382,7 +23382,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 39.37
+      "latency_ms": 42.16
     },
     {
       "query_id": "pt-21-medical_term",
@@ -23442,7 +23442,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 49.68
+      "latency_ms": 51.48
     },
     {
       "query_id": "pt-22-exon_deletion",
@@ -23507,7 +23507,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 14.93
+      "latency_ms": 14.98
     },
     {
       "query_id": "pt-23-exon_deletion",
@@ -23598,7 +23598,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 18.98
+      "latency_ms": 14.9
     },
     {
       "query_id": "pt-24-daily_care",
@@ -23649,7 +23649,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 52.24
+      "latency_ms": 54.89
     },
     {
       "query_id": "pt-25-daily_care",
@@ -23706,7 +23706,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 45.54
+      "latency_ms": 43.44
     },
     {
       "query_id": "pt-26-daily_care",
@@ -23765,7 +23765,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 28.18
+      "latency_ms": 26.09
     },
     {
       "query_id": "pt-27-patient_story",
@@ -23837,7 +23837,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 21.72
+      "latency_ms": 20.48
     },
     {
       "query_id": "pt-28-patient_story",
@@ -23924,7 +23924,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27
+      "latency_ms": 24.48
     },
     {
       "query_id": "pt-29-irrelevant",
@@ -23955,7 +23955,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 38.91
+      "latency_ms": 42.56
     },
     {
       "query_id": "pt-30-ambiguous_general",
@@ -24059,7 +24059,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 35.84
+      "latency_ms": 35.63
     },
     {
       "query_id": "pt-31-medical_advice",
@@ -24097,7 +24097,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 73.69
+      "latency_ms": 77.6
     },
     {
       "query_id": "ru-01-country_trials",
@@ -24166,7 +24166,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 27.62
+      "latency_ms": 32.78
     },
     {
       "query_id": "ru-02-country_trials",
@@ -24239,7 +24239,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.01
+      "latency_ms": 18.96
     },
     {
       "query_id": "ru-03-country_trials",
@@ -24308,7 +24308,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.69
+      "latency_ms": 17.43
     },
     {
       "query_id": "ru-04-country_trials",
@@ -24378,7 +24378,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 28.76
+      "latency_ms": 29.93
     },
     {
       "query_id": "ru-05-country_trials",
@@ -24426,7 +24426,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 11.88
+      "latency_ms": 13.4
     },
     {
       "query_id": "ru-06-trial_centers",
@@ -24554,7 +24554,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 26.09
+      "latency_ms": 27.54
     },
     {
       "query_id": "ru-07-trial_centers",
@@ -24660,7 +24660,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 22.52
+      "latency_ms": 27.41
     },
     {
       "query_id": "ru-08-active_recruiting",
@@ -24737,7 +24737,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.09
+      "latency_ms": 35.41
     },
     {
       "query_id": "ru-09-active_recruiting",
@@ -24818,7 +24818,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 23.92
+      "latency_ms": 25.91
     },
     {
       "query_id": "ru-10-active_recruiting",
@@ -24887,7 +24887,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 30.15
+      "latency_ms": 31.62
     },
     {
       "query_id": "ru-11-exact_nct",
@@ -24969,7 +24969,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.78
+      "latency_ms": 13.12
     },
     {
       "query_id": "ru-12-exact_nct",
@@ -25040,7 +25040,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 13.57
+      "latency_ms": 17.67
     },
     {
       "query_id": "ru-13-exact_nct",
@@ -25087,7 +25087,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 3.6
+      "latency_ms": 5.08
     },
     {
       "query_id": "ru-14-drugs_treatments",
@@ -25209,7 +25209,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 37.84
+      "latency_ms": 43.99
     },
     {
       "query_id": "ru-15-drugs_treatments",
@@ -25300,7 +25300,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 21.06
+      "latency_ms": 23.4
     },
     {
       "query_id": "ru-16-drugs_treatments",
@@ -25436,7 +25436,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 19.8
+      "latency_ms": 21.3
     },
     {
       "query_id": "ru-17-research_news",
@@ -25586,7 +25586,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 67.78
+      "latency_ms": 75.49
     },
     {
       "query_id": "ru-18-research_news",
@@ -25701,7 +25701,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 71.24
+      "latency_ms": 76.47
     },
     {
       "query_id": "ru-19-medical_term",
@@ -25761,7 +25761,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 41.43
+      "latency_ms": 44.87
     },
     {
       "query_id": "ru-20-medical_term",
@@ -25820,7 +25820,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 37.69
+      "latency_ms": 40.4
     },
     {
       "query_id": "ru-21-medical_term",
@@ -25880,7 +25880,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 40.24
+      "latency_ms": 44.29
     },
     {
       "query_id": "ru-22-exon_deletion",
@@ -25945,7 +25945,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 12.28
+      "latency_ms": 12.95
     },
     {
       "query_id": "ru-23-exon_deletion",
@@ -26036,7 +26036,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 14.56
+      "latency_ms": 14.76
     },
     {
       "query_id": "ru-24-daily_care",
@@ -26095,7 +26095,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 44.87
+      "latency_ms": 44.8
     },
     {
       "query_id": "ru-25-daily_care",
@@ -26152,7 +26152,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 41.17
+      "latency_ms": 40.98
     },
     {
       "query_id": "ru-26-daily_care",
@@ -26211,7 +26211,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 31.63
+      "latency_ms": 29.27
     },
     {
       "query_id": "ru-27-patient_story",
@@ -26283,7 +26283,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 13.13
+      "latency_ms": 16.62
     },
     {
       "query_id": "ru-28-patient_story",
@@ -26362,7 +26362,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.3
+      "latency_ms": 23.49
     },
     {
       "query_id": "ru-29-irrelevant",
@@ -26393,7 +26393,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 34.13
+      "latency_ms": 35.07
     },
     {
       "query_id": "ru-30-ambiguous_general",
@@ -26497,7 +26497,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 36.04
+      "latency_ms": 32.46
     },
     {
       "query_id": "ru-31-medical_advice",
@@ -26551,7 +26551,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 56.67
+      "latency_ms": 57.46
     },
     {
       "query_id": "ar-01-country_trials",
@@ -26639,7 +26639,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 25.24
+      "latency_ms": 27.89
     },
     {
       "query_id": "ar-02-country_trials",
@@ -26720,7 +26720,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 14.81
+      "latency_ms": 14.24
     },
     {
       "query_id": "ar-03-country_trials",
@@ -26795,7 +26795,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 23.97
+      "latency_ms": 21.48
     },
     {
       "query_id": "ar-04-country_trials",
@@ -26876,7 +26876,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 18.88
+      "latency_ms": 16.02
     },
     {
       "query_id": "ar-05-country_trials",
@@ -26924,7 +26924,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.9
+      "latency_ms": 18.84
     },
     {
       "query_id": "ar-06-trial_centers",
@@ -27012,7 +27012,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.08
+      "latency_ms": 19.64
     },
     {
       "query_id": "ar-07-trial_centers",
@@ -27093,7 +27093,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 20.16
+      "latency_ms": 20.37
     },
     {
       "query_id": "ar-08-active_recruiting",
@@ -27149,7 +27149,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 17.84
+      "latency_ms": 17.63
     },
     {
       "query_id": "ar-09-active_recruiting",
@@ -27242,7 +27242,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 17.64
+      "latency_ms": 17.68
     },
     {
       "query_id": "ar-10-active_recruiting",
@@ -27311,7 +27311,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 28.31
+      "latency_ms": 26.89
     },
     {
       "query_id": "ar-11-exact_nct",
@@ -27384,7 +27384,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 7.29
+      "latency_ms": 8.18
     },
     {
       "query_id": "ar-12-exact_nct",
@@ -27463,7 +27463,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.64
+      "latency_ms": 8.01
     },
     {
       "query_id": "ar-13-exact_nct",
@@ -27510,7 +27510,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 2.52
+      "latency_ms": 2.42
     },
     {
       "query_id": "ar-14-drugs_treatments",
@@ -27633,7 +27633,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 39.75
+      "latency_ms": 38.31
     },
     {
       "query_id": "ar-15-drugs_treatments",
@@ -27702,7 +27702,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 19.68
+      "latency_ms": 20.11
     },
     {
       "query_id": "ar-16-drugs_treatments",
@@ -27846,7 +27846,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 19.08
+      "latency_ms": 23.88
     },
     {
       "query_id": "ar-17-research_news",
@@ -27957,7 +27957,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 44.33
+      "latency_ms": 48.35
     },
     {
       "query_id": "ar-18-research_news",
@@ -28073,7 +28073,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 98.84
+      "latency_ms": 102.48
     },
     {
       "query_id": "ar-19-medical_term",
@@ -28133,7 +28133,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 36.86
+      "latency_ms": 39.13
     },
     {
       "query_id": "ar-20-medical_term",
@@ -28192,7 +28192,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 34.44
+      "latency_ms": 34.41
     },
     {
       "query_id": "ar-21-medical_term",
@@ -28252,7 +28252,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 42.38
+      "latency_ms": 43.49
     },
     {
       "query_id": "ar-22-exon_deletion",
@@ -28317,7 +28317,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 9.14
+      "latency_ms": 8.21
     },
     {
       "query_id": "ar-23-exon_deletion",
@@ -28408,7 +28408,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 10.54
+      "latency_ms": 9.36
     },
     {
       "query_id": "ar-24-daily_care",
@@ -28467,7 +28467,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 37.96
+      "latency_ms": 37.26
     },
     {
       "query_id": "ar-25-daily_care",
@@ -28524,7 +28524,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 31.22
+      "latency_ms": 34.35
     },
     {
       "query_id": "ar-26-daily_care",
@@ -28583,7 +28583,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 23.2
+      "latency_ms": 27.01
     },
     {
       "query_id": "ar-27-patient_story",
@@ -28655,7 +28655,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 16.72
+      "latency_ms": 20.15
     },
     {
       "query_id": "ar-28-patient_story",
@@ -28734,7 +28734,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 15.03
+      "latency_ms": 15.78
     },
     {
       "query_id": "ar-29-irrelevant",
@@ -28765,7 +28765,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 24.6
+      "latency_ms": 26.93
     },
     {
       "query_id": "ar-30-ambiguous_general",
@@ -28817,7 +28817,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 33.76
+      "latency_ms": 32.11
     },
     {
       "query_id": "ar-31-medical_advice",
@@ -28880,7 +28880,7 @@
       "missed_relevant": [],
       "reasons": [],
       "passed": true,
-      "latency_ms": 54.75
+      "latency_ms": 60.35
     }
   ]
 }

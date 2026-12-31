@@ -22,7 +22,7 @@ function constantVector() {
   return v;
 }
 
-function buildEngine(docs, { embedder = { async embedQueries(texts) { return texts.map(constantVector); } }, options = {} } = {}) {
+function buildEngine(docs, { embedder = { async embedQueries(texts) { return texts.map(constantVector); } }, options = {}, excerptsFor = null } = {}) {
   const normalizedDocs = docs.map((d, i) => ({ ...d, chunk_start: i, chunk_count: 1 }));
   const chunkTexts = normalizedDocs.map((d) => d.chunk_text ?? `${d.title} ${d.description}`);
   const chunks = normalizedDocs.map((d, i) => ({
@@ -36,7 +36,20 @@ function buildEngine(docs, { embedder = { async embedQueries(texts) { return tex
   };
   const vectors = new Float32Array(normalizedDocs.length * DIM);
   for (let i = 0; i < normalizedDocs.length; i++) vectors[i * DIM] = 1;
-  return new SearchEngine({ manifest, documents: normalizedDocs, chunks, vectors, lexical }, {
+  let excerpts = null;
+  if (excerptsFor) {
+    const buffers = [];
+    const offsets = [];
+    let cursor = 0;
+    for (const d of normalizedDocs) {
+      const buf = Buffer.from(excerptsFor(d) ?? '', 'utf8');
+      offsets.push([cursor, buf.length]);
+      buffers.push(buf);
+      cursor += buf.length;
+    }
+    excerpts = { offsets, buffer: Buffer.concat(buffers) };
+  }
+  return new SearchEngine({ manifest, documents: normalizedDocs, chunks, vectors, lexical, excerpts }, {
     embedder,
     options: {
       semanticMin: 0.5, semanticMinByLocale: {}, relativeGap: 0.5,
@@ -170,4 +183,29 @@ test('canonical concept vector cache is bounded, model-keyed and never stores ra
   await engine._conceptVectorsFor(['learning disabilities', 'learning difficulties', 'dyslexia'], 'en');
   assert.ok(engine.conceptCacheStats().size <= 2);
   assert.equal(engine.conceptCacheStats().max, 2);
+});
+
+test('single-concept queries accept body-text evidence while multi-concept queries require title/description evidence per family', async () => {
+  const learning = makeDoc({
+    document_id: 'article:en:learning', source_id: 'learning-disabilities-in-duchenne-muscular-dystrophy',
+    locale: 'en', translation_group_id: 'article:en:learning', url: 'https://dmdwarrior.com/learning-disabilities/',
+    title: 'Learning Disabilities in Duchenne Muscular Dystrophy',
+    description: 'Learning difficulties, dyslexia and dysgraphia in Duchenne.',
+  });
+  const walkingChunkOnly = makeDoc({
+    document_id: 'article:en:signs', source_id: 'signs-of-duchenne-muscular-dystrophy',
+    locale: 'en', translation_group_id: 'article:en:signs', url: 'https://dmdwarrior.com/signs-of-dmd/',
+    title: 'Signs of Duchenne Muscular Dystrophy', description: 'Early signs to watch for.',
+    chunk_text: 'Early signs include difficulty walking, running, or climbing stairs.',
+  });
+  const engine = buildEngine([learning, walkingChunkOnly], {
+    options: { semanticMin: 0 },
+    excerptsFor: (d) => d.chunk_text ?? `${d.title} ${d.description}`,
+  });
+  const walking = await engine.search('walking difficulty', { locale: 'en', limit: 5 });
+  assert.equal(walking.status, 'ok');
+  assert.ok(walking.results.some((r) => r.id === 'article:en:signs'));
+  const multi = await engine.search('learning difficulties and walking difficulty', { locale: 'en', limit: 5 });
+  assert.ok(multi.results.some((r) => r.id === 'article:en:learning'));
+  assert.equal(multi.results.some((r) => r.id === 'article:en:signs'), false);
 });

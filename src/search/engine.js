@@ -886,9 +886,10 @@ export class SearchEngine {
           const chunkConceptEv = (!hasTitleDescConcept && conceptChunkScanIds.has(doc.document_id) && chunkTexts.length > 0)
             ? conceptMatcher.scoreText(chunkTexts.filter(Boolean).join('\n'))
             : { families: {}, anyHit: false };
+          const singleFamilyQuery = conceptInfo.families.length === 1;
           conceptFamilies = conceptInfo.families.map((root) => ({
             root,
-            ...combineFamilyEvidence(conceptTitleEv, descConceptEv, chunkConceptEv, root),
+            ...combineFamilyEvidence(conceptTitleEv, descConceptEv, chunkConceptEv, root, { singleFamily: singleFamilyQuery }),
           }));
           conceptBest = conceptFamilies.reduce((max, f) => Math.max(max, f.score), 0);
           conceptTitleHit = conceptFamilies.some((f) => f.titleHit);

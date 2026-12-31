@@ -1241,7 +1241,7 @@ function buildConceptMatcher(conceptInfo, loc) {
   };
 }
 
-export function combineFamilyEvidence(titleEv, descEv, chunkEv, root) {
+export function combineFamilyEvidence(titleEv, descEv, chunkEv, root, { singleFamily = false } = {}) {
   const t = titleEv?.families?.[root];
   const d = descEv?.families?.[root];
   const c = chunkEv?.families?.[root];
@@ -1251,9 +1251,16 @@ export function combineFamilyEvidence(titleEv, descEv, chunkEv, root) {
   const cScore = c?.score || 0;
   const concepts = [...new Set([...(t?.concepts || []), ...(d?.concepts || []), ...(c?.concepts || [])])];
   const canonicalTitleHit = Boolean(t?.canonical);
+  // For a single-concept query, body-text evidence is enough to pass
+  // conceptMinEvidence (e.g. "difficulty walking" in DMD signs pages). For
+  // multi-concept queries, body-only mentions of a secondary concept are too
+  // noisy; require title/description evidence for each requested family.
+  const score = singleFamily
+    ? 0.50 * tScore + 0.15 * dScore + 0.35 * cScore
+    : 0.55 * tScore + 0.20 * dScore + 0.25 * cScore;
   return {
     hit: true,
-    score: Math.min(1, 0.55 * tScore + 0.20 * dScore + 0.25 * cScore),
+    score: Math.min(1, score),
     titleHit: tScore > 0,
     descHit: dScore > 0,
     chunkHit: cScore > 0,
