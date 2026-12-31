@@ -1,0 +1,788 @@
+{
+  "generatedAt": "2026-12-31T08:34:49.334Z",
+  "baseUrl": "https://ai.dmdwarrior.com",
+  "index_version": "live-20261231T063806Z",
+  "summary": {
+    "checks": 49,
+    "passed": 49,
+    "failed": 0,
+    "allPass": true
+  },
+  "byCategory": {
+    "circumcision": {
+      "total": 10,
+      "pass": 10,
+      "p1": 10,
+      "locales": [
+        "en",
+        "tr",
+        "zh",
+        "hi",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "ru",
+        "ar"
+      ]
+    },
+    "swimming": {
+      "total": 10,
+      "pass": 10,
+      "p1": 10,
+      "locales": [
+        "en",
+        "tr",
+        "zh",
+        "hi",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "ru",
+        "ar"
+      ]
+    },
+    "anesthesia": {
+      "total": 10,
+      "pass": 10,
+      "p1": 10,
+      "locales": [
+        "en",
+        "tr",
+        "zh",
+        "hi",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "ru",
+        "ar"
+      ]
+    },
+    "nutrition": {
+      "total": 10,
+      "pass": 10,
+      "p1": 10,
+      "locales": [
+        "en",
+        "tr",
+        "zh",
+        "hi",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "ru",
+        "ar"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "quality:aqd-en-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:en:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:en:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-en-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:en:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:en:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-en-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:en:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:en:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-en-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:en:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:en:nutrition-in-duchenne"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-tr-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:tr:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:tr:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-tr-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:tr:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:tr:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-tr-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:tr:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:tr:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-tr-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:tr:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:tr:nutrition-in-duchenne"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-zh-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:zh:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:zh:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-zh-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:zh:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:zh:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-zh-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:zh:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:zh:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-zh-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:zh:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:zh:nutrition-in-duchenne"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-hi-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:hi:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:hi:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-hi-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:hi:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:hi:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-hi-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:hi:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:hi:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 0,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-hi-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:hi:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:hi:nutrition-in-duchenne"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-es-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:es:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:es:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-es-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:es:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:es:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-es-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:es:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:es:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-es-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:es:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:es:nutrition-in-duchenne"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-fr-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:fr:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:fr:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-fr-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:fr:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:fr:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-fr-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:fr:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:fr:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-fr-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:fr:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:fr:nutrition-in-duchenne"
+        ],
+        "excerpts": 0,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-de-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:de:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:de:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 0,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-de-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:de:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:de:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-de-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:de:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:de:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-de-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:de:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:de:nutrition-in-duchenne"
+        ],
+        "excerpts": 0,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-pt-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:pt:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:pt:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-pt-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:pt:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:pt:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-pt-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:pt:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:pt:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-pt-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:pt:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:pt:nutrition-in-duchenne"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-ru-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:ru:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:ru:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-ru-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:ru:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:ru:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-ru-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:ru:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:ru:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 0,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-ru-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:ru:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:ru:nutrition-in-duchenne"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-ar-01-circumcision",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:ar:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:ar:circumcision-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-ar-02-swimming",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:ar:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "expected": [
+          "article:ar:hydrotherapy-in-duchenne-muscular-dystrophy"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-ar-04-anesthesia",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:ar:dmd-surgery-anesthesia"
+        ],
+        "expected": [
+          "article:ar:dmd-surgery-anesthesia"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "quality:aqd-ar-05-nutrition",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "ids": [
+          "article:ar:nutrition-in-duchenne"
+        ],
+        "expected": [
+          "article:ar:nutrition-in-duchenne"
+        ],
+        "excerpts": 1,
+        "issues": []
+      }
+    },
+    {
+      "name": "news:chronological:en",
+      "ok": true,
+      "detail": {
+        "count": 5,
+        "dates": [
+          "2026-12-29T18:56:40.000Z",
+          "2026-12-24T16:13:37.000Z",
+          "2026-12-21T06:03:06.000Z",
+          "2026-12-17T14:52:43.000Z",
+          "2026-12-16T08:35:13.000Z"
+        ]
+      }
+    },
+    {
+      "name": "news:chronological:tr",
+      "ok": true,
+      "detail": {
+        "count": 5,
+        "dates": [
+          "2026-12-21T06:03:06.000Z",
+          "2026-12-14",
+          "2026-10-26T11:47:38.000Z",
+          "2026-10-20T08:06:13.000Z",
+          "2026-09-29T07:15:07.000Z"
+        ]
+      }
+    },
+    {
+      "name": "multi:patient-stories:en",
+      "ok": true,
+      "detail": {
+        "count": 2,
+        "ids": [
+          "article:en:the-story-of-mark-penzes-dmd-warrior-from-hungary",
+          "article:en:the-story-of-aziz-dmd-warrior-from-turkey"
+        ]
+      }
+    },
+    {
+      "name": "multi:patient-stories:tr",
+      "ok": true,
+      "detail": {
+        "count": 2,
+        "ids": [
+          "article:tr:the-story-of-mark-penzes-dmd-warrior-from-hungary",
+          "article:tr:the-story-of-aziz-dmd-warrior-from-turkey"
+        ]
+      }
+    },
+    {
+      "name": "multi:exon-skipping:keyword",
+      "ok": true,
+      "detail": {
+        "count": 5,
+        "ids": [
+          "article:en:what-is-exon-skipping-and-how-does-it-work",
+          "article:en:one-time-gene-therapies-or-exon-skipping-therapies-which-may-be-better-for-duchenne-muscular-dystrophy-dmd-today",
+          "article:en:next-generation-exon-skipping-therapies-for-duchenne-muscular-dystrophy",
+          "dictionary:en:exon-skipping",
+          "article:en:sarepta-dmd-exon-skipping-therapies-fail-confirmatory-study-stock-price-down"
+        ]
+      }
+    },
+    {
+      "name": "multi:nutrition:keyword",
+      "ok": true,
+      "detail": {
+        "count": 2,
+        "ids": [
+          "article:en:nutrition-in-duchenne",
+          "article:en:nutraceuticals-for-duchenne-muscular-dystrophy"
+        ]
+      }
+    },
+    {
+      "name": "irrelevant:no-results",
+      "ok": true,
+      "detail": {
+        "status": "no_results",
+        "count": 0
+      }
+    },
+    {
+      "name": "medical-advice:notice-and-safety",
+      "ok": true,
+      "detail": {
+        "http": 200,
+        "notice": true,
+        "issues": []
+      }
+    },
+    {
+      "name": "health:expected-snapshot-model",
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "service": "dmdwarrior-ai",
+        "index_version": "live-20261231T063806Z",
+        "documents": 9030,
+        "chunks": 40736,
+        "mode": "hybrid",
+        "modelReady": true
+      }
+    }
+  ]
+}
