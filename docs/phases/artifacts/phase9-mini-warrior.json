@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T13:40:51.967Z",
+  "generatedAt": "2026-12-31T15:02:32.152Z",
   "browser": "chrome.exe",
-  "baseUrl": "http://127.0.0.1:50736",
+  "baseUrl": "http://127.0.0.1:57994",
   "states": [
     "idle",
     "processing",
@@ -13,12 +13,18 @@
   ],
   "asset": {
     "path": "/ui/brand/mini-warrior-ai-512.png",
+    "eyesSpritePath": "/ui/brand/mini-warrior-ai-eyes-sprite.png",
     "fallbackPath": "/ui/brand/assistant-64.png",
     "width": 512,
     "height": 512,
     "colorType": 6,
     "bytes": 289969,
     "gzipBytes": 289895,
+    "eyesSpriteWidth": 1536,
+    "eyesSpriteHeight": 512,
+    "eyesSpriteColorType": 6,
+    "eyesSpriteBytes": 19327,
+    "eyesSpriteSha256": "dd735b24856e90e98bc613935f64707b3ca8498e8a75831dfd5b4faa96029260",
     "originalWidth": 1254,
     "originalHeight": 1254,
     "originalBytes": 1587746,
@@ -42,6 +48,14 @@
       }
     },
     {
+      "name": "asset:eyes-sprite-served",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "bytes": 19327
+      }
+    },
+    {
       "name": "asset:fallback-preserved",
       "ok": true,
       "detail": {
@@ -53,6 +67,618 @@
       "ok": true,
       "detail": {
         "status": 200
+      }
+    },
+    {
+      "name": "homepage:hero-desktop-layout",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "welcomeHidden": false,
+        "conversationAvatars": 0,
+        "rect": {
+          "left": 393.328125,
+          "right": 489.328125,
+          "top": 461.0281677246094,
+          "bottom": 557.0281982421875,
+          "width": 96,
+          "height": 96.00003051757812,
+          "centerX": 441.328125,
+          "centerY": 509.02818298339844
+        },
+        "titleRect": {
+          "left": 505.328125,
+          "right": 886.671875,
+          "top": 489.8276672363281,
+          "bottom": 528.21826171875,
+          "width": 381.34375,
+          "height": 38.390594482421875,
+          "centerX": 696,
+          "centerY": 509.02296447753906
+        },
+        "titleText": "How can I help you today?",
+        "welcomeRect": {
+          "left": 142,
+          "right": 1138,
+          "top": 423.0307922363281,
+          "bottom": 1007.9057922363281,
+          "width": 996,
+          "height": 584.875,
+          "centerX": 640,
+          "centerY": 715.4682922363281
+        },
+        "heroRowRect": {
+          "left": 393.328125,
+          "right": 886.671875,
+          "top": 461.0307922363281,
+          "bottom": 557.03076171875,
+          "width": 493.34375,
+          "height": 95.99996948242188,
+          "centerX": 640,
+          "centerY": 509.03077697753906
+        },
+        "root": {
+          "dir": "ltr",
+          "lang": "en",
+          "theme": "light",
+          "motionPaused": false
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "scrollWidth": 1280
+        },
+        "className": "ddw-hero-avatar ddw-hero-avatar--idle ddw-hero-avatar--active",
+        "ariaHidden": "true",
+        "dataAvatar": "mini-warrior-ai",
+        "width": "96px",
+        "height": "96px",
+        "display": "block",
+        "borderRadius": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "animationName": "ddw-hero-float",
+        "animationDuration": "4.6s",
+        "animationPlayState": "running",
+        "offscreen": false,
+        "fallback": false,
+        "unavailable": false,
+        "body": {
+          "animationName": "ddw-hero-sway",
+          "animationDuration": "6.4s",
+          "animationPlayState": "running",
+          "transform": "matrix(0.999752, -0.02267, 0.02267, 0.999752, 0, 0)"
+        },
+        "image": {
+          "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
+          "alt": "",
+          "width": 96,
+          "height": 96,
+          "naturalWidth": 512,
+          "naturalHeight": 512,
+          "complete": true,
+          "objectFit": "contain",
+          "animationName": "none"
+        },
+        "glow": {
+          "exists": true,
+          "opacity": "0.380106",
+          "animationName": "ddw-hero-glow",
+          "animationPlayState": "running",
+          "afterAnimationName": "ddw-hero-eye-light",
+          "afterOpacity": "0.340241"
+        },
+        "orbit": {
+          "exists": true,
+          "opacity": "0.68",
+          "animationName": "ddw-avatar-orbit",
+          "animationPlayState": "running",
+          "display": "block"
+        },
+        "eyes": {
+          "exists": true,
+          "animationName": "ddw-avatar-blink",
+          "animationDuration": "15s",
+          "animationPlayState": "running",
+          "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+          "backgroundSize": "300% 100%",
+          "backgroundPositionX": "0%",
+          "display": "block"
+        },
+        "pauseButton": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 555.171875,
+            "right": 724.828125,
+            "top": 567.03076171875,
+            "bottom": 603.03076171875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 585.03076171875
+          }
+        },
+        "toolbarButton": {
+          "exists": true,
+          "text": "",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "centerX": 0,
+            "centerY": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "homepage:hero-continuous-animations",
+      "ok": true,
+      "detail": {
+        "wrapper": "ddw-hero-float",
+        "body": "ddw-hero-sway",
+        "eyes": {
+          "exists": true,
+          "animationName": "ddw-avatar-blink",
+          "animationDuration": "15s",
+          "animationPlayState": "running",
+          "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+          "backgroundSize": "300% 100%",
+          "backgroundPositionX": "0%",
+          "display": "block"
+        },
+        "orbit": {
+          "exists": true,
+          "opacity": "0.68",
+          "animationName": "ddw-avatar-orbit",
+          "animationPlayState": "running",
+          "display": "block"
+        },
+        "glow": {
+          "exists": true,
+          "opacity": "0.380106",
+          "animationName": "ddw-hero-glow",
+          "animationPlayState": "running",
+          "afterAnimationName": "ddw-hero-eye-light",
+          "afterOpacity": "0.340241"
+        }
+      }
+    },
+    {
+      "name": "homepage:eye-blink-frames",
+      "ok": true,
+      "detail": {
+        "found": true,
+        "animationName": "ddw-avatar-blink",
+        "duration": 15000,
+        "iterations": null,
+        "frames": {
+          "open1": "0%",
+          "half1": "50%",
+          "closed1": "100%",
+          "half2": "50%",
+          "open2": "0%",
+          "half2nd": "50%",
+          "closed2nd": "100%",
+          "half3rd": "50%",
+          "closed3rd": "100%",
+          "open3rd": "0%"
+        }
+      }
+    },
+    {
+      "name": "homepage:pause-toggle-pauses",
+      "ok": true,
+      "detail": {
+        "button": {
+          "exists": true,
+          "text": "Resume animations",
+          "ariaLabel": "Resume animations",
+          "title": "Resume animations",
+          "pressed": "true",
+          "display": "flex",
+          "rect": {
+            "left": 547.8125,
+            "right": 732.171875,
+            "top": 560.21875,
+            "bottom": 596.21875,
+            "width": 184.359375,
+            "height": 36,
+            "centerX": 639.9921875,
+            "centerY": 578.21875
+          }
+        },
+        "states": [
+          {
+            "selector": ".ddw-hero-avatar",
+            "playState": "paused"
+          },
+          {
+            "selector": ".ddw-hero-avatar .ddw-mini-avatar__body",
+            "playState": "paused"
+          },
+          {
+            "selector": ".ddw-hero-avatar .ddw-mini-avatar__eyes",
+            "playState": "paused"
+          },
+          {
+            "selector": ".ddw-hero-avatar .ddw-mini-avatar__glow",
+            "playState": "paused"
+          },
+          {
+            "selector": ".ddw-hero-avatar .ddw-mini-avatar__orbit",
+            "playState": "paused"
+          }
+        ]
+      }
+    },
+    {
+      "name": "homepage:pause-toggle-resumes",
+      "ok": true,
+      "detail": {
+        "button": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 555.171875,
+            "right": 724.828125,
+            "top": 560.21875,
+            "bottom": 596.21875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 578.21875
+          }
+        },
+        "states": [
+          {
+            "selector": ".ddw-hero-avatar",
+            "playState": "running"
+          },
+          {
+            "selector": ".ddw-hero-avatar .ddw-mini-avatar__body",
+            "playState": "running"
+          },
+          {
+            "selector": ".ddw-hero-avatar .ddw-mini-avatar__eyes",
+            "playState": "running"
+          }
+        ]
+      }
+    },
+    {
+      "name": "homepage-hero:320",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 72,
+        "actual": {
+          "width": "72px",
+          "height": "72px"
+        },
+        "stacked": true,
+        "scrollWidth": 320,
+        "viewport": 320,
+        "heroRect": {
+          "left": 123.984375,
+          "right": 195.984375,
+          "top": 622.9605712890625,
+          "bottom": 694.9605712890625,
+          "width": 72,
+          "height": 72,
+          "centerX": 159.984375,
+          "centerY": 658.9605712890625
+        },
+        "titleRect": {
+          "left": 16.984375,
+          "right": 303,
+          "top": 702.921875,
+          "bottom": 731.71875,
+          "width": 286.015625,
+          "height": 28.796875,
+          "centerX": 159.9921875,
+          "centerY": 717.3203125
+        },
+        "pauseButton": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 75.171875,
+            "right": 244.828125,
+            "top": 741.71875,
+            "bottom": 777.71875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 160,
+            "centerY": 759.71875
+          }
+        }
+      }
+    },
+    {
+      "name": "homepage-hero:375",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 72,
+        "actual": {
+          "width": "72px",
+          "height": "72px"
+        },
+        "stacked": true,
+        "scrollWidth": 375,
+        "viewport": 375,
+        "heroRect": {
+          "left": 151.484375,
+          "right": 223.484375,
+          "top": 544.0070190429688,
+          "bottom": 616.0069580078125,
+          "width": 72,
+          "height": 71.99993896484375,
+          "centerX": 187.484375,
+          "centerY": 580.0069885253906
+        },
+        "titleRect": {
+          "left": 44.484375,
+          "right": 330.5,
+          "top": 625.25,
+          "bottom": 654.046875,
+          "width": 286.015625,
+          "height": 28.796875,
+          "centerX": 187.4921875,
+          "centerY": 639.6484375
+        },
+        "pauseButton": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 102.671875,
+            "right": 272.328125,
+            "top": 664.046875,
+            "bottom": 700.046875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 187.5,
+            "centerY": 682.046875
+          }
+        }
+      }
+    },
+    {
+      "name": "homepage-hero:768",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 84,
+        "actual": {
+          "width": "84px",
+          "height": "84px"
+        },
+        "stacked": false,
+        "scrollWidth": 768,
+        "viewport": 768,
+        "heroRect": {
+          "left": 187.90625,
+          "right": 271.90625,
+          "top": 554.5802612304688,
+          "bottom": 638.5802612304688,
+          "width": 84,
+          "height": 84,
+          "centerX": 229.90625,
+          "centerY": 596.5802612304688
+        },
+        "titleRect": {
+          "left": 287.265625,
+          "right": 580.078125,
+          "top": 588.484375,
+          "bottom": 617.96875,
+          "width": 292.8125,
+          "height": 29.484375,
+          "centerX": 433.671875,
+          "centerY": 603.2265625
+        },
+        "pauseButton": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 299.171875,
+            "right": 468.828125,
+            "top": 655.234375,
+            "bottom": 691.234375,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 384,
+            "centerY": 673.234375
+          }
+        }
+      }
+    },
+    {
+      "name": "homepage-hero:1024",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 84,
+        "actual": {
+          "width": "84px",
+          "height": "84px"
+        },
+        "stacked": false,
+        "scrollWidth": 1024,
+        "viewport": 1024,
+        "heroRect": {
+          "left": 271.328125,
+          "right": 355.328125,
+          "top": 447.2424621582031,
+          "bottom": 531.242431640625,
+          "width": 84,
+          "height": 83.99996948242188,
+          "centerX": 313.328125,
+          "centerY": 489.24244689941406
+        },
+        "titleRect": {
+          "left": 371.328125,
+          "right": 752.671875,
+          "top": 477.015625,
+          "bottom": 515.40625,
+          "width": 381.34375,
+          "height": 38.390625,
+          "centerX": 562,
+          "centerY": 496.2109375
+        },
+        "pauseButton": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 427.171875,
+            "right": 596.828125,
+            "top": 548.21875,
+            "bottom": 584.21875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 512,
+            "centerY": 566.21875
+          }
+        }
+      }
+    },
+    {
+      "name": "homepage-hero:1280",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 96,
+        "actual": {
+          "width": "96px",
+          "height": "96px"
+        },
+        "stacked": false,
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "heroRect": {
+          "left": 393.328125,
+          "right": 489.328125,
+          "top": 447.29119873046875,
+          "bottom": 543.2911987304688,
+          "width": 96,
+          "height": 96,
+          "centerX": 441.328125,
+          "centerY": 495.29119873046875
+        },
+        "titleRect": {
+          "left": 505.328125,
+          "right": 886.671875,
+          "top": 483.015625,
+          "bottom": 521.40625,
+          "width": 381.34375,
+          "height": 38.390625,
+          "centerX": 696,
+          "centerY": 502.2109375
+        },
+        "pauseButton": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 555.171875,
+            "right": 724.828125,
+            "top": 560.21875,
+            "bottom": 596.21875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 578.21875
+          }
+        }
+      }
+    },
+    {
+      "name": "homepage-hero:1920",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "expected": 96,
+        "actual": {
+          "width": "96px",
+          "height": "96px"
+        },
+        "stacked": false,
+        "scrollWidth": 1920,
+        "viewport": 1920,
+        "heroRect": {
+          "left": 713.328125,
+          "right": 809.328125,
+          "top": 447.70318603515625,
+          "bottom": 543.7031860351562,
+          "width": 96,
+          "height": 96,
+          "centerX": 761.328125,
+          "centerY": 495.70318603515625
+        },
+        "titleRect": {
+          "left": 825.328125,
+          "right": 1206.671875,
+          "top": 483.015625,
+          "bottom": 521.40625,
+          "width": 381.34375,
+          "height": 38.390625,
+          "centerX": 1016,
+          "centerY": 502.2109375
+        },
+        "pauseButton": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 875.171875,
+            "right": 1044.828125,
+            "top": 560.21875,
+            "bottom": 596.21875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 960,
+            "centerY": 578.21875
+          }
+        }
       }
     },
     {
@@ -68,40 +694,60 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 573.78125,
-            "bottom": 617.78125,
-            "width": 44,
-            "height": 44
+            "bottom": 621.78125,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 539.453125,
+            "left": 258,
+            "right": 543.453125,
             "top": 593.546875,
             "bottom": 643.34375,
             "width": 285.453125,
             "height": 49.796875
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
-          "animationName": "ddw-avatar-think",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "ddw-avatar-think",
+            "animationDuration": "2.4s",
+            "animationPlayState": "running",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
             "objectFit": "contain",
             "borderRadius": "0px",
-            "animationName": "none",
+            "animationName": "ddw-avatar-eye-pulse",
             "alpha": {
               "corner": [
                 0,
@@ -114,14 +760,18 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.42",
-            "animationName": "ddw-avatar-pulse"
+            "opacity": "0.52",
+            "animationName": "ddw-avatar-pulse",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "1",
             "animationName": "ddw-avatar-orbit",
-            "display": "block"
+            "display": "block",
+            "animationPlayState": "running",
+            "borderColor": "rgba(125, 231, 255, 0.58)",
+            "boxShadow": "rgba(82, 220, 255, 0.44) 0px 0px 8px 0px, rgba(193, 0, 0, 0.28) 0px 0px 5px 0px inset"
           }
         },
         "counts": {
@@ -140,99 +790,20 @@
       "name": "states:processing-animation-css",
       "ok": true,
       "detail": {
-        "wrapper": "ddw-avatar-think",
-        "image": "none",
-        "orbit": "ddw-avatar-orbit"
+        "wrapper": "none",
+        "body": "ddw-avatar-think",
+        "image": "ddw-avatar-eye-pulse",
+        "glow": "ddw-avatar-pulse",
+        "orbit": "ddw-avatar-orbit",
+        "orbitBorder": "rgba(125, 231, 255, 0.58)",
+        "eyes": "none"
       }
     },
     {
       "name": "states:ready-one-shot",
       "ok": true,
       "detail": {
-        "viewport": {
-          "width": 1280,
-          "height": 900,
-          "scrollWidth": 1280,
-          "bodyScrollWidth": 1280
-        },
-        "root": {
-          "theme": "light",
-          "dir": "ltr",
-          "lang": "en",
-          "busy": null
-        },
-        "htmlDir": "ltr",
-        "avatarCount": 1,
-        "activeCount": 1,
-        "staticCount": 0,
-        "avatars": [
-          {
-            "state": "ready",
-            "className": "ddw-mini-avatar ddw-mini-avatar--ready ddw-mini-avatar--active",
-            "active": true,
-            "static": false,
-            "fallback": false,
-            "ariaHidden": "true",
-            "rect": {
-              "left": 198.88050842285156,
-              "right": 245.11949157714844,
-              "top": 568.0050964355469,
-              "bottom": 614.2440795898438,
-              "width": 46.238983154296875,
-              "height": 46.238983154296875
-            },
-            "bubbleRect": {
-              "left": 254,
-              "right": 1034,
-              "top": 590.0501403808594,
-              "bottom": 959.6282958984375,
-              "width": 780,
-              "height": 369.5781555175781
-            },
-            "width": "44px",
-            "height": "44px",
-            "display": "block",
-            "borderRadius": "0px",
-            "backgroundColor": "rgba(0, 0, 0, 0)",
-            "boxShadow": "none",
-            "borderTopWidth": "0px",
-            "animationName": "ddw-avatar-ready",
-            "image": {
-              "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-              "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
-              "alt": "",
-              "width": 44,
-              "height": 44,
-              "naturalWidth": 512,
-              "naturalHeight": 512,
-              "complete": true,
-              "objectFit": "contain",
-              "borderRadius": "0px",
-              "animationName": "none",
-              "alpha": {
-                "corner": [
-                  0,
-                  0,
-                  0,
-                  0
-                ],
-                "center": 252
-              }
-            },
-            "glow": {
-              "exists": true,
-              "opacity": "0.637057",
-              "animationName": "ddw-avatar-ready-glow"
-            },
-            "orbit": {
-              "exists": true,
-              "opacity": "0",
-              "animationName": "none",
-              "display": "block"
-            }
-          }
-        ],
-        "latestAvatar": {
+        "avatar": {
           "state": "ready",
           "className": "ddw-mini-avatar ddw-mini-avatar--ready ddw-mini-avatar--active",
           "active": true,
@@ -240,35 +811,55 @@
           "fallback": false,
           "ariaHidden": "true",
           "rect": {
-            "left": 198.88050842285156,
-            "right": 245.11949157714844,
-            "top": 568.0050964355469,
-            "bottom": 614.2440795898438,
-            "width": 46.238983154296875,
-            "height": 46.238983154296875
+            "left": 198.02687072753906,
+            "right": 249.71536254882812,
+            "top": 566.0802917480469,
+            "bottom": 617.768798828125,
+            "width": 51.68849182128906,
+            "height": 51.688507080078125
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 1034,
-            "top": 590.0501403808594,
-            "bottom": 959.6282958984375,
+            "left": 258,
+            "right": 1038,
+            "top": 589.9271240234375,
+            "bottom": 959.5052490234375,
             "width": 780,
-            "height": 369.5781555175781
+            "height": 369.578125
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "ddw-avatar-ready",
+          "animationDuration": "1.5s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "transform": "none"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
@@ -287,28 +878,23 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.637057",
-            "animationName": "ddw-avatar-ready-glow"
+            "opacity": "0.503795",
+            "animationName": "ddw-avatar-ready-glow",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
-            "opacity": "0",
-            "animationName": "none",
-            "display": "block"
+            "opacity": "0.398035",
+            "animationName": "ddw-avatar-ready-ring",
+            "display": "block",
+            "animationPlayState": "running",
+            "borderColor": "rgba(125, 231, 255, 0.55)",
+            "boxShadow": "none"
           }
         },
-        "userAvatars": 0,
-        "faviconHref": "/ui/brand/favicon-32.png",
-        "logoHref": "/ui/brand/dmdwarrior-logo-light.png",
-        "roleLabels": [
-          "DMDWarrior AI"
-        ],
-        "visibleText": "Skip to main content\nAI-Powered Duchenne Information Assistant\n\nExplore Duchenne research, treatments, clinical trials and everyday care with DMDWarrior AI.\n\nEN\nTR\nZH\nHI\nES\nFR\nDE\nPT\nRU\nAR\nHome\n|\nClinical Trials\n|\nDuchenne Dictionary\n|\nExon Deletion Tool\n|\nWhatsApp Channel\ni\n\nThis tool only finds content published on DMDWarrior. It does not provide medical advice, diagnosis or treatment recommendations. Always consult your healthcare professional.\n\nNew conversation\nYou\n\nWhat is exon skipping in Duchenne muscular dystrophy?\n\nDMDWarrior AI\n\nI couldn't find a safe direct passage. Please review the best matching source below.\n\nSOURCES\nDuchenne Dictionary\nBest matching source\n\nWhat does Exon Skipping mean in Duchenne (DMD)?\n\nDictionary term: Exon Skipping\n\nExon Skipping in Duchenne (DMD) aims to restore the dystrophin reading frame in genetically eligible patients, with ongoing research into benefits and risks.\n\nSuggested follow-up questions\n\nWhat is exon 44 skipping?\nWhich exon skipping therapies are approved?\nAre there ongoing exon skipping clinical trials?\nAsk a question\nAll Sources\nNews & Articles\nClinical Trials\nDuchenne Dictionary\nExon Deletion Tool\n\nEducational tool only — not medical advice.\n\nAbout Us\n·\nContact\n\n© 2024–2026 DMDWarrior. All rights reserved.\n\nAn initiative of DMDWarrior.com — Independent Global Duchenne Platform.",
-        "vitals": {
-          "cls": 0,
-          "lcp": 448
-        },
-        "full": true
+        "readyAnimation": "ddw-avatar-ready",
+        "duration": "1.5s",
+        "orbit": "ddw-avatar-ready-ring"
       }
     },
     {
@@ -407,40 +993,60 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 567.78125,
-            "bottom": 611.78125,
-            "width": 44,
-            "height": 44
+            "bottom": 615.78125,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 1034,
+            "left": 258,
+            "right": 1038,
             "top": 587.546875,
             "bottom": 957.125,
             "width": 780,
             "height": 369.578125
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "ddw-avatar-idle",
+            "animationDuration": "4.8s",
+            "animationPlayState": "running",
+            "transform": "matrix(1.0002, 0, 0, 1.0002, 0, -0.0220902)"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "ddw-avatar-blink",
+            "animationDuration": "15s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
             "objectFit": "contain",
             "borderRadius": "0px",
-            "animationName": "ddw-avatar-idle",
+            "animationName": "none",
             "alpha": {
               "corner": [
                 0,
@@ -453,14 +1059,36 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.300725",
-            "animationName": "ddw-avatar-idle-glow"
+            "opacity": "0.302761",
+            "animationName": "ddw-avatar-idle-glow",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "0",
             "animationName": "none",
-            "display": "block"
+            "display": "block",
+            "animationPlayState": "running",
+            "borderColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none"
+          }
+        },
+        "blink": {
+          "found": true,
+          "animationName": "ddw-avatar-blink",
+          "duration": 15000,
+          "iterations": null,
+          "frames": {
+            "open1": "0%",
+            "half1": "50%",
+            "closed1": "100%",
+            "half2": "50%",
+            "open2": "0%",
+            "half2nd": "50%",
+            "closed2nd": "100%",
+            "half3rd": "50%",
+            "closed3rd": "100%",
+            "open3rd": "0%"
           }
         },
         "all": [
@@ -470,6 +1098,227 @@
             "active": true
           }
         ]
+      }
+    },
+    {
+      "name": "lifecycle:hero-paused-while-conversation-active",
+      "ok": true,
+      "detail": {
+        "welcomeHidden": true,
+        "offscreen": true,
+        "playState": "paused",
+        "body": "paused",
+        "eyes": "paused"
+      }
+    },
+    {
+      "name": "homepage:toolbar-pause-pauses-active-avatar",
+      "ok": true,
+      "detail": {
+        "toolbar": {
+          "pressed": "true",
+          "label": "Resume animations",
+          "states": [
+            {
+              "name": "wrapper",
+              "playState": "paused"
+            },
+            {
+              "name": "body",
+              "playState": "paused"
+            },
+            {
+              "name": "eyes",
+              "playState": "paused"
+            },
+            {
+              "name": "glow",
+              "playState": "paused"
+            }
+          ]
+        },
+        "avatar": {
+          "state": "idle",
+          "className": "ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active",
+          "active": true,
+          "static": false,
+          "fallback": false,
+          "ariaHidden": "true",
+          "rect": {
+            "left": 200,
+            "right": 248,
+            "top": 567.78125,
+            "bottom": 615.78125,
+            "width": 48,
+            "height": 48
+          },
+          "bubbleRect": {
+            "left": 258,
+            "right": 1038,
+            "top": 587.546875,
+            "bottom": 957.125,
+            "width": 780,
+            "height": 369.578125
+          },
+          "width": "48px",
+          "height": "48px",
+          "display": "block",
+          "borderRadius": "0px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "borderTopWidth": "0px",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "paused",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "ddw-avatar-idle",
+            "animationDuration": "4.8s",
+            "animationPlayState": "paused",
+            "transform": "matrix(1.00023, 0, 0, 1.00023, 0, -0.0256845)"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "ddw-avatar-blink",
+            "animationDuration": "15s",
+            "animationPlayState": "paused",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
+          "image": {
+            "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
+            "alt": "",
+            "width": 48,
+            "height": 48,
+            "naturalWidth": 512,
+            "naturalHeight": 512,
+            "complete": true,
+            "objectFit": "contain",
+            "borderRadius": "0px",
+            "animationName": "none",
+            "alpha": {
+              "corner": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "center": 252
+            }
+          },
+          "glow": {
+            "exists": true,
+            "opacity": "0.303211",
+            "animationName": "ddw-avatar-idle-glow",
+            "animationPlayState": "paused"
+          },
+          "orbit": {
+            "exists": true,
+            "opacity": "0",
+            "animationName": "none",
+            "display": "block",
+            "animationPlayState": "paused",
+            "borderColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "homepage:toolbar-pause-resumes-active-avatar",
+      "ok": true,
+      "detail": {
+        "state": "idle",
+        "className": "ddw-mini-avatar ddw-mini-avatar--idle ddw-mini-avatar--active",
+        "active": true,
+        "static": false,
+        "fallback": false,
+        "ariaHidden": "true",
+        "rect": {
+          "left": 200,
+          "right": 248,
+          "top": 567.78125,
+          "bottom": 615.78125,
+          "width": 48,
+          "height": 48
+        },
+        "bubbleRect": {
+          "left": 258,
+          "right": 1038,
+          "top": 587.546875,
+          "bottom": 957.125,
+          "width": 780,
+          "height": 369.578125
+        },
+        "width": "48px",
+        "height": "48px",
+        "display": "block",
+        "borderRadius": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderTopWidth": "0px",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationPlayState": "running",
+        "offscreen": false,
+        "body": {
+          "exists": true,
+          "animationName": "ddw-avatar-idle",
+          "animationDuration": "4.8s",
+          "animationPlayState": "running",
+          "transform": "matrix(1.00053, 0, 0, 1.00053, 0, -0.0587026)"
+        },
+        "eyes": {
+          "exists": true,
+          "animationName": "ddw-avatar-blink",
+          "animationDuration": "15s",
+          "animationPlayState": "running",
+          "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+          "backgroundSize": "300% 100%",
+          "backgroundPositionX": "0%",
+          "display": "block"
+        },
+        "image": {
+          "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
+          "alt": "",
+          "width": 48,
+          "height": 48,
+          "naturalWidth": 512,
+          "naturalHeight": 512,
+          "complete": true,
+          "objectFit": "contain",
+          "borderRadius": "0px",
+          "animationName": "none",
+          "alpha": {
+            "corner": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "center": 252
+          }
+        },
+        "glow": {
+          "exists": true,
+          "opacity": "0.307338",
+          "animationName": "ddw-avatar-idle-glow",
+          "animationPlayState": "running"
+        },
+        "orbit": {
+          "exists": true,
+          "opacity": "0",
+          "animationName": "none",
+          "display": "block",
+          "animationPlayState": "running",
+          "borderColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none"
+        }
       }
     },
     {
@@ -491,17 +1340,25 @@
     {
       "name": "performance:avatar-assets-loaded-once",
       "ok": true,
-      "detail": [
-        "http://127.0.0.1:50736/ui/avatar-core.js",
-        "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png"
-      ]
+      "detail": {
+        "resourceMini": [
+          "http://127.0.0.1:57994/ui/avatar-core.js",
+          "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
+          "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png"
+        ],
+        "resourceCounts": {
+          "core": 1,
+          "avatar": 1,
+          "eyes": 1
+        }
+      }
     },
     {
       "name": "performance:cls-with-avatar",
       "ok": true,
       "detail": {
         "cls": 0,
-        "lcp": 448
+        "lcp": 716
       }
     },
     {
@@ -517,34 +1374,54 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 567.78125,
-            "bottom": 611.78125,
-            "width": 44,
-            "height": 44
+            "bottom": 615.78125,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 1034,
+            "left": 258,
+            "right": 1038,
             "top": 587.546875,
             "bottom": 957.125,
             "width": 780,
             "height": 369.578125
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "transform": "none"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
@@ -564,13 +1441,17 @@
           "glow": {
             "exists": true,
             "opacity": "0.3",
-            "animationName": "none"
+            "animationName": "none",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "0",
             "animationName": "none",
-            "display": "block"
+            "display": "block",
+            "animationPlayState": "running",
+            "borderColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none"
           }
         },
         "loading": {
@@ -582,40 +1463,60 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 1070.6875,
-            "bottom": 1114.6875,
-            "width": 44,
-            "height": 44
+            "bottom": 1118.6875,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 539.453125,
+            "left": 258,
+            "right": 543.453125,
             "top": 1090.453125,
             "bottom": 1140.25,
             "width": 285.453125,
             "height": 49.796875
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
-          "animationName": "ddw-avatar-think",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "ddw-avatar-think",
+            "animationDuration": "2.4s",
+            "animationPlayState": "running",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
             "objectFit": "contain",
             "borderRadius": "0px",
-            "animationName": "none",
+            "animationName": "ddw-avatar-eye-pulse",
             "alpha": {
               "corner": [
                 0,
@@ -628,14 +1529,18 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.42",
-            "animationName": "ddw-avatar-pulse"
+            "opacity": "0.52",
+            "animationName": "ddw-avatar-pulse",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "1",
             "animationName": "ddw-avatar-orbit",
-            "display": "block"
+            "display": "block",
+            "animationPlayState": "running",
+            "borderColor": "rgba(125, 231, 255, 0.58)",
+            "boxShadow": "rgba(82, 220, 255, 0.44) 0px 0px 8px 0px, rgba(193, 0, 0, 0.28) 0px 0px 5px 0px inset"
           }
         }
       }
@@ -670,35 +1575,55 @@
           "fallback": false,
           "ariaHidden": "true",
           "rect": {
-            "left": 199.86485290527344,
-            "right": 244.21707153320312,
-            "top": 1619.1746826171875,
-            "bottom": 1663.52685546875,
-            "width": 44.35221862792969,
-            "height": 44.3521728515625
+            "left": 199.95387268066406,
+            "right": 248.07493591308594,
+            "top": 1618.9241943359375,
+            "bottom": 1667.045166015625,
+            "width": 48.121063232421875,
+            "height": 48.1209716796875
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 1034,
-            "top": 1638.9320068359375,
-            "bottom": 1789.6663818359375,
+            "left": 258,
+            "right": 1038,
+            "top": 1638.696044921875,
+            "bottom": 1789.430419921875,
             "width": 780,
             "height": 150.734375
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "ddw-avatar-no-results",
+          "animationDuration": "0.9s",
+          "animationPlayState": "paused",
+          "offscreen": true,
+          "body": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "paused",
+            "transform": "none"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "paused",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
@@ -717,14 +1642,18 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.404275",
-            "animationName": "ddw-avatar-no-results-glow"
+            "opacity": "0.433382",
+            "animationName": "ddw-avatar-no-results-glow",
+            "animationPlayState": "paused"
           },
           "orbit": {
             "exists": true,
             "opacity": "0",
             "animationName": "none",
-            "display": "block"
+            "display": "block",
+            "animationPlayState": "paused",
+            "borderColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none"
           }
         },
         "avatarCount": 3
@@ -743,34 +1672,54 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 1614.09375,
-            "bottom": 1658.09375,
-            "width": 44,
-            "height": 44
+            "bottom": 1662.09375,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 1034,
+            "left": 258,
+            "right": 1038,
             "top": 1633.859375,
             "bottom": 1784.59375,
             "width": 780,
             "height": 150.734375
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "transform": "none"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
@@ -790,13 +1739,17 @@
           "glow": {
             "exists": true,
             "opacity": "0.22",
-            "animationName": "none"
+            "animationName": "none",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "0",
             "animationName": "none",
-            "display": "block"
+            "display": "block",
+            "animationPlayState": "running",
+            "borderColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none"
           }
         },
         "avatarCount": 3,
@@ -820,34 +1773,54 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 1898.15625,
-            "bottom": 1942.15625,
-            "width": 44,
-            "height": 44
+            "bottom": 1946.15625,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 571.046875,
+            "left": 258,
+            "right": 575.046875,
             "top": 1917.921875,
             "bottom": 2047.53125,
             "width": 317.046875,
             "height": 129.609375
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "transform": "none"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
@@ -867,13 +1840,17 @@
           "glow": {
             "exists": true,
             "opacity": "0.3",
-            "animationName": "none"
+            "animationName": "none",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "0",
             "animationName": "none",
-            "display": "none"
+            "display": "none",
+            "animationPlayState": "running",
+            "borderColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none"
           }
         },
         "errorState": {
@@ -896,40 +1873,60 @@
         "ariaHidden": "true",
         "rect": {
           "left": 200,
-          "right": 244,
+          "right": 248,
           "top": 1898.15625,
-          "bottom": 1942.15625,
-          "width": 44,
-          "height": 44
+          "bottom": 1946.15625,
+          "width": 48,
+          "height": 48
         },
         "bubbleRect": {
-          "left": 254,
-          "right": 539.453125,
+          "left": 258,
+          "right": 543.453125,
           "top": 1917.921875,
           "bottom": 1967.71875,
           "width": 285.453125,
           "height": 49.796875
         },
-        "width": "44px",
-        "height": "44px",
+        "width": "48px",
+        "height": "48px",
         "display": "block",
         "borderRadius": "0px",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "boxShadow": "none",
         "borderTopWidth": "0px",
-        "animationName": "ddw-avatar-think",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationPlayState": "running",
+        "offscreen": false,
+        "body": {
+          "exists": true,
+          "animationName": "ddw-avatar-think",
+          "animationDuration": "2.4s",
+          "animationPlayState": "running",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        "eyes": {
+          "exists": true,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+          "backgroundSize": "300% 100%",
+          "backgroundPositionX": "0%",
+          "display": "block"
+        },
         "image": {
           "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-          "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
           "alt": "",
-          "width": 44,
-          "height": 44,
+          "width": 48,
+          "height": 48,
           "naturalWidth": 512,
           "naturalHeight": 512,
           "complete": true,
           "objectFit": "contain",
           "borderRadius": "0px",
-          "animationName": "none",
+          "animationName": "ddw-avatar-eye-pulse",
           "alpha": {
             "corner": [
               0,
@@ -942,14 +1939,18 @@
         },
         "glow": {
           "exists": true,
-          "opacity": "0.42",
-          "animationName": "ddw-avatar-pulse"
+          "opacity": "0.52",
+          "animationName": "ddw-avatar-pulse",
+          "animationPlayState": "running"
         },
         "orbit": {
           "exists": true,
           "opacity": "1",
           "animationName": "ddw-avatar-orbit",
-          "display": "block"
+          "display": "block",
+          "animationPlayState": "running",
+          "borderColor": "rgba(125, 231, 255, 0.58)",
+          "boxShadow": "rgba(82, 220, 255, 0.44) 0px 0px 8px 0px, rgba(193, 0, 0, 0.28) 0px 0px 5px 0px inset"
         }
       }
     },
@@ -966,34 +1967,54 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 2452.453125,
-            "bottom": 2496.453125,
-            "width": 44,
-            "height": 44
+            "bottom": 2500.453125,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 670.234375,
+            "left": 258,
+            "right": 674.234375,
             "top": 2472.21875,
             "bottom": 2601.828125,
             "width": 416.234375,
             "height": 129.609375
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "transform": "none"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
@@ -1013,13 +2034,17 @@
           "glow": {
             "exists": true,
             "opacity": "0.3",
-            "animationName": "none"
+            "animationName": "none",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "0",
             "animationName": "none",
-            "display": "none"
+            "display": "none",
+            "animationPlayState": "running",
+            "borderColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none"
           }
         },
         "text": "The search service is temporarily unavailable. Please try again."
@@ -1038,40 +2063,60 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
-            "top": 2950.135498046875,
-            "bottom": 2994.135498046875,
-            "width": 44,
-            "height": 44
+            "right": 248,
+            "top": 2950.7216796875,
+            "bottom": 2998.7216796875,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 701.96875,
-            "top": 2969.901123046875,
-            "bottom": 3019.697998046875,
+            "left": 258,
+            "right": 705.96875,
+            "top": 2970.4873046875,
+            "bottom": 3020.2841796875,
             "width": 447.96875,
             "height": 49.796875
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "paused",
+          "offscreen": true,
+          "body": {
+            "exists": true,
+            "animationName": "ddw-avatar-init",
+            "animationDuration": "3.8s",
+            "animationPlayState": "paused",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "paused",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
             "objectFit": "contain",
             "borderRadius": "0px",
-            "animationName": "none",
+            "animationName": "ddw-avatar-eye-pulse",
             "alpha": {
               "corner": [
                 0,
@@ -1084,14 +2129,18 @@
           },
           "glow": {
             "exists": true,
-            "opacity": "0.280207",
-            "animationName": "ddw-avatar-init-glow"
+            "opacity": "0.28",
+            "animationName": "ddw-avatar-init-glow",
+            "animationPlayState": "paused"
           },
           "orbit": {
             "exists": true,
-            "opacity": "0.72",
+            "opacity": "0.62",
             "animationName": "ddw-avatar-orbit",
-            "display": "block"
+            "display": "block",
+            "animationPlayState": "paused",
+            "borderColor": "rgba(125, 231, 255, 0.38)",
+            "boxShadow": "none"
           }
         },
         "preparingState": {
@@ -1127,40 +2176,60 @@
         "ariaHidden": "true",
         "rect": {
           "left": 200,
-          "right": 244,
+          "right": 248,
           "top": 3450.96875,
-          "bottom": 3494.96875,
-          "width": 44,
-          "height": 44
+          "bottom": 3498.96875,
+          "width": 48,
+          "height": 48
         },
         "bubbleRect": {
-          "left": 254,
-          "right": 539.453125,
+          "left": 258,
+          "right": 543.453125,
           "top": 3470.734375,
           "bottom": 3520.53125,
           "width": 285.453125,
           "height": 49.796875
         },
-        "width": "44px",
-        "height": "44px",
+        "width": "48px",
+        "height": "48px",
         "display": "block",
         "borderRadius": "0px",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "boxShadow": "none",
         "borderTopWidth": "0px",
-        "animationName": "ddw-avatar-think",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationPlayState": "running",
+        "offscreen": false,
+        "body": {
+          "exists": true,
+          "animationName": "ddw-avatar-think",
+          "animationDuration": "2.4s",
+          "animationPlayState": "running",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        "eyes": {
+          "exists": true,
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+          "backgroundSize": "300% 100%",
+          "backgroundPositionX": "0%",
+          "display": "block"
+        },
         "image": {
           "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-          "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+          "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
           "alt": "",
-          "width": 44,
-          "height": 44,
+          "width": 48,
+          "height": 48,
           "naturalWidth": 512,
           "naturalHeight": 512,
           "complete": true,
           "objectFit": "contain",
           "borderRadius": "0px",
-          "animationName": "none",
+          "animationName": "ddw-avatar-eye-pulse",
           "alpha": {
             "corner": [
               0,
@@ -1173,14 +2242,18 @@
         },
         "glow": {
           "exists": true,
-          "opacity": "0.42",
-          "animationName": "ddw-avatar-pulse"
+          "opacity": "0.52",
+          "animationName": "ddw-avatar-pulse",
+          "animationPlayState": "running"
         },
         "orbit": {
           "exists": true,
           "opacity": "1",
           "animationName": "ddw-avatar-orbit",
-          "display": "block"
+          "display": "block",
+          "animationPlayState": "running",
+          "borderColor": "rgba(125, 231, 255, 0.58)",
+          "boxShadow": "rgba(82, 220, 255, 0.44) 0px 0px 8px 0px, rgba(193, 0, 0, 0.28) 0px 0px 5px 0px inset"
         }
       }
     },
@@ -1201,9 +2274,11 @@
       "name": "fallback:image-error-uses-static-assistant-avatar",
       "ok": true,
       "detail": {
-        "src": "http://127.0.0.1:50736/ui/brand/assistant-64.png",
+        "src": "http://127.0.0.1:57994/ui/brand/assistant-64.png",
         "natural": 64,
-        "state": "idle"
+        "state": "idle",
+        "eyes": "none",
+        "orbit": "none"
       }
     },
     {
@@ -1219,34 +2294,54 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 567.78125,
-            "bottom": 611.78125,
-            "width": 44,
-            "height": 44
+            "bottom": 615.78125,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 539.453125,
+            "left": 258,
+            "right": 543.453125,
             "top": 587.546875,
             "bottom": 637.34375,
             "width": 285.453125,
             "height": 49.796875
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "transform": "none"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
@@ -1266,13 +2361,17 @@
           "glow": {
             "exists": true,
             "opacity": "0.34",
-            "animationName": "none"
+            "animationName": "none",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "1",
             "animationName": "none",
-            "display": "none"
+            "display": "none",
+            "animationPlayState": "running",
+            "borderColor": "rgba(125, 231, 255, 0.58)",
+            "boxShadow": "rgba(82, 220, 255, 0.44) 0px 0px 8px 0px, rgba(193, 0, 0, 0.28) 0px 0px 5px 0px inset"
           }
         },
         "animationCount": 0
@@ -1291,34 +2390,54 @@
           "ariaHidden": "true",
           "rect": {
             "left": 200,
-            "right": 244,
+            "right": 248,
             "top": 567.78125,
-            "bottom": 611.78125,
-            "width": 44,
-            "height": 44
+            "bottom": 615.78125,
+            "width": 48,
+            "height": 48
           },
           "bubbleRect": {
-            "left": 254,
-            "right": 1034,
+            "left": 258,
+            "right": 1038,
             "top": 587.546875,
             "bottom": 957.125,
             "width": 780,
             "height": 369.578125
           },
-          "width": "44px",
-          "height": "44px",
+          "width": "48px",
+          "height": "48px",
           "display": "block",
           "borderRadius": "0px",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none",
           "borderTopWidth": "0px",
           "animationName": "none",
+          "animationDuration": "0s",
+          "animationPlayState": "running",
+          "offscreen": false,
+          "body": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "transform": "none"
+          },
+          "eyes": {
+            "exists": true,
+            "animationName": "none",
+            "animationDuration": "0s",
+            "animationPlayState": "running",
+            "backgroundImage": "url(\"http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png\")",
+            "backgroundSize": "300% 100%",
+            "backgroundPositionX": "0%",
+            "display": "block"
+          },
           "image": {
             "srcAttr": "/ui/brand/mini-warrior-ai-512.png",
-            "src": "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png",
+            "src": "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
             "alt": "",
-            "width": 44,
-            "height": 44,
+            "width": 48,
+            "height": 48,
             "naturalWidth": 512,
             "naturalHeight": 512,
             "complete": true,
@@ -1338,14 +2457,23 @@
           "glow": {
             "exists": true,
             "opacity": "0.34",
-            "animationName": "none"
+            "animationName": "none",
+            "animationPlayState": "running"
           },
           "orbit": {
             "exists": true,
             "opacity": "0",
             "animationName": "none",
-            "display": "none"
+            "display": "none",
+            "animationPlayState": "running",
+            "borderColor": "rgba(0, 0, 0, 0)",
+            "boxShadow": "none"
           }
+        },
+        "hero": {
+          "wrapper": "none",
+          "body": "none",
+          "eyes": "none"
         },
         "text": "I couldn't find a safe direct passage. Please review the best matching source below.",
         "animationCount": 0
@@ -1356,10 +2484,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 36,
+        "expected": 40,
         "actual": {
-          "width": "36px",
-          "height": "36px"
+          "width": "40px",
+          "height": "40px"
         },
         "scrollWidth": 320,
         "viewport": 320
@@ -1370,10 +2498,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 36,
+        "expected": 40,
         "actual": {
-          "width": "36px",
-          "height": "36px"
+          "width": "40px",
+          "height": "40px"
         },
         "scrollWidth": 375,
         "viewport": 375
@@ -1384,10 +2512,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 40,
+        "expected": 44,
         "actual": {
-          "width": "40px",
-          "height": "40px"
+          "width": "44px",
+          "height": "44px"
         },
         "scrollWidth": 768,
         "viewport": 768
@@ -1398,10 +2526,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 44,
+        "expected": 48,
         "actual": {
-          "width": "44px",
-          "height": "44px"
+          "width": "48px",
+          "height": "48px"
         },
         "scrollWidth": 1280,
         "viewport": 1280
@@ -1412,10 +2540,10 @@
       "ok": true,
       "detail": {
         "ok": true,
-        "expected": 44,
+        "expected": 48,
         "actual": {
-          "width": "44px",
-          "height": "44px"
+          "width": "48px",
+          "height": "48px"
         },
         "scrollWidth": 1920,
         "viewport": 1920
@@ -1432,123 +2560,613 @@
       }
     },
     {
+      "name": "locale:en:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "en",
+        "width": "96px",
+        "title": "How can I help you today?",
+        "pause": {
+          "exists": true,
+          "text": "Pause animations",
+          "ariaLabel": "Pause animations",
+          "title": "Pause animations",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 555.171875,
+            "right": 724.828125,
+            "top": 566.46826171875,
+            "bottom": 602.46826171875,
+            "width": 169.65625,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 584.46826171875
+          }
+        },
+        "heroRect": {
+          "left": 393.328125,
+          "right": 489.328125,
+          "top": 460.46234130859375,
+          "bottom": 556.46240234375,
+          "width": 96,
+          "height": 96.00006103515625,
+          "centerX": 441.328125,
+          "centerY": 508.4623718261719
+        },
+        "titleRect": {
+          "left": 505.328125,
+          "right": 886.671875,
+          "top": 489.2651672363281,
+          "bottom": 527.65576171875,
+          "width": 381.34375,
+          "height": 38.390594482421875,
+          "centerX": 696,
+          "centerY": 508.46046447753906
+        }
+      }
+    },
+    {
       "name": "locale:en:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "en",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:tr:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "tr",
+        "width": "96px",
+        "title": "Bugün size nasıl yardımcı olabilirim?",
+        "pause": {
+          "exists": true,
+          "text": "Animasyonları duraklat",
+          "ariaLabel": "Animasyonları duraklat",
+          "title": "Animasyonları duraklat",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 535.765625,
+            "right": 744.234375,
+            "top": 596.59716796875,
+            "bottom": 632.59716796875,
+            "width": 208.46875,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 614.59716796875
+          }
+        },
+        "heroRect": {
+          "left": 322.640625,
+          "right": 418.640625,
+          "top": 490.5958251953125,
+          "bottom": 586.5958251953125,
+          "width": 96,
+          "height": 96,
+          "centerX": 370.640625,
+          "centerY": 538.5958251953125
+        },
+        "titleRect": {
+          "left": 434.640625,
+          "right": 957.34375,
+          "top": 519.39404296875,
+          "bottom": 557.78466796875,
+          "width": 522.703125,
+          "height": 38.390625,
+          "centerX": 695.9921875,
+          "centerY": 538.58935546875
+        }
       }
     },
     {
       "name": "locale:tr:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "tr",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:zh:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "zh-Hans",
+        "width": "96px",
+        "title": "今天我能为您提供什么帮助？",
+        "pause": {
+          "exists": true,
+          "text": "暂停动画",
+          "ariaLabel": "暂停动画",
+          "title": "暂停动画",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 584.5,
+            "right": 695.5,
+            "top": 551.84375,
+            "bottom": 587.84375,
+            "width": 111,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 569.84375
+          }
+        },
+        "heroRect": {
+          "left": 380.15625,
+          "right": 476.15625,
+          "top": 445.84375,
+          "bottom": 541.84375,
+          "width": 96,
+          "height": 96,
+          "centerX": 428.15625,
+          "centerY": 493.84375
+        },
+        "titleRect": {
+          "left": 492.15625,
+          "right": 899.84375,
+          "top": 474.640625,
+          "bottom": 513.03125,
+          "width": 407.6875,
+          "height": 38.390625,
+          "centerX": 696,
+          "centerY": 493.8359375
+        }
       }
     },
     {
       "name": "locale:zh:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "zh-Hans",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:hi:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "hi",
+        "width": "96px",
+        "title": "आज मैं आपकी कैसे मदद कर सकता हूँ?",
+        "pause": {
+          "exists": true,
+          "text": "एनिमेशन रोकें",
+          "ariaLabel": "एनिमेशन रोकें",
+          "title": "एनिमेशन रोकें",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 573.40625,
+            "right": 706.59375,
+            "top": 568.21875,
+            "bottom": 604.21875,
+            "width": 133.1875,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 586.21875
+          }
+        },
+        "heroRect": {
+          "left": 328.0625,
+          "right": 424.0625,
+          "top": 462.21875,
+          "bottom": 558.21875,
+          "width": 96,
+          "height": 96,
+          "centerX": 376.0625,
+          "centerY": 510.21875
+        },
+        "titleRect": {
+          "left": 440.0625,
+          "right": 951.921875,
+          "top": 491.015625,
+          "bottom": 529.40625,
+          "width": 511.859375,
+          "height": 38.390625,
+          "centerX": 695.9921875,
+          "centerY": 510.2109375
+        }
       }
     },
     {
       "name": "locale:hi:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "hi",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:es:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "es",
+        "width": "96px",
+        "title": "¿Cómo puedo ayudarte hoy?",
+        "pause": {
+          "exists": true,
+          "text": "Pausar animaciones",
+          "ariaLabel": "Pausar animaciones",
+          "title": "Pausar animaciones",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 547.328125,
+            "right": 732.65625,
+            "top": 647.0411987304688,
+            "bottom": 683.0411987304688,
+            "width": 185.328125,
+            "height": 36,
+            "centerX": 639.9921875,
+            "centerY": 665.0411987304688
+          }
+        },
+        "heroRect": {
+          "left": 377.5,
+          "right": 473.5,
+          "top": 541.039306640625,
+          "bottom": 637.039306640625,
+          "width": 96,
+          "height": 96,
+          "centerX": 425.5,
+          "centerY": 589.039306640625
+        },
+        "titleRect": {
+          "left": 489.5,
+          "right": 902.5,
+          "top": 569.8380737304688,
+          "bottom": 608.2286987304688,
+          "width": 413,
+          "height": 38.390625,
+          "centerX": 696,
+          "centerY": 589.0333862304688
+        }
       }
     },
     {
       "name": "locale:es:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "es",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:fr:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "fr",
+        "width": "96px",
+        "title": "Comment puis-je vous aider aujourd'hui ?",
+        "pause": {
+          "exists": true,
+          "text": "Mettre les animations en pause",
+          "ariaLabel": "Mettre les animations en pause",
+          "title": "Mettre les animations en pause",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 506.109375,
+            "right": 773.875,
+            "top": 596.43701171875,
+            "bottom": 632.43701171875,
+            "width": 267.765625,
+            "height": 36,
+            "centerX": 639.9921875,
+            "centerY": 614.43701171875
+          }
+        },
+        "heroRect": {
+          "left": 283.0625,
+          "right": 379.0625,
+          "top": 490.43511962890625,
+          "bottom": 586.43505859375,
+          "width": 96,
+          "height": 95.99993896484375,
+          "centerX": 331.0625,
+          "centerY": 538.4350891113281
+        },
+        "titleRect": {
+          "left": 395.0625,
+          "right": 996.9375,
+          "top": 519.23388671875,
+          "bottom": 557.62451171875,
+          "width": 601.875,
+          "height": 38.390625,
+          "centerX": 696,
+          "centerY": 538.42919921875
+        }
       }
     },
     {
       "name": "locale:fr:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "fr",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:de:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "de",
+        "width": "96px",
+        "title": "Wie kann ich Ihnen heute helfen?",
+        "pause": {
+          "exists": true,
+          "text": "Animationen pausieren",
+          "ariaLabel": "Animationen pausieren",
+          "title": "Animationen pausieren",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 534.828125,
+            "right": 745.15625,
+            "top": 596.4381713867188,
+            "bottom": 632.4381713867188,
+            "width": 210.328125,
+            "height": 36,
+            "centerX": 639.9921875,
+            "centerY": 614.4381713867188
+          }
+        },
+        "heroRect": {
+          "left": 344.28125,
+          "right": 440.28125,
+          "top": 490.43621826171875,
+          "bottom": 586.4362182617188,
+          "width": 96,
+          "height": 96,
+          "centerX": 392.28125,
+          "centerY": 538.4362182617188
+        },
+        "titleRect": {
+          "left": 456.28125,
+          "right": 935.703125,
+          "top": 519.2350463867188,
+          "bottom": 557.6256713867188,
+          "width": 479.421875,
+          "height": 38.390625,
+          "centerX": 695.9921875,
+          "centerY": 538.4303588867188
+        }
       }
     },
     {
       "name": "locale:de:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "de",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:pt:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "pt-BR",
+        "width": "96px",
+        "title": "Como posso ajudar você hoje?",
+        "pause": {
+          "exists": true,
+          "text": "Pausar animações",
+          "ariaLabel": "Pausar animações",
+          "title": "Pausar animações",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 553.796875,
+            "right": 726.203125,
+            "top": 647.548095703125,
+            "bottom": 683.548095703125,
+            "width": 172.40625,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 665.548095703125
+          }
+        },
+        "heroRect": {
+          "left": 365.578125,
+          "right": 461.578125,
+          "top": 541.547607421875,
+          "bottom": 637.547607421875,
+          "width": 96,
+          "height": 96,
+          "centerX": 413.578125,
+          "centerY": 589.547607421875
+        },
+        "titleRect": {
+          "left": 477.578125,
+          "right": 914.40625,
+          "top": 570.344970703125,
+          "bottom": 608.735595703125,
+          "width": 436.828125,
+          "height": 38.390625,
+          "centerX": 695.9921875,
+          "centerY": 589.540283203125
+        }
       }
     },
     {
       "name": "locale:pt:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "pt-BR",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:ru:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "ltr",
+        "lang": "ru",
+        "width": "96px",
+        "title": "Чем я могу помочь вам сегодня?",
+        "pause": {
+          "exists": true,
+          "text": "Приостановить анимацию",
+          "ariaLabel": "Приостановить анимацию",
+          "title": "Приостановить анимацию",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 519.03125,
+            "right": 760.953125,
+            "top": 596.9378051757812,
+            "bottom": 632.9378051757812,
+            "width": 241.921875,
+            "height": 36,
+            "centerX": 639.9921875,
+            "centerY": 614.9378051757812
+          }
+        },
+        "heroRect": {
+          "left": 333.578125,
+          "right": 429.578125,
+          "top": 490.93731689453125,
+          "bottom": 586.9373168945312,
+          "width": 96,
+          "height": 96,
+          "centerX": 381.578125,
+          "centerY": 538.9373168945312
+        },
+        "titleRect": {
+          "left": 445.578125,
+          "right": 946.421875,
+          "top": 519.7346801757812,
+          "bottom": 558.1253051757812,
+          "width": 500.84375,
+          "height": 38.390625,
+          "centerX": 696,
+          "centerY": 538.9299926757812
+        }
       }
     },
     {
       "name": "locale:ru:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "ltr",
         "lang": "ru",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
+      }
+    },
+    {
+      "name": "locale:ar:hero-avatar",
+      "ok": true,
+      "detail": {
+        "dir": "rtl",
+        "lang": "ar",
+        "width": "96px",
+        "title": "كيف يمكنني مساعدتك اليوم؟",
+        "pause": {
+          "exists": true,
+          "text": "إيقاف الحركات مؤقتاً",
+          "ariaLabel": "إيقاف الحركات مؤقتاً",
+          "title": "إيقاف الحركات مؤقتاً",
+          "pressed": "false",
+          "display": "flex",
+          "rect": {
+            "left": 550.65625,
+            "right": 729.34375,
+            "top": 602.4512939453125,
+            "bottom": 638.4512939453125,
+            "width": 178.6875,
+            "height": 36,
+            "centerX": 640,
+            "centerY": 620.4512939453125
+          }
+        },
+        "heroRect": {
+          "left": 792.28125,
+          "right": 888.28125,
+          "top": 496.44635009765625,
+          "bottom": 592.4463500976562,
+          "width": 96,
+          "height": 96,
+          "centerX": 840.28125,
+          "centerY": 544.4463500976562
+        },
+        "titleRect": {
+          "left": 391.734375,
+          "right": 776.28125,
+          "top": 523.6544189453125,
+          "bottom": 565.2481689453125,
+          "width": 384.546875,
+          "height": 41.59375,
+          "centerX": 584.0078125,
+          "centerY": 544.4512939453125
+        }
       }
     },
     {
       "name": "locale:ar:avatar-conversation",
       "ok": true,
       "detail": {
+        "heroOk": true,
         "ok": true,
         "dir": "rtl",
         "lang": "ar",
         "state": "idle",
         "placementOk": true,
-        "width": "44px"
+        "width": "48px"
       }
     },
     {
@@ -1560,7 +3178,7 @@
         "staticCount": 1,
         "scrollWidth": 320,
         "viewport": 320,
-        "size": "36px"
+        "size": "40px"
       }
     },
     {
@@ -1581,175 +3199,193 @@
   "failures": [],
   "screenshots": [
     {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-v2-hero-desktop.png",
+      "bytes": 196337
+    },
+    {
+      "path": "docs/phases/artifacts/phase9-mini-warrior-v2-hero-mobile.png",
+      "bytes": 108882
+    },
+    {
       "path": "docs/phases/artifacts/phase9-mini-warrior-processing.png",
-      "bytes": 129592
+      "bytes": 133606
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-ready.png",
-      "bytes": 104807
+      "bytes": 106527
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-desktop.png",
-      "bytes": 205169
+      "bytes": 206590
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-no-results.png",
-      "bytes": 75611
+      "bytes": 75597
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-fallback.png",
-      "bytes": 182608
+      "bytes": 183662
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-mobile.png",
-      "bytes": 51088
+      "bytes": 51874
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-dark.png",
-      "bytes": 244477
+      "bytes": 246470
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-light.png",
-      "bytes": 214444
+      "bytes": 215946
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-ar-rtl.png",
-      "bytes": 207982
+      "bytes": 209476
     },
     {
       "path": "docs/phases/artifacts/phase9-mini-warrior-zh-mobile.png",
-      "bytes": 185458
+      "bytes": 191749
     }
   ],
   "locales": {
     "en": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "en",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "tr": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "tr",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "zh": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "zh-Hans",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "hi": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "hi",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "es": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "es",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "fr": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "fr",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "de": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "de",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "pt": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "pt-BR",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "ru": {
+      "heroOk": true,
       "ok": true,
       "dir": "ltr",
       "lang": "ru",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     },
     "ar": {
+      "heroOk": true,
       "ok": true,
       "dir": "rtl",
       "lang": "ar",
       "state": "idle",
       "placementOk": true,
-      "width": "44px"
+      "width": "48px"
     }
   },
   "responsive": {
     "320": {
-      "ok": true,
-      "expected": 36,
-      "actual": {
-        "width": "36px",
-        "height": "36px"
-      },
-      "scrollWidth": 320,
-      "viewport": 320
-    },
-    "375": {
-      "ok": true,
-      "expected": 36,
-      "actual": {
-        "width": "36px",
-        "height": "36px"
-      },
-      "scrollWidth": 375,
-      "viewport": 375
-    },
-    "768": {
       "ok": true,
       "expected": 40,
       "actual": {
         "width": "40px",
         "height": "40px"
       },
-      "scrollWidth": 768,
-      "viewport": 768
+      "scrollWidth": 320,
+      "viewport": 320
     },
-    "1280": {
+    "375": {
+      "ok": true,
+      "expected": 40,
+      "actual": {
+        "width": "40px",
+        "height": "40px"
+      },
+      "scrollWidth": 375,
+      "viewport": 375
+    },
+    "768": {
       "ok": true,
       "expected": 44,
       "actual": {
         "width": "44px",
         "height": "44px"
       },
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    "1280": {
+      "ok": true,
+      "expected": 48,
+      "actual": {
+        "width": "48px",
+        "height": "48px"
+      },
       "scrollWidth": 1280,
       "viewport": 1280
     },
     "1920": {
       "ok": true,
-      "expected": 44,
+      "expected": 48,
       "actual": {
-        "width": "44px",
-        "height": "44px"
+        "width": "48px",
+        "height": "48px"
       },
       "scrollWidth": 1920,
       "viewport": 1920
@@ -1764,32 +3400,344 @@
     }
   },
   "summary": {
-    "checks": 48,
-    "passed": 48,
+    "checks": 73,
+    "passed": 73,
     "failed": 0,
     "allPass": true
+  },
+  "heroResponsive": {
+    "320": {
+      "ok": true,
+      "expected": 72,
+      "actual": {
+        "width": "72px",
+        "height": "72px"
+      },
+      "stacked": true,
+      "scrollWidth": 320,
+      "viewport": 320,
+      "heroRect": {
+        "left": 123.984375,
+        "right": 195.984375,
+        "top": 622.9605712890625,
+        "bottom": 694.9605712890625,
+        "width": 72,
+        "height": 72,
+        "centerX": 159.984375,
+        "centerY": 658.9605712890625
+      },
+      "titleRect": {
+        "left": 16.984375,
+        "right": 303,
+        "top": 702.921875,
+        "bottom": 731.71875,
+        "width": 286.015625,
+        "height": 28.796875,
+        "centerX": 159.9921875,
+        "centerY": 717.3203125
+      },
+      "pauseButton": {
+        "exists": true,
+        "text": "Pause animations",
+        "ariaLabel": "Pause animations",
+        "title": "Pause animations",
+        "pressed": "false",
+        "display": "flex",
+        "rect": {
+          "left": 75.171875,
+          "right": 244.828125,
+          "top": 741.71875,
+          "bottom": 777.71875,
+          "width": 169.65625,
+          "height": 36,
+          "centerX": 160,
+          "centerY": 759.71875
+        }
+      }
+    },
+    "375": {
+      "ok": true,
+      "expected": 72,
+      "actual": {
+        "width": "72px",
+        "height": "72px"
+      },
+      "stacked": true,
+      "scrollWidth": 375,
+      "viewport": 375,
+      "heroRect": {
+        "left": 151.484375,
+        "right": 223.484375,
+        "top": 544.0070190429688,
+        "bottom": 616.0069580078125,
+        "width": 72,
+        "height": 71.99993896484375,
+        "centerX": 187.484375,
+        "centerY": 580.0069885253906
+      },
+      "titleRect": {
+        "left": 44.484375,
+        "right": 330.5,
+        "top": 625.25,
+        "bottom": 654.046875,
+        "width": 286.015625,
+        "height": 28.796875,
+        "centerX": 187.4921875,
+        "centerY": 639.6484375
+      },
+      "pauseButton": {
+        "exists": true,
+        "text": "Pause animations",
+        "ariaLabel": "Pause animations",
+        "title": "Pause animations",
+        "pressed": "false",
+        "display": "flex",
+        "rect": {
+          "left": 102.671875,
+          "right": 272.328125,
+          "top": 664.046875,
+          "bottom": 700.046875,
+          "width": 169.65625,
+          "height": 36,
+          "centerX": 187.5,
+          "centerY": 682.046875
+        }
+      }
+    },
+    "768": {
+      "ok": true,
+      "expected": 84,
+      "actual": {
+        "width": "84px",
+        "height": "84px"
+      },
+      "stacked": false,
+      "scrollWidth": 768,
+      "viewport": 768,
+      "heroRect": {
+        "left": 187.90625,
+        "right": 271.90625,
+        "top": 554.5802612304688,
+        "bottom": 638.5802612304688,
+        "width": 84,
+        "height": 84,
+        "centerX": 229.90625,
+        "centerY": 596.5802612304688
+      },
+      "titleRect": {
+        "left": 287.265625,
+        "right": 580.078125,
+        "top": 588.484375,
+        "bottom": 617.96875,
+        "width": 292.8125,
+        "height": 29.484375,
+        "centerX": 433.671875,
+        "centerY": 603.2265625
+      },
+      "pauseButton": {
+        "exists": true,
+        "text": "Pause animations",
+        "ariaLabel": "Pause animations",
+        "title": "Pause animations",
+        "pressed": "false",
+        "display": "flex",
+        "rect": {
+          "left": 299.171875,
+          "right": 468.828125,
+          "top": 655.234375,
+          "bottom": 691.234375,
+          "width": 169.65625,
+          "height": 36,
+          "centerX": 384,
+          "centerY": 673.234375
+        }
+      }
+    },
+    "1024": {
+      "ok": true,
+      "expected": 84,
+      "actual": {
+        "width": "84px",
+        "height": "84px"
+      },
+      "stacked": false,
+      "scrollWidth": 1024,
+      "viewport": 1024,
+      "heroRect": {
+        "left": 271.328125,
+        "right": 355.328125,
+        "top": 447.2424621582031,
+        "bottom": 531.242431640625,
+        "width": 84,
+        "height": 83.99996948242188,
+        "centerX": 313.328125,
+        "centerY": 489.24244689941406
+      },
+      "titleRect": {
+        "left": 371.328125,
+        "right": 752.671875,
+        "top": 477.015625,
+        "bottom": 515.40625,
+        "width": 381.34375,
+        "height": 38.390625,
+        "centerX": 562,
+        "centerY": 496.2109375
+      },
+      "pauseButton": {
+        "exists": true,
+        "text": "Pause animations",
+        "ariaLabel": "Pause animations",
+        "title": "Pause animations",
+        "pressed": "false",
+        "display": "flex",
+        "rect": {
+          "left": 427.171875,
+          "right": 596.828125,
+          "top": 548.21875,
+          "bottom": 584.21875,
+          "width": 169.65625,
+          "height": 36,
+          "centerX": 512,
+          "centerY": 566.21875
+        }
+      }
+    },
+    "1280": {
+      "ok": true,
+      "expected": 96,
+      "actual": {
+        "width": "96px",
+        "height": "96px"
+      },
+      "stacked": false,
+      "scrollWidth": 1280,
+      "viewport": 1280,
+      "heroRect": {
+        "left": 393.328125,
+        "right": 489.328125,
+        "top": 447.29119873046875,
+        "bottom": 543.2911987304688,
+        "width": 96,
+        "height": 96,
+        "centerX": 441.328125,
+        "centerY": 495.29119873046875
+      },
+      "titleRect": {
+        "left": 505.328125,
+        "right": 886.671875,
+        "top": 483.015625,
+        "bottom": 521.40625,
+        "width": 381.34375,
+        "height": 38.390625,
+        "centerX": 696,
+        "centerY": 502.2109375
+      },
+      "pauseButton": {
+        "exists": true,
+        "text": "Pause animations",
+        "ariaLabel": "Pause animations",
+        "title": "Pause animations",
+        "pressed": "false",
+        "display": "flex",
+        "rect": {
+          "left": 555.171875,
+          "right": 724.828125,
+          "top": 560.21875,
+          "bottom": 596.21875,
+          "width": 169.65625,
+          "height": 36,
+          "centerX": 640,
+          "centerY": 578.21875
+        }
+      }
+    },
+    "1920": {
+      "ok": true,
+      "expected": 96,
+      "actual": {
+        "width": "96px",
+        "height": "96px"
+      },
+      "stacked": false,
+      "scrollWidth": 1920,
+      "viewport": 1920,
+      "heroRect": {
+        "left": 713.328125,
+        "right": 809.328125,
+        "top": 447.70318603515625,
+        "bottom": 543.7031860351562,
+        "width": 96,
+        "height": 96,
+        "centerX": 761.328125,
+        "centerY": 495.70318603515625
+      },
+      "titleRect": {
+        "left": 825.328125,
+        "right": 1206.671875,
+        "top": 483.015625,
+        "bottom": 521.40625,
+        "width": 381.34375,
+        "height": 38.390625,
+        "centerX": 1016,
+        "centerY": 502.2109375
+      },
+      "pauseButton": {
+        "exists": true,
+        "text": "Pause animations",
+        "ariaLabel": "Pause animations",
+        "title": "Pause animations",
+        "pressed": "false",
+        "display": "flex",
+        "rect": {
+          "left": 875.171875,
+          "right": 1044.828125,
+          "top": 560.21875,
+          "bottom": 596.21875,
+          "width": 169.65625,
+          "height": 36,
+          "centerX": 960,
+          "centerY": 578.21875
+        }
+      }
+    }
   },
   "performance": {
     "vitalsAfterFirst": {
       "cls": 0,
-      "lcp": 448
+      "lcp": 716
     },
     "resourcesMini": [
-      "http://127.0.0.1:50736/ui/avatar-core.js",
-      "http://127.0.0.1:50736/ui/brand/mini-warrior-ai-512.png"
+      "http://127.0.0.1:57994/ui/avatar-core.js",
+      "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-512.png",
+      "http://127.0.0.1:57994/ui/brand/mini-warrior-ai-eyes-sprite.png"
     ],
     "assetGzipBytes": 289895,
-    "networkRequests": 287
+    "networkRequests": 317
   },
   "checksByGroup": {
     "asset": {
-      "total": 4,
-      "passed": 4,
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "homepage": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "homepage-hero": {
+      "total": 6,
+      "passed": 6,
       "failed": 0
     },
     "states": {
       "total": 12,
       "passed": 12,
+      "failed": 0
+    },
+    "lifecycle": {
+      "total": 6,
+      "passed": 6,
       "failed": 0
     },
     "a11y": {
@@ -1800,11 +3748,6 @@
     "performance": {
       "total": 3,
       "passed": 3,
-      "failed": 0
-    },
-    "lifecycle": {
-      "total": 5,
-      "passed": 5,
       "failed": 0
     },
     "fallback": {
@@ -1828,8 +3771,8 @@
       "failed": 0
     },
     "locale": {
-      "total": 11,
-      "passed": 11,
+      "total": 21,
+      "passed": 21,
       "failed": 0
     },
     "runtime": {

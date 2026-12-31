@@ -81,6 +81,8 @@
   "sendLabel": "Enviar mensagem",
   "newConversation": "Nova conversa",
   "themeLabel": "Tema",
+  "motionPause": "Pausar animações",
+  "motionResume": "Retomar animações",
   "themeLight": "Claro",
   "themeDark": "Escuro",
   "themeSystem": "Sistema",

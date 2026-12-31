@@ -113,7 +113,7 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
     'assistantLoading', 'sendLabel', 'newConversation', 'themeLabel', 'themeLight',
     'themeDark', 'themeSystem', 'conversationLabel', 'sourcesHeading', 'userMessageLabel',
     'assistantMessageLabel', 'topicsLabel', 'noscriptNotice', 'medicalNotice', 'adviceNotice',
-    'assistantPreparing', 'errorStarting',
+    'assistantPreparing', 'errorStarting', 'motionPause', 'motionResume',
   ];
   const en = locales.en;
   assert.equal(en.productName, 'DMDWarrior AI');
@@ -124,6 +124,8 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
   assert.equal(en.sourceStatement, 'Powered by DMDWarrior Knowledge');
   assert.equal(en.assistantIntro, "I found the following information in DMDWarrior's published content.");
   assert.equal(en.newConversation, 'New conversation');
+  assert.equal(en.motionPause, 'Pause animations');
+  assert.equal(en.motionResume, 'Resume animations');
   assert.deepEqual(en.typeLabels, {
     article: 'Articles & News',
     clinical_trial: 'Clinical Trials',
@@ -189,7 +191,7 @@ test('Phase 8 locale content covers welcome, topics, conversation, theme and SEO
       assert.ok(data.languageNames[key].trim().length > 0);
     }
     if (locale !== 'en') {
-      for (const key of ['headerHeadline', 'welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'sourceStatement', 'newConversation', 'assistantIntro', 'assistantNoResults', 'assistantPreparing', 'errorStarting']) {
+      for (const key of ['headerHeadline', 'welcomeTitle', 'welcomeDescription', 'composerPlaceholder', 'sourceStatement', 'newConversation', 'assistantIntro', 'assistantNoResults', 'assistantPreparing', 'errorStarting', 'motionPause', 'motionResume']) {
         assert.notEqual(data[key], en[key], `${locale}.${key} should be localized`);
       }
       assert.notDeepEqual(data.typeLabels, en.typeLabels, `${locale} source type labels localized`);

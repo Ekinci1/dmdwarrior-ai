@@ -21,7 +21,7 @@ import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promise
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED_LOCALES, LOCALE_ROUTES } from '../../web/ui/ui-core.js';
 import { canonicalUrl } from '../../src/server/seo.js';
-import { AVATAR_ASSET_PATH, AVATAR_FALLBACK_PATH } from '../../web/ui/avatar-core.js';
+import { AVATAR_ASSET_PATH, AVATAR_EYES_SPRITE_PATH, AVATAR_FALLBACK_PATH } from '../../web/ui/avatar-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ARTIFACTS = path.join(ROOT, 'docs', 'phases', 'artifacts');
@@ -164,6 +164,13 @@ async function setScheme(cdp, scheme) {
   await sleep(60);
 }
 
+async function setReducedMotion(cdp, enabled) {
+  const features = [{ name: 'prefers-color-scheme', value: 'light' }];
+  if (enabled) features.push({ name: 'prefers-reduced-motion', value: 'reduce' });
+  await cdp.send('Emulation.setEmulatedMedia', { features });
+  await sleep(80);
+}
+
 async function fillAndSubmit(cdp, selector, value) {
   await evaluate(cdp, `(() => {
     const el = document.querySelector(${JSON.stringify(selector)});
@@ -281,11 +288,15 @@ async function avatarMetrics(cdp) {
       const image = q('.ddw-mini-avatar__image', el);
       const glow = q('.ddw-mini-avatar__glow', el);
       const orbit = q('.ddw-mini-avatar__orbit', el);
+      const body = q('.ddw-mini-avatar__body', el);
+      const eyes = q('.ddw-mini-avatar__eyes', el);
       const bubble = el.closest('.ddw-msg')?.querySelector('.ddw-msg__bubble');
       const cs = getComputedStyle(el);
       const is = image ? getComputedStyle(image) : null;
       const gs = glow ? getComputedStyle(glow) : null;
       const os = orbit ? getComputedStyle(orbit) : null;
+      const bs = body ? getComputedStyle(body) : null;
+      const es = eyes ? getComputedStyle(eyes) : null;
       return {
         state: el.getAttribute('data-state'),
         className: el.className,
@@ -297,7 +308,9 @@ async function avatarMetrics(cdp) {
         bubbleRect: rect(bubble),
         width: cs.width, height: cs.height,
         borderRadius: cs.borderRadius, backgroundColor: cs.backgroundColor, boxShadow: cs.boxShadow,
-        animationName: cs.animationName,
+        animationName: cs.animationName, animationDuration: cs.animationDuration,
+        body: body ? { animationName: bs.animationName, animationDuration: bs.animationDuration } : null,
+        eyes: eyes ? { animationName: es.animationName, animationDuration: es.animationDuration, backgroundImage: es.backgroundImage, backgroundPositionX: es.backgroundPositionX, display: es.display } : null,
         image: image ? {
           srcAttr: image.getAttribute('src'), src: image.src,
           alt: image.alt, width: image.width, height: image.height,
@@ -325,6 +338,106 @@ async function avatarMetrics(cdp) {
       visibleText: root?.innerText || '',
       vitals: window.__ddwMiniVitals || null,
     };
+  })()`);
+}
+
+async function heroMetrics(cdp) {
+  return evaluate(cdp, `(() => {
+    const q = (s, root = document) => root.querySelector(s);
+    const rect = (el) => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { left: r.left + window.scrollX, right: r.right + window.scrollX, top: r.top + window.scrollY, bottom: r.bottom + window.scrollY, width: r.width, height: r.height, centerX: r.left + window.scrollX + r.width / 2, centerY: r.top + window.scrollY + r.height / 2 };
+    };
+    const root = q('.ddw-root');
+    const hero = q('.ddw-hero-avatar');
+    const welcome = q('.ddw-welcome');
+    const title = q('.ddw-welcome__title');
+    const welcomeHero = q('.ddw-welcome__hero');
+    const heroRect = rect(hero);
+    const titleRect = rect(title);
+    const welcomeRect = rect(welcome);
+    const heroRowRect = rect(welcomeHero);
+    if (!hero) return {
+      exists: false, welcomeHidden: welcome?.hidden ?? null,
+      titleRect, titleText: title?.textContent?.trim() || '', welcomeRect, heroRowRect,
+      viewport: { width: window.innerWidth, height: window.innerHeight, scrollWidth: document.documentElement.scrollWidth },
+      root: root ? { theme: root.getAttribute('data-theme'), dir: root.getAttribute('dir'), lang: root.getAttribute('lang'), motionPaused: root.classList.contains('ddw-motion-paused') } : null,
+    };
+    const body = q('.ddw-mini-avatar__body', hero);
+    const image = q('.ddw-mini-avatar__image', hero);
+    const glow = q('.ddw-mini-avatar__glow', hero);
+    const orbit = q('.ddw-mini-avatar__orbit', hero);
+    const eyes = q('.ddw-mini-avatar__eyes', hero);
+    const cs = getComputedStyle(hero);
+    const bs = body ? getComputedStyle(body) : null;
+    const is = image ? getComputedStyle(image) : null;
+    const gs = glow ? getComputedStyle(glow) : null;
+    const os = orbit ? getComputedStyle(orbit) : null;
+    const es = eyes ? getComputedStyle(eyes) : null;
+    const ga = glow ? getComputedStyle(glow, '::after') : null;
+    const btn = q('.ddw-motion-toggle--welcome');
+    const toolbarBtn = q('.ddw-motion-toggle--toolbar');
+    const readToggle = (b) => b ? {
+      exists: true, text: b.textContent.trim(), ariaLabel: b.getAttribute('aria-label'), title: b.getAttribute('title'),
+      pressed: b.getAttribute('aria-pressed'), display: getComputedStyle(b).display, rect: rect(b),
+    } : null;
+    return {
+      exists: true,
+      welcomeHidden: welcome?.hidden ?? null,
+      rect: heroRect,
+      titleRect,
+      titleText: title?.textContent?.trim() || '',
+      welcomeRect,
+      heroRowRect,
+      root: root ? { theme: root.getAttribute('data-theme'), dir: root.getAttribute('dir'), lang: root.getAttribute('lang'), motionPaused: root.classList.contains('ddw-motion-paused') } : null,
+      viewport: { width: window.innerWidth, height: window.innerHeight, scrollWidth: document.documentElement.scrollWidth },
+      className: hero.className,
+      ariaHidden: hero.getAttribute('aria-hidden'),
+      dataAvatar: hero.getAttribute('data-avatar'),
+      width: cs.width, height: cs.height, display: cs.display,
+      borderRadius: cs.borderRadius, backgroundColor: cs.backgroundColor, boxShadow: cs.boxShadow,
+      animationName: cs.animationName, animationDuration: cs.animationDuration, animationPlayState: cs.animationPlayState,
+      offscreen: hero.getAttribute('data-motion-offscreen') === 'true',
+      fallback: hero.classList.contains('ddw-hero-avatar--fallback'),
+      unavailable: hero.classList.contains('ddw-hero-avatar--unavailable'),
+      body: body ? { animationName: bs.animationName, animationDuration: bs.animationDuration, animationPlayState: bs.animationPlayState } : null,
+      image: image ? {
+        srcAttr: image.getAttribute('src'), src: image.src, alt: image.alt,
+        width: image.width, height: image.height, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+        complete: image.complete, objectFit: is.objectFit,
+      } : null,
+      glow: glow ? { exists: true, opacity: gs.opacity, animationName: gs.animationName, animationPlayState: gs.animationPlayState, afterAnimationName: ga?.animationName } : null,
+      orbit: orbit ? { exists: true, opacity: os.opacity, animationName: os.animationName, animationPlayState: os.animationPlayState, display: os.display } : null,
+      eyes: eyes ? {
+        exists: true, animationName: es.animationName, animationDuration: es.animationDuration,
+        animationPlayState: es.animationPlayState, backgroundImage: es.backgroundImage,
+        backgroundSize: es.backgroundSize, backgroundPositionX: es.backgroundPositionX, display: es.display,
+      } : null,
+      pauseButton: readToggle(btn),
+      toolbarButton: readToggle(toolbarBtn),
+    };
+  })()`);
+}
+
+async function sampleBlinkFrames(cdp, selector) {
+  return evaluate(cdp, `(() => {
+    const eyes = document.querySelector(${JSON.stringify(selector)});
+    if (!eyes) return { found: false, reason: 'no_eyes_layer' };
+    const anim = eyes.getAnimations().find((a) => a.animationName === 'ddw-avatar-blink');
+    if (!anim) return { found: false, animations: eyes.getAnimations().map((a) => a.animationName) };
+    const previousTime = anim.currentTime;
+    const wasRunning = anim.playState === 'running';
+    anim.pause();
+    const sample = (ms) => { anim.currentTime = ms; return getComputedStyle(eyes).backgroundPositionX; };
+    const frames = {
+      open1: sample(1000), half1: sample(2270), closed1: sample(2350), half2: sample(2410), open2: sample(2500),
+      half2nd: sample(6960), closed2nd: sample(7040), half3rd: sample(11280), closed3rd: sample(11340), open3rd: sample(11460),
+    };
+    anim.currentTime = previousTime ?? 0;
+    if (wasRunning) anim.play();
+    const timing = anim.effect.getTiming();
+    return { found: true, animationName: anim.animationName, duration: timing.duration, frames };
   })()`);
 }
 
@@ -444,6 +557,7 @@ async function runStaticChecks(tracker) {
     && health.json?.mode === 'hybrid' && health.json?.modelReady === true, health?.json);
 
   const origin = 'https://dmdwarrior.com';
+  const localEyes = await readFile(path.join(ROOT, 'web', 'ui', 'brand', 'mini-warrior-ai-eyes-sprite.png'));
   const asset = await req(AVATAR_ASSET_PATH, { headers: { Origin: origin } });
   check('asset:live-mini-warrior-512', asset.http === 200 && /image\/png/.test(asset.headers.get('content-type') || '')
     && asset.buf.length === localAvatar.length && asset.buf.equals(localAvatar)
@@ -453,21 +567,32 @@ async function runStaticChecks(tracker) {
     http: asset.http, bytes: asset.buf.length, sha256: sha256(asset.buf),
     cache: asset.headers.get('cache-control'), robots: asset.headers.get('x-robots-tag'),
   });
+  const eyesAsset = await req(AVATAR_EYES_SPRITE_PATH, { headers: { Origin: origin } });
+  check('asset:live-mini-warrior-eyes-sprite', eyesAsset.http === 200 && /image\/png/.test(eyesAsset.headers.get('content-type') || '')
+    && eyesAsset.buf.length === localEyes.length && eyesAsset.buf.equals(localEyes)
+    && eyesAsset.headers.get('access-control-allow-origin') === origin
+    && /noindex/.test(eyesAsset.headers.get('x-robots-tag') || '')
+    && /max-age=3600/.test(eyesAsset.headers.get('cache-control') || ''), {
+    http: eyesAsset.http, bytes: eyesAsset.buf.length, sha256: sha256(eyesAsset.buf),
+  });
 
   const core = await req('/ui/avatar-core.js', { headers: { Origin: origin } });
   check('code:live-avatar-core', core.http === 200 && /javascript/.test(core.headers.get('content-type') || '')
-    && core.text.includes(AVATAR_ASSET_PATH) && core.text.includes('AVATAR_STATES')
+    && core.text.includes(AVATAR_ASSET_PATH) && core.text.includes(AVATAR_EYES_SPRITE_PATH) && core.text.includes('AVATAR_STATES')
     && core.headers.get('access-control-allow-origin') === origin
     && /noindex/.test(core.headers.get('x-robots-tag') || ''), { http: core.http, bytes: core.text.length });
 
   const css = await req('/ui/app.css', { headers: { Origin: origin } });
   check('code:live-css-mini-avatar', css.http === 200 && /text\/css/.test(css.headers.get('content-type') || '')
     && css.text.includes('.ddw-mini-avatar') && css.text.includes('ddw-avatar-ready')
-    && css.text.includes('prefers-reduced-motion') && /noindex/.test(css.headers.get('x-robots-tag') || ''), { bytes: css.text.length });
+    && css.text.includes('.ddw-hero-avatar') && css.text.includes('mini-warrior-ai-eyes-sprite.png')
+    && css.text.includes('ddw-avatar-blink') && css.text.includes('prefers-reduced-motion')
+    && /noindex/.test(css.headers.get('x-robots-tag') || ''), { bytes: css.text.length });
 
   const app = await req('/ui/ui-app.js', { headers: { Origin: origin } });
   check('code:live-ui-app-mini-avatar', app.http === 200 && /javascript/.test(app.headers.get('content-type') || '')
     && app.text.includes('ddw-mini-avatar') && app.text.includes('data-avatar') && app.text.includes('avatar-core.js')
+    && app.text.includes('createHeroAvatar') && app.text.includes('createMotionToggle')
     && /noindex/.test(app.headers.get('x-robots-tag') || ''), { bytes: app.text.length });
 
   const favicon = await req('/ui/brand/favicon-32.png', { headers: { Origin: origin } });
@@ -547,6 +672,8 @@ async function runFull() {
     await waitHydrated(cdp);
 
     reports.locales = {};
+    reports.heroLocales = {};
+    reports.heroResponsive = {};
     reports.responsive = {};
     const en = localeData.en;
     let firstEnMetrics = null;
@@ -556,6 +683,128 @@ async function runFull() {
       const messages = localeData[locale];
       await navigate(cdp, `${BASE}${LOCALE_ROUTES[locale]}`);
       await waitHydrated(cdp);
+      const hm = await heroMetrics(cdp);
+      const heroRtl = isRtlLocale(locale);
+      const heroLayoutOk = hm.exists
+        && hm.root?.lang === messages.htmlLang && hm.root?.dir === messages.dir
+        && hm.titleText === messages.welcomeTitle
+        && Number.parseFloat(hm.width) === 96 && Number.parseFloat(hm.height) === 96
+        && hm.ariaHidden === 'true' && hm.dataAvatar === 'mini-warrior-ai'
+        && hm.image?.complete && hm.image?.naturalWidth === 512 && hm.image?.naturalHeight === 512
+        && hm.image?.objectFit === 'contain' && hm.image?.alt === ''
+        && hm.borderRadius === '0px' && hm.backgroundColor === 'rgba(0, 0, 0, 0)' && hm.boxShadow === 'none'
+        && hm.eyes?.exists && /ddw-avatar-blink/.test(hm.eyes?.animationName || '')
+        && /mini-warrior-ai-eyes-sprite\.png/.test(hm.eyes?.backgroundImage || '')
+        && hm.pauseButton?.text === messages.motionPause && hm.pauseButton?.ariaLabel === messages.motionPause
+        && hm.pauseButton?.display !== 'none'
+        && hm.rect && hm.titleRect
+        && (heroRtl ? hm.rect.left >= hm.titleRect.right - 1 : hm.rect.right <= hm.titleRect.left + 1)
+        && Math.abs(hm.rect.centerY - hm.titleRect.centerY) <= 8.5
+        && Math.abs(hm.heroRowRect.centerX - hm.welcomeRect.centerX) <= 2.5
+        && hm.viewport.scrollWidth <= hm.viewport.width + 1;
+      reports.heroLocales[locale] = { ok: heroLayoutOk, lang: hm.root?.lang, dir: hm.root?.dir, width: hm.width, title: hm.titleText };
+      check(`hero:${locale}:live-homepage`, heroLayoutOk, reports.heroLocales[locale]);
+
+      if (locale === 'en') {
+        const liveAnimations = /ddw-hero-float/.test(hm.animationName || '') && hm.animationDuration === '4.6s'
+          && /ddw-hero-sway/.test(hm.body?.animationName || '')
+          && /ddw-avatar-blink/.test(hm.eyes?.animationName || '') && hm.eyes?.animationDuration === '15s'
+          && hm.eyes?.backgroundSize === '300% 100%'
+          && /ddw-avatar-orbit/.test(hm.orbit?.animationName || '')
+          && /ddw-hero-glow/.test(hm.glow?.animationName || '')
+          && /ddw-hero-eye-light/.test(hm.glow?.afterAnimationName || '');
+        check('hero:en:live-continuous-animations', liveAnimations, {
+          wrapper: hm.animationName, body: hm.body?.animationName, eyes: hm.eyes, orbit: hm.orbit, glow: hm.glow,
+        });
+        const heroBlink = await sampleBlinkFrames(cdp, '.ddw-hero-avatar .ddw-mini-avatar__eyes');
+        check('hero:en:live-blink-frames', heroBlink.found === true && heroBlink.duration === 15000
+          && heroBlink.frames?.open1 === '0%' && heroBlink.frames?.half1 === '50%' && heroBlink.frames?.closed1 === '100%'
+          && heroBlink.frames?.half2 === '50%' && heroBlink.frames?.open2 === '0%'
+          && heroBlink.frames?.half2nd === '50%' && heroBlink.frames?.closed2nd === '100%'
+          && heroBlink.frames?.half3rd === '50%' && heroBlink.frames?.closed3rd === '100%'
+          && heroBlink.frames?.open3rd === '0%', heroBlink);
+        screenshots.push(await writeArtifact('phase9-mini-warrior-live-hero-desktop.png', await capturePng(cdp, { fullPage: false })));
+
+        await evaluate(cdp, "document.querySelector('.ddw-motion-toggle--welcome').click()");
+        await sleep(90);
+        const pausedHero = await heroMetrics(cdp);
+        const pausedParts = await evaluate(cdp, `(() => {
+          const sels = ['.ddw-hero-avatar', '.ddw-hero-avatar .ddw-mini-avatar__body', '.ddw-hero-avatar .ddw-mini-avatar__eyes', '.ddw-hero-avatar .ddw-mini-avatar__glow', '.ddw-hero-avatar .ddw-mini-avatar__orbit'];
+          return sels.map((s) => ({ s, state: getComputedStyle(document.querySelector(s)).animationPlayState }));
+        })()`);
+        check('hero:en:pause-pauses', pausedHero.root?.motionPaused === true
+          && pausedHero.pauseButton?.pressed === 'true' && pausedHero.pauseButton?.text === en.motionResume
+          && pausedHero.pauseButton?.ariaLabel === en.motionResume
+          && pausedParts.every((p) => p.state === 'paused'), { button: pausedHero.pauseButton, parts: pausedParts });
+        await evaluate(cdp, "document.querySelector('.ddw-motion-toggle--welcome').click()");
+        await sleep(90);
+        const resumedHero = await heroMetrics(cdp);
+        const resumedParts = await evaluate(cdp, `(() => {
+          const sels = ['.ddw-hero-avatar', '.ddw-hero-avatar .ddw-mini-avatar__body', '.ddw-hero-avatar .ddw-mini-avatar__eyes'];
+          return sels.map((s) => ({ s, state: getComputedStyle(document.querySelector(s)).animationPlayState }));
+        })()`);
+        check('hero:en:pause-resumes', resumedHero.root?.motionPaused === false
+          && resumedHero.pauseButton?.pressed === 'false' && resumedHero.pauseButton?.text === en.motionPause
+          && resumedParts.every((p) => p.state === 'running'), { button: resumedHero.pauseButton, parts: resumedParts });
+
+        const darkHeroNetStart = networkRequests.length;
+        await evaluate(cdp, "document.querySelector('.ddw-theme-switch').click()");
+        await waitFor(cdp, 'document.querySelector(".ddw-root")?.getAttribute("data-theme") === "dark"', 4000);
+        await sleep(120);
+        const darkHero = await heroMetrics(cdp);
+        const darkHeroReq = networkRequests.slice(darkHeroNetStart).filter((r) => /mini-warrior|avatar-core|api\/search/.test(r.url));
+        check('hero:en:dark-theme-no-refetch', darkHero.root?.theme === 'dark'
+          && darkHero.image?.complete && darkHero.image?.naturalWidth === 512
+          && darkHero.eyes?.exists && darkHeroReq.length === 0, { theme: darkHero.root?.theme, extraRequests: darkHeroReq });
+        screenshots.push(await writeArtifact('phase9-mini-warrior-live-hero-dark.png', await capturePng(cdp, { fullPage: false })));
+        await evaluate(cdp, "document.querySelector('.ddw-theme-switch').click()");
+        await waitFor(cdp, 'document.querySelector(".ddw-root")?.getAttribute("data-theme") === "light"', 4000);
+
+        for (const width of [320, 375, 768, 1024, 1280, 1920]) {
+          await setViewport(cdp, width, width <= 480 ? 844 : 900);
+          await sleep(140);
+          const h = await heroMetrics(cdp);
+          const expected = width <= 680 ? 72 : width <= 1024 ? 84 : 96;
+          const sizeOk = Math.abs(Number.parseFloat(h.width || 0) - expected) <= 0.6
+            && Math.abs(Number.parseFloat(h.height || 0) - expected) <= 0.6;
+          const stacked = width <= 680;
+          const layoutOk = h.rect && h.titleRect && h.heroRowRect
+            && (stacked
+              ? h.rect.bottom <= h.titleRect.top + 1
+              : h.rect.right <= h.titleRect.left + 1 && Math.abs(h.rect.centerY - h.titleRect.centerY) <= 8.5)
+            && Math.abs(h.heroRowRect.centerX - h.welcomeRect.centerX) <= 2.5
+            && h.viewport.scrollWidth <= h.viewport.width + 1
+            && h.rect.left >= -1 && h.rect.right <= h.viewport.width + 1
+            && h.pauseButton && h.pauseButton.display !== 'none'
+            && h.image?.complete && h.image?.naturalWidth === 512 && h.eyes?.exists;
+          reports.heroResponsive[width] = {
+            ok: sizeOk && layoutOk, expected, width: h.width, height: h.height, stacked, scrollWidth: h.viewport.scrollWidth,
+          };
+          check(`hero:live-responsive:${width}`, sizeOk && layoutOk, reports.heroResponsive[width]);
+          if (width === 375) {
+            await evaluate(cdp, 'window.scrollTo(0, 0)');
+            await sleep(80);
+            screenshots.push(await writeArtifact('phase9-mini-warrior-live-hero-mobile.png', await capturePng(cdp, { fullPage: false })));
+          }
+        }
+        await setViewport(cdp, 1280, 900);
+        await sleep(100);
+
+        await setReducedMotion(cdp, true);
+        const reducedHero = await heroMetrics(cdp);
+        check('hero:en:reduced-motion-static', reducedHero.animationName === 'none' && reducedHero.body?.animationName === 'none'
+          && reducedHero.eyes?.animationName === 'none' && reducedHero.eyes?.backgroundPositionX === '0%'
+          && reducedHero.glow?.animationName === 'none' && reducedHero.glow?.afterAnimationName === 'none'
+          && reducedHero.orbit?.display === 'none' && reducedHero.pauseButton?.display === 'none'
+          && reducedHero.image?.complete && reducedHero.image?.naturalWidth === 512, {
+          wrapper: reducedHero.animationName, body: reducedHero.body?.animationName, eyes: reducedHero.eyes,
+          glow: reducedHero.glow, orbit: reducedHero.orbit, pauseButton: reducedHero.pauseButton,
+        });
+        screenshots.push(await writeArtifact('phase9-mini-warrior-live-reduced-motion.png', await capturePng(cdp, { fullPage: false })));
+        await setReducedMotion(cdp, false);
+        await sleep(80);
+      }
+
       await evaluate(cdp, installAvatarTraceScript());
       const before = await assistantReplyCount(cdp);
       await sleep(1100);
@@ -567,7 +816,8 @@ async function runFull() {
           const pm = await avatarMetrics(cdp);
           processingSample = {
             state: pm.latestAvatar?.state,
-            animationName: pm.latestAvatar?.animationName,
+            bodyAnimation: pm.latestAvatar?.body?.animationName,
+            imageAnimation: pm.latestAvatar?.image?.animationName,
             glowAnimation: pm.latestAvatar?.glow?.animationName,
             orbitAnimation: pm.latestAvatar?.orbit?.animationName,
             width: pm.latestAvatar?.width,
@@ -590,8 +840,10 @@ async function runFull() {
       const traceOk = trace.some((e) => e.state === 'processing')
         && trace.some((e) => e.state === 'ready' && e.active)
         && trace.some((e) => e.state === 'idle' && e.active);
-      const idleAnimated = /ddw-avatar-idle/.test(av?.image?.animationName || '')
-        && /ddw-avatar-idle-glow/.test(av?.glow?.animationName || '');
+      const idleAnimated = /ddw-avatar-idle/.test(av?.body?.animationName || '')
+        && /ddw-avatar-idle-glow/.test(av?.glow?.animationName || '')
+        && /ddw-avatar-blink/.test(av?.eyes?.animationName || '')
+        && /mini-warrior-ai-eyes-sprite\.png/.test(av?.eyes?.backgroundImage || '');
       const ok = metrics.root?.lang === messages.htmlLang && metrics.root?.dir === messages.dir
         && metrics.htmlDir === (rtl ? 'rtl' : 'ltr')
         && metrics.avatarCount === 1 && metrics.activeCount === 1 && metrics.staticCount === 0 && metrics.userAvatars === 0
@@ -600,7 +852,7 @@ async function runFull() {
         && av.image?.complete && av.image?.naturalWidth === 512 && av.image?.naturalHeight === 512
         && av.image?.src === resourceUrl && av.image?.objectFit === 'contain'
         && av.image && av.image.srcAttr === AVATAR_ASSET_PATH
-        && Number.parseFloat(av.width) === 44 && Number.parseFloat(av.height) === 44
+        && Number.parseFloat(av.width) === 48 && Number.parseFloat(av.height) === 48
         && av.borderRadius === '0px' && av.backgroundColor === 'rgba(0, 0, 0, 0)' && av.boxShadow === 'none'
         && idleAnimated && traceOk && validPlacement(metrics, rtl)
         && metrics.viewport.scrollWidth <= metrics.viewport.width + 1
@@ -616,12 +868,72 @@ async function runFull() {
       check(`locale:${locale}:live-conversation-avatar`, ok, reports.locales[locale]);
 
       if (locale === 'en') {
+        await evaluate(cdp, `[...document.querySelectorAll('.ddw-mini-avatar')].at(-1)?.scrollIntoView({ block: 'center' })`);
+        await sleep(120);
+        const heroWhileChat = await heroMetrics(cdp);
+        check('hero:en:paused-while-chat-active', heroWhileChat.welcomeHidden === true && heroWhileChat.offscreen === true
+          && heroWhileChat.animationPlayState === 'paused' && heroWhileChat.body?.animationPlayState === 'paused'
+          && heroWhileChat.eyes?.animationPlayState === 'paused', {
+          welcomeHidden: heroWhileChat.welcomeHidden, offscreen: heroWhileChat.offscreen,
+          wrapper: heroWhileChat.animationPlayState, body: heroWhileChat.body?.animationPlayState, eyes: heroWhileChat.eyes?.animationPlayState,
+        });
+
+        await evaluate(cdp, "document.querySelector('.ddw-motion-toggle--toolbar').click()");
+        await sleep(90);
+        const toolbarPaused = await evaluate(cdp, `(() => {
+          const root = document.querySelector('.ddw-root');
+          const b = document.querySelector('.ddw-motion-toggle--toolbar');
+          const av = [...document.querySelectorAll('.ddw-mini-avatar')].at(-1);
+          return {
+            rootPaused: root.classList.contains('ddw-motion-paused'),
+            pressed: b?.getAttribute('aria-pressed'), label: b?.getAttribute('aria-label'),
+            body: av ? getComputedStyle(av.querySelector('.ddw-mini-avatar__body')).animationPlayState : null,
+            eyes: av ? getComputedStyle(av.querySelector('.ddw-mini-avatar__eyes')).animationPlayState : null,
+            glow: av ? getComputedStyle(av.querySelector('.ddw-mini-avatar__glow')).animationPlayState : null,
+          };
+        })()`);
+        check('chat:en:toolbar-pause', toolbarPaused.rootPaused === true && toolbarPaused.pressed === 'true'
+          && toolbarPaused.label === en.motionResume && toolbarPaused.body === 'paused'
+          && toolbarPaused.eyes === 'paused' && toolbarPaused.glow === 'paused', toolbarPaused);
+        await evaluate(cdp, "document.querySelector('.ddw-motion-toggle--toolbar').click()");
+        await sleep(90);
+        const toolbarResumed = await evaluate(cdp, `(() => {
+          const root = document.querySelector('.ddw-root');
+          const b = document.querySelector('.ddw-motion-toggle--toolbar');
+          const av = [...document.querySelectorAll('.ddw-mini-avatar')].at(-1);
+          return {
+            rootPaused: root.classList.contains('ddw-motion-paused'),
+            pressed: b?.getAttribute('aria-pressed'), label: b?.getAttribute('aria-label'),
+            body: av ? getComputedStyle(av.querySelector('.ddw-mini-avatar__body')).animationPlayState : null,
+            eyes: av ? getComputedStyle(av.querySelector('.ddw-mini-avatar__eyes')).animationPlayState : null,
+          };
+        })()`);
+        check('chat:en:toolbar-resume', toolbarResumed.rootPaused === false && toolbarResumed.pressed === 'false'
+          && toolbarResumed.label === en.motionPause && toolbarResumed.body === 'running' && toolbarResumed.eyes === 'running', toolbarResumed);
+
+        await setReducedMotion(cdp, true);
+        const reducedChat = await avatarMetrics(cdp);
+        const reducedToolbarDisplay = await evaluate(cdp, "getComputedStyle(document.querySelector('.ddw-motion-toggle--toolbar')).display");
+        check('chat:en:reduced-motion-static', reducedChat.latestAvatar?.animationName === 'none'
+          && reducedChat.latestAvatar?.body?.animationName === 'none' && reducedChat.latestAvatar?.eyes?.animationName === 'none'
+          && reducedChat.latestAvatar?.eyes?.backgroundPositionX === '0%'
+          && reducedChat.latestAvatar?.glow?.animationName === 'none'
+          && reducedChat.latestAvatar?.orbit?.display === 'none'
+          && reducedToolbarDisplay === 'none', {
+          wrapper: reducedChat.latestAvatar?.animationName, body: reducedChat.latestAvatar?.body?.animationName,
+          eyes: reducedChat.latestAvatar?.eyes, glow: reducedChat.latestAvatar?.glow?.animationName,
+          orbit: reducedChat.latestAvatar?.orbit?.display, toolbarDisplay: reducedToolbarDisplay,
+        });
+        await setReducedMotion(cdp, false);
+        await sleep(80);
+
         firstEnMetrics = metrics;
         traceEvents = trace;
         reports.processingSample = processingSample;
         if (processingSample) {
           check('animation:processing-live', processingSample.state === 'processing'
-            && /ddw-avatar-think/.test(processingSample.animationName || '')
+            && /ddw-avatar-think/.test(processingSample.bodyAnimation || '')
+            && /ddw-avatar-eye-pulse/.test(processingSample.imageAnimation || '')
             && /ddw-avatar-pulse/.test(processingSample.glowAnimation || '')
             && /ddw-avatar-orbit/.test(processingSample.orbitAnimation || ''), processingSample);
         } else {
@@ -630,11 +942,12 @@ async function runFull() {
         const vitals = metrics.vitals;
         reports.performance = { vitals, resources: [] };
         check('performance:live-cls', typeof vitals?.cls === 'number' && vitals.cls <= 0.05, vitals);
-        const resources = await evaluate(cdp, `[...new Set(performance.getEntriesByType('resource').map((r) => r.name).filter((n) => n.includes('mini-warrior-ai-512') || n.endsWith('/ui/avatar-core.js')))]`);
+        const resources = await evaluate(cdp, `[...new Set(performance.getEntriesByType('resource').map((r) => r.name).filter((n) => n.includes('mini-warrior-ai-512') || n.includes('mini-warrior-ai-eyes-sprite') || n.endsWith('/ui/avatar-core.js')))]`);
         reports.performance.resources = resources;
         const coreCount = resources.filter((u) => u.endsWith('/ui/avatar-core.js')).length;
         const pngCount = resources.filter((u) => u.endsWith('/ui/brand/mini-warrior-ai-512.png')).length;
-        check('performance:live-avatar-loaded-once', coreCount === 1 && pngCount === 1, resources);
+        const eyesCount = resources.filter((u) => u.endsWith('/ui/brand/mini-warrior-ai-eyes-sprite.png')).length;
+        check('performance:live-avatar-loaded-once', coreCount === 1 && pngCount === 1 && eyesCount === 1, resources);
 
         await evaluate(cdp, `document.querySelector('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')?.scrollIntoView({ block: 'center' })`);
         await sleep(100);
@@ -662,7 +975,7 @@ async function runFull() {
           await setViewport(cdp, width, width <= 480 ? 844 : 900);
           await sleep(120);
           const m = await avatarMetrics(cdp);
-          const expected = width <= 680 ? 36 : width <= 1024 ? 40 : 44;
+          const expected = width <= 680 ? 40 : width <= 1024 ? 44 : 48;
           const a = m.latestAvatar;
           const sizeOk = Math.abs(Number.parseFloat(a?.width || 0) - expected) <= 0.6
             && Math.abs(Number.parseFloat(a?.height || 0) - expected) <= 0.6;
@@ -739,7 +1052,8 @@ async function runFull() {
     const fbAv = fb.latestAvatar;
     const fbOk = fbAv?.fallback && fbAv.className.includes('ddw-mini-avatar--fallback')
       && fbAv.image?.src.endsWith(AVATAR_FALLBACK_PATH) && fbAv.image?.naturalWidth > 0
-      && fbAv.state === 'idle' && fbAv.active && fb.avatarCount === 1;
+      && fbAv.state === 'idle' && fbAv.active && fb.avatarCount === 1
+      && fbAv.eyes?.display === 'none' && fbAv.orbit?.display === 'none';
     reports.fallback = { ok: fbOk, src: fbAv?.image?.src, naturalWidth: fbAv?.image?.naturalWidth, state: fbAv?.state, fallback: fbAv?.fallback };
     check('fallback:live-image-error-assistant-64', fbOk, reports.fallback);
     await evaluate(cdp, `document.querySelector('.ddw-msg--assistant:not(.ddw-msg--loading):not(.ddw-msg--error)')?.scrollIntoView({ block: 'center' })`);

@@ -81,6 +81,8 @@
   "sendLabel": "Nachricht senden",
   "newConversation": "Neue Unterhaltung",
   "themeLabel": "Design",
+  "motionPause": "Animationen pausieren",
+  "motionResume": "Animationen fortsetzen",
   "themeLight": "Hell",
   "themeDark": "Dunkel",
   "themeSystem": "System",

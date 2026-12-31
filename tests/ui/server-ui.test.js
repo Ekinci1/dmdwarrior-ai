@@ -432,6 +432,7 @@ test('non-landing routes remain noindex; preview keeps canonical/hreflang tags; 
       ['/ui/brand/favicon-32.png', /image\/png/],
       ['/ui/brand/assistant-64.png', /image\/png/],
       ['/ui/brand/mini-warrior-ai-512.png', /image\/png/],
+      ['/ui/brand/mini-warrior-ai-eyes-sprite.png', /image\/png/],
       ['/ui/brand/dmdwarrior-logo-light.png', /image\/png/],
       ['/ui/brand/dmdwarrior-logo-dark.png', /image\/png/],
       ['/embed/loader.js', /javascript/],

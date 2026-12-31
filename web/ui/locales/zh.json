@@ -81,6 +81,8 @@
   "sendLabel": "发送消息",
   "newConversation": "新对话",
   "themeLabel": "主题",
+  "motionPause": "暂停动画",
+  "motionResume": "继续动画",
   "themeLight": "浅色",
   "themeDark": "深色",
   "themeSystem": "跟随系统",

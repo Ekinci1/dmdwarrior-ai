@@ -17,8 +17,10 @@ export const AVATAR_STATES = Object.freeze([
 ]);
 
 export const AVATAR_ASSET_PATH = '/ui/brand/mini-warrior-ai-512.png';
+export const AVATAR_EYES_SPRITE_PATH = '/ui/brand/mini-warrior-ai-eyes-sprite.png';
 export const AVATAR_FALLBACK_PATH = '/ui/brand/assistant-64.png';
 export const AVATAR_BASE_CLASS = 'ddw-mini-avatar';
+export const HERO_AVATAR_BASE_CLASS = 'ddw-hero-avatar';
 
 const AVATAR_STATE_SET = new Set(AVATAR_STATES);
 
@@ -71,4 +73,12 @@ export function avatarMotionKind(state) {
   if (normalized === 'idle' || normalized === 'processing' || normalized === 'initializing') return 'loop';
   if (normalized === 'ready' || normalized === 'no-results') return 'once';
   return 'none';
+}
+
+/** Class list for the homepage hero character (always alive when visible). */
+export function heroAvatarClassString({ fallback = false, unavailable = false } = {}) {
+  const classes = [HERO_AVATAR_BASE_CLASS, `${HERO_AVATAR_BASE_CLASS}--idle`, `${HERO_AVATAR_BASE_CLASS}--active`];
+  if (fallback) classes.push(`${HERO_AVATAR_BASE_CLASS}--fallback`);
+  if (unavailable) classes.push(`${HERO_AVATAR_BASE_CLASS}--unavailable`);
+  return classes.join(' ');
 }

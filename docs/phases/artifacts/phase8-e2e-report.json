@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:40:20.429Z",
+  "generatedAt": "2026-12-31T14:53:52.170Z",
   "indexVersion": "phase9-relevance-local-v1",
   "modelReady": true,
   "summary": {
@@ -148,25 +148,25 @@
   "performance": {
     "landingRequests": {
       "count": 30,
-      "p50Ms": 15.4,
-      "p95Ms": 17.6,
-      "maxMs": 18.3
+      "p50Ms": 15.3,
+      "p95Ms": 17,
+      "maxMs": 17.6
     },
     "apiRequests": {
       "count": 10,
-      "p50Ms": 16.8,
-      "p95Ms": 29.9,
-      "maxMs": 29.9
+      "p50Ms": 15.3,
+      "p95Ms": 36.9,
+      "maxMs": 36.9
     },
     "cpu": {
-      "userMs": 1750,
-      "systemMs": 31,
-      "wallMs": 636
+      "userMs": 1531,
+      "systemMs": 0,
+      "wallMs": 583
     },
     "memory": {
-      "rssMB": 720.1,
+      "rssMB": 719.4,
       "heapUsedMB": 188.4,
-      "maxRssMB": 720.1
+      "maxRssMB": 719.4
     },
     "ssrHtml": {
       "rawBytes": 14409,
@@ -175,8 +175,8 @@
     "assets": [
       {
         "route": "/ui/app.css",
-        "rawBytes": 41270,
-        "gzipBytes": 7920
+        "rawBytes": 51131,
+        "gzipBytes": 9481
       },
       {
         "route": "/ui/page.js",
@@ -185,8 +185,8 @@
       },
       {
         "route": "/ui/ui-app.js",
-        "rawBytes": 45945,
-        "gzipBytes": 11303
+        "rawBytes": 50269,
+        "gzipBytes": 12264
       },
       {
         "route": "/ui/ui-core.js",
@@ -200,8 +200,8 @@
       },
       {
         "route": "/ui/locales/en.json",
-        "rawBytes": 7361,
-        "gzipBytes": 2700
+        "rawBytes": 7437,
+        "gzipBytes": 2725
       },
       {
         "route": "/embed/loader.js",
@@ -1268,15 +1268,15 @@
         },
         "landing": {
           "count": 30,
-          "p50Ms": 15.4,
-          "p95Ms": 17.6,
-          "maxMs": 18.3
+          "p50Ms": 15.3,
+          "p95Ms": 17,
+          "maxMs": 17.6
         },
         "api": {
           "count": 10,
-          "p50Ms": 16.8,
-          "p95Ms": 29.9,
-          "maxMs": 29.9
+          "p50Ms": 15.3,
+          "p95Ms": 36.9,
+          "maxMs": 36.9
         }
       }
     }

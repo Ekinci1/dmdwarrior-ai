@@ -81,6 +81,8 @@
   "sendLabel": "إرسال الرسالة",
   "newConversation": "محادثة جديدة",
   "themeLabel": "المظهر",
+  "motionPause": "إيقاف الحركات مؤقتاً",
+  "motionResume": "استئناف الحركات",
   "themeLight": "فاتح",
   "themeDark": "داكن",
   "themeSystem": "النظام",

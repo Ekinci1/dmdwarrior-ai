@@ -978,3 +978,81 @@ Görsel değerlendirme notu: Avatar 44 px masaüstü/36 px mobilde kompakt ve ok
 ### 28.10 Kapanış ve Gate 9 durumu
 
 Mini Warrior AI görsel değişikliği ürün sahibi onayıyla production'a alındı ve düşük hacimli canlı doğrulamalarla doğrulandı. **Gate 9, Hostinger Cron Job'un gerçek zamanlanmış çalışmasıyla yeni/güncellenmiş bir DMDWarrior içeriğinin keşfedilip indekslenmesi, canlı aramada bulunması ve canlı excerpt kanıtı alınmasına kadar açık kalmaya devam ediyor.** Phase 10/11 başlatılmadı. Bu görev için ek onay beklenmiyor.
+
+## 29. Mini Warrior AI 2.0 — Living Character Animation (31 Aralık 2026 — yerel uygulama; görsel onay bekliyor)
+
+### 29.1 Kapsam ve durum
+
+Bu bölüm, onaylı Mini Warrior AI karakterinin daha canlı, doğal ve inandırıcı görünmesi için yapılan **yerel** Mini Warrior AI 2.0 çalışmasını belgeler. **Commit, push veya production deployment YAPILMADI.** Canlı runtime `ddea4f5` / docs `a3fea59` durumunda; canlı snapshot `live-20261231T063806Z` (9.030 doc / 40.736 chunk), `DATA_DIR`/`MODEL_DIR`, Cron Job/otomatik indeksleme, WordPress, arama motoru/reranker/retrieval/excerpt/cevap seçimi, tıbbi güvenlik, SEO/canonical/hreflang/sitemap ve API sözleşmesi değişmedi. Yeni bağımlılık, harici animasyon kütüphanesi, ücretli servis, Phase 10/11 yok; ek aylık maliyet **0 USD**. **Ürün sahibinin görsel onayı bekleniyor (STOP).**
+
+### 29.2 Bağımsız göz kırpma değerlendirmesi ve üç kareli çözüm
+
+- **Değerlendirme:** Mevcut `mini-warrior-ai-512.png` tek katmanlı bir PNG'dir; ayrı göz kapağı/pupil katmanı veya göz bölgesi dışında kullanılabilir bir kapak dokusu yoktur. Bu nedenle gözlerin karakterin geri kalanını bozmadan bağımsız katman olarak çizilmesi yerine, **göz soketine sınırlı üç kareli sprite kaplama** yaklaşımı seçildi.
+- **Yeni asset:** `web/ui/brand/mini-warrior-ai-eyes-sprite.png` — **1536 × 512**, 8-bit RGBA PNG (üç adet 512 × 512 kare yatay), **19.327 bayt (~18,9 KB)**, SHA-256 `dd735b24856e90e98bc613935f64707b3ca8498e8a75831dfd5b4faa96029260`.
+  - **Kare 0 — Eyes open:** tamamen şeffaf; temel PNG görünür, hiçbir piksel değiştirilmez.
+  - **Kare 1 — Eyes half-closed:** göz soketi bölgesinde üst göz kapağı iner; alt göz ve parlak halka kısmen görünür kalır.
+  - **Kare 2 — Eyes closed:** gözler kapanır; mevcut karakterin parlayan cyan çizgi diliyle uyumlu ince ışıklı yay çizilir.
+- **Temel karakter korunuyor:** `mini-warrior-ai-512.png` SHA-256 `786dc15befb6f8e372c7a6c60b12c84c1453ec5561b6419baea0e993b519379d` değişmedi. Sprite karelerinin alfa kanalı yalnızca göz soketi elipsleri içinde sıfırdan farklıdır; göz dışı tüm pikseller şeffaftır (birim test PNG çözümüyle tüm 512×512 kareleri doğrular). Ölçekleme, squash-stretch, kırpma veya karakter tasarımı değişikliği yoktur. Göz soketi arka planı, çevredeki koyu vizör piksellerinden Laplace inpainting ile türetilmiştir; kapak/ışık renkleri mevcut cyan/teal paletinden alınmıştır.
+- **Zamanlama (CSS-only):** 15 saniyelik döngüde 3 doğal göz kırpma: ~2,24 sn, 6,94 sn ve 11,24 sn başlangıçlarıyla değişken **4,7 / 4,3 / 6,0 sn** aralıklar. Her kırpma **240 ms** toplam: açık → yarı kapalı (~60 ms) → kapalı (~80 ms) → yarı kapalı (~60 ms) → açık (~40 ms). İki göz aynı sprite karesiyle senkron; kafa veya gövde sıkıştırılmaz. Tarayıcı denetiminde kare geçişleri `0% → 50% → 100% → 50% → 0%` olarak üç kırpmada da doğrulandı.
+
+### 29.3 Homepage entegrasyonu ve doğal hareket
+
+- **Yerleşim:** Ana sayfa (yalnız `mode: 'page'`) “How can I help you today?” başlığının yanına Mini Warrior AI karakteri eklendi; karakter + başlık birlikte ortalanır. `DDW mini warrior` boyutları: **Desktop 96 × 96**, **tablet (≤1024 px) 84 × 84**, **mobil (≤680 px) 72 × 72**. Mobilde karakter başlığın üzerine geçer (≤680 px dikey yığın); 681–1024 px yatay kalır. WordPress widget modunda hero eklenmez (mevcut gömme düzeni korunur).
+- **Sürekli hareket:** Havada süzülme **0 → −7 px** (4,6 sn ease-in-out, 6–8 px hedefi), gövde salınımı **±1,3°** + nefes alma ölçeği **1 → 1,025** (6,4 sn), mavi göz ışığı nabzı (3,8 sn), kırmızı/mavi enerji halkası ve dönen parçacıklar (16 sn orbit), yumuşak kırmızı/cyan aura (4,4 sn) ve doğal göz kırpma. Tümü CSS keyframes/transform/opacity/filter ile çalışır; yeni interval/timer yoktur.
+- **Duraklatma:** Görünür metinli lokalize “Pause animations / Resume animations” düğmesi (10 dilde `motionPause` / `motionResume`) hero altında; sohbet görünümünde aynı işlevi gören erişilebilir ikon düğmesi toolbar’da (`aria-pressed`, `aria-label`, `title`). Durum yalnızca sayfa JS belleğinde tutulur (localStorage’a yazılmaz).
+- **Görünmeyen animasyonları durdurma:** `IntersectionObserver` görünmeyen hero/sohbet avatarlarına `data-motion-offscreen="true"` ekler; `visibilitychange` sekme gizliyken root’a `ddw-motion-document-hidden` ekler; her ikisi de `--ddw-motion-play: paused` ile tüm ilgili animasyonları durdurur. Sohbet açıldığında hero açıkça duraklatılır; geri dönüldüğünde observer durumu günceller.
+- **Reduced motion:** `prefers-reduced-motion: reduce` altında tüm Mini Warrior animasyonları (hero, konuşma, göz sprite’ı) `animation: none !important` ile kapanır; sprite açık karede kalır, orbit gizlenir, duraklatma düğmeleri gizlenir; metinsel durum/hatalar korunur.
+
+### 29.4 Sohbet avatarları ve state davranışları
+
+Boyutlar: **Desktop 48 px**, **tablet 44 px**, **mobil 40 px** (`object-fit: contain`, çerçeve/arka plan yok, `aria-hidden="true"` + `alt=""`).
+
+| State | Davranış |
+|---|---|
+| `idle` | Hafif süzülme (`translateY -2px`, 4,8 sn), glow nabzı, doğal göz kırpma |
+| `processing` | Belirgin enerji halkası (`border` + glow), mavi göz ışığı nabzı, dönen kırmızı/mavi parçacıklar (2,6 sn), hafif düşünme salınımı |
+| `ready` | **1500 ms** canlanma: büyüme/salınım, parlak glow, halka patlaması; `animationend` sonrası `idle` |
+| `no-results` | 900 ms hafif baş eğme (~4°), ardından statik |
+| `initializing` | Yavaş ritmik nefes/enerji (3,8 sn glow, 9 sn orbit) |
+| `error` / `disabled` | Her zaman statik; orbit gizli, sakin glow |
+| Geçmiş avatarlar | `--static`: animasyon tamamen kapalı; göz sprite’ı açık karede sabit |
+
+Yalnızca güncel aktif asistan avatarı hareketlidir. `New Conversation` / iptal / retry davranışları korunur; cevap geciktirilmez, sahte `analyzing`/`searching` aşaması eklenmez. Mevcut fallback (`assistant-64.png`) sırasında göz sprite’ı ve enerji halkası gizlenir.
+
+### 29.5 Değişen / eklenen dosyalar (yerel, commit edilmedi)
+
+- **Yeni:** `web/ui/brand/mini-warrior-ai-eyes-sprite.png`; `docs/phases/artifacts/phase9-mini-warrior-v2-preview.html` (çalışan HTML önizleme); `docs/phases/artifacts/phase9-mini-warrior-v2-preview-desktop.png`, `phase9-mini-warrior-v2-preview-mobile.png`, `phase9-mini-warrior-v2-blink-closed.png`, `phase9-mini-warrior-v2-hero-desktop.png`, `phase9-mini-warrior-v2-hero-mobile.png`.
+- **Güncellenen:** `web/ui/app.css` (hero + 48/44/40 boyutlar, eye sprite katmanı, yeni keyframes, pause/offscreen/reduced-motion), `web/ui/ui-app.js` (hero avatar, 3 katmanlı avatar yapısı, göz sprite katmanı, pause/IntersectionObserver/visibilitychange, hero fallback), `web/ui/avatar-core.js` (`AVATAR_EYES_SPRITE_PATH`, `HERO_AVATAR_BASE_CLASS`, `heroAvatarClassString`), 10 locale JSON (`motionPause`, `motionResume`), `scripts/verify/phase9-mini-warrior.mjs` (73 kontrollük güncel browser denetimi), `scripts/verify/phase9-mini-warrior-live.mjs` (yeni asset/boyut/animasyon beklentileri; canlıda çalıştırılmadı), `scripts/verify/build-check.mjs`, `scripts/verify/ui-browser-audit.mjs`, `tests/ui/avatar-core.test.js`, `tests/ui/locales.test.js`, `tests/ui/server-ui.test.js`, `docs/phases/artifacts/phase9-mini-warrior.json` ve `phase9-mini-warrior-*.png` (güncel görseller), doğrulama koşularının güncellediği mevcut Phase 6/7/8/9 artifact’ları.
+- **Dokunulmayan:** arama motoru, concept/reranker/retrieval, excerpt/cevap seçimi, tıbbi güvenlik, API, snapshot/record store/model cache, Cron Job/otomatik indeksleme, WordPress, SEO/canonical/hreflang/sitemap, favicon/header logo, orijinal 1254×1254 PNG ve `mini-warrior-ai-512.png` (SHA değişmedi).
+
+### 29.6 Test, doğrulama ve performans
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm test` | **297/297 PASS** (göz sprite PNG çözümleme/alfa sınırı, state, CSS zaman çizelgesi, pause/offscreen/reduced-motion ve UI kaynak testleri dahil) |
+| `npm run lint` | **0 hata** |
+| `npm run build` | **OK** (yeni sprite build-check listesinde) |
+| `npm run verify:mini-warrior` | **73/73 PASS** — asset 5, homepage 7, homepage-hero 6, states 12, lifecycle 6, a11y 1, performance 3, fallback 1, reduced-motion 2, responsive 5, themes 1, locale 21, runtime 3 |
+| `npm run verify:ui` | **125/125 PASS** (LCP 52 ms, CLS 0, INP 16 ms; CSP/runtime hata 0) |
+| `npm run verify:phase8` | **119/119 PASS** |
+| `npm run verify:phase9` | **55/55 PASS** |
+| `npm run verify:e2e` | **96/96 PASS** |
+| `npm run verify:concepts` | **320/320 PASS** |
+| `npm run verify:answer-quality` | **120/120 PASS** |
+| `npm run security:audit` | **PASS** |
+| `npm run verify:deploy-safety` | **PASS** (`unchanged:true`, tek başına) |
+
+Browser denetimi kapsamı: hero 96/84/72 px ve 320/375/768/1024/1280/1920’de ortalama/taşma yok; hero float/sway/glow/eye-light/orbit/blink animasyonları; göz kırpma kareleri üç kırpmada 0/50/100/50/0; pause düğmeleri hero + toolbar’da animasyonları gerçekten `paused` yapıp `running` durumuna döndürüyor; hero sohbet açılınca `data-motion-offscreen` + paused; hero yalnız `mode=page` (widget’ta yok); 10 dilde lokalize başlık/pause etiketi + Arapça RTL; sohbet avatarları 48/44/40, 10 dil, light/dark, no-results, error/disabled, retry, iptal, fallback, reduced motion, 320–1920 responsive; 73 kontrolün tamamı geçti. HTML önizleme kontrolleri (tema light/dark, pause/resume, blink tetikleme, replay, tüm görseller yüklendi) ayrıca doğrulandı.
+
+**Performans / boyut:** Yeni asset 19.327 bayt (gzip 15.917), toplam görsel yükü ~19 KB; yeni HTTP isteği yalnız bu sprite’tır (sayfa başına 1 kez, tüm avatarlarca paylaşılır). `app.css` 51.131 bayt raw / 9.481 gzip; `ui-app.js` 50.269 raw / 12.264 gzip; `verify:ui` LCP 52 ms, CLS 0, INP 16 ms; ek timer/interval/keepalive/üçüncü taraf isteği yok. Ek aylık maliyet **0 USD**.
+
+### 29.7 Görsel onay teslimatı ve sadeleştirmeler
+
+- **Çalışan HTML önizlemesi:** `docs/phases/artifacts/phase9-mini-warrior-v2-preview.html` — yerel tarayıcıda açılır; tema Light/Dark, “Play blink now”, “Replay ready / no-results”, “Pause animations / Resume animations” düğmeleri, 3 gerçek göz karesi, hero yakınlaştırma önizlemesi, 6 sohbet state’i ve aktif/geçmiş avatar örneği içerir. Harici ağ/kütüphane kullanmaz; üretim CSS’ini ve gerçek asset’leri yükler (göz sprite yolu önizleme için göreli yola çevrilir).
+- **Ekran görüntüleri:** `phase9-mini-warrior-v2-preview-desktop.png`, `phase9-mini-warrior-v2-preview-mobile.png`, `phase9-mini-warrior-v2-blink-closed.png` (kapalı göz anı), `phase9-mini-warrior-v2-hero-desktop.png`, `phase9-mini-warrior-v2-hero-mobile.png`; güncel sohbet screenshot’ları `phase9-mini-warrior-*.png`.
+- **Sadeleştirilen / bilinçli sınırlar:** (1) Kaynak PNG tek katmanlı olduğu için gerçek göz kapağı dokusu yerine göz soketi sprite’ı kullanıldı; kareler stilize robot diline uygundur, fotogerçekçi insan kapağı değildir. Ürün sahibi daha ileri bir kapak/iris katmanı isterse ayrı katmanlı görsel sağlamalıdır. (2) Göz kırpma deseni deterministik 15 sn CSS döngüsüdür (3 kırpma, değişken aralıklar); ek JS timer/rastgelelik yoktur. (3) `analyzing`/`searching` ayrı gösterilmez (gerçek API tek arama isteği); cevap geciktirilmez. (4) Hero yalnız ana sayfa (`mode=page`) içindir; WordPress widget hero’su değiştirilmedi, sohbet toolbar’ındaki duraklatma düğmesi widget’ta da erişilebilirdir. (5) Yeni asset `sharp` ile yerel üretildi; üretim çalışma zamanında ek işlem/bağımlılık yoktur.
+- **Görsel inceleme notu:** Hero 96/84/72 px’te net, karakter tamamen görünür ve çerçevesiz; göz kırpma kareleri açık→yarı→kapalı geçişini doğal biçimde gösterir; 48 px sohbet avatarı processing halkası/parçacıklarıyla belirgindir, 40 px mobilde okunaklıdır; dark/light ve Arapça RTL'de denge korunur.
+
+### 29.8 STOP / görsel onay
+
+**STOP — Mini Warrior AI 2.0 yerel uygulaması tamamlandı; ürün sahibinin görsel onayı bekleniyor.** Onay öncesi commit, push veya production deployment yapılmayacak. Ürün sahibi önizlemeyi inceledikten sonra (a) mevcut üç kareli göz sprite’ı ve hareketlerle onay verebilir, (b) kapak/göz kırpma derinliği/parlaklık/hareket genliği için görsel ince ayar isteyebilir veya (c) daha ileri göz kapağı katmanları sağlayabilir. Onay sonrası ayrı onayla commit/push/deploy ve düşük hacimli canlı doğrulama planlanır. Gate 9 açık; Phase 10 başlatılmadı; ek maliyet 0 USD.
