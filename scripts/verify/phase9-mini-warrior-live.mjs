@@ -795,37 +795,7 @@ async function runColdStart() {
     checks: tracker.checks,
     failures: tracker.failures,
   };
-  let browser;
-  if (WATCH_DEPLOY) {
-    browser = await launchBrowser();
-    console.log(JSON.stringify({ phase: 'watching-for-deploy-restart', timeoutMs: DEPLOY_WATCH_TIMEOUT_MS }));
-    const started = Date.now();
-    let detected = null;
-    while (Date.now() - started < DEPLOY_WATCH_TIMEOUT_MS) {
-      const h = await req('/health');
-      if (h.http === 503) {
-        const probe = await req('/api/search', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Origin: 'https://dmdwarrior.com' },
-          body: JSON.stringify({ query: 'NCT04906460', locale: 'en', limit: 1 }),
-        });
-        detected = {
-          http: h.http,
-          json: h.json,
-          retryAfter: h.headers.get('retry-after'),
-          search: { http: probe.http, json: probe.json, retryAfter: probe.headers.get('retry-after') },
-          elapsedMs: Date.now() - started,
-        };
-        break;
-      }
-      await sleep(1000);
-    }
-    report.deployWatch = { detected: Boolean(detected), elapsedMs: Date.now() - started, ...(detected ? { health: detected } : {}) };
-  } else {
-    console.log(JSON.stringify({ phase: 'waiting-for-idle', waitMs: COLD_START_WAIT_MS }));
-    await sleep(COLD_START_WAIT_MS);
-    browser = await launchBrowser();
-  }
+  const browser = await launchBrowser();
   const { cdp } = browser;
   const pageExceptions = [];
   const cspErrors = [];
@@ -841,17 +811,53 @@ async function runColdStart() {
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: installVitalsScript() });
     await setViewport(cdp, 1280, 900);
     await setScheme(cdp, 'light');
-    // First live request after idle: browser page load wakes the app.
-    await navigate(cdp, `${BASE}/`);
-    const landing = await evaluate(cdp, `({
-      root: !!document.querySelector('#ddw-root, .ddw-root'),
-      rawJson: document.body?.innerText?.trim().startsWith('{') || false,
-      title: document.title,
-    })`);
-    check('cold:landing-html-200', landing.root && !landing.rawJson && Boolean(landing.title), landing);
-
-    await waitHydrated(cdp);
-    await evaluate(cdp, installAvatarTraceScript());
+    let landing = null;
+    if (WATCH_DEPLOY) {
+      // Pre-hydrate before the deploy restart so the query is sent from the
+      // already-open page while the new process is initializing.
+      await navigate(cdp, `${BASE}/`);
+      landing = await evaluate(cdp, `({
+        root: !!document.querySelector('#ddw-root, .ddw-root'),
+        rawJson: document.body?.innerText?.trim().startsWith('{') || false,
+        title: document.title,
+      })`);
+      await waitHydrated(cdp);
+      await evaluate(cdp, installAvatarTraceScript());
+      console.log(JSON.stringify({ phase: 'watching-for-deploy-restart', timeoutMs: DEPLOY_WATCH_TIMEOUT_MS }));
+      const started = Date.now();
+      let detected = null;
+      while (Date.now() - started < DEPLOY_WATCH_TIMEOUT_MS) {
+        const h = await req('/health');
+        if (h.http === 503) {
+          const probe = await req('/api/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Origin: 'https://dmdwarrior.com' },
+            body: JSON.stringify({ query: 'NCT04906460', locale: 'en', limit: 1 }),
+          });
+          detected = {
+            http: h.http,
+            json: h.json,
+            retryAfter: h.headers.get('retry-after'),
+            search: { http: probe.http, json: probe.json, retryAfter: probe.headers.get('retry-after') },
+            elapsedMs: Date.now() - started,
+          };
+          break;
+        }
+        await sleep(1000);
+      }
+      report.deployWatch = { detected: Boolean(detected), elapsedMs: Date.now() - started, ...(detected ? { health: detected } : {}) };
+    } else {
+      console.log(JSON.stringify({ phase: 'waiting-for-idle', waitMs: COLD_START_WAIT_MS }));
+      await sleep(COLD_START_WAIT_MS);
+      await navigate(cdp, `${BASE}/`);
+      landing = await evaluate(cdp, `({
+        root: !!document.querySelector('#ddw-root, .ddw-root'),
+        rawJson: document.body?.innerText?.trim().startsWith('{') || false,
+        title: document.title,
+      })`);
+      await waitHydrated(cdp);
+      await evaluate(cdp, installAvatarTraceScript());
+    }
     const before = await assistantReplyCount(cdp);
     const en = JSON.parse(await readFile(path.join(ROOT, 'web', 'ui', 'locales', 'en.json'), 'utf8'));
     await fillAndSubmit(cdp, '.ddw-composer--welcome .ddw-composer__input', en.topics.understand.query);
@@ -861,6 +867,17 @@ async function runColdStart() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Origin: 'https://dmdwarrior.com' },
       body: JSON.stringify({ query: 'NCT04906460', locale: 'en', limit: 1 }),
+    });
+    const landingDuring = await req('/');
+    const landingDuringInfo = {
+      http: landingDuring.http,
+      hasRoot: landingDuring.text.includes('ddw-root'),
+      rawJson: landingDuring.text.trim().startsWith('{'),
+    };
+    if (WATCH_DEPLOY && report.deployWatch?.health) report.deployWatch.health.landing = landingDuringInfo;
+    check('cold:landing-html-200', landing?.root && !landing?.rawJson && Boolean(landing?.title)
+      && (!WATCH_DEPLOY || (landingDuringInfo.http === 200 && landingDuringInfo.hasRoot && !landingDuringInfo.rawJson)), {
+      preloaded: landing, duringInit: landingDuringInfo,
     });
     let uiInitializing = null;
     try {
@@ -902,6 +919,7 @@ async function runColdStart() {
     report.observed = {
       healthCold: { http: healthCold.http, json: healthCold.json, retryAfter: healthCold.headers.get('retry-after') },
       searchCold: { http: searchCold.http, json: searchCold.json, retryAfter: searchCold.headers.get('retry-after') },
+      landingDuring: landingDuringInfo,
       uiInitializing,
       traceStates: [...new Set(trace.map((e) => e.state))],
       healthAfter: { http: healthAfter?.http, json: healthAfter?.json },
