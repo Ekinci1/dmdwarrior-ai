@@ -25,11 +25,96 @@ import {
 } from './identifiers.js';
 import { detectNotices } from './guardrails.js';
 import { isDefinitionQuery, isExonToolIntent, classifyQueryIntent } from './intents.js';
+import { resolveSearchPolicy, docVerifiedCountries, PATIENT_STORY_DOC_RE } from './source-policy.js';
 import { expandQuery } from './expansions.js';
 import { readExcerptChunk, selectSafeExcerpt } from './excerpts.js';
 import { ALLOWED_SOURCE_TYPES } from './text.js';
 
 export { ALLOWED_SOURCE_TYPES };
+
+/**
+ * Verified content date for chronological result ranking (Phase 9). Only
+ * source-provided published/updated dates are used; index build time,
+ * last_verified_at, crawl time or snapshot activation are never used.
+ * Returns epoch ms or null for undated content.
+ */
+export function verifiedDocDateMs(doc) {
+  for (const value of [doc?.modified_at, doc?.published_at]) {
+    if (typeof value !== 'string' || !value.trim()) continue;
+    const ms = Date.parse(value.trim());
+    if (Number.isFinite(ms)) return ms;
+  }
+  return null;
+}
+
+function tokensLooselyEqual(a, b) {
+  if (a === b) return true;
+  if (a.length < 3 || b.length < 3) return false;
+  return a.startsWith(b) || b.startsWith(a);
+}
+
+/**
+ * When a patient-story query names a person (e.g. "Aziz'in hikayesi"), keep
+ * only story articles matching the named person. Name detection is generic:
+ * query tokens that match some but not all story candidates (title,
+ * description or stable source slug) identify a person; no URL/name hardcoding.
+ */
+export function filterPatientStoriesByPerson(storyDocs, queryTokens, locale = 'en', tokenizer = tokenize) {
+  if (storyDocs.length <= 1) return storyDocs;
+  // Use title + stable source slug (not free-text descriptions) so generic
+  // words like "patients" in one translated description cannot be mistaken
+  // for a person's name.
+  const docTokens = storyDocs.map((d) => new Set([
+    ...tokenizer(String(d.title ?? ''), locale),
+    ...tokenizer(String(d.source_id ?? ''), 'en'),
+  ]));
+  const tokenMatchesDoc = (set, qt) => {
+    for (const t of set) if (tokensLooselyEqual(t, qt)) return true;
+    return false;
+  };
+  const nameTokens = queryTokens.filter((qt) => {
+    if (!qt || qt.length < 2) return false;
+    const df = docTokens.filter((set) => tokenMatchesDoc(set, qt)).length;
+    return df > 0 && df < storyDocs.length;
+  });
+  if (nameTokens.length === 0) return storyDocs;
+  const scored = storyDocs.map((doc, i) => ({
+    doc,
+    hits: nameTokens.filter((qt) => tokenMatchesDoc(docTokens[i], qt)).length,
+  }));
+  const maxHits = Math.max(...scored.map((s) => s.hits));
+  if (maxHits <= 0) return storyDocs;
+  return scored.filter((s) => s.hits === maxHits).map((s) => s.doc);
+}
+
+/**
+ * Deterministic language-independent ordering for verified country clinical
+ * trial listings: newest verified date first, then stable trial identity
+ * (NCT id / source slug), never locale-specific relevance score. Deduplicates
+ * by trial translation group so the same NCT cannot appear twice.
+ */
+export function orderVerifiedCountryTrials(docs) {
+  const seen = new Set();
+  const unique = [];
+  for (const doc of docs) {
+    const key = doc.translation_group_id || doc.source_id || doc.document_id;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(doc);
+  }
+  const identity = (doc) => doc.trial?.nctIds?.[0] || (doc.nct_ids || [])[0] || doc.source_id || doc.document_id;
+  return unique.sort((a, b) => {
+    const da = verifiedDocDateMs(a);
+    const db = verifiedDocDateMs(b);
+    if (da !== null && db === null) return -1;
+    if (da === null && db !== null) return 1;
+    if (da !== null && db !== null && da !== db) return db - da;
+    const ka = String(identity(a));
+    const kb = String(identity(b));
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    return a.document_id < b.document_id ? -1 : a.document_id > b.document_id ? 1 : 0;
+  });
+}
 
 /**
  * Calibration note (Phase 1 sample set; re-validated on the full corpus in Phase 3):
@@ -85,6 +170,11 @@ export const DEFAULT_SEARCH_OPTIONS = {
   titleDocSemanticGrace: 0.1, // rare-title-matched doc may be included within this semantic grace
   titleMatchBoost: 0.01, // small ranking boost for docs whose title matches a rare query token
   relativeGap: 0.55,
+  // Phase 9 chronology: before newest-first date ordering, keep only results
+  // close to the top relevance score (or with rare title/entity evidence).
+  // This prevents newer, only loosely related pages from burying the strongest
+  // matches while still sorting the relevant set chronologically.
+  chronologyRelevanceMargin: 0.01,
   maxResults: 5,
 };
 
@@ -255,6 +345,31 @@ export class SearchEngine {
       candidateDocs = candidateDocs.filter((d) => this.docMeta.get(d.document_id).aliasGroups.some((g) => drugGroups.includes(g)));
     }
 
+    // ---- 1b) Intent-based source/country/status constraints (Phase 9 relevance) ----
+    const policy = resolveSearchPolicy({ intentInfo, query, explicitSourceType: sourceType });
+    if (policy.sourceTypes) {
+      filters.push({ type: 'intent_source', values: policy.sourceTypes, reason: policy.reason });
+      candidateDocs = candidateDocs.filter((d) => policy.sourceTypes.includes(d.source_type));
+    }
+    if (policy.countries && policy.countries.length > 0) {
+      filters.push({ type: 'country', values: policy.countries });
+      candidateDocs = candidateDocs.filter((d) => d.source_type !== 'clinical_trial' || docVerifiedCountries(d).some((c) => policy.countries.includes(c)));
+    }
+    if (policy.statuses && policy.statuses.length > 0) {
+      filters.push({ type: 'status', values: policy.statuses });
+      candidateDocs = candidateDocs.filter((d) => d.source_type !== 'clinical_trial' || policy.statuses.includes(d.trial?.status));
+    }
+    if (policy.reason === 'patient_story') {
+      const storyDocs = candidateDocs.filter((d) => PATIENT_STORY_DOC_RE.test(`${d.title}\n${d.source_id}`));
+      if (storyDocs.length > 0) {
+        filters.push({ type: 'story_topic', values: ['patient_story'] });
+        const baseQueryTokens = tokenizeQuery(query, locale, stopwordsForLocale(locale)).tokens;
+        const personDocs = filterPatientStoriesByPerson(storyDocs, baseQueryTokens, locale);
+        if (personDocs.length !== storyDocs.length) filters.push({ type: 'story_person', values: baseQueryTokens });
+        candidateDocs = personDocs;
+      }
+    }
+
     // ---- 2) Locale preference + labeled English fallback ----
     let pool = candidateDocs.filter((d) => d.locale === locale);
     let languageFallback = false;
@@ -272,7 +387,8 @@ export class SearchEngine {
           query,
           filters,
           sourceType,
-          intent: { primary: intentInfo.primary, intents: intentInfo.intents },
+          policy: { source_types: policy.sourceTypes, countries: policy.countries, statuses: policy.statuses, reason: policy.reason },
+          intent: { primary: intentInfo.primary, intents: intentInfo.intents, countries: intentInfo.countries || [] },
           poolSize: pool.length,
           languageFallback,
           thresholds: {
@@ -385,7 +501,16 @@ export class SearchEngine {
       titleMatchMaxDocs, titleGateSemanticGrace, titleDocSemanticGrace, titleMatchBoost,
       intentTrialBoost, intentArticleBoost, intentCareBoost, intentDrugTrialBoost, intentToolBoost, intentDictionaryBoost,
     } = this.options;
-    const hasIdentifierFilter = filters.length > 0;
+    // Only exact identifier guardrails (NCT/exon/drug) are self-validating and may
+    // bypass the semantic/lexical relevance gate. Intent source/country/status
+    // constraints narrow the pool but still require relevance.
+    const hasIdentifierFilter = filters.some((f) => f.type === 'nct' || f.type === 'exon' || f.type === 'drug');
+    // Verified country clinical-research queries are deterministic listings of
+    // verified trials for that country (+ optional verified status filter):
+    // identical NCT sets/order across all 10 languages, regardless of E5 locale.
+    const verifiedCountryTrialListing = !hasIdentifierFilter
+      && policy.reason === 'country_clinical_research'
+      && Array.isArray(policy.sourceTypes) && policy.sourceTypes.length === 1 && policy.sourceTypes[0] === 'clinical_trial';
     // Type-aware ranking cues (Phase 4): prefer the relevant DMDWarrior app page for
     // the query intent, without excluding other sources from the candidate pool.
     const hasTrialPriorityFilter = filters.some((f) => f.type === 'drug' || f.type === 'nct');
@@ -396,12 +521,23 @@ export class SearchEngine {
     const lexCoverage = queryTermCount > 0 ? matchedLexTerms / queryTermCount : 0;
     const topSem = semRanked[0]?.score ?? null;
     const topLex = lexRanked[0]?.score ?? null;
+    // Country clinical-trial queries have already been hard-filtered to verified
+    // trial pages in the requested country, but localized phrasing (e.g. Turkish
+    // "klinik araştırmalar" vs page "klinik denemesi", Russian "в Грузии", Arabic
+    // country page) can sit slightly under the global semantic floor. Reuse the
+    // calibrated Phase 7 semantic grace window (lexicalRescueSemanticGrace 0.05)
+    // for this tightly constrained verified-country trial pool only.
+    const countryTrialPolicy = policy.reason === 'country_clinical_research'
+      && Array.isArray(policy.countries) && policy.countries.length > 0
+      && Array.isArray(policy.sourceTypes) && policy.sourceTypes.length === 1 && policy.sourceTypes[0] === 'clinical_trial';
+    const policySemanticFloor = countryTrialPolicy ? semanticMin - lexicalRescueSemanticGrace : semanticMin;
     const lexicalGate =
       topLex !== null &&
       topLex >= lexicalMin &&
       ((matchedLexTerms >= lexicalMinTerms && lexCoverage >= lexicalMinCoverage) ||
         (matchedLexTerms >= lexicalMinTermsLarge && lexCoverage >= lexicalMinCoverageLarge) ||
         (matchedLexTerms === 1 && queryTermCount === 1));
+    if (debug) Object.assign(debugInfo, { lexicalGate, lexCoverage, topSem, topLex });
 
     // Phase 7: rare query-token matches in page titles are strong entity signals
     // (e.g. "ENDEAVOR", "Ali Taghizadeh", expanded "kabızlık"). Only tokens that
@@ -442,14 +578,15 @@ export class SearchEngine {
     let finalRanked = [];
 
     if (actualMode === 'lexical') {
-      if (hasIdentifierFilter || lexicalGate) {
+      const countryTrialLexicalFallback = countryTrialPolicy && topLex !== null && topLex >= lexicalMin;
+      if (hasIdentifierFilter || lexicalGate || countryTrialLexicalFallback) {
         finalRanked = lexRanked.filter((r) => r.score >= topLex * relativeGap);
       }
     } else if (actualMode === 'semantic') {
       if (hasIdentifierFilter) {
         finalRanked = semRanked;
-      } else if (topSem !== null && topSem >= semanticMin) {
-        finalRanked = semRanked.filter((r) => r.score >= semanticMin);
+      } else if (topSem !== null && topSem >= policySemanticFloor) {
+        finalRanked = semRanked.filter((r) => r.score >= policySemanticFloor);
       }
     } else {
       // Hybrid gate: exact-identifier filters are self-validating; otherwise the
@@ -469,7 +606,7 @@ export class SearchEngine {
         topSem >= semanticMin - titleGateSemanticGrace;
       const passes =
         hasIdentifierFilter ||
-        (semanticUsed && topSem !== null && topSem >= semanticMin) ||
+        (semanticUsed && topSem !== null && topSem >= policySemanticFloor) ||
         lexicalGracePass ||
         titleGracePass ||
         (!semanticUsed && lexicalGate);
@@ -494,7 +631,8 @@ export class SearchEngine {
               const titleRescue =
                 docHasTitleEvidence(doc) &&
                 (sem ?? -1) >= semanticMin - titleDocSemanticGrace;
-              if (!semanticPass && !lexicalRescue && !titleRescue) continue;
+              const countryTrialRescue = countryTrialPolicy && (sem ?? -1) >= policySemanticFloor;
+              if (!semanticPass && !lexicalRescue && !titleRescue && !countryTrialRescue) continue;
             }
             let typeBoost = 0;
             if (hasTrialPriorityFilter && doc.source_type === 'clinical_trial') typeBoost += filterTrialBoost;
@@ -531,6 +669,20 @@ export class SearchEngine {
       }
     }
 
+    if (verifiedCountryTrialListing) {
+      const listingDocs = orderVerifiedCountryTrials(pool);
+      finalRanked = listingDocs.map((doc) => ({
+        id: doc.document_id,
+        score: semDocScores.get(doc.document_id) ?? lexDocScores.get(doc.document_id) ?? 0,
+      }));
+      if (debug) {
+        Object.assign(debugInfo, {
+          verified_country_trial_listing: true,
+          listing_ids: finalRanked.map((r) => r.id),
+        });
+      }
+    }
+
     if (finalRanked.length === 0) {
       return emptyResponse({
         mode: actualMode,
@@ -544,6 +696,42 @@ export class SearchEngine {
           lexicalScores: lexRanked.slice(0, 10),
           reason: 'relevance_gate',
         },
+      });
+    }
+
+    // ---- 7) Chronological ordering of relevant candidates (Phase 9) ----
+    // Remove loosely related newer candidates that pass the semantic/lexical
+    // floor only marginally; keep the top relevance band plus rare title/entity
+    // matches. Exact identifier guardrail results are never narrowed here.
+    const chronologyMargin = Number.isFinite(this.options.chronologyRelevanceMargin)
+      ? Math.max(0, this.options.chronologyRelevanceMargin)
+      : 0.02;
+    if (!verifiedCountryTrialListing && finalRanked.length > 1 && !hasIdentifierFilter && chronologyMargin > 0) {
+      const topRelevance = Math.max(...finalRanked.map((r) => r.score));
+      finalRanked = finalRanked.filter((r) => {
+        if (r.score >= topRelevance - chronologyMargin) return true;
+        const doc = this.docById.get(r.id);
+        return Boolean(doc && docHasTitleEvidence(doc));
+      });
+    }
+    // Newest verified source date first; undated items after dated items;
+    // equal dates keep relevance score order; then deterministic id tie-break.
+    // Verified country trial listings already have deterministic date+identity order.
+    if (!verifiedCountryTrialListing) {
+      const dateMsById = new Map();
+      const dateMsFor = (id) => {
+        if (!dateMsById.has(id)) dateMsById.set(id, verifiedDocDateMs(this.docById.get(id)));
+        return dateMsById.get(id);
+      };
+      finalRanked.sort((a, b) => {
+        const da = dateMsFor(a.id);
+        const db = dateMsFor(b.id);
+        const ha = da !== null;
+        const hb = db !== null;
+        if (ha !== hb) return ha ? -1 : 1;
+        if (ha && da !== db) return db - da;
+        if (b.score !== a.score) return b.score - a.score;
+        return byId(a, b);
       });
     }
 
@@ -613,7 +801,7 @@ export class SearchEngine {
         queryTokens,
         semanticScores: semRanked.slice(0, 10),
         lexicalScores: lexRanked.slice(0, 10),
-        fusedScores: finalRanked.slice(0, 10),
+        fusedScores: finalRanked.slice(0, 150),
         returned: [...usedIds],
       };
     }

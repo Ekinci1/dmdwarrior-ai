@@ -28,7 +28,7 @@ function doc(overrides) {
 function makeEngine() {
   const docs = [
     doc({ document_id: 'article:en:news', source_type: 'article', source_id: 'news', translation_group_id: 'article:news', url: 'https://dmdwarrior.com/news/', title: 'Satellos latest news', description: 'Latest Satellos research news.', chunk_start: 0 }),
-    doc({ document_id: 'clinical_trial:en:demo-trial', source_type: 'clinical_trial', source_id: 'demo-trial', translation_group_id: 'clinical_trial:demo-trial', url: 'https://dmdwarrior.com/clinical-trials/demo-trial/', title: 'Demo Trial', description: 'Clinical trial in Turkey.', nct_ids: ['NCT06138639'], chunk_start: 1 }),
+    doc({ document_id: 'clinical_trial:en:demo-trial', source_type: 'clinical_trial', source_id: 'demo-trial', translation_group_id: 'clinical_trial:demo-trial', url: 'https://dmdwarrior.com/clinical-trials/demo-trial/', title: 'Demo Trial', description: 'Clinical trial in Turkey.', nct_ids: ['NCT06138639'], trial: { studyTitle: 'Demo Trial', sponsor: 'Demo', status: 'Recruiting', statusUrl: 'https://schema.org/Recruiting', nctIds: ['NCT06138639'], countries: ['TR'] }, chunk_start: 1 }),
     doc({ document_id: 'dictionary:en:ck', source_type: 'dictionary', source_id: 'ck', translation_group_id: 'dictionary:ck', url: 'https://dmdwarrior.com/duchenne-dictionary/ck/', title: 'CK', description: 'Creatine kinase definition.', term: { name: 'CK', definition: 'Creatine kinase' }, chunk_start: 2 }),
     doc({ document_id: 'tool:en:exon-44', source_type: 'tool', source_id: 'exon-44', translation_group_id: 'tool:exon-44', url: 'https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-44/', title: 'Exon 44 deletion tool', description: 'Tool for exon 44 deletion.', exon_numbers: [44], chunk_start: 3 }),
   ];
@@ -48,12 +48,16 @@ function makeEngine() {
   });
 }
 
-test('intent-aware source selection is measurable and keeps relevant sources available', async () => {
+test('intent-aware source selection applies hard source filters and verified country filters', async () => {
   const engine = makeEngine();
   const trial = await engine.search("Türkiye'deki klinik araştırmalar", { locale: 'en' });
   assert.equal(trial.status, 'ok');
   assert.equal(trial.results[0].type, 'clinical_trial');
-  assert.ok(trial.results.some((r) => r.type === 'article' || r.type === 'dictionary' || r.type === 'tool'), 'relevant other sources are not eliminated');
+  assert.ok(trial.results.every((r) => r.type === 'clinical_trial'), 'country clinical research is hard-filtered to clinical trials');
+
+  const missingCountry = await engine.search('Duchenne clinical trials in Brazil', { locale: 'en' });
+  assert.equal(missingCountry.status, 'no_results');
+  assert.deepEqual(missingCountry.results, [], 'no unrelated sources fill a verified-country gap');
 
   const news = await engine.search('Satellos hakkında son gelişmeler', { locale: 'en' });
   assert.equal(news.status, 'ok');

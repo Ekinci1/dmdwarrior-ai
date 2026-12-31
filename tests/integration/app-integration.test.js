@@ -162,9 +162,8 @@ test('definition queries prefer the dictionary term; other app metadata stays ab
   assert.equal(r.results[0].termName, 'Exon Skipping');
   assert.equal(r.results[0].trial, undefined);
   assert.equal(r.results[0].relatedLinks, undefined);
-  const article = r.results.find((x) => x.id === 'article:en:exon-skipping-explained');
-  assert.ok(article, 'article result remains available in the mixed result set');
-  assert.equal(article.termName, undefined);
+  // Phase 9 relevance: definition intent hard-filters to the Duchenne Dictionary.
+  assert.ok(r.results.every((x) => x.type === 'dictionary' && x.id !== 'article:en:exon-skipping-explained'));
 });
 
 test('exon deletion queries prefer the exon tool and attach verified related links', async () => {
@@ -183,8 +182,13 @@ test('exon deletion queries prefer the exon tool and attach verified related lin
 });
 
 test('app metadata from other source types never leaks into unrelated results', async () => {
-  const r = await engine.search('exon 44 deletion', { locale: 'en' });
-  const article = r.results.find((x) => x.id === 'article:en:exon-44-deletion-guide');
+  // Exon deletion intent is hard-filtered to the Exon Deletion Tool.
+  const toolOnly = await engine.search('exon 44 deletion', { locale: 'en' });
+  assert.equal(toolOnly.status, 'ok');
+  assert.ok(toolOnly.results.every((x) => x.type === 'tool'));
+  // A general (non-filtered) query still returns mixed sources without leaking metadata.
+  const r = await engine.search('exon skipping', { locale: 'en' });
+  const article = r.results.find((x) => x.id === 'article:en:exon-skipping-explained');
   assert.ok(article);
   assert.equal(article.relatedLinks, undefined);
   assert.equal(article.trial, undefined);

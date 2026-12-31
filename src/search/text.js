@@ -88,7 +88,10 @@ export function tokenize(text, locale = 'en') {
 
 /** Tokenize a query and drop stopwords (falls back to all tokens if everything is a stopword). */
 export function tokenizeQuery(query, locale, stopwords) {
-  const all = tokenize(query, locale);
+  // Query-only normalization of English possessives ("Aziz's" -> "aziz") so
+  // names match the indexed title token without altering document tokenization.
+  const rawAll = tokenize(query, locale);
+  const all = rawAll.map((t) => (/^\p{L}{2,}['’]s$/u.test(t) ? t.replace(/['’]s$/u, '') : t));
   if (!stopwords) return { tokens: all, all };
   const tokens = all.filter((t) => !stopwords.has(t));
   return { tokens: tokens.length > 0 ? tokens : all, all };

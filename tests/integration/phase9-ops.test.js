@@ -135,6 +135,25 @@ test('snapshot validation accepts a valid candidate and rejects duplicates, bad 
     // Embedding model mismatch vs previous or expected
     const mismatch = await validateSnapshotCandidate({ snapshotDir: valid.snapshotDir, expectedEmbedding: { model: 'other-model', dtype: 'q8', dim: 384 } });
     assert.ok(mismatch.failed.includes('embedding_model_match'));
+
+    // Internal verified trial country metadata is accepted; malformed country ids rejected.
+    const withCountries = makeSnapshotInput(['clinical_trial:en:a']);
+    withCountries.documents[0].trial = {
+      studyTitle: 'Trial A', sponsor: 'Demo', status: 'Recruiting', statusUrl: 'https://schema.org/Recruiting',
+      nctIds: ['NCT04906460'], countries: ['TR', 'US'],
+    };
+    const rCountries = await writeSnapshot({ indexRoot: tmp, version: 'trial-countries', ...withCountries, manifestBase: BASE, activate: false });
+    const vCountries = await validateSnapshotCandidate({ snapshotDir: rCountries.snapshotDir });
+    assert.equal(vCountries.ok, true, JSON.stringify(vCountries.failed));
+
+    const badCountries = makeSnapshotInput(['clinical_trial:en:a']);
+    badCountries.documents[0].trial = {
+      studyTitle: 'Trial A', sponsor: 'Demo', status: 'Recruiting', statusUrl: 'https://schema.org/Recruiting',
+      nctIds: ['NCT04906460'], countries: ['TURKEY'],
+    };
+    const rBadCountries = await writeSnapshot({ indexRoot: tmp, version: 'trial-bad-countries', ...badCountries, manifestBase: BASE, activate: false });
+    const vBadCountries = await validateSnapshotCandidate({ snapshotDir: rBadCountries.snapshotDir });
+    assert.ok(vBadCountries.failed.includes('document_fields_valid'));
   } finally {
     await rm(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }

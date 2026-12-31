@@ -179,8 +179,9 @@ test('exon guardrail: only docs for the queried exon, other exons are never subs
   const r = await engine.search('exon 44 deletion', { locale: 'en' });
   assert.equal(r.status, 'ok');
   const ids = r.results.map((x) => x.id).sort();
-  assert.deepEqual(ids, ['clinical_trial:en:aoc-1044', 'tool:en:exon-44-deletion']);
-  assert.ok(r.results.every((x) => x.id !== 'clinical_trial:en:wve-n531'));
+  // Exon deletion analysis intent is hard-filtered to the Exon Deletion Tool.
+  assert.deepEqual(ids, ['tool:en:exon-44-deletion']);
+  assert.ok(r.results.every((x) => x.id !== 'clinical_trial:en:wve-n531' && x.id !== 'clinical_trial:en:aoc-1044'));
 
   const wrongExon = await engine.search('exon 51 deletion', { locale: 'en' });
   assert.equal(wrongExon.status, 'no_results');

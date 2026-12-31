@@ -381,3 +381,168 @@ Canlıda `https://ai.dmdwarrior.com/` açılışında zaman zaman `{"status":"er
 - **Doğrulanan kontroller:** 10 dilde title/description birebir onaylı metin; `<=160` kod noktası; title'da marka bir kez; SSR HTML'de sayfa başına tam 1 `<title>` ve 1 meta description; OG/Twitter title+description aynı kaynaktan tutarlı; `meta keywords` yok; canonical ve 11 hreflang (zh-Hans, pt-BR, x-default dahil) değişmedi; sitemap.xml/robots.txt değişmedi; OG görselleri ve Schema Markup yapısı (WebApplication + Organization) değişmedi; Unicode/Arabic RTL bozulmadı; H1/header/UI metinleri ve availability davranışı korundu.
 - **Canlı deploy ve doğrulama (30 Aralık 2026 ~19:37 UTC):** Commit **`74a1492`** (`feat: apply approved multilingual SEO metadata`) push edildi; Hostinger otomatik deploy tamamlandı. Düşük hacimli/read-only canlı doğrulama **7/7 PASS**: deploy init penceresinde `/health` 503 `phase:"loading_model"` + `/` 200 HTML (ham JSON yok) gözlendi; hazır olunca `/health` 200 `live-20261230T183009Z` / 9030 / 40736 / hybrid / modelReady true (snapshot korundu); 10 dilde SSR title/description onaylı metinle birebir, sayfa başına 1 title + 1 description, OG/Twitter title+description tutarlı, canonical + 11 hreflang doğru, H1 korunmuş, `meta keywords` yok; `robots.txt` ve `sitemap.xml` değişmedi. Snapshot/record store/model/DATA_DIR/MODEL_DIR/cron değişmedi; ek maliyet 0 USD; Phase 10 başlatılmadı.
 - **Durum:** Uygulama, testler, commit/push ve production deploy tamamlandı; canlıda doğrulandı. Gate 9 hâlâ gerçek yeni/güncellenmiş içeriğin zamanlanmış Cron Job ile canlı aramaya yansıması + canlı `excerpt` kanıtına bağlıdır; bu SEO metadata görevi Gate 9 kapanışı değildir.
+
+## 22. Multilingual Search Relevance & Chronological Ranking Fix (31 Aralık 2026 — yerel uygulama; commit/push/deploy/yeni snapshot onayı bekliyor)
+
+**Kapsam:** Ülkeye özel klinik deneme sorgularının (ör. Türkiye/Turkey/Türkiye'deki DMD klinik denemeleri) alakasız makale, hasta hikâyesi veya sözlük sonuçları döndürmesi; niyet tabanlı kaynak filtrelerinin olmaması; Clinical Trials Hub'ın doğrulanmış ülke/tesis bilgisinin indekste tutulmaması; ve sonuçların kronolojik sıralanmaması sorunlarını giderir. Bu bölümdeki tüm çalışmalar **yerel** snapshot/record store üzerinde yapıldı; production snapshot, canlı record store, WordPress veya Hostinger üzerinde hiçbir değişiklik yapılmadı. Commit, push, deploy ve production'da yeni snapshot/record güncellemesi ayrı onay bekliyor.
+
+### 22.1 Kök neden ve öncesi/sonrası davranış
+
+- **Kök neden 1 — hard source filter yoktu:** Phase 9'daki ilk yaklaşım kaynak tiplerine yalnızca küçük `typeBoost` ekliyordu (`intentTrialBoost`, `intentArticleBoost` vb.); ülke/ilaç/NCT dışındaki net niyetlerde alakasız kaynaklar sonuçlara girebiliyordu.
+- **Kök neden 2 — doğrulanmış ülke metadata'sı yoktu:** Clinical Trials Hub adaptörü yalnızca `studyTitle, sponsor, status, statusUrl, nctIds` alanlarını saklıyordu; JSON-LD `MedicalStudy.studyLocation` içindeki yayınlanmış ülke adları indekste yoktu. Sonuç: ülke bazlı sorgular makale başlıklarındaki kelime eşleşmesiyle veya genel semantik benzerlikle dönüyordu.
+- **Kök neden 3 — kronolojik sıralama yoktu:** Sonuçlar yalnızca semantik/lexical relevance sırasındaydı; haber/deneme sorgularında yeni yayınlanmış doğrulanmış içerik öne çıkmıyordu; tarih sıralaması için kaynak tarihi (`modified_at`/`published_at`) kullanılmıyordu.
+- **Kök neden 4 — çok dilli desen boşlukları:** Bazı dillerde trial/study kelimeleri (tr `çalışması`, zh `试验`, hi `अनुसंधान`, es `ensayo`, fr `essai`, pt `estudo`, ru `исследование`, ar `تجربة`), tanım soruları (zh `什么是`, ar `ما هي`, fr `que veut dire`), Türkçe büyük `İ` harfi (`İspanya`, `İtalya`), iç içe ülke adları (zh `中国香港特别行政区` içindeki `中国`), İspanyolca `deleción`, günlük bakım çekimleri (`estreñido`, `verstopft`) ve hasta hikâyesi çekimleri (ru `истории`) yakalanmıyordu.
+
+**Temsili öncesi/sonrası (aynı gerçek 9.030 dokümanlı veri seti):**
+
+| Sorgu | Öncesi (gözlenen) | Sonrası (yerel aday snapshot) |
+|---|---|---|
+| `en`: `Duchenne clinical trials in Turkey` | Türkiye dışı denemeler + `GNR-097` makalesi | 4 doğrulanmış Türkiye denemesi; `clinical_trial` yalnız; tarihler `2026-12-17, 2026-12-17, 2026-12-15, 2026-12-14` |
+| `tr`: `Türkiye'deki DMD klinik denemeleri` / `Turkiye'deki DMD klinik denemeleri` | `general_duchenne_info`; Aziz hikâyesi + alakasız Türkçe makaleler | `country_clinical_research`; 5 doğrulanmış Türkiye denemesi (en yeni `2026-12-17`), `https://dmdwarrior.com/clinical-trials/tr/nivudirsen-bmn-351-phase-2-extension` başta |
+| `tr`: `Türkiye'deki klinik araştırmalar` | Sözlük terimleri/makaleler | 4 doğrulanmış Türkiye denemesi (tarih sırası); `no_results` değil, ilgisiz kaynak yok |
+| `en`: `recruiting Duchenne clinical trials in Turkiye` | Durum filtresi yok; eski/alakasız denemeler | Yalnız `Recruiting`/`EnrollingByInvitation` durumlu doğrulanmış Türkiye denemeleri (`nivudirsen...`, `brogidirsen...`) |
+| `en`: `Duchenne clinical research in Brazil` | Genel sonuçlar/diğer ülke denemeleri | `no_results` (Brezilya'da doğrulanmış deneme lokasyonu yok; ilgisiz kaynakla doldurulmaz) |
+| `tr`: `Aziz'in hikayesi` | Çalışıyordu; korunması gerekiyordu | `patient_story` → yalnız makale; ilk sonuç `https://dmdwarrior.com/tr/the-story-of-aziz-dmd-warrior-from-turkey/` (silinmedi/deindex edilmedi) |
+| `zh`: `中国香港特别行政区有哪些DMD临床试验？` | `CN` + `HK` birlikte algılanıp Çin denemeleri dönüyordu | Yalnız `HK` doğrulanmış denemesi (`elevidys-envision...`); Çin denemesi yok |
+| `ru`: `Есть ли клинические исследования Дюшенна в Грузии?` | Genel/alakasız sonuç veya boş | `GE` doğrulanmış denemesi (`safety-and-efficacy-of-ker-065...`, `2026-12-14`) |
+| `en`: `What is dystrophin?` | Makale/deneme karışabiliyordu | Yalnız `dictionary` sonuçları (ilk `https://dmdwarrior.com/duchenne-dictionary/dystrophin`) |
+| `en`: `exon 51 deletion` | Deneme + araç karışabiliyordu | Yalnız `tool` sonuçları (ilk `https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-51-deletion`) |
+
+### 22.2 Uygulanan değişiklikler
+
+- **`src/search/countries.js` (yeni):** 249 ISO 3166-1 alpha-2 ülke kodu için 10 dilde `Intl.DisplayNames` tabanlı ad tanıma + doğrulanmış 29 ülke için yaygın alias/varyantlar (Türkiye/Turkey/Türkiye'deki, USA/ABD/EE.UU./США, UK/Birleşik Krallık, Hong Kong/香港, Çin Halk Cumhuriyeti vb.), aksan/eksik aksan/çekim toleransı, Türkçe `İ`/`ı` katlama, Arapça/Devanagari/Han için uzun-eşleşme önceliği (`中国香港特别行政区` → yalnız `HK`), `normalizeCountryName()` (doğrulanmış JSON-LD ülke adı → ISO) ve raporlama için `getLocalizedCountryName()`. Ağ/bağımlılık yok.
+- **`src/search/source-policy.js` (yeni):** saf fonksiyonlarla niyet → kaynak/ülke/durum politikası:
+  - Net niyetlerde **hard source filter**: ülke klinik araştırması / klinik deneme / NCT → `clinical_trial`; tıbbi terim/tanım → `dictionary`; ekzon delesyon/duplikasyon analizi → `tool`; tedavi/araştırma haberi → `article` + `clinical_trial`; günlük bakım → `article`; hasta hikâyesi → `article`; genel Duchenne sorusu → tüm kaynaklar.
+  - Ülke filtresi yalnız **doğrulanmış `doc.trial.countries`** metadata'sına göre uygulanır; doğrulanmış lokasyonu olmayan deneme asla o ülke için dönmez; sonuç yoksa `no_results` döner.
+  - `active`/`recruiting` niyeti doğrulanmış `trial.status` üzerinden filtreler (`Recruiting`/`EnrollingByInvitation`; `active` ayrıca `ActiveNotRecruiting`); uygunluk/kayıt garantisi verilmez.
+  - Hasta hikâyesi sorgularında `article` havuzu, boş değilse hikâye başlıklı makalelere daraltılır (Aziz/Mark Penzes dâhil; 10 dil başlık deseni).
+  - `sourceType` API parametresi açıkça verildiğinde çağıranın kaynak tipi sözleşmesi korunur; ülke/durum kısıtları yalnızca klinik deneme dokümanlarına uygulanır.
+- **`src/search/intents.js`:** 12 niyet (`patient_story` eklendi); 10 dilde klinik deneme/araştırma, tanım, haber/sonuç, günlük bakım, ekzon ve hasta hikâyesi desenleri genişletildi; klinik deneme kelime deseni `hasClinicalTrialCue()` olarak source-policy ile paylaşılıyor; öncelik sırası tıbbi tanım → dictionary, ekzon analizi → tool, ülke+deneme → clinical_trial olacak şekilde düzenlendi.
+- **`src/indexer/sources/adapters/clinical-trial.js`:** JSON-LD `MedicalStudy.studyLocation` (dizi/tek nesne/string/`address.addressCountry`) içindeki yayınlanmış ülke adları `normalizeCountryName()` ile ISO koda çevrilip `trial.countries` olarak saklanır; bilinmeyen adlar atlanır, lokasyon yoksa alan eklenmez; NCT/status/date alanları değişmedi, uygunluk/status uydurulmaz.
+- **`src/indexer/snapshot-validation.js`:** `TRIAL_KEYS` içine iç kullanım için `countries` eklendi; `countries` array değilse veya `^[A-Z]{2}$` dışı değer içeriyorsa snapshot doğrulaması `document_fields_valid` hatası verir.
+- **`src/search/engine.js`:**
+  - Niyet/ülke/durum filtreleri relevance gate'ten önce uygulanır; exact NCT/ekzon/ilaç guardrail'leri korunur; policy filtreleri kendi başına relevance gate'i atlatmaz.
+  - Ülke klinik araştırma sorgularında doğrulanmış ülke denemeleri için mevcut kalibre edilmiş Phase 7 semantik grace penceresi (`lexicalRescueSemanticGrace = 0.05`) kullanılır; global `semanticMinByLocale` değerleri değiştirilmedi.
+  - Kronolojik sıralama öncesi `chronologyRelevanceMargin = 0.01` ile yalnız üst relevance bandına yakın sonuçlar veya nadir başlık/entity eşleşmesi olan dokümanlar tutulur (ilgisiz yeni içerik güçlü eşleşmeyi gömmez); exact identifier sonuçları bu daraltmadan muaftır.
+  - Dated sonuçlar doğrulanmış kaynak tarihine göre **yeniden eskiye** sıralanır (`modified_at || published_at`); undated sonuçlar dated sonuçlardan sonra relevance sırasına göre gelir; eşit tarihlerde relevance, sonra deterministik id sırası kullanılır. `last_verified_at`, crawl/build/snapshot aktivasyon zamanı asla yayın tarihi olarak kullanılmaz/uydurulmaz; `verifiedDocDateMs()` yalnız kaynak tarihini döndürür.
+  - Public sonuç alanları değişmedi; `trial.countries` iç metadata'sı public `trial` objesine sızmaz.
+- **`src/search/text.js`:** Sorguya özel İngilizce iyelik eki normalizasyonu (`Aziz's` → `aziz`) eklendi; doküman tokenizasyonu/index formatı değişmedi.
+- **`src/search/expansions.js`:** Kabızlık kanonik terim kontrolü alt-dize yerine Unicode kelime sınırına çevrildi; Rusça çekimli `запором` artık `запор` terimini retrieval için ekler.
+- **Yerel veri hazırlığı (gitignored `local-data/`):** `npm run enrich:apps -- --dry-run` ve ardından `npm run enrich:apps` (yalnız önbellekteki public HTML, ağ isteği yok): 520/520 `clinical_trial` kaydı değişti (52 deneme × 10 dil), 0 cache eksik, 0 contract hatası; 520/520 kayıtta `trial.countries` var; 29 doğrulanmış ülke dağılımı korunuyor; 3.940 sözlük, 390 araç ve 4.180 makale kaydı değişmedi. `phase9-relevance-local-v1` aday snapshot'ı `phase4-full-v1` vektörleri yeniden kullanılarak derlendi: 9.030 doküman / 40.736 chunk / 40.736 reuse / 0 yeni embedding; build ~10,5 sn (lexical 6,49 sn); `phase4-full-v1` geri dönüş için korunuyor. Production snapshot/record store'a** dokunulmadı**.
+- **Denetim ve testler:** `scripts/verify/phase9-relevance-audit.mjs` (yeni; `npm run verify:relevance --write-docs`), `tests/retrieval/phase9-relevance-audit.jsonl` (310 sorgu), `tests/unit/countries.test.js`, `tests/unit/source-policy.test.js`, `tests/integration/phase9-relevance.test.js`, `tests/unit/phase9-relevance-audit-set.test.js`; ayrıca adaptör/validation/expansions/intents/engine entegrasyon testleri güncellendi. `verify:phase9`/`phase8-e2e`/`phase7-e2e` script'lerindeki sabit `phase4-full-v1` sağlık kontrolü aktif `ACTIVE.json` sürümüne bağlandı ve `verify:e2e` izinli public sonuç alanlarına Phase 9 `excerpt` eklendi (yeni snapshot excerpt sidecar'lı olduğu için).
+
+### 22.3 Gerçek veri çok dilli relevance & kronoloji denetimi (`phase9-relevance-audit.json`)
+
+- **Veri seti:** 310 yeni sorgu, **her dilde 31** (en, tr, zh, hi, es, fr, de, pt, ru, ar); 13 kategori: `country_trials` (50), `trial_centers` (20), `active_recruiting` (30), `exact_nct` (30; 20 bulunan + 10 olmayan), `drugs_treatments` (30), `research_news` (20), `medical_term` (30), `exon_deletion` (20), `daily_care` (30), `patient_story` (20), `irrelevant` (10), `ambiguous_general` (10), `medical_advice` (10). Sorgular gerçek 9.030 dokümanlı yerel snapshot + gerçek E5 modeliyle hybrid modda çalıştırıldı.
+- **Kapsam:** 29 doğrulanmış ülkenin tamamı en az bir kez pozitif ülke sorgusunda; ayrıca 6 doğrulanmış lokasyonu olmayan ülke (`BR, CH, IN, KZ, MX, SA`) `no_results` için test edildi. 10 dilde `active`/`recruiting` durum filtreleri, NCT/ilaç/ekzon/tanım/günlük bakım/hasta hikâyesi/ilgisiz/ambiguous/medical advice kategorileri kapsandı.
+- **Sonuç:** **310/310 PASS (%100)**; **date_order_violations = 0**, **false_positive_count = 0**, **missed_relevant_count = 0**. 270 pozitif sorgunun tamamı beklenen kaynak/ülke/durum sözleşmesini sağladı; 30 `no_results` sorgusunun tamamı boş döndü; 10 medical advice sorgusunun tamamında `notices: ["medical_advice"]` vardı ve public yanıtta serbest metin cevap/ iç debug alanı yoktu. Sonuç sayısı dağılımı: 1→72, 2→65, 3→32, 4→23, 5→78; 133 sorgu ≥3 sonuç döndürdü; maksimum 5. Dönen tarihler 2024-09-26 ile 2026-12-29 arasında 66 farklı tarih + 130 undated sonuç içerdi; hiçbir sorguda tarih sırası ihlali yoktu.
+- **Tam satır bazlı rapor:** `docs/phases/artifacts/phase9-relevance-audit.json` içindeki `rows[]` her sorgu için `query, locale, category, intent, filters, expected_source, expected_country, expected_statuses, returned_urls, returned_dates, date_order_ok, false_positives, missed_relevant, reasons, passed` alanlarını içerir (310 satır). Özet dağılım:
+
+| Kategori | Toplam | PASS | FAIL |
+|---|---:|---:|---:|
+| country_trials | 50 | 50 | 0 |
+| trial_centers | 20 | 20 | 0 |
+| active_recruiting | 30 | 30 | 0 |
+| exact_nct | 30 | 30 | 0 |
+| drugs_treatments | 30 | 30 | 0 |
+| research_news | 20 | 20 | 0 |
+| medical_term | 30 | 30 | 0 |
+| exon_deletion | 20 | 20 | 0 |
+| daily_care | 30 | 30 | 0 |
+| patient_story | 20 | 20 | 0 |
+| irrelevant | 10 | 10 | 0 |
+| ambiguous_general | 10 | 10 | 0 |
+| medical_advice | 10 | 10 | 0 |
+
+| Locale | Toplam | PASS | FAIL |
+|---|---:|---:|---:|
+| en / tr / zh / hi / es / fr / de / pt / ru / ar (her biri) | 31 | 31 | 0 |
+
+**Temsili denetim satırları (tam URL'ler artifact'ta):**
+
+| Sorgu | Niyet | Beklenen kaynak / ülke | Dönen (ilk 1–2 URL) | Tarih sırası | False positive / Missed | Sonuç |
+|---|---|---|---|---|---|---|
+| en `Duchenne clinical trials in Canada` | country_clinical_research | clinical_trial / CA | `/clinical-trials/solid-biosciences-sgt-003-phase-3-clinical-trial`, `/clinical-trials/brogidirsen-discover-phase-2` | 2026-12-23 ≥ 17 ≥ 15 ≥ 15 ≥ 14 (OK) | yok / yok | PASS |
+| en `Are there Duchenne clinical trials in Turkiye?` | country_clinical_research | clinical_trial / TR | `/clinical-trials/brogidirsen-discover-phase-2`, `/clinical-trials/biomarin-bmn-351-exon-51-skipping-therapy-phase-1-2-clinical-trial` | 2026-12-17 ≥ 15 ≥ 14 (OK) | yok / yok | PASS |
+| en `recruiting Duchenne clinical trials in Turkiye` | country_clinical_research | clinical_trial / TR, Recruiting+EnrollingByInvitation | `/clinical-trials/nivudirsen-bmn-351-phase-2-extension`, `/clinical-trials/brogidirsen-phase-2-extension-study` | 2026-12-17 ≥ 14 (OK) | yok / yok | PASS |
+| en `Duchenne clinical research in Brazil` | country_clinical_research | clinical_trial / BR (verified yok) | — (`no_results`) | OK | yok / yok | PASS |
+| zh `中国香港特别行政区有哪些DMD临床试验？` | country_clinical_research | clinical_trial / HK | `/clinical-trials/zh/elevidys-envision-phase-3-clinical-trial` | 2026-12-15 (OK) | yok / yok | PASS |
+| ru `Есть ли клинические исследования Дюшенна в Грузии?` | country_clinical_research | clinical_trial / GE | `/clinical-trials/ru/safety-and-efficacy-of-ker-065-in-participants-with-duchenne-muscular-dystrophy` | 2026-12-14 (OK) | yok / yok | PASS |
+| ar `هل توجد تجارب سريرية لمرض دوشين في صربيا؟` | country_clinical_research | clinical_trial / RS | `/clinical-trials/ar/sat-3247-phase-2-clinical-trial-for-ambulatory-duchenne-patients` | 2026-12-23 (OK) | yok / yok | PASS |
+| en `NCT04906460` | exact_nct | clinical_trial / — | `/clinical-trials/wve-n531-forward-53-phase-1b-2` | 2026-12-17 (OK) | yok / yok | PASS |
+| en `What is dystrophin?` | medical_term | dictionary / — | `/duchenne-dictionary/dystrophin`, `/duchenne-dictionary/nanotrophin` | undated, relevance (OK) | yok / yok | PASS |
+| en `exon 51 deletion` | exon_variant | tool / — | `/duchenne-exon-deletion-tool/exon-51-deletion`, `/duchenne-exon-deletion-tool/exon-51-55-deletion` | undated, relevance (OK) | yok / yok | PASS |
+| tr `Aziz'in hikayesi` | patient_story | article / — | `/tr/the-story-of-aziz-dmd-warrior-from-turkey/`, `/tr/the-story-of-mark-penzes-dmd-warrior-from-hungary/` | 2025-11-03 ≥ 2025-02-01 (OK) | yok / yok | PASS |
+| en `weather forecast tomorrow London` | — | `no_results` | — | OK | yok / yok | PASS |
+
+### 22.4 Regresyon, güvenlik ve doğrulama sonuçları (yerel)
+
+- **Yeni/ güncellenen testler:** `npm test` **247/247 PASS** (önce 233; +14 yeni test). `npm run lint` 0; `npm run build` OK.
+- **Mevcut retrieval setleri (yeni aday snapshot, gerçek E5):**
+  - Ana 180 (`phase9-relevance-eval-summary.json`): hybrid **100/100** pozitif, exact **50/50** (0 yanlış), ilgisiz boş **10/10**, absent NCT **10/10**, medical advice **10/10**; invariant 0 ihlal; p50 7,48 ms / p95 11,52 ms. Lexical 81/100 (önceki 81 ile aynı), semantic **100/100**.
+  - Holdout 40 (`phase9-relevance-holdout-eval-summary.json`): hybrid **20/20**, ilgisiz boş **20/20**, semantic **20/20**, lexical 20/20; invariant 0.
+  - Regresyon 25 (`phase9-relevance-regression-eval-summary.json`): hybrid **25/25**; lexical 19/25 (önce 18), semantic 13/25 (önce 11); ENDEAVOR 10 dil, Türkçe lay constipation ve tüm kullanıcı regresyonları korunuyor.
+- **Doğrulama script'leri (aday snapshot ile):** `verify:phase9` **55/55 PASS** (tüm kontroller; API sonuç sayısına bağlı dinamik 2 kontrol hard filter sonrası azaldığı için toplam 57→55; failed 0); `verify:phase8` **119/119 PASS**; `verify:e2e` **96/96 PASS** (+25/25 regresyon); `verify:ui` **125/125 PASS** (UI dosyaları değişmedi; LCP 44 ms, CLS 0, INP 16 ms, CSP/JS hatası 0); `security:audit` PASS (`npm audit` 0, secret 0, outbound 0, third-party 0); `verify:deploy-safety` PASS (tek başına; `unchanged:true`, `seedPackage:ok`, `ignoredOk:true`, `forbiddenTracked:[]`). `verify:relevance` **310/310 PASS** (`phase9-relevance-audit.json`).
+- **Korunanlar:** Hybrid arama + E5 modeli, lexical-only fallback, exact NCT/ekzon/ilaç guardrail'leri, `sourceType` API sözleşmesi + `invalid_source_type` 400, `excerpt` güvenli cümle sözleşmesi, medical advice notice, URL allowlist/`https://dmdwarrior.com` doğrulaması, CORS/CSP/security başlıkları, gizlilik (sorgu loglama/storage yok), 10 dil SSR/SEO metadata/H1/canonical/hreflang/sitemap/robots, 0 USD maliyet, yeni bağımlılık yok, Phase 10 başlatılmadı.
+
+### 22.5 Riskler, geriye uyumluluk ve onay bekleyen adımlar
+
+- **Eski snapshot uyumluluğu:** Eski snapshot'larda `trial.countries` yoktur; ülke bazlı deneme sorguları bu snapshot'larda ilgisiz makale döndürmek yerine `no_results` döner (güvenli davranış). Yeni metadata'nın canlıda etkili olması için onaylı yeni snapshot + zenginleştirilmiş record store gerekir; kod deploy'u tek başına eski snapshot'taki ülke denemelerini açmaz.
+- **Production değişikliği yapılmadı:** Yeni `phase9-relevance-local-v1` snapshot'ı ve 520 zenginleştirilmiş kayıt yalnızca gitignored `local-data/` altındadır; canlı snapshot `live-20261230T183009Z`, canlı record store, `DATA_DIR`/`MODEL_DIR`, WordPress ve Hostinger cron etkilenmedi. `low-volume/read-only` dışında canlı istek yapılmadı; canlı yük testi yapılmadı.
+- **Küçük riskler:** Ülke algılama 249 kodu kapsar; doğrulanmış ülke adları JSON-LD'den gelir, serbest metin başlıklardan ülke çıkarımı yapılmaz. `chronologyRelevanceMargin = 0.01` yalnız çok yakın relevance bandını tutar; bu, bazı geniş sorgularda 5'ten az sonuç dönmesine yol açabilir (denetimde ortalama sonuç dağılımı 1–5 arasında; ilgisiz sonuç doldurulmaz). Eski snapshot'ta `trial.countries` olmadan ülke sorguları boş döner; üretimde yeni snapshot'ın aktif edilmesi gerekir. Aday snapshot `phase4-full-v1` vektörlerini yeniden kullanır; snapshot geri dönüşü `phase4-full-v1`/mevcut canlı snapshot ile mümkündür.
+- **Onay bekleyen adımlar (ayrı ayrı onay):** (1) commit/push; (2) production deploy; (3) production'da zenginleştirilmiş trial ülke metadata'sı ile yeni snapshot oluşturma/aktifleştirme (ve gerekli record store güncellemesi); (4) sonrasında onaylı read-only canlı smoke; Gate 9 ayrıca gerçek yeni/güncellenmiş içeriğin zamanlanmış Hostinger cron ile canlıya yansıması + canlı `excerpt` kanıtını beklemeye devam eder. Bu oturumda commit, push, deploy veya production snapshot oluşturma yapılmadı; **STOP**.
+
+## 23. Final Approval Controls — Person Exclusivity, 10-Language Consistency, Status Separation & Production-Safe Migration (31 Aralık 2026)
+
+Bu bölüm, ürün sahibinin §22 sonrası final onay kontrollerini ve güncel yerel doğrulama sonuçlarını içerir. Yerel çalışma tamamlanmıştır; **commit, push, production deploy ve production metadata/snapshot güncellemesi ayrı onay bekliyor.** Canlı production verisi/snapshot'ı, WordPress veya Hostinger cron bu oturumda değiştirilmedi (hPanel/SSH erişimi bu ortamda yok).
+
+### 23.1 Kişi adı içeren hasta hikâyesi sorgularında kişi izolasyonu (URL hardcoding yok)
+
+- `src/search/engine.js` içinde `filterPatientStoriesByPerson()` eklendi: hasta hikâyesi adayları (başlık + kararlı `source_id` slug'ı) üzerinde sorgu token'larının doküman frekansı hesaplanır; **bazı hikâyelerde geçip hepsinde geçmeyen** token'lar kişi adı olarak kabul edilir (ör. `Aziz`, `Mark`, `Penzes`, `Aziz'in` çekimi, Rusça `Азиза`, Arapça `عزيز`). Yalnızca en çok kişi-adı token'ı eşleşen hikâye/ hikâyeler döner. URL, kişi adı veya dile özel sabit liste yoktur; jenerik kelimeler (`patients`, `histoires`, `DMD`) başlık/slug'da tüm hikâyelerde ortak olduğu için kişi adı sayılmaz.
+- **Sonuç (10 dil):** `Aziz's story` / `Aziz'in hikayesi` / `Aziz 的故事` / `Aziz की कहानी` / `La historia de Aziz` / `L'histoire d'Aziz` / `Die Geschichte von Aziz` / `A história de Aziz` / `История Азиза` / `قصة عزيز` → **yalnız `the-story-of-aziz-dmd-warrior-from-turkey`** (1 sonuç); `Mark Penzes` sorguları → yalnız Mark Penzes hikâyesi (1 sonuç); `DMD patient stories` gibi kişi adı olmayan jenerik sorgular → 2 hikâye (Aziz + Mark) döndürür. Aziz makalesi silinmedi/deindex edilmedi; hikâye sorgusunda çalışmaya devam ediyor.
+- Denetim setindeki 10 Aziz sorgusuna `exclusive_person: true` eklendi; audit runner başka kişi hikâyesi dönerse `other_person_story` false-positive olarak FAIL verir. Sonuç: 310/310 PASS, 0 false-positive.
+
+### 23.2 Aynı anlamdaki ülke sorgularının 10 dilde tutarlı, doğrulanmış, mükerrer olmayan NCT sonuçları
+
+- Ülke klinik araştırma niyeti (exact NCT/ilaç/ekzon kısıtı yoksa) `orderVerifiedCountryTrials()` ile **dilden bağımsız doğrulanmış liste** olarak işlenir: doğrulanmış `trial.countries` + varsa doğrulanmış `trial.status` filtresi → translation grubuna göre mükerrerlik giderme → yeni doğrulanmış tarih (`modified_at || published_at`) → eşit tarihte kararlı trial kimliği (`NCT` / kaynak slug) → limit 5. Bu modda yerel dil E5 benzerlik skoru sıralamayı değiştirmez; böylece 10 dil aynı NCT setini/sırasını döndürür. Diğer sorgu türlerinde relevance gate + kronolojik relevance bandı aynen korunur.
+- Ülke tespiti `ABD'deki` (Türkçe büyük harf/apostrof çekimi), `in den Vereinigten Staaten`, `in den Niederlanden`, `in der Türkei/Turkei`, `in der Schweiz`, Rusça çekimler ve iç içe Çince `中国香港特别行政区` → yalnız `HK` gibi varyantlarla genişletildi.
+- Yeni `scripts/verify/phase9-relevance-consistency.mjs` + `npm run verify:relevance:consistency` (ve `verify:relevance` zinciri) **80 canlı yerel sorgu / 8 grup** çalıştırır: TR, US, DE ülke sorguları 10 dilde ve TR merkez sorgusu 10 dilde; ayrıca TR için `recruiting`, `enrolling_by_invitation`, `center_accepting`, `active` 10 dilde. Beklenen NCT listesi snapshot'ın doğrulanmış metadata'sından dinamik hesaplanır. **Sonuç: 80/80 PASS, 8/8 grup tutarlı, tüm dillerde birebir aynı NCT dizisi; mükerrer NCT yok** (`phase9-relevance-consistency.json`).
+  - TR ülke sorgusu 10 dilde aynı 5 NCT: `NCT05996003, NCT06053814, NCT07573631, NCT06280209, NCT07037862`; US: `NCT05967351, NCT07160634, NCT07287189, NCT07608432, NCT04428476`; DE: `NCT05967351, NCT05881408, NCT07037862, NCT07587242, NCT06128564`.
+
+### 23.3 Recruiting / EnrollingByInvitation / ülke-merkez hasta kabul durumlarının ayrılması
+
+- `src/search/source-policy.js` durum kümeleri ayrıştırıldı:
+  - `RECRUITING_TRIAL_STATUSES = ['Recruiting']` — açık hasta kabulü/recruiting (`hasta alan`, `accepting patients`, `rekrutieren`, `recrutant`, `reclutando`, `招募`, `भर्ती`, `набирают`, `قيد التجنيد` vb.).
+  - `ENROLLING_BY_INVITATION_STATUSES = ['EnrollingByInvitation']` — yalnız davetle (`enrolling by invitation`, `by invitation`, `davetle`, `sur invitation`, `por invitación`, `per Einladung`, `por convite`, `по приглашению`, `بدعوة`, `邀请制` vb.); davet ifadesi varsa açık recruiting kelimesiyle birlikte geçse bile davet-only önceliklidir.
+  - `ACTIVE_TRIAL_STATUSES = ['Recruiting', 'ActiveNotRecruiting', 'EnrollingByInvitation']` — aktif/devam eden sorgusu.
+- Ülke/merkez bazlı hasta kabul sorguları (`DMD clinical trial centers accepting patients in Turkey`, `Türkiye'de hasta kabul eden DMD klinik deneme merkezleri`, Almanca `Patienten ... aufnehmen`, İspanyolca/Portekizce `aceptan/aceitam pacientes`, Rusça `принимающие пациентов`, Arapça `تقبل المرضى` vb.) `clinical_trial` + doğrulanmış ülke + `Recruiting` olarak filtrelenir; `EnrollingByInvitation` bu sorgulara karışmaz.
+- Doğrulama: 80 sorguluk consistency denetiminde `recruiting_only_recruiting_statuses`, `enrolling_only_enrolling_by_invitation_statuses`, `recruiting_and_enrolling_disjoint`, `accepting_equals_open_recruiting`, `active_uses_active_statuses_and_includes_non_recruiting`, `active_differs_from_recruiting` kontrollerinin tamamı **true**; 10 dilde aynı sonuç. 310 sorguluk ana denetimde recruiting sorgularının beklenen durumu `['Recruiting']` olarak güncellendi; **310/310 PASS, 0 false-positive, 0 missed, 0 tarih sırası ihlali**. Uygunluk/kayıt garantisi verilmez; yalnız doğrulanmış `trial.status` filtrelenir.
+
+### 23.4 Production record store + snapshot'ı esas alan güvenli metadata backfill (yerel araç + prova)
+
+- Yeni `scripts/index/backfill-trial-countries.mjs` ve `src/indexer/trial-countries-backfill.js`: yalnızca verilen **production `DATA_DIR`** üzerinde çalışır; yerel snapshot/record dosyalarını production'a kopyalamaz. Trial kayıtlarını `translation_group_id` bazında gruplar, tercihen İngilizce yayın URL'sini allowlisted `https://dmdwarrior.com` üzerinden **read-only** (`--fetch-live`) veya mevcut `DATA_DIR/raw/pages` cache'inden okur; JSON-LD `MedicalStudy.studyLocation` doğrulanmış ISO ülke kodlarını çıkarır. Yalnız `trial.countries` alanını birleştirir; mevcut production başlık/açıklama/chunk/tarih/NCT/status/app_contract alanlarına dokunmaz; daha yeni production içeriğini asla ezmez.
+- Güvenlik/kilit/rollback: dry-run varsayılan ve hiç yazmaz (`--dry-run` raporu `$HOME`'a); `--apply` `content/sync.lock` + `index/ops.lock` alır (doluysa exit 2, yazma yok), değişen her kaydı `DATA_DIR/backups/trial-countries-<UTC>/content/records/...` + `manifest.json` + `ACTIVE.json.before` olarak yedekler, kayıtları atomik yazar; fetch/parse hatalarında fail-closed (exit 3, hiç yazma yok; `--allow-partial` açık onay gerektirir); `--build-snapshot` yeni snapshot'ı **production record store'dan** mevcut aktif snapshot vektörlerini yeniden kullanarak üretir, `validateSnapshotCandidate` ile mevcut aktif snapshot'a karşı doğrular, atomik aktive eder, önceki snapshot'ı silmez; işlem raporu `DATA_DIR/jobs/trial-countries-backfill-<UTC>.json` (yalnız operasyonel sayaçlar) yazılır.
+- **Gerçek boyutlu yerel prova (`local-data/tmp-backfill-sim.mjs`, gitignored):** üretim benzeri 9.030 kayıt (ülke alanı çıkarılmış 520 trial kaydı) + `phase4-full-v1` snapshot kopyası üzerinde: dry-run 520 değişiklik / 0 hata ve hiç yazma yok; apply 520/520 trial kaydını güncelledi (29 ülke), 520 dosya yedeklendi, diğer tüm kayıt alanları birebir korundu, yeni snapshot 9.030 doc / 40.736 chunk / 40.736 reuse / 0 embed ile doğrulandı ve aktive edildi, önceki snapshot korundu, ikinci dry-run 0 değişiklik (idempotent). Commit edilen `tests/integration/phase9-relevance-migration.test.js` ayrıca kilit çakışması, dry-run read-only, backup, eksik kaynakta fail-closed ve `--build-snapshot` vektör reuse + aktivasyon + önceki snapshot korumasını test eder.
+- **Migration kiti:** `npm run migration:kit` (yeni `scripts/deploy/package-relevance-migration-kit.mjs`) 47 dosyalık kod-only `local-data/relevance-migration-kit/` (zip `local-data/relevance-migration-kit.zip`, 128.783 bayt, SHA-256 `C03719F2814B3A7A5A85EF9755B81B96A483E299D673A3A678DBCE6CB338446C`) üretir; içinde snapshot/record/model/secret yoktur. Sunucuda `$APP_DIR` içine çıkarılıp production `DATA_DIR`/`MODEL_DIR` ile çalıştırılır; yerel snapshot yüklenmez.
+
+### 23.5 Koordineli deploy, Cron Job çakışma önleme ve rollback planı
+
+- Yeni runbook: **`docs/deployment/PHASE-9-RELEVANCE-ROLLOUT.md`**. Akış: preflight/backup → **yalnızca DMDWarrior AI Cron Job'unu** hPanel'den geçici durdurma (diğer iki cron'a dokunma; `sync.lock`/`ops.lock` yok kontrolü) → production üzerinde read-only dry-run (`--fetch-live`) → `--apply --fetch-live --build-snapshot` (script kilitleri elinde tutar; record store'dan yeni snapshot üretir/doğrular/aktive eder; eski snapshot + değişen kayıt yedekleri korunur; mevcut eski kod yeni snapshot'ı güvenle yükler çünkü `trial.countries` public değil) → onaylı commit/push/deploy (yeni kod açılışta **zaten aktif olan** ülke metadata'lı snapshot'ı yükler; “yeni kod + eski snapshot” boş/yanlış sonuç penceresi oluşmaz) → düşük hacimli read-only canlı smoke (`npm run verify:live:relevance`, `EXPECTED_INDEX_VERSION=<yeni>` ile `verify:live:phase9`/`phase8`) → doğrulama sonrası aynı Cron Job'u yeniden etkinleştirme.
+- **Rollback:** Cron'u durdur → kod rollback (önceki deploy/commit `74a1492`; eski kod yeni snapshot'ı güvenle okur) → snapshot rollback `scripts/index/rollback.mjs --data-dir "$DATA_DIR" --to <önceki live-*>` (önceki snapshot silinmedi; `LAST_GOOD` runtime doğrulamalı yükleme sonrası ilerler) → gerekirse `DATA_DIR/backups/trial-countries-<UTC>/content/records/` yedeğini geri kopyalama + pre-migration tar backup (`index/ACTIVE.json`, `LAST_GOOD.json`, `content`, `inventory`, `jobs`). `ACTIVE` bozuksa `LAST_GOOD` kurtarma ve `KILL_SWITCH` korunur. Canlı yük testi yapılmaz; ek maliyet 0 USD; yeni bağımlılık yok.
+- **Canlı smoke script'i (henüz çalıştırılmadı; deploy sonrası onaylı read-only):** yeni `scripts/verify/phase9-relevance-live-smoke.mjs` (`npm run verify:live:relevance`) düşük hacimli/aralıklı isteklerle 10 dilde TR NCT tutarlılığı, recruiting/enrolling/merkez kabul ayrımı ve Aziz kişi izolasyonunu canlıda doğrular. Mevcut `verify:live:phase8`/`phase9` script'leri artık sabit `phase4-full-v1` yerine `EXPECTED_INDEX_VERSION` ile yeni snapshot'ı doğrulayacak şekilde güncellendi.
+
+### 23.6 Nihai yerel doğrulama sonuçları (düzeltmeler sonrası)
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm test` | **256/256 PASS** (+9 test: kişi izolasyonu/10-dil tutarlılık/statü ayrımı, backfill helper/CLI/kilit/snapshot, countries/status policy) |
+| `npm run lint` / `npm run build` | 0 hata / OK |
+| `npm run verify:relevance` | **310/310** audit PASS (0 tarih ihlali, 0 false-positive, 0 missed) **+ 80/80** consistency PASS (8/8 grup, tüm ayrım kontrolleri true) |
+| Ana 180 retrieval | Hybrid **100/100** pozitif, exact **50/50**, ilgisiz **10/10**, absent NCT **10/10**, advice **10/10**; lexical 81/100, semantic 100/100 |
+| Holdout 40 | Hybrid **20/20**, ilgisiz **20/20**; semantic 20/20, lexical 20/20 |
+| Regresyon 25 | Hybrid **25/25**; lexical 19/25, semantic 13/25 |
+| `verify:phase9` / `verify:phase8` / `verify:e2e` | **55/55** / **119/119** / **96/96** (+25/25 regresyon) |
+| `verify:ui` / `security:audit` / `verify:deploy-safety` | **125/125** / PASS (`npm audit` 0, secret 0, outbound 0) / PASS (tek başına, unchanged:true) |
+| Migration provası (9.030 kayıt) | 520/520 trial güncellendi; 9030 doc/40736 chunk; 40736 reuse/0 embed; 520 yedek; diğer alanlar korundu; önceki snapshot korundu; idempotent 0 değişiklik |
+
+**Durum / STOP:** Ürün sahibinin 1–7 numaralı final kontrolleri yerel olarak tamamlandı ve doğrulandı; production üzerinde **hiçbir işlem yapılmadı** (commit/push/deploy/canlı metadata-snapshot/cron değişikliği yok). **Commit, push, production deploy ve canlı metadata/snapshot güncellemesi + cron durdurma/yeniden etkinleştirme için ayrı onay bekleniyor.** Gate 9 ayrıca Hostinger cron'un gerçek zamanlanmış çalışmasıyla yeni/güncellenmiş içerik + canlı excerpt kanıtına bağlı kalmaya devam ediyor.

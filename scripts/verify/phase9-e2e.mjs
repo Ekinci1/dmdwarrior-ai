@@ -8,7 +8,7 @@
  */
 import http from 'node:http';
 import path from 'node:path';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { buildRuntime } from '../../src/server/runtime.js';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
@@ -60,9 +60,10 @@ async function search(body, extraHeaders = {}) {
 
 try {
   // ---- Health / baseline ----
+  const activeVersion = JSON.parse(await readFile(path.join(ROOT, 'local-data', 'index', 'ACTIVE.json'), 'utf8')).index_version;
   const health = await req('/health');
   check('health:ok-hybrid', health.http === 200 && health.json?.status === 'ok' && health.json?.modelReady === true && health.json?.mode === 'hybrid' && health.json?.documents === 9030, health.json);
-  check('runtime:active-snapshot-phase4', health.json?.index_version === 'phase4-full-v1', health.json?.index_version);
+  check('runtime:active-snapshot-version', health.json?.index_version === activeVersion, health.json?.index_version);
 
   // ---- H1 correction + preserved SEO ----
   const titles = new Set();

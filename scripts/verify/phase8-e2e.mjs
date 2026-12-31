@@ -80,8 +80,9 @@ const localeReport = {};
 let performanceReport;
 try {
   // ---- Health / API baseline ----
+  const activeVersion = JSON.parse(await readFile(path.join(ROOT, 'local-data', 'index', 'ACTIVE.json'), 'utf8')).index_version;
   const health = await req('/health');
-  check('health:200-ok', health.http === 200 && health.json?.status === 'ok' && health.json?.index_version === 'phase4-full-v1' && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.modelReady === true, health.json);
+  check('health:200-ok', health.http === 200 && health.json?.status === 'ok' && health.json?.index_version === activeVersion && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.modelReady === true, health.json);
 
   // ---- All 10 canonical landing pages: HTTP/HTML/SEO ----
   const titles = new Set();

@@ -69,8 +69,9 @@ async function search(query, locale = 'en', limit = 5, extraHeaders = {}) {
 const regressionResults = [];
 try {
   // ---- Health / SEO / static / headers ----
+  const activeVersion = JSON.parse(await readFile(path.join(ROOT, 'local-data', 'index', 'ACTIVE.json'), 'utf8')).index_version;
   const health = await req('/health');
-  check('health:200-ok', health.http === 200 && health.json?.status === 'ok' && health.json?.index_version === 'phase4-full-v1' && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.modelReady === true, health.json);
+  check('health:200-ok', health.http === 200 && health.json?.status === 'ok' && health.json?.index_version === activeVersion && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.modelReady === true, health.json);
 
   const root = await req('/');
   check('ui:root-200-indexable-ssr', root.http === 200 && root.headers.get('x-robots-tag') === 'index, follow' && /default-src 'none'/.test(root.headers.get('content-security-policy') || '') && /'sha256-/.test(root.headers.get('content-security-policy') || '') && root.headers.get('cache-control') === 'public, max-age=300' && /<div id="ddw-app">\s*<div class="ddw-root/.test(root.text) && /<h1[^>]*>AI-Powered Duchenne Information Assistant<\/h1>/.test(root.text));
@@ -146,7 +147,7 @@ try {
     const r = await search(query, locale);
     const top = r.json?.results?.[0];
     const keys = top ? Object.keys(top) : [];
-    const allowed = new Set(['id', 'type', 'locale', 'title', 'description', 'url', 'isLanguageFallback', 'updatedAt', 'nctIds', 'trial', 'termName', 'relatedLinks']);
+    const allowed = new Set(['id', 'type', 'locale', 'title', 'description', 'url', 'isLanguageFallback', 'updatedAt', 'nctIds', 'trial', 'termName', 'relatedLinks', 'excerpt']);
     check(`source:${locale}:${expectedType}`, r.http === 200 && r.json?.status === 'ok' && top?.type === expectedType && top?.locale === locale && top?.url?.startsWith('https://dmdwarrior.com/') && keys.every((k) => allowed.has(k)) && r.json.results.length <= 5, { top: top ? { id: top.id, type: top.type, url: top.url } : null });
   }
 
@@ -195,7 +196,7 @@ try {
     const { stdout } = await execFileAsync(process.execPath, ['scripts/index/rollback.mjs', '--list'], { cwd: ROOT, maxBuffer: 4 * 1024 * 1024, timeout: 30_000 });
     const list = JSON.parse(stdout);
     const names = list.snapshots.map((s) => s.name);
-    check('rollback:list-snapshots', list.current === 'snapshots/phase4-full-v1' && names.includes('phase4-full-v1') && names.includes('phase3-full-v1') && names.includes('phase2-full-v1'), { current: list.current, count: names.length });
+    check('rollback:list-snapshots', list.current === `snapshots/${activeVersion}` && names.includes(activeVersion) && names.includes('phase4-full-v1') && names.includes('phase3-full-v1') && names.includes('phase2-full-v1'), { current: list.current, count: names.length });
   } catch (err) {
     check('rollback:list-snapshots', false, String(err?.message || err));
   }
@@ -203,7 +204,7 @@ try {
     const { stdout } = await execFileAsync(process.execPath, ['scripts/index/verify-index.mjs'], { cwd: ROOT, maxBuffer: 4 * 1024 * 1024, timeout: 60_000 });
     const verifyStart = stdout.indexOf('{');
     const verify = JSON.parse(stdout.slice(verifyStart));
-    check('snapshot:index-verify', verify.failed === 0 && verify.passed >= 23 && verify.index_version === 'phase4-full-v1', { passed: verify.passed, failed: verify.failed });
+    check('snapshot:index-verify', verify.failed === 0 && verify.passed >= 23 && verify.index_version === activeVersion, { passed: verify.passed, failed: verify.failed });
   } catch (err) {
     check('snapshot:index-verify', false, String(err?.message || err));
   }

@@ -28,12 +28,12 @@ async function tmpDir() {
 function tinySnapshot(version, title) {
   const dim = 2;
   const documents = [{
-    document_id: `dictionary:en:${version}`,
-    source_type: 'dictionary',
+    document_id: `clinical_trial:en:${version}`,
+    source_type: 'clinical_trial',
     source_id: version,
-    translation_group_id: `dictionary:${version}`,
+    translation_group_id: `clinical_trial:${version}`,
     locale: 'en',
-    url: 'https://dmdwarrior.com/duchenne-dictionary/exon-skipping',
+    url: 'https://dmdwarrior.com/clinical-trials/exon-skipping',
     title: `${title} NCT04906460`,
     description: `${title} restores the reading frame for NCT04906460.`,
     published_at: null,
@@ -47,10 +47,11 @@ function tinySnapshot(version, title) {
     alias_groups: [],
     chunk_start: 0,
     chunk_count: 1,
+    trial: { studyTitle: `${title}`, sponsor: 'Test', status: 'Recruiting', statusUrl: 'https://schema.org/Recruiting', nctIds: ['NCT04906460'] },
   }];
   const chunks = [{
-    chunk_id: `dictionary:en:${version}#1`,
-    document_id: `dictionary:en:${version}`,
+    chunk_id: `clinical_trial:en:${version}#1`,
+    document_id: `clinical_trial:en:${version}`,
     position: 0,
     text: `${title} restores the reading frame for NCT04906460.`,
     text_hash: `t-${version}`,
@@ -190,7 +191,7 @@ test('cold start: SSR landings, assets, SEO routes and 503 contracts are availab
     const okSearch = await search(srv, { query: 'NCT04906460', locale: 'en' });
     assert.equal(okSearch.status, 200);
     assert.equal(okSearch.json.status, 'ok');
-    assert.equal(okSearch.json.results[0].id, 'dictionary:en:v1');
+    assert.equal(okSearch.json.results[0].id, 'clinical_trial:en:v1');
     for (const locale of SUPPORTED_LOCALES) {
       const page = await request(srv, LOCALE_ROUTES[locale]);
       assert.equal(page.status, 200, `${locale} ready SSR`);
@@ -252,7 +253,7 @@ test('delayed initialization: model phase is reported honestly, then transitions
     assert.deepEqual(readyHealth.json, { status: 'ok', service: 'dmdwarrior-ai', index_version: 'v1', documents: 1, chunks: 1, mode: 'hybrid', modelReady: true });
     const readySearch = await search(srv, { query: 'NCT04906460', locale: 'en' });
     assert.equal(readySearch.status, 200);
-    assert.equal(readySearch.json.results[0].id, 'dictionary:en:v1');
+    assert.equal(readySearch.json.results[0].id, 'clinical_trial:en:v1');
   } finally {
     releaseModel?.();
     if (srv) {
@@ -285,7 +286,7 @@ test('model load failure falls back to lexical-only readiness instead of failing
     const res = await search(srv, { query: 'NCT04906460', locale: 'en' });
     assert.equal(res.status, 200);
     assert.equal(res.json.modelFallback, true);
-    assert.equal(res.json.results[0].id, 'dictionary:en:v1');
+    assert.equal(res.json.results[0].id, 'clinical_trial:en:v1');
     assert.equal((await request(srv, '/')).status, 200);
   } finally {
     if (srv) {
@@ -375,7 +376,7 @@ test('hot reload keeps the previous engine serving while a candidate loads and a
     assert.equal(healthDuring.json.index_version, 'v1');
     const searchDuring = await search(srv, { query: 'NCT04906460', locale: 'en' });
     assert.equal(searchDuring.status, 200);
-    assert.equal(searchDuring.json.results[0].id, 'dictionary:en:v1');
+    assert.equal(searchDuring.json.results[0].id, 'clinical_trial:en:v1');
 
     releaseReload();
     const reload = await reloadPromise;
@@ -385,7 +386,7 @@ test('hot reload keeps the previous engine serving while a candidate loads and a
     assert.equal(healthAfter.json.index_version, 'v2');
     const searchAfter = await search(srv, { query: 'NCT04906460', locale: 'en' });
     assert.equal(searchAfter.status, 200);
-    assert.equal(searchAfter.json.results[0].id, 'dictionary:en:v2');
+    assert.equal(searchAfter.json.results[0].id, 'clinical_trial:en:v2');
     assert.equal(JSON.parse(await readFile(path.join(tmp, 'index', 'LAST_GOOD.json'), 'utf8')).index_version, 'v2');
 
     // A corrupt candidate must be rejected and keep v2 serving / LAST_GOOD unchanged.
@@ -403,7 +404,7 @@ test('hot reload keeps the previous engine serving while a candidate loads and a
     assert.equal(healthRejected.json.index_version, 'v2');
     const searchRejected = await search(srv, { query: 'NCT04906460', locale: 'en' });
     assert.equal(searchRejected.status, 200);
-    assert.equal(searchRejected.json.results[0].id, 'dictionary:en:v2');
+    assert.equal(searchRejected.json.results[0].id, 'clinical_trial:en:v2');
     assert.equal(JSON.parse(await readFile(path.join(tmp, 'index', 'LAST_GOOD.json'), 'utf8')).index_version, 'v2');
   } finally {
     releaseReload?.();

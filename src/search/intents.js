@@ -15,21 +15,23 @@ const DEFINITION_PATTERNS = [
   /significa/,
   /qu['’]est-ce/,
   /signifie/,
+  /que\s+veut\s+dire/,
   /was\s+ist/,
   /bedeutet/,
   /o\s+que\s+[eé]/,
   /что\s+такое/,
   /означает/,
-  /ما\s+هو/,
+  /ما\s+(?:هو|هي)/,
+  /ما\s+معنى/,
   /ماذا\s+يعني/,
   /क्या\s+है|क्या\s+मतलब|मतलब/,
-  /是什么|什麽是|什么意思|什麼意思|含义|含義/,
+  /是什么|是什麼|什麽是|什么是|甚麼是|什么意思|什麼意思|含义|含義/,
 ];
 
 const EXON_TOOL_PATTERNS = [
   /deletion/,
   /d[eé]l[eé]tion/,
-  /dele[cç][aã]o/,
+  /dele[cç][aã]o|deleci[oó]n/,
   /delesyon|silinme|silmesi|silinmesi/,
   /duplication|duplikasyon|d[uú]plicaci[oó]n/,
   /缺失|重复|重複/,
@@ -39,6 +41,7 @@ const EXON_TOOL_PATTERNS = [
 ];
 
 import { detectDrugGroups, extractExonRanges, extractNctIds } from './identifiers.js';
+import { detectCountries } from './countries.js';
 
 export const QUERY_INTENTS = [
   'general_duchenne_info',
@@ -50,6 +53,7 @@ export const QUERY_INTENTS = [
   'exon_variant',
   'daily_care',
   'country_clinical_research',
+  'patient_story',
   'exact_nct',
   'exact_drug_treatment',
 ];
@@ -76,75 +80,101 @@ const MEDICAL_TERM_PATTERNS = [
   /qu[eé]\s+significa/i,
   /qu['’]est-ce/i,
   /signifie/i,
+  /que\s+veut\s+dire/i,
   /was\s+ist/i,
   /was\s+bedeutet/i,
   /o\s+que\s+[eé]/i,
   /что\s+такое/i,
   /что\s+значит/i,
-  /ما\s+هو/i,
+  /ما\s+(?:هو|هي)/i,
   /ما\s+معنى/i,
-  /是什么/,
-  /什么意思/,
+  /是什么|是什麼|什麽是|什么是|甚麼是/,
+  /什么意思|什麼意思/,
   /क्या\s+है/,
   /क्या\s+मतलब/,
 ];
 
 const CLINICAL_TRIAL_PATTERNS = [
-  /\bclinical\s+trials?\b/i,
+  /\bclinical\s+(?:trials?|studies|research)\b/i,
   /\btrials?\b/i,
   /\bstud(?:y|ies)\b/i,
   /\brecruit(?:ing|ment)?\b/i,
   /\benroll(?:ing|ment)?\b/i,
   /\bphase\s*[1-4]\b/i,
-  /klinik\s+ara[şs]t[ıi]rma/i,
-  /klinik\s+çal[ıi][şs]ma/i,
-  /\bçal[ıi][şs]ma(?:lar)?\b/i,
+  /\b(?:trial|study)\s+(?:centers?|sites?|locations?)\b/i,
+  /\bclinical\s+(?:trial|study)\s+(?:centers?|sites?|locations?)\b/i,
+  /klinik\s+(?:ara[şs]t[ıi]rma|çal[ıi][şs]ma|deneme)\p{L}*/iu,
+  /(?:çal[ıi][şs]ma|deneme)\p{L}*/iu,
   /\bara[şs]t[ıi]rma(?:lar)?\b/i,
-  /临床试验|临床研究/,
-  /नैदानिक\s+(?:परीक्षण|ट्रायल)/i,
-  /क्लिनिकल\s+(?:परीक्षण|ट्रायल)/i,
-  /ensayos?\s+cl[íi]nicos?/i,
+  /(?:klinik\s+)?(?:ara[şs]t[ıi]rma|çal[ıi][şs]ma)\s+merkez(?:leri)?/i,
+  /临床试验|临床研究|试验|研究中心|招募|入组/,
+  /नैदानिक\s+(?:परीक्षण|ट्रायल|अनुसंधान)|क्लिनिकल\s+(?:परीक्षण|ट्रायल|अनुसंधान)|ट्रायल|(?:परीक्षण)\s*(?:केंद्र|केन्द्र|स्थल)/i,
+  /ensayos?\s+cl[íi]nicos?|\bensayos?\b/i,
   /estudios?\s+cl[íi]nicos?/i,
-  /essais?\s+cliniques?/i,
+  /investigaci[oó]n\s+cl[íi]nica/i,
+  /centros?\s+(?:de\s+)?(?:ensayos?|estudios?)\s+cl[íi]nicos?/i,
+  /essais?\s+cliniques?|\bessais?\b/i,
   /[ée]tudes?\s+cliniques?/i,
-  /klinische[rn]?\s+stud(?:ie|ien)/i,
+  /recherche\s+clinique/i,
+  /centres?\s+(?:d['’])?(?:essais?|[ée]tudes?)\s+cliniques?/i,
+  /klinische[rn]?\s+(?:stud(?:ie|ien)|pr[üu]fung(?:en)?)/i,
   /\bstudien?\b/i,
-  /ensaios?\s+cl[íi]nicos?/i,
-  /estudos?\s+cl[íi]nicos?/i,
-  /клиническ\S*\s+исследован\S*/i,
-  /клиническ\S*\s+испытан\S*/i,
-  /تجارب?\s+سريري\S*/,
-  /دراس\S*\s+سريري\S*/,
+  /studienzentren?|pr[üu]fzentren?|studienorte?/i,
+  /ensaios?\s+cl[íi]nicos?|\bensaios?\b/i,
+  /estudos?\s+cl[íi]nicos?|\bestudos?\b/i,
+  /pesquisa\s+cl[íi]nica/i,
+  /centros?\s+de\s+(?:ensaios?|estudos?)\s+cl[íi]nicos?/i,
+  /клиническ\S*\s+(?:исследован|испытан)\S*/i,
+  /(?:исследован|испытан)\S*\s+клиническ\S*/i,
+  /центр\S*\s+(?:клиническ\S*\s+)?исследован\S*/i,
+  /исследован\S*\s+(?:по\s+пропуску|препарат|терап|экзон|дюшенн|duchenne|dmd|[a-z]+-?[a-z]*\d+[a-z0-9-]*)/iu,
+  /исследован\S*\s+(?:дюшенн|duchenne|dmd|дистроф)/iu,
+  /набор\S*|набира\S*/i,
+  /ال?تجارب?\s+ال?سريري\S*/,
+  /ال?دراس\S*\s+ال?سريري\S*/,
+  /تجرب(?:ة|ات)\s+(?:[a-z]+-?[a-z]*\d+[a-z0-9-]*|.*?(?:إكسون|الإكسون|سريري|سريرية|دواء|علاج))/iu,
+  /دراس(?:ة|ات)\s+(?:[a-z]+-?[a-z]*\d+[a-z0-9-]*|.*?(?:إكسون|الإكسون|سريري|سريرية|دواء|علاج))/iu,
+  /ال?مراكز?\s+(?:التجارب|الدراسات)\s+السريري\S*/,
+  /ال?مواقع?\s+(?:التجارب|الدراسات)\s+السريري\S*/,
+  /(?:التجنيد|استقطاب|تستقطب|يجند)/,
 ];
 
-const COUNTRY_PATTERNS = [
-  /\b(?:turkey|t[üu]rkiye|t[üu]rk(?:ish)?|china|chinese|india|indian|spain|spanish|france|french|germany|german|brazil|brazilian|russia|russian|arab|saudi|egypt|usa|united\s+states|america|uk|united\s+kingdom|italy|japan|korea|canada|australia|mexico|netherlands|belgium|poland)\b/i,
-  /t[üu]rkiye['’]?de|t[üu]rk[çc]e|çin['’]?de|hindistan|ispanya|fransa|almanya|brezilya|rusya|arap|suudi|m[ıi]s[ıi]r|abd|amerika|birle[şs]ik\s+krall[ıi]k|[ií]talya|japonya|kore|kanada|avustralya|meksika|hollanda|bel[çc]ika|polonya/i,
-  /中国|印度|西班牙|法国|德国|巴西|俄罗斯|沙特|埃及|美国|英国|意大利|日本|韩国|加拿大|澳大利亚|墨西哥|荷兰|比利时|波兰/,
-  /चीन|भारत|स्पेन|फ़्रांस|जर्मनी|ब्राज़ील|रूस|सऊदी|मिस्र|अमेरिका|ब्रिटेन|इटली|जापान|कोरिया|कनाडा|ऑस्ट्रेलिया|मैक्सिको/,
-  /china|india|espa[ñn]a|francia|alemania|brasil|rusia|arabia|egipto|estados\s+unidos|reino\s+unido|italia|jap[oó]n|corea|canad[áa]|australia|m[ée]xico|pa[íi]ses\s+bajos|b[ée]lgica|polonia/i,
-  /chine|inde|espagne|france|allemagne|br[ée]sil|russie|arabie|egypte|[ée]tats-unis|royaume-uni|italie|japon|cor[ée]e|canada|australie|mexique|pays-bas|belgique|pologne/i,
-  /china|indien|spanien|frankreich|deutschland|brasilien|russland|saudi|ägypten|usa|vereinigte\s+staaten|großbritannien|italien|japan|korea|kanada|australien|mexiko|niederlande|belgien|polen/i,
-  /china|índia|espanha|frança|alemanha|brasil|rússia|arábia|egito|estados\s+unidos|reino\s+unido|itália|japão|coreia|canadá|austrália|méxico|países\s+baixos|bélgica|polônia/i,
-  /кита\S*|инди\S*|испани\S*|франци\S*|германи\S*|бразили\S*|росси\S*|саудов\S*|егип\S*|сша|соедин[её]нн\S*\s+штат\S*|великобритани\S*|итали\S*|япони\S*|коре\S*|канад\S*|австрали\S*|мексик\S*|нидерланд\S*|бельги\S*|польш\S*/i,
-  /الصين|الهند|إسبانيا|فرنسا|ألمانيا|البرازيل|روسيا|السعودية|مصر|الولايات\s+المتحدة|بريطانيا|إيطاليا|اليابان|كوريا|كندا|أستراليا|المكسيك|هولندا|بلجيكا|بولندا/,
-];
+/** True when a query contains an explicit clinical-trial/study cue (shared with source policy). */
+export function hasClinicalTrialCue(query) {
+  return CLINICAL_TRIAL_PATTERNS.some((re) => re.test(String(query ?? '')));
+}
 
 const RESEARCH_NEWS_PATTERNS = [
-  /\b(?:latest|recent|recently|news|update|updates|developments?|breaking|new\s+results?|announcement)\b/i,
+  /\b(?:latest|recent|recently|news|update|updates|developments?|breaking|results?|announcement|announced)\b/i,
   /\b(?:2024|2025|2026|2027)\b/,
   /son\s+gel[ıi][şs]meler/i,
   /g[üu]ncel\s+haber/i,
-  /\bhaber(?:ler)?\b/i,
+  /haber\p{L}*/iu,
+  /\bsonu[çc](?:lar[ıi])?\b/i,
   /\byeni\s+(?:makale|ara[şs]t[ıi]rma|sonu[çc]|geli[şs]me)/i,
-  /最新|新闻|进展|更新/,
-  /ताज़ा|नवीनतम|समाचार|अपडेट/,
-  /[úu]ltimas?\s+noticias?|novedades|actualizaci[oó]n|recientes?/i,
-  /derni[èe]res?\s+(?:actualit[ée]s|nouvelles)|actualit[ée]s|r[ée]cent(?:e|es)?/i,
-  /neueste|aktuell|nachrichten|neuigkeiten/i,
-  /[úu]ltimas?\s+not[íi]cias|novidades|atualiza[çc][ãa]o|recentes?/i,
-  /последн\S*\s+новост\S*|новост\S*|обновлен\S*/i,
-  /أحدث\s+الأخبار|آخر\s+الأخبار|أخبار|تحديث/,
+  /最新|新闻|结果|成果|进展|更新/,
+  /ताज़ा|नवीनतम|समाचार|अपडेट|परिणाम/,
+  /[úu]ltimas?\s+noticias?|novedades|actualizaci[oó]n|recientes?|resultados?/i,
+  /derni[èe]res?\s+(?:actualit[ée]s|nouvelles)|actualit[ée]s|r[ée]cent(?:e|es)?|r[ée]sultats?/i,
+  /neueste|aktuell|nachrichten|neuigkeiten|ergebnis(?:se)?/i,
+  /[úu]ltimas?\s+not[íi]cias|novidades|atualiza[çc][ãa]o|recentes?|resultados?/i,
+  /последн\S*\s+новост\S*|новост\S*|обновлен\S*|результат\S*/i,
+  /أحدث\s+الأخبار|آخر\s+الأخبار|أخبار|تحديث|نتائج|نتيجة/,
+];
+
+const PATIENT_STORY_PATTERNS = [
+  /\b(?:patient\s+)?(?:stories|story)\b/i,
+  /\b(?:dmd\s+)?warriors?\s+(?:stories|story)\b/i,
+  /\bhik[āa]ye(?:si|ler|leri)?\b/i,
+  /\böykü(?:sü|ler|leri)?\b/i,
+  /\bhistorias?\b/i,
+  /\bhistoires?\b/i,
+  /\bgeschichten?\b/i,
+  /\bhist[óo]rias?\b/i,
+  /истори\p{L}*/iu,
+  /قصة|قصص|حكاية|حكايات/,
+  /故事|患者故事|病友故事/,
+  /कहानी|कहानियाँ|कहानियां|किस्सा/,
 ];
 
 const DRUG_TREATMENT_PATTERNS = [
@@ -191,9 +221,9 @@ const DAILY_CARE_PATTERNS = [
   /\bbak[ıi]m\b|\bg[üu]nl[üu]k\b|\bkab[ıi]z(?:l[ıi]k)?\b|\bbeslenme\b|\bfizyoterapi\b|\buyku\b|\bnefes\b|\bsteroit\b|\begzersiz\b/i,
   /日常护理|护理|便秘|物理治疗|营养|睡眠|呼吸|激素|运动/,
   /दैनिक\s+देखभाल|देखभाल|कब्ज|फिजियोथेरेपी|पोषण|नींद|सांस|स्टेरॉयड|व्यायाम/,
-  /\bcuidado\s+diario\b|\bcuidados?\b|\bestre[ñn]imiento\b|\bfisioterapia\b|\bnutrici[oó]n\b|\bsue[ñn]o\b|\brespiraci[oó]n\b|\besteroides?\b|\bejercicio\b/i,
+  /\bcuidado\s+diario\b|\bcuidados?\b|\bestre[ñn]i(?:miento|do)\b|\bfisioterapia\b|\bnutrici[oó]n\b|\bsue[ñn]o\b|\brespiraci[oó]n\b|\besteroides?\b|\bejercicio\b/i,
   /\bsoins?\s+quotidiens?\b|\bsoins?\b|\bconstipation\b|\bkin[ée]sith[ée]rapie\b|\bnutrition\b|\bsommeil\b|\brespiration\b|\bst[ée]ro[ïi]des?\b|\bexercice\b/i,
-  /\bt[äa]gliche\s+pflege\b|\bpflege\b|\bverstopfung\b|\bphysiotherapie\b|\bern[äa]hrung\b|\bschlaf\b|\batmung\b|\bsteroide?\b|\bbewegung\b|\bsport\b/i,
+  /\bt[äa]gliche\s+pflege\b|\bpflege\b|\bverstopf\w*\b|\bphysiotherapie\b|\bern[äa]hrung\b|\bschlaf\b|\batmung\b|\bsteroide?\b|\bbewegung\b|\bsport\b/i,
   /\bcuidado\s+di[áa]rio\b|\bcuidados?\b|\bconstipa[çc][ãa]o\b|\bfisioterapia\b|\bnutri[çc][ãa]o\b|\bsono\b|\brespira[çc][ãa]o\b|\bester[óo]ides?\b|\bexerc[íi]cio\b/i,
   /повседневн\S*\s+уход|уход|запор|физиотерап\S*|питани\S*|сон|дыхан\S*|стероид\S*|упражнен\S*/i,
   /رعاية\s+يومية|رعاية|إمساك|علاج\s+طبيعي|تغذية|نوم|تنفس|منشطات|تمارين/,
@@ -213,6 +243,7 @@ export function classifyQueryIntent(rawQuery, locale = 'en') {
   const exactNct = extractNctIds(query);
   const exactExons = extractExonRanges(query);
   const exactDrugs = detectDrugGroups(query);
+  const countries = detectCountries(query);
   const matched = [];
   const add = (name) => { if (!matched.includes(name)) matched.push(name); };
 
@@ -222,10 +253,11 @@ export function classifyQueryIntent(rawQuery, locale = 'en') {
   if (matchesAny(EXON_VARIANT_PATTERNS, lower) || isExonToolIntent(query)) add('exon_variant');
   if (isDefinitionQuery(query) || matchesAny(MEDICAL_TERM_PATTERNS, lower)) add('medical_term');
   if (matchesAny(CLINICAL_TRIAL_PATTERNS, lower)) add('clinical_trial_search');
-  if (matchesAny(COUNTRY_PATTERNS, lower) && (matched.includes('clinical_trial_search') || /research|trial|study|çalışma|araştırma|研究|试验|परीक्षण|ensayo|estudio|essai|étude|studie|ensaio|estudo|исследован|تجارب|دراس/.test(lower))) {
+  if (countries.length > 0 && (matched.includes('clinical_trial_search') || /research|trial|study|center|site|çalışma|araştırma|deneme|merkez|研究|试验|परीक्षण|ट्रायल|अनुसंधान|ensayo|estudio|essai|étude|studie|ensaio|estudo|исследован|испытан|центр|تجارب|دراس/.test(lower))) {
     add('clinical_trial_search');
     add('country_clinical_research');
   }
+  if (matchesAny(PATIENT_STORY_PATTERNS, lower)) add('patient_story');
   if (matchesAny(RESEARCH_NEWS_PATTERNS, lower)) add('research_news');
   if (matchesAny(GENETIC_TERM_PATTERNS, lower)) add('genetic_term');
   if (matchesAny(DAILY_CARE_PATTERNS, lower)) add('daily_care');
@@ -233,15 +265,24 @@ export function classifyQueryIntent(rawQuery, locale = 'en') {
   if (matched.length === 0) add('general_duchenne_info');
 
   let primary = 'general_duchenne_info';
+  const exactToolExon = exactExons.length > 0 && isExonToolIntent(query);
   if (matched.includes('exact_nct')) primary = 'exact_nct';
   else if (matched.includes('exact_drug_treatment')) primary = 'exact_drug_treatment';
+  else if (exactToolExon) primary = 'exon_variant';
+  else if (matched.includes('medical_term')) primary = 'medical_term';
   else if (exactExons.length > 0 || matched.includes('exon_variant')) primary = 'exon_variant';
   else if (matched.includes('genetic_term')) primary = 'genetic_term';
-  else if (matched.includes('medical_term')) primary = 'medical_term';
   else if (matched.includes('country_clinical_research')) primary = 'country_clinical_research';
   else if (matched.includes('clinical_trial_search')) primary = 'clinical_trial_search';
+  else if (matched.includes('patient_story')) primary = 'patient_story';
   else if (matched.includes('research_news')) primary = 'research_news';
   else if (matched.includes('daily_care')) primary = 'daily_care';
   else if (matched.includes('drug_treatment_search')) primary = 'drug_treatment_search';
-  return { primary, intents: matched, exact: { nct: exactNct, exons: exactExons, drugs: exactDrugs }, locale };
+  return {
+    primary,
+    intents: matched,
+    exact: { nct: exactNct, exons: exactExons, drugs: exactDrugs },
+    countries,
+    locale,
+  };
 }

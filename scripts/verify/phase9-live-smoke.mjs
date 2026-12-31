@@ -48,8 +48,9 @@ async function search(body, headers = {}) {
   return res;
 }
 
+const expectedIndexVersion = process.env.EXPECTED_INDEX_VERSION || null;
 const health = await req('/health', { headers: { 'User-Agent': 'DMDWarriorAI-phase9-live-smoke/1.0 (+https://ai.dmdwarrior.com)' } });
-check('health:ok', health.http === 200 && health.json?.status === 'ok' && health.json?.index_version === 'phase4-full-v1' && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.mode === 'hybrid' && health.json?.modelReady === true, health.json);
+check('health:ok', health.http === 200 && health.json?.status === 'ok' && (!expectedIndexVersion || health.json?.index_version === expectedIndexVersion) && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.mode === 'hybrid' && health.json?.modelReady === true, health.json);
 
 const titles = new Set();
 const descriptions = new Set();
@@ -142,7 +143,7 @@ const report = {
   summary: { checks: checks.length, passed: checks.length - failures.length, failed: failures.length, allPass: failures.length === 0 },
   checks,
   failures,
-  performance: { sampleMs: latencies, note: 'Low-volume read-only smoke; not a load test. Current phase4 snapshot lacks excerpts sidecar; excerpt falls back to description until next snapshot.' },
+  performance: { sampleMs: latencies, note: 'Low-volume read-only smoke; not a load test. Excerpt may be omitted when no safe verbatim sentence exists; UI falls back to description.' },
 };
 await mkdir(path.dirname(OUT), { recursive: true });
 await writeFile(OUT, JSON.stringify(report, null, 2) + '\n');

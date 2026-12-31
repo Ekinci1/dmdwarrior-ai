@@ -53,7 +53,10 @@ export function expandQuery(query, locale = 'en') {
     || (localeKey === 'pt' && /constipad/iu.test(query));
   if (!matchesConstipation) return { query, expanded: false, extraTerms: [] };
   const canonical = CONSTIPATION_CANONICAL[localeKey];
-  const alreadyPresent = query.toLocaleLowerCase(locale).includes(canonical.toLocaleLowerCase(locale));
+  // Only skip expansion when the canonical term is actually present as a word
+  // (not merely a substring of an inflected form such as Russian "запором").
+  const escaped = canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const alreadyPresent = new RegExp(`(^|[^\\p{L}])${escaped}($|[^\\p{L}])`, 'iu').test(query);
   if (alreadyPresent) return { query, expanded: false, extraTerms: [] };
   return { query: `${query} ${canonical}`, expanded: true, extraTerms: [canonical] };
 }

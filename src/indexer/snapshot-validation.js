@@ -13,7 +13,7 @@ import { normalizeUrlKey } from './pending.js';
 
 const ALLOWED_TYPES = new Set(['article', 'clinical_trial', 'dictionary', 'tool']);
 const ALLOWED_HOSTS = ['dmdwarrior.com'];
-const TRIAL_KEYS = ['studyTitle', 'sponsor', 'status', 'statusUrl'];
+const TRIAL_KEYS = ['studyTitle', 'sponsor', 'status', 'statusUrl', 'countries'];
 const EXCERPT_MAX_CHECK_SAMPLE = 200;
 
 export async function validateSnapshotCandidate({
@@ -106,6 +106,7 @@ export async function validateSnapshotCandidate({
     if (doc.trial && typeof doc.trial === 'object') {
       const keys = Object.keys(doc.trial);
       if (keys.some((k) => !TRIAL_KEYS.includes(k) && k !== 'nctIds')) badFields++;
+      if (doc.trial.countries !== undefined && (!Array.isArray(doc.trial.countries) || doc.trial.countries.some((c) => typeof c !== 'string' || !/^[A-Z]{2}$/.test(c)))) badFields++;
     }
   }
   add('document_ids_unique', duplicateDocIds === 0, { duplicates: duplicateDocIds });

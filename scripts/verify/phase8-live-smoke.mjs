@@ -32,8 +32,9 @@ async function req(pathname, init = {}) {
   return { http: res.status, headers: res.headers, text, json, ms: Number((performance.now() - t0).toFixed(1)) };
 }
 
+const expectedIndexVersion = process.env.EXPECTED_INDEX_VERSION || null;
 const health = await req('/health');
-check('health', health.http === 200 && health.json?.status === 'ok' && health.json?.index_version === 'phase4-full-v1' && health.json?.documents === 9030 && health.json?.modelReady === true, health.json);
+check('health', health.http === 200 && health.json?.status === 'ok' && (!expectedIndexVersion || health.json?.index_version === expectedIndexVersion) && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.mode === 'hybrid' && health.json?.modelReady === true, health.json);
 
 const landingTitles = new Set();
 for (const locale of SUPPORTED_LOCALES) {

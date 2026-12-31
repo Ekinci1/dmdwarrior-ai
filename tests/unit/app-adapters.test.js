@@ -26,6 +26,30 @@ test('clinical trial adapter: real public sample (WVE-N531 / FORWARD-53)', () =>
   assert.equal(ext.updatedAt, '2026-12-17T00:00:00.000Z');
 });
 
+test('clinical trial adapter: extracts verified localized studyLocation countries as canonical ids', () => {
+  const html = jsonLd({
+    '@type': 'MedicalStudy',
+    name: 'International location trial',
+    sponsor: 'Example Sponsor',
+    status: 'https://schema.org/Recruiting',
+    identifier: 'NCT04906460',
+    studyLocation: [
+      { '@type': 'Country', name: 'Türkiye' },
+      { '@type': 'Country', name: '美国' },
+      { '@type': 'Country', name: 'Türkiye' },
+      { '@type': 'Country', name: '香港' },
+      { '@type': 'Country', name: 'Not A Real Country' },
+    ],
+  });
+  const ext = extractClinicalTrial(html);
+  assert.equal(ext.ok, true);
+  assert.deepEqual(ext.trial.countries, ['HK', 'TR', 'US']);
+
+  const noLocations = extractClinicalTrial(jsonLd({ '@type': 'MedicalStudy', name: 'No location trial', sponsor: 'S', status: 'Recruiting' }));
+  assert.equal(noLocations.ok, true);
+  assert.equal('countries' in noLocations.trial, false);
+});
+
 test('clinical trial adapter: mock contract without NCT keeps nctIds empty (no invented identifiers)', () => {
   const html = jsonLd({
     '@type': 'MedicalStudy',

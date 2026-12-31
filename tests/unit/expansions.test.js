@@ -21,9 +21,13 @@ test('expandQuery supports lay constipation phrases across locales', () => {
     ['मेरा बेटा कब्ज से पीड़ित है', 'hi', 'कब्ज'],
     ['мой сын страдает запором', 'ru', 'запор'],
   ];
+  const hasStandalone = (text, term) => {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(^|[^\\p{L}])${escaped}($|[^\\p{L}])`, 'iu').test(text);
+  };
   for (const [query, locale, canonical] of cases) {
     const result = expandQuery(query, locale);
-    if (query.toLowerCase().includes(canonical.toLowerCase())) {
+    if (hasStandalone(query, canonical)) {
       assert.equal(result.expanded, false, `${locale} already has canonical term`);
     } else {
       assert.equal(result.expanded, true, `${locale} should expand`);
@@ -31,6 +35,11 @@ test('expandQuery supports lay constipation phrases across locales', () => {
       assert.deepEqual(result.extraTerms, [canonical]);
     }
   }
+  // Inflected Russian "запором" is not the canonical standalone "запор" token:
+  // expand so lexical retrieval can match the published canonical term.
+  const ru = expandQuery('мой сын страдает запором', 'ru');
+  assert.equal(ru.expanded, true);
+  assert.ok(ru.extraTerms.includes('запор'));
 });
 
 test('expandQuery leaves unrelated and exact-identifier queries untouched', () => {

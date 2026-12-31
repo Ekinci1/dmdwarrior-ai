@@ -402,13 +402,14 @@ test('hot reload: ACTIVE swap loads new snapshot without restart; corrupt candid
     const indexRoot = path.join(tmp, 'index');
     const mk = (version, title) => {
       const documents = [{
-        document_id: `dictionary:en:${version}`, source_type: 'dictionary', source_id: version, locale: 'en',
-        translation_group_id: `dictionary:${version}`, url: `https://dmdwarrior.com/duchenne-dictionary/${version}`,
+        document_id: `clinical_trial:en:${version}`, source_type: 'clinical_trial', source_id: version, locale: 'en',
+        translation_group_id: `clinical_trial:${version}`, url: `https://dmdwarrior.com/clinical-trials/${version}`,
         title: `${title} NCT04906460`, description: `${title} restores the reading frame for NCT04906460.`, published_at: null, modified_at: null,
         nct_ids: ['NCT04906460'], tags: [], content_hash: `h-${version}`, status: 'published', index_version: version, exon_numbers: [], alias_groups: [],
         chunk_start: 0, chunk_count: 1,
+        trial: { studyTitle: title, sponsor: 'Test', status: 'Recruiting', statusUrl: 'https://schema.org/Recruiting', nctIds: ['NCT04906460'] },
       }];
-      const chunks = [{ chunk_id: `dictionary:en:${version}#1`, document_id: `dictionary:en:${version}`, position: 0, text: `${title} restores the reading frame for NCT04906460.`, text_hash: 't', vector_offset: 0, embedding_model: `${E5_MODEL_ID}@q8` }];
+      const chunks = [{ chunk_id: `clinical_trial:en:${version}#1`, document_id: `clinical_trial:en:${version}`, position: 0, text: `${title} restores the reading frame for NCT04906460.`, text_hash: 't', vector_offset: 0, embedding_model: `${E5_MODEL_ID}@q8` }];
       const vectors = new Float32Array(E5_DIMENSIONS); vectors[0] = 1;
       const lexical = buildLexicalIndex({ documents, chunks });
       return { documents, chunks, vectors, lexical };
@@ -425,7 +426,7 @@ test('hot reload: ACTIVE swap loads new snapshot without restart; corrupt candid
       assert.equal(JSON.parse(await readFile(path.join(indexRoot, 'LAST_GOOD.json'), 'utf8')).index_version, 'v1');
       const search = (q) => runtime.engine.search(q, { locale: 'en', mode: 'hybrid' });
       const r1 = await search('NCT04906460');
-      assert.equal(r1.results[0].id, 'dictionary:en:v1');
+      assert.equal(r1.results[0].id, 'clinical_trial:en:v1');
 
       const v2 = mk('v2', 'Exon Skipping V2');
       await writeSnapshot({ indexRoot, version: 'v2', ...v2, manifestBase: base });
@@ -436,7 +437,7 @@ test('hot reload: ACTIVE swap loads new snapshot without restart; corrupt candid
       assert.equal(runtime.healthInfo().index_version, 'v2');
       assert.equal(JSON.parse(await readFile(path.join(indexRoot, 'LAST_GOOD.json'), 'utf8')).index_version, 'v2');
       const r2 = await runtime.engine.search('NCT04906460', { locale: 'en', mode: 'hybrid' });
-      assert.equal(r2.results[0].id, 'dictionary:en:v2');
+      assert.equal(r2.results[0].id, 'clinical_trial:en:v2');
 
       // Corrupt candidate via ACTIVE.json pointing to a tampered snapshot.
       const badDir = path.join(indexRoot, 'snapshots', 'bad');
@@ -450,7 +451,7 @@ test('hot reload: ACTIVE swap loads new snapshot without restart; corrupt candid
       assert.equal(runtime.healthInfo().index_version, 'v2', 'current engine remains active');
       assert.equal(JSON.parse(await readFile(path.join(indexRoot, 'LAST_GOOD.json'), 'utf8')).index_version, 'v2', 'failed hot reload must not update LAST_GOOD');
       const r3 = await runtime.engine.search('NCT04906460', { locale: 'en', mode: 'hybrid' });
-      assert.equal(r3.results[0].id, 'dictionary:en:v2');
+      assert.equal(r3.results[0].id, 'clinical_trial:en:v2');
 
       // Application restart with corrupt ACTIVE recovers LAST_GOOD (v2) and repairs ACTIVE.
       runtime.indexHolder.stopWatching();

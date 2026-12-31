@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:49:59.350Z",
+  "generatedAt": "2026-12-31T06:22:16.738Z",
   "dataDir": "local-data",
   "modelDir": "model-cache",
   "buildCheck": "[build] OK — Node v24.18.0; runtime sources and dependencies present.",
@@ -16,13 +16,13 @@
   "before": {
     "active": {
       "exists": true,
-      "bytes": 124,
-      "sha256": "da283b85c888e5b9efbffd2b718478a66c59dd496e62db4be5677917b42f9597"
+      "bytes": 146,
+      "sha256": "f1669346bb048462f97e7541bc1a91c268bed267b8e8dda4fe4130c4788ac0ee"
     },
     "lastGood": {
       "exists": true,
-      "bytes": 140,
-      "sha256": "714a5ac66bf0d9b3a343366519e9d587aad04cf4fa15ed7b3db6b561ce32d356"
+      "bytes": 162,
+      "sha256": "b861b3af1db81dbf51fcaeb62638a86a259a95c004f2ea785917ba0c7f83f1d0"
     },
     "checkpoint": {
       "exists": true,
@@ -32,7 +32,7 @@
     "inventory": {
       "exists": true,
       "bytes": 3752574,
-      "sha256": "330f34afc911b62e8d64f71d74ba1356506cd64144dfeed9e42cad84cbf1ca56"
+      "sha256": "18689e4185253b0addb7580f84c236edc8b43c9949d56a400dca98c97a8f6195"
     },
     "recordSample": {
       "exists": true,
@@ -53,13 +53,13 @@
   "after": {
     "active": {
       "exists": true,
-      "bytes": 124,
-      "sha256": "da283b85c888e5b9efbffd2b718478a66c59dd496e62db4be5677917b42f9597"
+      "bytes": 146,
+      "sha256": "f1669346bb048462f97e7541bc1a91c268bed267b8e8dda4fe4130c4788ac0ee"
     },
     "lastGood": {
       "exists": true,
-      "bytes": 140,
-      "sha256": "714a5ac66bf0d9b3a343366519e9d587aad04cf4fa15ed7b3db6b561ce32d356"
+      "bytes": 162,
+      "sha256": "b861b3af1db81dbf51fcaeb62638a86a259a95c004f2ea785917ba0c7f83f1d0"
     },
     "checkpoint": {
       "exists": true,
@@ -69,7 +69,7 @@
     "inventory": {
       "exists": true,
       "bytes": 3752574,
-      "sha256": "330f34afc911b62e8d64f71d74ba1356506cd64144dfeed9e42cad84cbf1ca56"
+      "sha256": "18689e4185253b0addb7580f84c236edc8b43c9949d56a400dca98c97a8f6195"
     },
     "recordSample": {
       "exists": true,

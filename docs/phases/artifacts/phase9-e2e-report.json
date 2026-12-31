@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T16:49:47.919Z",
-  "index_version": "phase4-full-v1",
+  "generatedAt": "2026-12-31T06:21:30.109Z",
+  "index_version": "phase9-relevance-local-v1",
   "summary": {
-    "checks": 57,
-    "passed": 57,
+    "checks": 55,
+    "passed": 55,
     "failed": 0,
     "allPass": true
   },
@@ -14,7 +14,7 @@
       "detail": {
         "status": "ok",
         "service": "dmdwarrior-ai",
-        "index_version": "phase4-full-v1",
+        "index_version": "phase9-relevance-local-v1",
         "documents": 9030,
         "chunks": 40736,
         "mode": "hybrid",
@@ -22,16 +22,16 @@
       }
     },
     {
-      "name": "runtime:active-snapshot-phase4",
+      "name": "runtime:active-snapshot-version",
       "ok": true,
-      "detail": "phase4-full-v1"
+      "detail": "phase9-relevance-local-v1"
     },
     {
       "name": "h1:en:ssr-localized-single-and-seo-preserved",
       "ok": true,
       "detail": {
         "h1": "AI-Powered Duchenne Information Assistant",
-        "title": "DMDWarrior AI — Duchenne Research, Trials &amp; Care Assistant",
+        "title": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -51,7 +51,7 @@
       "ok": true,
       "detail": {
         "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
-        "title": "DMDWarrior AI — Duchenne Araştırmaları, Klinik Çalışmalar ve Bakım Asistanı",
+        "title": "Duchenne Musküler Distrofi: Yapay Zekâ Asistanı | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -71,7 +71,7 @@
       "ok": true,
       "detail": {
         "h1": "AI 驱动的杜氏肌营养不良信息助手",
-        "title": "DMDWarrior AI — 杜氏肌营养不良研究、临床试验与护理助手",
+        "title": "杜氏肌营养不良（DMD）AI助手 | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -91,7 +91,7 @@
       "ok": true,
       "detail": {
         "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
-        "title": "DMDWarrior AI — ड्यूशेन रिसर्च, क्लिनिकल ट्रायल और देखभाल सहायक",
+        "title": "ड्यूशेन मस्कुलर डिस्ट्रॉफी AI सहायक | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -111,7 +111,7 @@
       "ok": true,
       "detail": {
         "h1": "Asistente de información sobre Duchenne impulsado por IA",
-        "title": "DMDWarrior AI — Asistente de investigación, ensayos y cuidado en Duchenne",
+        "title": "Asistente de IA: distrofia muscular de Duchenne | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -131,7 +131,7 @@
       "ok": true,
       "detail": {
         "h1": "Assistant d&#39;information sur Duchenne propulsé par l&#39;IA",
-        "title": "DMDWarrior AI — Assistant de recherche, essais et soins Duchenne",
+        "title": "Assistant IA – Dystrophie musculaire de Duchenne | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -151,7 +151,7 @@
       "ok": true,
       "detail": {
         "h1": "KI-gestützter Duchenne-Informationsassistent",
-        "title": "DMDWarrior AI — Assistent für Duchenne-Forschung, Studien und Alltag",
+        "title": "KI-Assistent für Duchenne-Muskeldystrophie | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -171,7 +171,7 @@
       "ok": true,
       "detail": {
         "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
-        "title": "DMDWarrior AI — Assistente de pesquisa, ensaios e cuidados em Duchenne",
+        "title": "Assistente de IA: distrofia muscular de Duchenne | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -191,7 +191,7 @@
       "ok": true,
       "detail": {
         "h1": "ИИ-ассистент по информации о Дюшенне",
-        "title": "DMDWarrior AI — ассистент по исследованиям, лечению и уходу при миодистрофии Дюшенна",
+        "title": "ИИ-ассистент по миодистрофии Дюшенна | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -211,7 +211,7 @@
       "ok": true,
       "detail": {
         "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
-        "title": "DMDWarrior AI — مساعد أبحاث وتجارب ورعاية مرض ضمور العضلات الدوشيني",
+        "title": "مساعد الذكاء الاصطناعي للحثل العضلي الدوشيني | DMDWarrior",
         "langCodes": [
           "EN",
           "TR",
@@ -355,16 +355,6 @@
       "name": "api:result-url-allowlisted",
       "ok": true,
       "detail": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2"
-    },
-    {
-      "name": "api:no-internal-fields-or-unsafe-fields",
-      "ok": true,
-      "detail": "article:en:next-generation-exon-skipping-therapies-for-duchenne-muscular-dystrophy"
-    },
-    {
-      "name": "api:result-url-allowlisted",
-      "ok": true,
-      "detail": "https://dmdwarrior.com/next-generation-exon-skipping-therapies-for-duchenne-muscular-dystrophy/"
     },
     {
       "name": "api:no-internal-fields-or-unsafe-fields",
@@ -526,7 +516,7 @@
   ],
   "failures": [],
   "performance": {
-    "requests": 57,
+    "requests": 55,
     "note": "local in-process verification, not a live/load test"
   }
 }

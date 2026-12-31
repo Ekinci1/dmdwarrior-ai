@@ -8,6 +8,7 @@
  * in the source (e.g. DT-DEC01 has no NCT identifier), it stays null/empty.
  */
 import { decodeHtmlEntities, extractJsonLdNodes } from '../../normalize/html.js';
+import { normalizeCountryName } from '../../../search/countries.js';
 import { cleanText, result } from './common.js';
 
 function typeMatches(node, type) {
@@ -39,6 +40,25 @@ function extractNctIds(node) {
   return [...ids].sort();
 }
 
+// Verified country metadata from the trial page's JSON-LD studyLocation list
+// (localized Country names mapped to canonical ISO 3166-1 alpha-2 ids).
+function extractStudyCountries(node) {
+  const raw = Array.isArray(node?.studyLocation) ? node.studyLocation : (node?.studyLocation ? [node.studyLocation] : []);
+  const ids = new Set();
+  for (const loc of raw) {
+    let name = null;
+    if (typeof loc === 'string') name = loc;
+    else if (loc && typeof loc === 'object') {
+      if (typeof loc.name === 'string') name = loc.name;
+      else if (typeof loc.address?.addressCountry === 'string') name = loc.address.addressCountry;
+    }
+    if (!name) continue;
+    const id = normalizeCountryName(decodeHtmlEntities(name));
+    if (id) ids.add(id);
+  }
+  return [...ids].sort();
+}
+
 function publishedDate(html, key) {
   // Escaped JSON values inside the framework's published payload, e.g. \"lastUpdated\":\"2026-12-17\".
   // The same key also appears with a UI label value ("Last updated"); skip those and
@@ -66,10 +86,11 @@ export function extractClinicalTrial(html) {
       const sponsor = sponsorName(study.sponsor);
       const { statusUrl, status } = statusFromNode(study.status);
       const nctIds = extractNctIds(study);
+      const countries = extractStudyCountries(study);
       if (!studyTitle) issues.push('missing_study_title');
       if (!sponsor) issues.push('missing_sponsor');
       if (!status) issues.push('missing_status');
-      trial = { studyTitle, sponsor, status, statusUrl, nctIds };
+      trial = { studyTitle, sponsor, status, statusUrl, nctIds, ...(countries.length > 0 ? { countries } : {}) };
     } else {
       issues.push('missing_medical_study_jsonld');
     }
