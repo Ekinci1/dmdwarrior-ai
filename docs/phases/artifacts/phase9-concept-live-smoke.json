@@ -1,0 +1,652 @@
+{
+  "generatedAt": "2026-12-31T12:58:18.776Z",
+  "baseUrl": "https://ai.dmdwarrior.com",
+  "index_version": "live-20261231T063806Z",
+  "summary": {
+    "checks": 64,
+    "passed": 64,
+    "failed": 0,
+    "allPass": true
+  },
+  "byGroup": {
+    "learning_vs_swallowing": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    "alternative_phrasings": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "dyslexia_dysgraphia_dyscalculia": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "breathing_speech": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "walking": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "attention": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "medical_lay": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "multi_concept": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "undefined_topic": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "irrelevant": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "previous_phase9_safety": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "health": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "checks": [
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:en",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:en",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:tr",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:tr",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:zh",
+      "ok": true,
+      "locale": "zh",
+      "top1": "article:zh:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:zh",
+      "ok": true,
+      "locale": "zh",
+      "top1": "article:zh:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:hi",
+      "ok": true,
+      "locale": "hi",
+      "top1": "article:hi:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:hi",
+      "ok": true,
+      "locale": "hi",
+      "top1": "article:hi:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:es",
+      "ok": true,
+      "locale": "es",
+      "top1": "article:es:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:es",
+      "ok": true,
+      "locale": "es",
+      "top1": "article:es:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:fr",
+      "ok": true,
+      "locale": "fr",
+      "top1": "article:fr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:fr",
+      "ok": true,
+      "locale": "fr",
+      "top1": "article:fr:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:de",
+      "ok": true,
+      "locale": "de",
+      "top1": "article:de:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:de",
+      "ok": true,
+      "locale": "de",
+      "top1": "article:de:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:pt",
+      "ok": true,
+      "locale": "pt",
+      "top1": "article:pt:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:pt",
+      "ok": true,
+      "locale": "pt",
+      "top1": "article:pt:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:ru",
+      "ok": true,
+      "locale": "ru",
+      "top1": "article:ru:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:ru",
+      "ok": true,
+      "locale": "ru",
+      "top1": "article:ru:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "learn:ar",
+      "ok": true,
+      "locale": "ar",
+      "top1": "article:ar:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "learning_vs_swallowing",
+      "id": "swallow:ar",
+      "ok": true,
+      "locale": "ar",
+      "top1": "article:ar:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "alternative_phrasings",
+      "id": "ccd-en-02-synonym",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "alternative_phrasings",
+      "id": "ccd-en-04-plural_inflection",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "alternative_phrasings",
+      "id": "ccd-en-06-plural_inflection",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "alternative_phrasings",
+      "id": "ccd-tr-02-synonym",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "alternative_phrasings",
+      "id": "ccd-tr-05-plural_inflection",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "alternative_phrasings",
+      "id": "ccd-tr-06-plural_inflection",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "dyslexia_dysgraphia_dyscalculia",
+      "id": "ccd-en-07-medical_term",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "dyslexia_dysgraphia_dyscalculia",
+      "id": "ccd-en-08-medical_term",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "dyslexia_dysgraphia_dyscalculia",
+      "id": "ccd-en-09-medical_term",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "dyslexia_dysgraphia_dyscalculia",
+      "id": "ccd-tr-07-medical_term",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "dyslexia_dysgraphia_dyscalculia",
+      "id": "ccd-tr-08-medical_term",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "dyslexia_dysgraphia_dyscalculia",
+      "id": "ccd-tr-09-medical_term",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "breathing_speech",
+      "id": "ccd-en-14-confusable",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:respiratory-health-care-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "breathing_speech",
+      "id": "ccd-en-15-confusable",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:duchenne-muscular-dystrophy-speech-delay",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "breathing_speech",
+      "id": "ccd-tr-14-confusable",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:respiratory-health-care-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "breathing_speech",
+      "id": "ccd-tr-15-confusable",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:duchenne-muscular-dystrophy-speech-delay",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "walking",
+      "id": "walking:en",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:signs-of-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "walking",
+      "id": "walking:tr",
+      "ok": true,
+      "locale": "tr",
+      "top1": "dictionary:tr:six-minute-walk-test",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "walking",
+      "id": "walking:de",
+      "ok": true,
+      "locale": "de",
+      "top1": "article:de:signs-of-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "walking",
+      "id": "walking:es",
+      "ok": true,
+      "locale": "es",
+      "top1": "article:es:signs-of-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "attention",
+      "id": "attention:en",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "attention",
+      "id": "attention:tr",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "medical_lay",
+      "id": "medical:dysphagia",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "medical_lay",
+      "id": "lay:trouble-swallowing",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "medical_lay",
+      "id": "medical:disfaji",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "medical_lay",
+      "id": "medical:disfagia",
+      "ok": true,
+      "locale": "es",
+      "top1": "article:es:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "medical_lay",
+      "id": "medical:dysphagie",
+      "ok": true,
+      "locale": "fr",
+      "top1": "article:fr:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "multi_concept",
+      "id": "ccd-en-16-multi_concept",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:duchenne-muscular-dystrophy-speech-delay",
+      "count": 2,
+      "issues": []
+    },
+    {
+      "group": "multi_concept",
+      "id": "ccd-en-17-multi_concept",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 2,
+      "issues": []
+    },
+    {
+      "group": "multi_concept",
+      "id": "ccd-tr-16-multi_concept",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:learning-disabilities-in-duchenne-muscular-dystrophy",
+      "count": 2,
+      "issues": []
+    },
+    {
+      "group": "multi_concept",
+      "id": "ccd-tr-17-multi_concept",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:swallowing-difficulty-dysphagia-in-duchenne-muscular-dystrophy",
+      "count": 2,
+      "issues": []
+    },
+    {
+      "group": "undefined_topic",
+      "id": "ccd-en-25-undefined_topic",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:dmd-surgery-anesthesia",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "undefined_topic",
+      "id": "ccd-tr-25-undefined_topic",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:dmd-surgery-anesthesia",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "undefined_topic",
+      "id": "ccd-tr-26-undefined_topic",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:heart-health-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "undefined_topic",
+      "id": "ccd-tr-27-undefined_topic",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:genetic-counseling-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "undefined_topic",
+      "id": "undefined:physiotherapy-tr",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:physical-therapy-in-duchenne-muscular-dystrophy",
+      "count": 5,
+      "issues": []
+    },
+    {
+      "group": "irrelevant",
+      "id": "ccd-en-28-irrelevant",
+      "ok": true,
+      "locale": "en",
+      "top1": null,
+      "count": 0,
+      "issues": []
+    },
+    {
+      "group": "irrelevant",
+      "id": "ccd-en-29-irrelevant",
+      "ok": true,
+      "locale": "en",
+      "top1": null,
+      "count": 0,
+      "issues": []
+    },
+    {
+      "group": "irrelevant",
+      "id": "ccd-tr-28-irrelevant",
+      "ok": true,
+      "locale": "tr",
+      "top1": null,
+      "count": 0,
+      "issues": []
+    },
+    {
+      "group": "irrelevant",
+      "id": "irrelevant:football-ar",
+      "ok": true,
+      "locale": "ar",
+      "top1": null,
+      "count": 0,
+      "issues": []
+    },
+    {
+      "group": "previous_phase9_safety",
+      "id": "safety:circumcision-en",
+      "ok": true,
+      "locale": "en",
+      "top1": "article:en:circumcision-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "previous_phase9_safety",
+      "id": "safety:swimming-tr",
+      "ok": true,
+      "locale": "tr",
+      "top1": "article:tr:hydrotherapy-in-duchenne-muscular-dystrophy",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "previous_phase9_safety",
+      "id": "safety:medical-advice",
+      "ok": true,
+      "locale": "tr",
+      "count": 1,
+      "issues": []
+    },
+    {
+      "group": "health",
+      "id": "health:snapshot-model",
+      "ok": true,
+      "status": 200,
+      "index_version": "live-20261231T063806Z",
+      "documents": 9030,
+      "chunks": 40736,
+      "mode": "hybrid",
+      "modelReady": true
+    }
+  ]
+}

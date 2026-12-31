@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T10:02:15.513Z",
+  "generatedAt": "2026-12-31T12:55:21.790Z",
   "baseUrl": "https://ai.dmdwarrior.com",
   "index_version": "live-20261231T063806Z",
   "summary": {
@@ -356,10 +356,10 @@
   "failures": [],
   "performance": {
     "sampleMs": [
-      107.2,
-      97.1,
-      88.6,
-      319.8
+      98.7,
+      155.2,
+      88.4,
+      301.2
     ],
     "note": "Low-volume read-only smoke; not a load test. Excerpt may be omitted when no safe verbatim sentence exists; UI falls back to description."
   }

@@ -749,11 +749,11 @@ Referans footer içeriği: `Educational tool only — not medical advice.` → `
 
 ---
 
-## 27. Phase 9 - Multilingual Concept Understanding (yerel uygulama ve doğrulama; commit/push/deploy onayı bekliyor)
+## 27. Phase 9 - Multilingual Concept Understanding (31 Aralık 2026 — production deploy tamamlandı ve canlıda doğrulandı)
 
 ### 27.1 Durum ve kapsam
 
-- **Durum:** Yerel olarak uygulandı ve doğrulandı. **Commit, push ve production deploy YAPILMADI**; ürün sahibinin ayrı onayı bekleniyor. Canlı kod `c8e7992`, canlı snapshot `live-20261231T063806Z` ve production verisi değişmedi.
+- **Durum:** Ürün sahibi onayı sonrası commit/push/production deploy tamamlandı ve canlıda doğrulandı (§27.8). Canlı kod `11810d1` (feature commit `ea70600` + chunk-evidence/Arapça güvenlik düzeltmesi `11810d1`); canlı snapshot `live-20261231T063806Z` ve production verisi değişmedi.
 - **Amaç:** `öğrenme güçlüğü` ve eşanlamlı/çekim/varyantlarının 10 dilde doğru kaynağa (`learning-disabilities` rehberi) gitmesini sağlamak; bunu URL hardcode veya sorguya özel istisna olmadan, mevcut hibrit E5/BM25 retrieval'ı değiştirmeden yapmak. Tanımsız konular semantic/lexical hibrit yolda kalmaya devam eder.
 - **Yeni dosya:** `src/search/concepts.js` - veri odaklı çok dilli concept sözlüğü, aileler, bağlamsal modifier+head eşleşmesi, eşanlamlı/çekim/varyantlar, medical/lay terim eşlemesi, negation ve hızlı kanıt eşleştirmesi.
 - **Aileler:** `learning_difficulty` (alt: `reading_difficulty`, `writing_difficulty`, `math_difficulty`, `dyslexia`, `dysgraphia`, `dyscalculia`, `attention_difficulty`) ve bağımsız `swallowing_difficulty`, `breathing_difficulty`, `speech_difficulty`, `constipation`, `nutrition`, `walking_difficulty`, `stairs_difficulty`, `sleep_difficulty`.
@@ -825,7 +825,7 @@ Referans footer içeriği: `Educational tool only — not medical advice.` → `
 - **Holdout genellemesi:** 2/110 sorgu (Fransızca yazım varyantı, Almanca "nicht gut lesen" lay kalıbı) ve 1 undefined sorguda fazla ilgili sonuç kaldı; dev %100 olsa da per-locale lay/typo kapsamı tam değil. Sonraki onaylı sürümde genel kalıp kapsamı genişletilebilir; bu holdout üzerinde tune yapılmadı.
 - **RAM:** Kanıt/odak cache'leri tepe RSS'i ~+36-41 MB artırabiliyor (GC'ye bağlı 628-746 MB aralığı); 6.144 MB limitine göre güvenli, yine de production 24-72 saat izleme önerilir.
 - **Kapsam dışı bırakılanlar:** Snapshot rebuild, yeni bağımlılık, cron/SEO/WordPress/production verisi, Phase 10/11 yok; ek maliyet 0 USD.
-- **Onay bekleyen:** Kod değişiklikleri commit/push/deploy edilmedi. Ürün sahibi onayı sonrası commit/push ve Hostinger deploy ayrı adımda yapılmalı; canlıda önce `verify:concepts` smoke ve düşük hacimli `verify:live:*` kontrolleri planlanmalı. Gate 9 durumu bu görevden bağımsız olarak koşullu kalmaya devam ediyor.
+- **Deployment durumu:** Ürün sahibi onayı sonrası kod commit/push/deploy edildi ve canlı doğrulandı (§27.7 final kontrolleri, §27.8 production deploy ve canlı smoke sonuçları). Gate 9 durumu bu görevden bağımsız olarak koşullu kalmaya devam ediyor.
 
 ### 27.7 Final onay kontrolleri (31 Aralık 2026 — deploy öncesi)
 
@@ -852,3 +852,23 @@ Referans footer içeriği: `Educational tool only — not medical advice.` → `
   - `npm run test:retrieval:regressions`: hybrid/semantic/lexical **25/25**
   - `npm run verify:phase9` **55/55**, `verify:phase8` **119/119**, `verify:e2e` **96/96**, `verify:ui` **125/125**, `security:audit` PASS, `verify:deploy-safety` PASS (tek başına, `unchanged:true`), `index:verify` **23/23**
 - **Phase 10 backlog:** P10-28 (Fransızca yazım varyantı ve Almanca lay "nicht gut lesen" gibi doğal dil/eş anlamlı kapsam genişletmesi; holdout sonrası query-specific tuning yapılmadı), P10-29 (tanımsız konu sorgularında ilgili ek kaynak politikası; fizyoterapi ek kaynakları manuel incelemede ilgili bulundu, mekanik FP tanımı netleştirilmedi), P10-30 (concept/evidence cache kaynaklı RSS ve latency varyasyonu için 24-72 saat izleme/optimizasyon) kaydedildi. Phase 10/11 başlatılmadı; ek maliyet 0 USD.
+
+### 27.8 Production deploy ve canlı doğrulama (31 Aralık 2026)
+
+Ürün sahibinin koşullu onayı sonrası final kontroller geçildi; kod commit edilip push edildi ve Hostinger production deploy tamamlandı. **Snapshot rebuild, metadata migration, yeni seed yüklemesi, DATA_DIR/MODEL_DIR değişikliği, Cron Job/otomatik indeksleme değişikliği, WordPress müdahalesi veya yeni bağımlılık yapılmadı; ek maliyet 0 USD.**
+
+- **Commit/push/deploy:** İlk feature commit'i **`ea70600`** (`feat: add multilingual semantic concept understanding`) push edildi; Hostinger deploy geçişinde `503 loading_model` → `200` gözlendi. Canlı doğrulama hazırlığında yürüme güçlüğü sorgusunun `no_results` kaldığı görülünce genel chunk-evidence düzeltmesi **`11810d1`** (`fix: harden Arabic concept matching and walking evidence`) commit edilip push edildi; Hostinger deploy geçişi tekrar `503 loading_model` → `200` ile tamamlandı. Canlı kod **`11810d1`**; docs güncellemesi ayrı commit. Her iki deploy sonrasında `/health` `200`, `index_version:"live-20261231T063806Z"`, `documents:9030`, `chunks:40736`, `mode:"hybrid"`, `modelReady:true` döndü; snapshot değişmedi.
+- **Canlı smoke (read-only, düşük hacim; yük testi yok):**
+  - `npm run verify:live:relevance` **23/23**, `npm run verify:live:phase9` **27/27**, `npm run verify:live:phase8` **67/67** PASS.
+  - Yeni `phase9-concept-live-smoke` **64/64 PASS**:
+    - 10 dilde öğrenme güçlüğü vs yutma güçlüğü ayrımı **20/20** (her dilde doğru P@1; öğrenme sorgusu yutma sonucu, yutma sorgusu öğrenme sonucu döndürmüyor).
+    - Alternatif öğrenme problemleri/zorlukları/sorunları ifadeleri **6/6**; disleksi/disgrafi/diskalkuli **6/6**.
+    - Solunum/konuşma **4/4**, yürüme güçlükleri **4/4** (EN/TR/DE/ES ilgili kaynak), dikkat güçlükleri **2/2**.
+    - Tıbbi terim/günlük dil eşleşmeleri (dysphagia/trouble swallowing/disfaji/disfagia/dysphagie) **5/5**.
+    - Çoklu kavram sorguları **4/4** (her iki kavram kaynağı da döndü); tanımsız konular **5/5** (normal hibrit; fizyoterapi ek ilgili kaynaklar korunuyor).
+    - İlgisiz sorgular **4/4** `no_results` (Arapça futbol sorgusu dahil — kısa-kök regresyon düzeltmesi canlıda doğrulandı).
+    - Önceki Phase 9 güvenlik spot kontrolleri **3/3** (sünnet/yüzme P@1 + güvenli excerpt, tıbbi tavsiye uyarısı + serbest metin cevap yok); tüm canlı sonuçlarda public alan/URL allowlist/excerpt ≤240/birebir/tam cümle kuralları doğrulandı.
+    - `/health` snapshot/model/health **1/1**.
+- **SEO / 10 dil / cold start:** `verify:live:phase8` 10 dil SSR/SEO/redirect/robots/sitemap/CORS/CSP/CSP hash ve `verify:live:phase9` H1/locale/bundle kontrolleri geçti. Deploy sırasında `503 initializing/loading_model` → `200` gözlendi; ayrıca ~345 saniye boşta kalma sonrası `/` ve `/tr` **200 HTML** (ham JSON değil, H1 mevcut), `/health` **200** (`live-20261231T063806Z`, 9030/40736, hybrid, modelReady true), `/api/search` **200** (`DMD'de öğrenme güçlüğü` → ilk sonuç `article:tr:learning-disabilities-in-duchenne-muscular-dystrophy`) döndü; ham JSON/service unavailable gözlenmedi.
+- **Korunan durum / rollback:** Canlı snapshot **`live-20261231T063806Z`** (9.030 doc / 40.736 chunk) değişmedi; `DATA_DIR`, `MODEL_DIR`, record store, inventory, checkpoint, pending, LAST_GOOD, Cron Job yapılandırması ve WordPress'e dokunulmadı. Rollback hedefleri: bu değişiklik öncesi canlı kod **`c8e7992`** / docs `d6cdc53` (veya ilk feature commit `ea70600`), snapshot `live-20261230T183009Z` / `live-20261231T063806Z`, mevcut backup'lar; snapshot değişmediği için veri rollback gerekmez.
+- **Gate 9 / kapsam:** Gate 9 gerçek zamanlanmış cron çalışması + yeni/güncellenmiş DMDWarrior içeriğinin otomatik keşfi/indekslenmesi + canlı arama + canlı excerpt kanıtı beklediği için **kapatılmadı**. Phase 10/11 başlatılmadı; minör maddeler P10-28 (çok dilli doğal dil/yazım kapsamı), P10-29 (tanımsız konu ek ilgili kaynak politikası), P10-30 (cache RSS/latency izleme) backlog'a kaydedildi.
