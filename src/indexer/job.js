@@ -15,6 +15,39 @@
 import { mkdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { buildUnavailableRecord, processPageToRecord } from './page-processor.js';
+import { CURRENT_CHUNKING_VERSION } from './normalize/chunk.js';
+
+export const DEFAULT_MIGRATION_MAX_PAGES = 300;
+export const MAX_MIGRATION_BLOCKED_FAILURES = 5;
+
+/**
+ * True when a published record was produced by an older chunking pipeline.
+ * Records already written by the current chunking version are NOT re-queued
+ * solely for a permanent safety-cap truncation or <100% coverage; otherwise a
+ * document that hits the 128-chunk safety cap (or has a permanent coverage
+ * issue) would be refreshed on every scheduled run forever. Content updates
+ * still refresh via sitemap/content rules and manual full mode.
+ */
+export function needsChunkingUpgrade(record) {
+  if (!record || record.status !== 'published') return false;
+  return record.chunking_version !== CURRENT_CHUNKING_VERSION;
+}
+
+/**
+ * Return a stable exception reason for a current-version published record that
+ * is not fully migrated: missing/empty chunks, safety-cap truncation, coverage
+ * below 100%, or missing coverage metadata. Legacy records (older version) and
+ * non-published records return null; they are tracked separately.
+ */
+export function coverageExceptionReason(record) {
+  if (!record || record.status !== 'published') return null;
+  if (record.chunking_version !== CURRENT_CHUNKING_VERSION) return null;
+  if (!Array.isArray(record.chunks) || record.chunks.length === 0) return 'missing_or_empty_chunks';
+  if (record.chunk_truncated === true) return record.truncation_reason || 'chunk_truncated';
+  if (Number.isFinite(record.coverage_percentage) && record.coverage_percentage < 100) return 'coverage_below_100';
+  if (!Number.isFinite(record.coverage_percentage)) return 'missing_coverage_metadata';
+  return null;
+}
 
 export function normalizeUrlKey(input) {
   try {
@@ -35,6 +68,7 @@ export function normalizeUrlKey(input) {
  * @param {Date} [params.now]
  * @param {number} [params.unknownLastmodRefreshHours]
  * @param {number} [params.reconcileAfterHours] periodic full reconciliation window (0 disables)
+ * @param {number} [params.migrationMaxPages] maximum progressive chunking-upgrade refreshes per run
  */
 export function planIndexJob({
   inventory,
@@ -44,6 +78,7 @@ export function planIndexJob({
   now = new Date(),
   unknownLastmodRefreshHours = 24,
   reconcileAfterHours = 168,
+  migrationMaxPages = DEFAULT_MIGRATION_MAX_PAGES,
 }) {
   const actions = [];
   const reconcileCutoff = reconcileAfterHours > 0 ? now.getTime() - reconcileAfterHours * 3_600_000 : null;
@@ -74,6 +109,14 @@ export function planIndexJob({
     }
     if (mode === 'full') {
       actions.push({ action: 'refresh', reason: 'full_mode', entry, record: rec });
+      continue;
+    }
+    // Detect older chunking version / silent truncation even when sitemap
+    // lastmod is unchanged. This makes migration progressive and resumable:
+    // each refreshed record is atomically written with the new version and is
+    // skipped on later runs.
+    if (needsChunkingUpgrade(rec)) {
+      actions.push({ action: 'refresh', reason: 'chunking_version_upgrade', entry, record: rec });
       continue;
     }
     if (entry.lastmod && rec.source_lastmod === entry.lastmod) {
@@ -114,6 +157,8 @@ export function planIndexJob({
     totalInventory: inventory.entries.length,
     totalRecords: records.size,
     add: 0, refresh: 0, skip: 0, verify_removed: 0, deferred: 0,
+    migration_batch_limit: Math.max(1, Math.trunc(Number(migrationMaxPages) || DEFAULT_MIGRATION_MAX_PAGES)),
+    migration_batch_deferred: 0,
     reasons: {},
   };
   for (const a of actions) {
@@ -134,9 +179,10 @@ export function planIndexJob({
   const priorityOf = (a) => {
     if (a.action === 'add') return 0;
     if (a.action === 'refresh' && ['url_changed', 'lastmod_changed', 'lastmod_missing', 'full_mode'].includes(a.reason)) return 1;
-    if (a.action === 'verify_removed') return 2;
-    if (a.action === 'refresh') return 3;
-    return 4;
+    if (a.action === 'refresh' && a.reason === 'chunking_version_upgrade') return 2;
+    if (a.action === 'verify_removed') return 3;
+    if (a.action === 'refresh') return 4;
+    return 5;
   };
   const orderedExecuted = actions
     .map((action, index) => ({ action, index }))
@@ -144,11 +190,33 @@ export function planIndexJob({
     .sort((a, b) => priorityOf(a.action) - priorityOf(b.action) || a.index - b.index)
     .map(({ action }) => action);
 
-  let executed = orderedExecuted;
-  let deferred = [];
+  // Progressive migration is separately capped per run (default 300 pages,
+  // product-owner approved 2 January 2027) while new content/updates keep
+  // priority ahead of migration and can still use the remaining batch capacity.
+  // The overall maxPages limit and shared sync deadline still bound every run.
+  const migrationCap = summary.migration_batch_limit;
+  let migrationSeen = 0;
+  const cappedExecuted = [];
+  const migrationDeferred = [];
+  for (const action of orderedExecuted) {
+    if (action.action === 'refresh' && action.reason === 'chunking_version_upgrade') {
+      migrationSeen++;
+      if (migrationSeen > migrationCap) {
+        migrationDeferred.push(action);
+        continue;
+      }
+    }
+    cappedExecuted.push(action);
+  }
+  summary.migration_batch_deferred = migrationDeferred.length;
+  let executed = cappedExecuted;
+  let deferred = [...migrationDeferred];
   if (limit !== null && Number.isFinite(limit) && limit >= 0) {
-    deferred = executed.slice(limit);
+    const beyondOverallLimit = executed.slice(limit);
     executed = executed.slice(0, limit);
+    deferred = [...beyondOverallLimit, ...deferred];
+    summary.deferred = deferred.length;
+  } else {
     summary.deferred = deferred.length;
   }
   return { actions, executed, deferred, summary, reconcile };
@@ -174,6 +242,8 @@ function defaultJobId(now) {
  * @param {{aborted:boolean}} [params.signal]
  * @param {(state:object)=>void} [params.onProgress]
  * @param {number} [params.concurrency]
+ * @param {number} [params.migrationMaxPages]
+ * @param {number} [params.maxMigrationBlockedFailures]
  */
 export async function runIndexJob({
   inventory,
@@ -190,11 +260,13 @@ export async function runIndexJob({
   onProgress = null,
   jobId = null,
   concurrency = 1,
+  migrationMaxPages = DEFAULT_MIGRATION_MAX_PAGES,
+  maxMigrationBlockedFailures = MAX_MIGRATION_BLOCKED_FAILURES,
 }) {
   const started = now();
   const id = jobId || defaultJobId(started);
   const records = await store.loadMap();
-  const plan = planIndexJob({ inventory, records, mode, limit, now: started, unknownLastmodRefreshHours, reconcileAfterHours });
+  const plan = planIndexJob({ inventory, records, mode, limit, now: started, unknownLastmodRefreshHours, reconcileAfterHours, migrationMaxPages });
   const base = {
     job_id: id,
     mode,
@@ -224,6 +296,7 @@ export async function runIndexJob({
   const counters = {
     added: 0, updated: 0, unchanged: 0, removed: 0, kept: 0,
     failed: 0, failed_transient: 0, failed_blocked: 0,
+    fetched: 0,
     skipped_unchanged: plan.summary.skip,
   };
   const failures = [];
@@ -243,6 +316,8 @@ export async function runIndexJob({
     counters,
     completed: false,
     interrupted: false,
+    migration_halted: false,
+    migration_halted_reason: null,
     last_document_id: null,
   };
 
@@ -263,6 +338,7 @@ export async function runIndexJob({
     const at = now();
     if (step.action === 'add' || step.action === 'refresh') {
       const entry = step.entry;
+      counters.fetched++;
       const outcome = await pageFetcher(entry.url);
       if (outcome.outcome === 'ok') {
         const record = processPageToRecord({
@@ -336,6 +412,7 @@ export async function runIndexJob({
 
     if (step.action === 'verify_removed') {
       const rec = step.record;
+      counters.fetched++;
       const outcome = await pageFetcher(rec.url);
       if (outcome.outcome === 'removed') {
         await store.write(buildUnavailableRecord({ previous: rec, reason: `http_${outcome.status}`, httpStatus: outcome.status ?? null, now: at }));
@@ -376,14 +453,17 @@ export async function runIndexJob({
 
   let cursor = 0;
   let interrupted = false;
+  let migrationHalted = false;
   const worker = async () => {
     for (;;) {
       if (signal?.aborted) {
         interrupted = true;
         return;
       }
+      if (migrationHalted) return;
       if (cursor >= plan.executed.length) return;
       const step = plan.executed[cursor++];
+      const blockedBefore = counters.failed_blocked;
       try {
         await processStep(step);
       } catch (err) {
@@ -394,6 +474,16 @@ export async function runIndexJob({
           action: step.action,
           outcome: 'error',
           error: String(err?.message || err),
+        });
+      }
+      if (step.action === 'refresh' && step.reason === 'chunking_version_upgrade'
+        && counters.failed_blocked > blockedBefore
+        && counters.failed_blocked >= Math.max(1, Number(maxMigrationBlockedFailures) || MAX_MIGRATION_BLOCKED_FAILURES)) {
+        migrationHalted = true;
+        warnings.push({
+          type: 'migration_halted_repeated_blocked_fetches',
+          failed_blocked: counters.failed_blocked,
+          last_document_id: step.entry?.document_id ?? null,
         });
       }
       state.processed++;
@@ -409,7 +499,9 @@ export async function runIndexJob({
   await checkpointChain;
 
   state.interrupted = interrupted;
-  state.completed = !interrupted;
+  state.migration_halted = migrationHalted;
+  state.migration_halted_reason = migrationHalted ? 'repeated_blocked_fetches' : null;
+  state.completed = !interrupted && !migrationHalted;
   state.finished_at = now().toISOString();
   await writeCheckpoint();
   return { ...state, failures, warnings };

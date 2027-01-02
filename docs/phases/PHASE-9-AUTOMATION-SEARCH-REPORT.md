@@ -1516,3 +1516,29 @@ Bu maddeler major olduğu için Phase 10 backlog'una minör madde olarak kaydedi
 ### 35.6 STOP — onay bekleyen adımlar
 
 Yerel düzeltmeler ve testler tamamlandı; **commit, push ve production deploy için ayrı ürün sahibi onayı bekleniyor.** Onay sonrası: (1) commit/push/deploy, (2) en az iki ardışık gerçek zamanlanmış Cron Job çalışmasının başarılı olması ve raporlarda `trigger:"cron"` görülmesi, (3) mevcut Multiple Ascending Dose otomatik indeksleme kanıtlarının korunması, (4) 10 dilde canlı arama testlerinin tekrarı (30 MAD + 10 SAD; excerpt dahil), (5) hPanel kaynak ve Cron Job (`17 */4 * * *`) doğrulaması için ürün sahibi kontrolü, (6) Gate 9 kabul matrisinin güncellenmesi. Gate 9 şu an **kapatılmadı**; ek maliyet 0 USD; Phase 10/11 başlatılmadı.
+
+## 36. Gate 9 Production Deployment ve Canlı Doğrulama (2 Ocak 2027 — cron kanıtı bekleniyor)
+
+### 36.1 Deploy öncesi kayıt ve onay
+
+- **Onay:** Ürün sahibi 2 Ocak 2027 Final Production Deployment Approval mesajıyla commit, push ve production deploy'u onayladı; kapsam dört sınırlı düzeltme + dokümantasyon/kanıt.
+- **Deploy öncesi production:** commit **`25695ca`**; deploy version **`01a2cd8a-4114-77fb-8321-6e9044355cd5`** (31 Aralık 2026 19:19 UTC); aktif snapshot **`live-20270101T081714Z`**; `LAST_GOOD` aynı snapshot; korunan snapshot'lar `live-20261230T183009Z`, `live-20261231T063806Z`, `live-20270101T081714Z`, `phase3-full-v1`, `phase4-full-v1`. Rollback hedefi: kod **`25695ca`**, deploy **`01a2cd8a-4114-77fb-8321-6e9044355cd5`**, snapshot **`live-20270101T081714Z`**.
+- **Deploy öncesi son doğrulama:** `npm test` **319/319 PASS**, lint 0, build OK; `verify:deploy-safety` PASS (`unchanged:true`, `seedPackage:ok`); `security:audit` PASS (0 vuln/secret/outbound/third-party, 0 USD); `verify:e2e` **96/96 + 25/25 regresyon**; `verify:ui` **126/126 PASS** (LCP 80 ms, CLS 0, INP 32 ms, CSP/exception 0). Sitemap doğrulaması gerçek `duchenne-dictionary/sitemap.xml` dosyasının `<sitemapindex>` olduğunu tespit edince `[urlset]/[sitemapindex]` kabul edecek şekilde düzeltildi; e2e 96/96 tekrarlandı. `verify:phase9` 55/55, answer-quality dev 120/120 + holdout 60/60, concepts dev 320/320 + holdout 108/110 (mevcut FR/DE gap), relevance audit 310/310.
+- **Yerel cold-start/performans:** Production snapshot kopyası (`live-20270101T081714Z`) ile `buildRuntime` cold start **1.590 ms**, ilk sorgu **366 ms**, ikinci sorgu **76 ms**, ikinci dil ilk sorgu **291 ms**, RSS tepe **678 MB**; ilk/ikinci/üçüncü sorgu doğru MAD Dictionary + excerpt döndürdü.
+
+### 36.2 Commit, push ve Hostinger deploy
+
+- **Commit:** `4c99d2a` (`fix: harden cron trigger reporting, abbreviations, excerpts and sitemap retries`), `origin/main`'e push edildi (`25695ca..4c99d2a`).
+- **Hostinger deploy:** deploy version **`01a2d4e7-cc4f-76c0-9884-0407a1648d72`**; log `hbuilds/logs/01a2d4e7-cc4f-76c0-9884-0407a1648d72/2027-01-02_05-38-12_deploy.log`; Node v24.24.0; `npm install` 20,2 sn, `npm run build` 0,3 sn, published 28,4 sn, restart 1,2 sn, toplam **58,7 sn**; deploy tamamlandı, current symlink yeni versiyona geçti.
+- **Cold start / health:** Deploy sırasında kısa süreli `503 loading_model` görüldü; ardından `/health` **200**: `index_version: live-20270101T081714Z`, `documents: 9040`, `chunks: 40785`, `mode: hybrid`, `modelReady: true`. Console log aynı snapshot ile runtime ready kaydı içeriyor (`05:39:54Z`, sonraki başlangıç `05:41:25Z`).
+- **Korunan durum:** `ACTIVE.json` ve `LAST_GOOD.json` aynı snapshot; record store **9040** JSON kayıt; pending **0**; snapshot retention 5; model manifest SHA-256 `c68739a1...`; Cron wrapper SHA-256 `d2414640...` değişmedi; cron.log 37.491 B; manuel sync/force-rebuild/yeni seed yapılmadı. Production `lsnode` süreçleri gözlemde ~568–638 MB RSS (iki süreç; Hostinger'ın çalışma zamanı davranışı; limit 6.144 MB RAM'in altında).
+
+### 36.3 Canlı arama, kısaltma ve UI doğrulaması
+
+- **Kanıt:** `docs/phases/artifacts/phase9-gate9-live-acceptance.json` (deploy sonrası 40 düşük hacimli, 1,25 sn aralıklı canlı istek) ve `docs/phases/artifacts/phase9-gate9-live-ui-ambiguity.json` (canlı Chrome headless, en + tr).
+- **MAD 10 dil:** **30/30 doğru `dictionary:<locale>:multiple-ascending-dose` top-1**; **30/30 güvenli/verbatim tam cümle excerpt**, uzunluk **43–174 kod noktası** (JSON minimum 43, maksimum 174); **30/30 tek sonuç / ilgisiz yok**; **30/30 SAD kaydı yok**.
+- **SAD 10 dil:** **10/10 doğru `single-ascending-dose` top-1**; **10/10 excerpt**; **10/10 MAD kaydı yok**.
+- **Diğer kısaltma smoke (13/13 PASS):** en CK, GCP, SAE, TEAE, FVC, LVEF, AAV, NSAA doğru Dictionary; en `BMD` belirsizliği `no_results`; en `BMD bone density` → `bone-mineral-density`; en `BMD Becker` → `becker-muscular-dystrophy`; es `¿Qué es GCP?` → `good-clinical-practice`; zh `CK 是什么意思？` → `creatine-kinase`.
+- **Canlı UI belirsiz kısaltma:** `/` ve `/tr` üzerinde `BMD` sorgusu lokalize `noResults`/yeniden ifade isteme mesajı gösterdi, **0 kaynak kartı**, tek asistan yanıtı; uydurma kaynak/açıklama yok. PASS.
+- **Gate 9 durumu:** Deploy, canlı 10 dil arama ve UI kontrolleri tamamlandı; **bekleyen zorunlu kanıt:** deploy sonrası en az iki ardışık gerçek zamanlanmış Cron Job çalışmasının (`08:17` ve `12:17` UTC) başarılı olması ve job raporlarında `trigger: "cron"` görülmesi. Bu kanıt gelmeden Gate 9 kapatılmadı ve nihai ürün sahibi onayı bekleniyor.
+- **Deploy kanıtı:** `docs/phases/artifacts/phase9-gate9-deployment.json`. Ek maliyet: **0 USD**; GA4, Mini Warrior AI, SEO, WordPress ve diğer DMDWarrior uygulamaları değiştirilmedi; Phase 10/11 başlatılmadı.

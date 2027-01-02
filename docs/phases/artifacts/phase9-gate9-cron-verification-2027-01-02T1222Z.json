@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2027-01-02T12:23:08.745Z",
+  "scope": "Gate 9 production scheduled Cron verification (read-only SSH; no production writes)",
+  "checkedAtUtc": "2027-01-02T12:22:11Z",
+  "verificationWindow": {
+    "fromUtc": "2027-01-02T05:39:00Z",
+    "checkedRuns": [
+      "2027-01-02T08:17:02.422Z",
+      "2027-01-02T12:17:01.699Z"
+    ]
+  },
+  "productionState": {
+    "deployVersion": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+    "productionCommitBaseline": "4c99d2a",
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z",
+    "lastGoodVerifiedAtUtc": "2027-01-02T12:21:19.440Z",
+    "recordStoreJsonFiles": 9040,
+    "pendingFiles": 0,
+    "pendingInLatestJob": 0,
+    "snapshots": [
+      "live-20270101T081714Z",
+      "live-20261231T063806Z",
+      "live-20261230T183009Z",
+      "phase4-full-v1",
+      "phase3-full-v1"
+    ],
+    "snapshotCount": 5,
+    "retentionKeep": 5,
+    "cronWrapperPath": "/home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+    "cronWrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "cronWrapperUnchangedVsBaseline": true,
+    "cronWrapperArgs": "--max-pages 300 --max-duration-ms 300000 --concurrency 2 --rate-ms 350 --cron-interval-hours 4 --trigger cron",
+    "modelCacheFiles": 8,
+    "modelCacheHashes": {
+      "model-manifest.json": "c68739a1a07b1cb258d0cc4534afa0e8fd27e33365bd3308683a6b812f5c09c3",
+      "Xenova/multilingual-e5-small/config.json": "cb99455288675345e1a4f411438d5d0adbba5fbd3a67ea4fb03c015433b996c1",
+      "Xenova/multilingual-e5-small/onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+      "Xenova/multilingual-e5-small/quant_config.json": "59d175f15264115f18c698d76e443b5d49fc6c8c599911c421405ef4f236e87d",
+      "Xenova/multilingual-e5-small/sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "Xenova/multilingual-e5-small/special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "Xenova/multilingual-e5-small/tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+      "Xenova/multilingual-e5-small/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    },
+    "modelCacheNote": "File list and timestamps unchanged from 30 Dec 2026 baseline; hashes recorded for future comparison."
+  },
+  "jobsCheckedAfter0539Utc": [
+    {
+      "jobId": "sync-2027-01-02T08-17-02-422Z-1hr0",
+      "trigger": "cron",
+      "status": "failed",
+      "errorClass": "sitemap_fetch_failed",
+      "startedAt": "2027-01-02T08:17:02.422Z",
+      "finishedAt": "2027-01-02T08:17:03.945Z",
+      "durationMs": 1523,
+      "note": "Sitemap fetch failed (http_403, attempts 1); no content was removed and the active snapshot is unchanged.",
+      "sitemapFetch": {
+        "error_kind": "http_403",
+        "http_status": 403,
+        "attempts": 1,
+        "retry_limit": 2
+      },
+      "pendingAfter": null,
+      "snapshotBuilt": false,
+      "snapshotActivated": false
+    },
+    {
+      "jobId": "sync-2027-01-02T12-17-01-699Z-oz5e",
+      "trigger": "cron",
+      "status": "success",
+      "errorClass": null,
+      "startedAt": "2027-01-02T12:17:01.699Z",
+      "finishedAt": "2027-01-02T12:17:14.041Z",
+      "durationMs": 12341,
+      "plan": {
+        "add": 0,
+        "refresh": 0,
+        "skip": 9040,
+        "deferred": 0,
+        "reasons": {
+          "skip:lastmod_unchanged": 9040
+        }
+      },
+      "counters": {
+        "added": 0,
+        "updated": 0,
+        "removed": 0,
+        "failed": 0,
+        "failed_transient": 0,
+        "failed_blocked": 0,
+        "skipped_unchanged": 9040
+      },
+      "pendingBefore": 0,
+      "pendingAfter": 0,
+      "snapshot": {
+        "needed": false,
+        "built": false,
+        "activated": false,
+        "previous": "live-20270101T081714Z"
+      },
+      "deadline": {
+        "max_duration_ms": 300000,
+        "exceeded": false
+      },
+      "resources": {
+        "rss_peak_mb": 515.5,
+        "cpu_user_ms": 4365.5,
+        "cpu_system_ms": 3050.2
+      },
+      "notes": []
+    }
+  ],
+  "previousJobsContext": [
+    {
+      "jobId": "sync-2027-01-02T04-17-01-988Z-7ak7",
+      "trigger": "manual",
+      "status": "failed",
+      "errorClass": "sitemap_fetch_failed",
+      "startedAt": "2027-01-02T04:17:01.988Z",
+      "note": "Sitemap fetch failed; no content was removed and the active snapshot is unchanged."
+    }
+  ],
+  "noManualSyncAfter0539": true,
+  "publicAccessibilityChecksAt1222Utc": {
+    "https://dmdwarrior.com/sitemap_index.xml": 200,
+    "https://dmdwarrior.com/post-sitemap1.xml": 200,
+    "https://dmdwarrior.com/sitemap.xml": 301,
+    "https://ai.dmdwarrior.com/health": 200,
+    "https://ai.dmdwarrior.com/robots.txt": 200
+  },
+  "acceptance": {
+    "atLeastTwoConsecutiveScheduledSuccesses": false,
+    "successfulScheduledRunsAfter0539": 1,
+    "failedScheduledRunsAfter0539": 1,
+    "consecutiveSuccessSequenceAfter0539": "FAILED(08:17) -> SUCCESS(12:17)",
+    "gate9ClosureRecommended": false,
+    "failureReason": "First scheduled run after 05:39Z (08:17Z) failed with trigger cron, status failed, error_class sitemap_fetch_failed (http_403). Only 12:17Z succeeded, so two consecutive successful scheduled runs are not satisfied."
+  },
+  "nextSafeStep": "Do not deploy or close Gate 9. Wait for the next scheduled 16:17 UTC Cron Job and verify read-only that 16:17 and 12:17 are both trigger cron, status success, error_class null, with no HTTP 403 and consistent snapshot/ACTIVE/LAST_GOOD. If 16:17 succeeds, two consecutive successful scheduled runs (12:17, 16:17) are established and the previously approved deploy sequence may be considered; if 16:17 also fails or shows 403, stop and report/investigate without changing Cloudflare settings, Cron config, snapshot or record store."
+}

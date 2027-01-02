@@ -23,7 +23,7 @@
   "resultsTitle": "Suchergebnisse",
   "resultsFor": "Ergebnisse für „{query}“",
   "resultCount": "Ergebnisse: {count}",
-  "noResultsTitle": "Keine passenden Inhalte gefunden",
+  "noResultsTitle": "Keine passenden Inhalte in den DMDWarrior-Quellen gefunden",
   "noResultsBody": "Versuchen Sie ein anderes Stichwort, prüfen Sie die Schreibweise oder verwenden Sie eine Exon-Nummer, NCT-Nummer oder einen Wirkstoffnamen.",
   "errorTitle": "Suche konnte nicht abgeschlossen werden",
   "errorNetwork": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",

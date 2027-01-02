@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2027-01-02T05:46:00.000Z",
+  "approval": "Product owner approved commit, push and production deploy in the 2 January 2027 Final Production Deployment Approval message.",
+  "preDeploy": {
+    "productionCommit": "25695ca",
+    "deployVersion": "01a2cd8a-4114-77fb-8321-6e9044355cd5",
+    "deployMtimeUtc": "2026-12-31T19:19:00.550Z",
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z",
+    "snapshots": [
+      "live-20261230T183009Z",
+      "live-20261231T063806Z",
+      "live-20270101T081714Z",
+      "phase3-full-v1",
+      "phase4-full-v1"
+    ],
+    "rollbackTarget": {
+      "codeCommit": "25695ca",
+      "deployVersion": "01a2cd8a-4114-77fb-8321-6e9044355cd5",
+      "snapshot": "live-20270101T081714Z"
+    },
+    "cronWrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "cronLogBytes": 37491
+  },
+  "deployment": {
+    "commit": "4c99d2a",
+    "commitMessage": "fix: harden cron trigger reporting, abbreviations, excerpts and sitemap retries",
+    "deployVersion": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+    "deployLog": "/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/logs/01a2d4e7-cc4f-76c0-9884-0407a1648d72/2027-01-02_05-38-12_deploy.log",
+    "deployResult": "Build OK (Node v24.24.0); npm install 20.2s, build 0.3s, published 28.4s, application restarted 1.2s, deployment completed 58.7s",
+    "coldStartObserved": {
+      "initialHealth": "503 loading_model (temporary)",
+      "readyHealth": "200 ok; index_version=live-20270101T081714Z documents=9040 chunks=40785 mode=hybrid modelReady=true",
+      "consoleLog": [
+        "2027-01-02T05:39:51.368Z [server] listening on http://0.0.0.0:3000 (initializing runtime...)",
+        "2027-01-02T05:39:54.136Z [server] runtime ready | index=live-20270101T081714Z docs=9040 chunks=40785 model=ready",
+        "2027-01-02T05:41:22.228Z [server] listening on http://0.0.0.0:3000 (initializing runtime...)",
+        "2027-01-02T05:41:25.487Z [server] runtime ready | index=live-20270101T081714Z docs=9040 chunks=40785 model=ready"
+      ],
+      "healthTransitionObserved": "Temporary 503 loading_model during restart; later /health 200 with 9040 docs / 40785 chunks / hybrid / modelReady true"
+    },
+    "postDeployPreservation": {
+      "activeSnapshot": "live-20270101T081714Z",
+      "lastGoodSnapshot": "live-20270101T081714Z",
+      "recordJsonCount": 9040,
+      "pending": 0,
+      "snapshotRetention": [
+        "live-20261230T183009Z",
+        "live-20261231T063806Z",
+        "live-20270101T081714Z",
+        "phase3-full-v1",
+        "phase4-full-v1"
+      ],
+      "modelManifestSha256": "c68739a1a07b1cb258d0cc4534afa0e8fd27e33365bd3308683a6b812f5c09c3",
+      "cronWrapperSha256Unchanged": true,
+      "cronLogBytesBeforeNextRun": 37491,
+      "manualSyncRun": false,
+      "forceRebuildRun": false,
+      "newSeedUploaded": false
+    },
+    "productionProcessObserved": [
+      { "pid": 1280445, "rssKb": 637676, "vszKb": 6669452, "startedUtc": "2027-01-02T05:39:50Z" },
+      { "pid": 1293140, "rssKb": 568644, "vszKb": 6644704, "startedUtc": "2027-01-02T05:41:20Z" }
+    ],
+    "localColdReadiness": {
+      "sourceSnapshot": "live-20270101T081714Z (read-only local copy)",
+      "startupMs": 1590.2,
+      "firstQueryMs": 366.1,
+      "secondQueryMs": 76.5,
+      "firstQueryForSecondLocaleMs": 290.6,
+      "rssPeakMb": 678.2,
+      "firstQueryTop": "dictionary:en:multiple-ascending-dose",
+      "secondQueryTop": "dictionary:en:multiple-ascending-dose",
+      "thirdQueryTop": "dictionary:tr:multiple-ascending-dose",
+      "allQueriesHadExcerpt": true
+    }
+  },
+  "preDeployVerification": {
+    "npmTest": "319/319 PASS",
+    "lint": "0 errors",
+    "build": "OK",
+    "verifyDeploySafety": "PASS (unchanged:true, seedPackage:ok, ignoredOk:true)",
+    "securityAudit": "PASS (npm audit 0, secretHits 0, runtimeOutboundHits 0, thirdPartyHits 0, zeroEstimatedCost:true)",
+    "verifyE2e": "96/96 PASS + 25/25 regressions",
+    "verifyUi": "126/126 PASS (LCP 80 ms, CLS 0, INP 32 ms, CSP/errors 0)",
+    "verifyPhase9": "55/55 PASS",
+    "answerQualityDev": "120/120 PASS (81/81 safe excerpts, 0 violations)",
+    "answerQualityHoldout": "60/60 PASS (53/53 safe excerpts)",
+    "conceptsDev": "320/320 PASS",
+    "conceptsHoldout": "108/110 PASS (existing FR/DE natural-language gaps retained in Phase 10 backlog)",
+    "relevanceAudit": "310/310 PASS",
+    "retrieval": "main hybrid/lexical/semantic 100/100 positives, exact 50/50, 0 wrong; holdout 20/20 + 20/20; regressions 25/25"
+  },
+  "livePostDeployVerification": {
+    "evidenceFile": "docs/phases/artifacts/phase9-gate9-live-acceptance.json",
+    "madQueries": 30,
+    "madTopOk": 30,
+    "madExcerptOk": 30,
+    "madExcerptLengthRange": "43-174",
+    "madNoSad": 30,
+    "madNoUnrelated": 30,
+    "sadQueries": 10,
+    "sadTopOk": 10,
+    "sadExcerptOk": 10,
+    "sadNoMad": 10,
+    "abbreviationSmokeQueries": 13,
+    "abbreviationSmokePass": 13,
+    "ambiguousBmdNoResults": true,
+    "liveUiAmbiguity": {
+      "evidenceFile": "docs/phases/artifacts/phase9-gate9-live-ui-ambiguity.json",
+      "locales": ["en", "tr"],
+      "behavior": "Ambiguous BMD query shows localized noResults/rephrase request, zero source cards, no fabricated source."
+    }
+  },
+  "cronVerification": {
+    "status": "PENDING_AFTER_DEPLOY",
+    "required": "At least two consecutive real scheduled Cron Job runs after deploy with status success and trigger:\"cron\".",
+    "nextScheduledUtc": ["2027-01-02T08:17:00Z", "2027-01-02T12:17:00Z"],
+    "observedSoFar": []
+  }
+}

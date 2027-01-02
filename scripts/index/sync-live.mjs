@@ -35,7 +35,7 @@ export function parseTriggerArg(argv = process.argv.slice(2)) {
 
 async function main() {
   if (flag('help')) {
-    console.log('Usage: node scripts/index/sync-live.mjs [--dry-run] [--mode incremental|full] [--trigger cron|manual] [--max-pages 300] [--max-duration-ms 300000] [--concurrency 2] [--rate-ms 350] [--cron-interval-hours 4] [--reconcile-after-hours 168] [--keep 5] [--data-dir <dir>] [--model-dir <dir>] [--force-rebuild] [--allow-large-removal]');
+    console.log('Usage: node scripts/index/sync-live.mjs [--dry-run] [--mode incremental|full] [--trigger cron|manual] [--max-pages 300] [--migration-max-pages 300] [--migration-blocked-stop 5] [--max-duration-ms 300000] [--concurrency 2] [--rate-ms 350] [--cron-interval-hours 4] [--reconcile-after-hours 168] [--keep 5] [--data-dir <dir>] [--model-dir <dir>] [--force-rebuild] [--allow-large-removal]');
     return;
   }
   const mode = arg('mode', 'incremental');
@@ -48,6 +48,8 @@ async function main() {
     mode,
     dryRun: flag('dry-run'),
     maxPages: num('max-pages', 300),
+    migrationMaxPages: num('migration-max-pages', 300),
+    maxMigrationBlockedFailures: num('migration-blocked-stop', 5),
     maxDurationMs: num('max-duration-ms', 300_000),
     concurrency: num('concurrency', 2),
     rateMs: num('rate-ms', 350),
@@ -72,6 +74,9 @@ async function main() {
     duration_ms: report.duration_ms,
     plan: report.plan,
     reconcile: report.reconcile,
+    migration: report.migration,
+    migration_progress: report.migration_progress,
+    migration_halted: report.migration_halted,
     counters: report.counters,
     batch: report.batch,
     pending: report.pending,
@@ -86,6 +91,8 @@ async function main() {
       reused_chunks: report.snapshot.reused_chunks,
       documents: report.snapshot.documents,
       chunks: report.snapshot.chunks,
+      bytes: report.snapshot.bytes,
+      mb: report.snapshot.mb,
     },
     failures_total: report.failures?.length ?? 0,
     warnings_total: report.warnings?.length ?? 0,

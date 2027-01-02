@@ -23,7 +23,7 @@
   "resultsTitle": "Résultats de recherche",
   "resultsFor": "Résultats pour « {query} »",
   "resultCount": "Résultats : {count}",
-  "noResultsTitle": "Aucun contenu correspondant",
+  "noResultsTitle": "Aucun contenu correspondant dans les sources DMDWarrior",
   "noResultsBody": "Essayez un autre mot-clé, vérifiez l’orthographe ou utilisez un numéro d’exon, un numéro NCT ou un nom de médicament.",
   "errorTitle": "La recherche n’a pas pu être terminée",
   "errorNetwork": "Vérifiez votre connexion Internet et réessayez.",

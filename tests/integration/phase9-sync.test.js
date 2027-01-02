@@ -114,6 +114,110 @@ test('live sync: initial build activates snapshot with excerpts; unchanged rerun
   }
 });
 
+test('live sync: old chunking version is detected and refreshed even when sitemap lastmod is unchanged', async () => {
+  const tmp = await tmpDir();
+  try {
+    const entry = sitemapEntry('migration-page', { title: 'Migration page' });
+    const body = Array.from({ length: 30 }, (_, i) => `Paragraph ${i + 1} about exon skipping in Duchenne muscular dystrophy.`).join(' ') + ' TAIL_MIGRATION_MARKER';
+    const pages = { [entry.loc]: pageHtml('Migration page', body) };
+    const { deps, state } = makeDeps({ entries: [entry], pages });
+    let fetchCalls = 0;
+    const baseFactory = deps.createPageFetcher;
+    deps.createPageFetcher = (limiter) => {
+      const fetcher = baseFactory(limiter);
+      return (url) => { fetchCalls++; return fetcher(url); };
+    };
+    const first = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, deps });
+    assert.equal(first.report.status, 'success');
+    assert.equal(fetchCalls, 1);
+    const contentPaths = resolveContentPaths(tmp);
+    const store = new RecordStore(contentPaths.recordsDir);
+    const current = await store.read('article:en:migration-page');
+    assert.ok(current.chunking_version);
+    // Simulate a legacy record written before adaptive-full-v1 (old truncated chunks).
+    const legacy = {
+      ...current,
+      chunking_version: undefined,
+      chunk_manifest_hash: undefined,
+      chunk_truncated: true,
+      coverage_percentage: 40,
+      main_text_chars: 400,
+      chunks: current.chunks.slice(0, 1),
+      chunk_count: 1,
+    };
+    delete legacy.chunking_version;
+    delete legacy.chunk_manifest_hash;
+    await store.write(legacy);
+    state.entries = [entry]; // same lastmod, unchanged sitemap
+    const second = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, allowEmptyRecords: false, deps });
+    assert.equal(second.report.status, 'success');
+    assert.equal(second.report.plan.reasons['refresh:chunking_version_upgrade'], 1);
+    assert.equal(second.report.migration.planned_upgrades, 1);
+    assert.equal(second.report.migration.batch_limit, 300);
+    assert.equal(second.report.migration_progress.total_documents, 1);
+    assert.equal(second.report.migration_progress.migrated_documents, 1);
+    assert.equal(second.report.migration_progress.remaining_legacy_documents, 0);
+    assert.equal(second.report.migration_progress.coverage_percentage, 100);
+    assert.equal(second.report.migration_progress.new_content_chunking_current, true);
+    assert.equal(fetchCalls, 2, 'legacy chunking record is re-fetched once even with unchanged lastmod');
+    const refreshed = await store.read('article:en:migration-page');
+    assert.notEqual(refreshed.chunking_version, undefined);
+    assert.equal(refreshed.chunk_truncated, false);
+    assert.equal(refreshed.coverage_percentage, 100);
+    // Once refreshed, the next unchanged run does not re-fetch or migrate again.
+    const third = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, allowEmptyRecords: false, deps });
+    assert.equal(third.report.status, 'success');
+    assert.equal(third.report.plan.reasons['refresh:chunking_version_upgrade'] || 0, 0);
+    assert.equal(fetchCalls, 2);
+  } finally {
+    await rm(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+});
+
+test('repeated blocked legacy page fetches halt migration safely without data loss or snapshot activation', async () => {
+  const tmp = await tmpDir();
+  try {
+    const a = sitemapEntry('blocked-a', { title: 'Blocked A' });
+    const b = sitemapEntry('blocked-b', { title: 'Blocked B' });
+    const pages = {
+      [a.loc]: { outcome: 'blocked', status: 403, finalUrl: a.loc },
+      [b.loc]: { outcome: 'blocked', status: 403, finalUrl: b.loc },
+    };
+    const contentPaths = resolveContentPaths(tmp);
+    const store = new RecordStore(contentPaths.recordsDir);
+    const legacyRecords = [
+      ['blocked-a', a],
+      ['blocked-b', b],
+    ];
+    for (const [slug, entry] of legacyRecords) {
+      await store.write({
+        record_schema: 1, document_id: `article:en:${slug}`, source_type: 'article', source_id: slug,
+        translation_group_id: `article:${slug}`, locale: 'en', url: entry.loc,
+        status: 'published', title: entry.title, description: 'Legacy record.', source_lastmod: a.lastmod,
+        first_seen_at: '2026-12-01T00:00:00.000Z', last_fetched_at: '2026-12-01T00:00:00.000Z',
+        last_verified_at: '2026-12-01T00:00:00.000Z', content_hash: 'legacy-hash', chunks: [{ text: 'Legacy chunk.' }],
+      });
+    }
+    const { deps } = makeDeps({ entries: [a, b], pages });
+    const result = await runLiveSync({
+      env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS,
+      allowEmptyRecords: false, migrationMaxPages: 300, maxMigrationBlockedFailures: 2, deps,
+    });
+    assert.equal(result.report.status, 'failed');
+    assert.equal(result.report.error_class, 'migration_halted_repeated_blocked');
+    assert.equal(result.report.migration_halted?.reason, 'repeated_blocked_fetches');
+    assert.equal(result.report.counters.failed_blocked, 2);
+    assert.equal(result.report.snapshot.built, false, 'no partial snapshot activated after halt');
+    const after = await store.loadMap();
+    assert.equal(after.get('article:en:blocked-a')?.status, 'published');
+    assert.equal(after.get('article:en:blocked-b')?.status, 'published');
+    assert.equal(after.get('article:en:blocked-a')?.chunking_version, undefined, 'legacy records retained for safe retry');
+    assert.ok(result.report.migration_progress.remaining_legacy_documents >= 1);
+  } finally {
+    await rm(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+});
+
 test('live sync trigger reporting: default manual, explicit cron/manual, CLI parser forwards --trigger', async () => {
   assert.equal(parseTriggerArg([]), 'manual');
   assert.equal(parseTriggerArg(['--trigger', 'cron']), 'cron');

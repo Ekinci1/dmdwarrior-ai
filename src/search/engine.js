@@ -24,13 +24,15 @@ import {
   docMatchesExonRanges,
 } from './identifiers.js';
 import { detectNotices } from './guardrails.js';
-import { isDefinitionQuery, isExonToolIntent, classifyQueryIntent } from './intents.js';
+import { isDefinitionQuery, isExonToolIntent, classifyQueryIntent, DRUG_INFO_QUESTION_INTENTS, hasExternalDrugContext, hasDrugComparisonCue } from './intents.js';
 import { resolveSearchPolicy, docVerifiedCountries, PATIENT_STORY_DOC_RE } from './source-policy.js';
 import { expandQuery } from './expansions.js';
 import { analyzeQueryFocus, createFocusMatcher, titleSpecificityPenalty, stripDomainPhrases } from './query-focus.js';
 import { analyzeQueryConcepts, createConceptMatcher, combineFamilyEvidence } from './concepts.js';
 import { readExcerptDocumentChunks, selectAnswerPassage, detectMedicalContextQuery, detectNonDosingMedicalContextQuery } from './excerpts.js';
 import { buildAbbreviationIndex, matchQueryAbbreviations } from './abbreviations.js';
+import { buildDrugAliasIndex, matchQueryDrugAliases, drugAliasTokens, textMentionsAnyAlias } from './drug-aliases.js';
+import { analyzeQueryContext, evaluateDocumentContext } from './context-match.js';
 import { ALLOWED_SOURCE_TYPES } from './text.js';
 
 export { ALLOWED_SOURCE_TYPES };
@@ -199,6 +201,9 @@ export const DEFAULT_SEARCH_OPTIONS = {
   contextWeightRerank: 0.04,
   abbreviationBoost: 0.32,
   abbreviationExpansionBoost: 0.06,
+  drugEntityDictionaryBoost: 0.32,
+  drugAliasBoost: 0.12,
+  externalContextWeight: 0.25,
   maxResults: 5,
 };
 
@@ -233,6 +238,11 @@ export class SearchEngine {
     // Lazily built, snapshot-local abbreviation indexes (per locale).
     this._abbreviationIndexCache = new Map();
     this._abbreviationIndexPromises = new Map();
+    // Lazily built, snapshot-local source-grounded drug alias indexes (per locale).
+    this._drugAliasIndexCache = new Map();
+    this._drugAliasIndexPromises = new Map();
+    this._dictionaryChunksCache = new Map();
+    this._dictionaryChunksPromises = new Map();
     const hasRanges = documents.every((d) => Number.isInteger(d.chunk_start) && Number.isInteger(d.chunk_count));
     if (hasRanges) {
       let expectedNext = 0;
@@ -316,13 +326,13 @@ export class SearchEngine {
   }
 
   /**
-   * Build (once per locale per snapshot) an abbreviation index from published
-   * Dictionary term names and chunk text. Chunk text is read from this engine's
-   * own excerpts sidecar (file-backed in production) or legacy chunks.
+   * Lazily read and cache published Dictionary chunk text for one locale from
+   * this engine's own excerpts sidecar or legacy chunks. Shared by the
+   * abbreviation and drug-alias index builders (hot-reload safe).
    */
-  async _abbreviationIndexFor(locale) {
-    if (this._abbreviationIndexCache.has(locale)) return this._abbreviationIndexCache.get(locale);
-    if (this._abbreviationIndexPromises.has(locale)) return this._abbreviationIndexPromises.get(locale);
+  async _dictionaryChunksFor(locale) {
+    if (this._dictionaryChunksCache.has(locale)) return this._dictionaryChunksCache.get(locale);
+    if (this._dictionaryChunksPromises.has(locale)) return this._dictionaryChunksPromises.get(locale);
     const promise = (async () => {
       const dictDocs = this.documents.filter((doc) => doc.locale === locale && doc.source_type === 'dictionary' && doc.term?.name);
       const textsByDoc = new Map();
@@ -344,6 +354,31 @@ export class SearchEngine {
           textsByDoc.set(doc.document_id, texts);
         }
       }
+      return textsByDoc;
+    })();
+    this._dictionaryChunksPromises.set(locale, promise);
+    try {
+      const textsByDoc = await promise;
+      this._dictionaryChunksCache.set(locale, textsByDoc);
+      return textsByDoc;
+    } catch {
+      return new Map();
+    } finally {
+      this._dictionaryChunksPromises.delete(locale);
+    }
+  }
+
+  /**
+   * Build (once per locale per snapshot) an abbreviation index from published
+   * Dictionary term names and chunk text. Chunk text is read from this engine's
+   * own excerpts sidecar (file-backed in production) or legacy chunks.
+   */
+  async _abbreviationIndexFor(locale) {
+    if (this._abbreviationIndexCache.has(locale)) return this._abbreviationIndexCache.get(locale);
+    if (this._abbreviationIndexPromises.has(locale)) return this._abbreviationIndexPromises.get(locale);
+    const promise = (async () => {
+      const dictDocs = this.documents.filter((doc) => doc.locale === locale && doc.source_type === 'dictionary' && doc.term?.name);
+      const textsByDoc = await this._dictionaryChunksFor(locale);
       return buildAbbreviationIndex({ documents: dictDocs, locale, textsByDoc });
     })();
     this._abbreviationIndexPromises.set(locale, promise);
@@ -355,6 +390,30 @@ export class SearchEngine {
       return buildAbbreviationIndex({ documents: [], locale, textsByDoc: new Map() });
     } finally {
       this._abbreviationIndexPromises.delete(locale);
+    }
+  }
+
+  /**
+   * Build (once per locale per snapshot) a source-grounded drug alias index
+   * from published Dictionary term names/descriptions/chunk text.
+   */
+  async _drugAliasIndexFor(locale) {
+    if (this._drugAliasIndexCache.has(locale)) return this._drugAliasIndexCache.get(locale);
+    if (this._drugAliasIndexPromises.has(locale)) return this._drugAliasIndexPromises.get(locale);
+    const promise = (async () => {
+      const allDictDocs = this.documents.filter((doc) => doc.source_type === 'dictionary' && doc.term?.name);
+      const textsByDoc = await this._dictionaryChunksFor(locale);
+      return buildDrugAliasIndex({ documents: allDictDocs, locale, textsByDoc });
+    })();
+    this._drugAliasIndexPromises.set(locale, promise);
+    try {
+      const index = await promise;
+      this._drugAliasIndexCache.set(locale, index);
+      return index;
+    } catch {
+      return buildDrugAliasIndex({ documents: [], locale, textsByDoc: new Map() });
+    } finally {
+      this._drugAliasIndexPromises.delete(locale);
     }
   }
 
@@ -427,8 +486,10 @@ export class SearchEngine {
     const searchQuery = expandedQuery.query;
     const stopwords = stopwordsForLocale(locale);
     const baseQuery = tokenizeQuery(query, locale, stopwords);
-    const queryFocus = analyzeQueryFocus(expandedQuery.expanded ? searchQuery : query, locale, baseQuery.tokens);
+    let queryFocus = analyzeQueryFocus(expandedQuery.expanded ? searchQuery : query, locale, baseQuery.tokens);
+    const initialFocusTokens = [...queryFocus.focusTokens];
     const conceptInfo = analyzeQueryConcepts(query, locale);
+    const queryContext = analyzeQueryContext(query, locale);
     const notices = detectNotices(query);
     const embedderAvailable = this.hasEmbedder;
     let semanticUsed = false;
@@ -443,6 +504,42 @@ export class SearchEngine {
     const nctIds = extractNctIds(query);
     const exonRanges = extractExonRanges(query);
     const drugGroups = detectDrugGroups(query);
+    let preMatchedDrug = null;
+    let preMatchedDrugLocale = null;
+    if (drugGroups.length > 0) {
+      try {
+        const idx = await this._drugAliasIndexFor(locale);
+        if (idx && idx.entries.length > 0) {
+          const matched = matchQueryDrugAliases({ query, locale, index: idx });
+          if (matched.entities.length > 0) {
+            preMatchedDrug = matched;
+            preMatchedDrugLocale = locale;
+          }
+        }
+      } catch { /* dynamic alias matching is optional */ }
+    }
+    let preMatchedContextDrug = null;
+    let preMatchedContextDrugLocale = null;
+    if (queryContext.hasConstraints) {
+      if (preMatchedDrug && preMatchedDrugLocale === locale) {
+        preMatchedContextDrug = preMatchedDrug;
+        preMatchedContextDrugLocale = locale;
+      } else {
+        try {
+          const idx = await this._drugAliasIndexFor(locale);
+          if (idx && idx.entries.length > 0) {
+            const matched = matchQueryDrugAliases({ query, locale, index: idx });
+            if (matched.entities.length > 0) {
+              preMatchedContextDrug = matched;
+              preMatchedContextDrugLocale = locale;
+            }
+          }
+        } catch { /* dynamic alias matching is optional */ }
+      }
+    }
+    const comparativeMixedDrugs = drugGroups.length > 0
+      && Boolean(preMatchedDrug)
+      && (drugGroups.length + preMatchedDrug.entities.length > 1);
     const filters = [];
     let candidateDocs = this.documents;
     if (sourceType !== 'all') {
@@ -458,12 +555,30 @@ export class SearchEngine {
       candidateDocs = candidateDocs.filter((d) => docMatchesExonRanges(this.docMeta.get(d.document_id).exonNumbers, exonRanges));
     }
     if (drugGroups.length > 0) {
-      filters.push({ type: 'drug', values: drugGroups });
-      candidateDocs = candidateDocs.filter((d) => this.docMeta.get(d.document_id).aliasGroups.some((g) => drugGroups.includes(g)));
+      if (comparativeMixedDrugs) {
+        filters.push({
+          type: 'drug_comparison',
+          values: [...drugGroups, ...preMatchedDrug.entities.map((entity) => entity.slug)],
+        });
+      } else {
+        filters.push({ type: 'drug', values: drugGroups });
+        candidateDocs = candidateDocs.filter((d) => this.docMeta.get(d.document_id).aliasGroups.some((g) => drugGroups.includes(g)));
+      }
     }
 
     // ---- 1b) Intent-based source/country/status constraints (Phase 9 relevance) ----
     const policy = resolveSearchPolicy({ intentInfo, query, explicitSourceType: sourceType });
+    const hasDynamicContextDrug = Boolean(preMatchedContextDrug?.entities?.length);
+    const contextActive = nctIds.length === 0 && exonRanges.length === 0
+      && ((hasDynamicContextDrug && queryContext.hasConstraints)
+        || (drugGroups.length > 0 && !hasDynamicContextDrug && queryContext.hasStrictContext));
+    const contextMayUseDictionary = contextActive
+      && queryContext.hasStrictContext
+      && !queryContext.forceArticle
+      && !['clinical_trial_search', 'country_clinical_research', 'exact_nct', 'exon_variant_tool', 'patient_story'].includes(policy.reason);
+    if (contextMayUseDictionary && Array.isArray(policy.sourceTypes) && !policy.sourceTypes.includes('dictionary')) {
+      policy.sourceTypes = [...policy.sourceTypes, 'dictionary'];
+    }
     if (policy.sourceTypes) {
       filters.push({ type: 'intent_source', values: policy.sourceTypes, reason: policy.reason });
       candidateDocs = candidateDocs.filter((d) => policy.sourceTypes.includes(d.source_type));
@@ -524,7 +639,18 @@ export class SearchEngine {
             vector_queries: conceptInfo.vectorQueries,
           },
           policy: { source_types: policy.sourceTypes, countries: policy.countries, statuses: policy.statuses, reason: policy.reason },
-          intent: { primary: intentInfo.primary, intents: intentInfo.intents, countries: intentInfo.countries || [] },
+          intent: { primary: intentInfo.primary, intents: intentInfo.intents, question: intentInfo.question?.id || 'general', countries: intentInfo.countries || [] },
+          external_context: {
+            active: contextActive,
+            regulators: queryContext.regulators,
+            countries: queryContext.countries,
+            regions: queryContext.regions,
+            topics: queryContext.topics,
+            news_cue: queryContext.newsCue,
+            year_filter: queryContext.yearFilter,
+            force_article: queryContext.forceArticle,
+            explicit_trial: queryContext.explicitTrial,
+          },
           poolSize: pool.length,
           languageFallback,
           thresholds: {
@@ -597,6 +723,92 @@ export class SearchEngine {
       }
     }
 
+    // ---- 2c) Source-grounded drug alias / entity evidence ----
+    // Only published Dictionary term names/descriptions/chunks feed this index.
+    // When a drug entity is recognized, candidate results are guarded to docs
+    // that actually mention that drug or a published alias.
+    let drugAliasMatches = new Map();
+    let drugEntities = [];
+    const questionIntent = intentInfo.question?.id || 'general';
+    const drugIndexLocale = pool[0]?.locale || locale;
+    const drugAliasEnabled = !hasIdentifierFilterEarly && policy.reason !== 'patient_story';
+    if (drugAliasEnabled && (this.excerpts || this._chunks || this.documents.some((d) => d.source_type === 'dictionary' && d.term?.name))) {
+      let result = preMatchedDrug && preMatchedDrugLocale === drugIndexLocale ? preMatchedDrug : null;
+      if (!result && preMatchedContextDrug && preMatchedContextDrugLocale === drugIndexLocale) result = preMatchedContextDrug;
+      if (!result) {
+        let drugIndex;
+        try { drugIndex = await this._drugAliasIndexFor(drugIndexLocale); } catch { /* optional */ }
+        if (drugIndex && drugIndex.entries.length > 0) {
+          result = matchQueryDrugAliases({ query, locale: drugIndexLocale, index: drugIndex });
+        }
+      }
+      if (result) {
+        drugAliasMatches = result.matches;
+        drugEntities = result.entities;
+        if (debug) {
+          debugInfo.drug_alias = {
+            question_intent: questionIntent,
+            entities: drugEntities.map((entity) => ({
+              document_id: entity.document_id,
+              slug: entity.slug,
+              matched_aliases: entity.matchedAliases,
+              aliases: entity.aliases,
+            })),
+            matched_doc_ids: [...drugAliasMatches.keys()],
+          };
+        }
+      }
+    }
+    const hasDynamicDrugEntity = drugEntities.length > 0;
+    const drugExcerptAliasTokens = hasDynamicDrugEntity
+      ? drugAliasTokens(drugEntities.flatMap((entity) => entity.aliases), drugIndexLocale)
+      : [];
+    const entityAliasTokenSet = new Set(drugExcerptAliasTokens);
+    const residualFocusTokens = initialFocusTokens.filter((token) => !entityAliasTokenSet.has(token) && !stopwords.has(token));
+    const externalDrugContext = hasExternalDrugContext(query) || queryContext.hasConstraints;
+    const drugComparisonCue = hasDrugComparisonCue(query);
+    const totalEntityKinds = drugEntities.length + drugGroups.length;
+    const simpleSingleEntityLookup = questionIntent === 'general'
+      && drugEntities.length === 1
+      && drugGroups.length === 0
+      && residualFocusTokens.length === 0
+      && intentInfo.primary === 'general_duchenne_info'
+      && !externalDrugContext;
+    const allowDrugDictionaryBoost = hasDynamicDrugEntity
+      && !externalDrugContext
+      && !drugComparisonCue
+      && totalEntityKinds === 1
+      && (DRUG_INFO_QUESTION_INTENTS.has(questionIntent) || simpleSingleEntityLookup);
+    const comparativeEntityMode = totalEntityKinds > 1;
+    const skipEntityGuardForUnknownComparison = hasDynamicDrugEntity
+      && drugComparisonCue
+      && !comparativeEntityMode
+      && residualFocusTokens.length > 0;
+    const enforceDynamicEntityGuard = hasDynamicDrugEntity && !skipEntityGuardForUnknownComparison;
+    if (debug && debugInfo.drug_alias) {
+      debugInfo.drug_alias.external_context = externalDrugContext;
+      debugInfo.drug_alias.simple_single_entity_lookup = simpleSingleEntityLookup;
+      debugInfo.drug_alias.allow_dictionary_boost = allowDrugDictionaryBoost;
+      debugInfo.drug_alias.total_entity_kinds = totalEntityKinds;
+      debugInfo.drug_alias.comparative_entity_mode = comparativeEntityMode;
+      debugInfo.drug_alias.skip_entity_guard_unknown_comparison = skipEntityGuardForUnknownComparison;
+      debugInfo.drug_alias.enforce_entity_guard = enforceDynamicEntityGuard;
+    }
+    if (hasDynamicDrugEntity && !skipEntityGuardForUnknownComparison) {
+      const aliasFocus = drugExcerptAliasTokens;
+      const existing = new Set(queryFocus.focusTokens);
+      const extras = aliasFocus.filter((token) => token && !existing.has(token));
+      if (extras.length > 0) {
+        queryFocus = {
+          ...queryFocus,
+          focusTokens: [...queryFocus.focusTokens, ...extras],
+          allTokens: [...new Set([...queryFocus.allTokens, ...extras])],
+          hasFocus: true,
+        };
+        if (debug) debugInfo.drug_alias.focus_tokens_added = extras;
+      }
+    }
+
     // ---- 3) Candidate chunks ----
     const allowedChunkIds = this.compactLexical ? null : new Set();
     const allowedChunkIndices = [];
@@ -608,6 +820,29 @@ export class SearchEngine {
         allowedChunkIndices.push(idx);
         if (allowedChunkIds) allowedChunkIds.add(this._chunks[idx].chunk_id);
       }
+    }
+
+    let drugAliasDocIds = new Set();
+    if (hasDynamicDrugEntity) {
+      for (const docId of drugAliasMatches.keys()) {
+        const docIdx = this.docIndexById.get(docId);
+        if (docIdx !== undefined && allowedDocIndices.has(docIdx)) drugAliasDocIds.add(docId);
+      }
+      const aliasSearchTokens = [...new Set(drugEntities.flatMap((entity) => drugAliasTokens(entity.aliases, drugIndexLocale)))]
+        .filter((token) => [...token].length >= 2);
+      if (aliasSearchTokens.length > 0) {
+        if (this.compactLexical) {
+          const hits = this.compactLexical.search(drugIndexLocale, aliasSearchTokens, allowedDocIndices);
+          const rankedHits = [...hits.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40);
+          for (const [docIdx] of rankedHits) drugAliasDocIds.add(this.documents[docIdx].document_id);
+        } else if (this.bm25) {
+          for (const hit of this.bm25.search(aliasSearchTokens, { allowedIds: allowedChunkIds, limit: 5000 }).slice(0, 200)) {
+            const chunkIdx = this._chunkIndexById.get(hit.id);
+            if (chunkIdx !== undefined) drugAliasDocIds.add(this._chunks[chunkIdx].document_id);
+          }
+        }
+      }
+      if (debug) debugInfo.drug_alias.candidate_doc_ids = [...drugAliasDocIds];
     }
 
     // ---- 4) Lexical BM25 scores ----
@@ -712,6 +947,7 @@ export class SearchEngine {
       conceptMinEvidence, conceptScanLimit,
       semanticWeightRerank, lexicalWeightRerank, focusWeightRerank, contextWeightRerank,
       abbreviationBoost, abbreviationExpansionBoost,
+      drugEntityDictionaryBoost, drugAliasBoost, externalContextWeight,
     } = this.options;
     // Only exact identifier guardrails (NCT/exon/drug) are self-validating and may
     // bypass the semantic/lexical relevance gate.
@@ -863,11 +1099,24 @@ export class SearchEngine {
       || (!semanticUsed && lexicalGate)
       || (actualMode === 'lexical' && lexicalGate)
       || conceptGatePass
-      || abbreviationGatePass;
+      || abbreviationGatePass
+      || hasDynamicDrugEntity;
 
     let finalRanked = [];
+    const contextInfoById = new Map();
     if (verifiedCountryTrialListing) {
-      const listingDocs = orderVerifiedCountryTrials(pool);
+      let listingDocs = orderVerifiedCountryTrials(pool);
+      if (enforceDynamicEntityGuard) {
+        listingDocs = listingDocs.filter((doc) => {
+          if (drugAliasMatches.has(doc.document_id)) return true;
+          const primaryText = [doc.title, doc.description, doc.trial?.studyTitle, doc.source_id].filter(Boolean).join('\n');
+          if (drugEntities.some((entity) => textMentionsAnyAlias(primaryText, entity.aliases, drugIndexLocale, { tokenFallback: false }))) return true;
+          if (comparativeMixedDrugs) {
+            return (this.docMeta.get(doc.document_id)?.aliasGroups || []).some((group) => drugGroups.includes(group));
+          }
+          return false;
+        });
+      }
       finalRanked = listingDocs.map((doc) => ({
         id: doc.document_id,
         score: semDocScores.get(doc.document_id) ?? lexDocScores.get(doc.document_id) ?? 0,
@@ -895,8 +1144,17 @@ export class SearchEngine {
         const abbreviationWeight = abbreviationEvidence
           ? (abbreviationEvidence.direction === 'abbreviation' ? abbreviationBoost : abbreviationExpansionBoost)
           : 0;
+        const curatedMatch = comparativeMixedDrugs
+          && (this.docMeta.get(doc.document_id)?.aliasGroups || []).some((group) => drugGroups.includes(group));
+        const dynamicDrugHit = hasDynamicDrugEntity && (drugAliasMatches.has(doc.document_id) || drugAliasDocIds.has(doc.document_id));
+        const dynamicDrugBoostTarget = dynamicDrugHit || curatedMatch;
+        const dynamicDrugWeight = dynamicDrugBoostTarget
+          ? (allowDrugDictionaryBoost && drugAliasMatches.has(doc.document_id) ? (drugEntityDictionaryBoost ?? 0.32) : (drugAliasBoost ?? 0.12))
+          : 0;
         const semOkForScan = semanticUsed && semVal !== undefined && semVal >= policySemanticFloor - 0.10;
         const potential = hasIdentifierFilter
+          || dynamicDrugHit
+          || curatedMatch
           || Boolean(abbreviationEvidence)
           || (!conceptMode && titleEv.matchedTokens > 0)
           || semOkForScan
@@ -905,14 +1163,17 @@ export class SearchEngine {
           || chronologicalNews;
         if (!potential) continue;
         const basePrelimFocus = conceptMode ? 0 : 0.72 * titleEv.fraction + (titleEv.phraseHit ? 0.10 : 0);
-        const prelimFocus = abbreviationEvidence ? Math.max(basePrelimFocus, 0.9) : basePrelimFocus;
+        const prelimFocus = abbreviationEvidence
+          ? Math.max(basePrelimFocus, 0.9)
+          : (dynamicDrugHit || curatedMatch ? Math.max(basePrelimFocus, 0.82) : basePrelimFocus);
         const prelimScore = semanticWeightRerank * (semVal ?? 0)
           + lexicalWeightRerank * lexNorm
           + focusWeightRerank * prelimFocus
           + typeBoostFor(doc)
           + abbreviationWeight
+          + dynamicDrugWeight
           + exactTierFor(doc) * 0.5;
-        preliminary.set(doc.document_id, { doc, titleEv, semVal, lexScore, lexNorm, conceptLexScore, rawLexNorm, prelimScore, abbreviationEvidence });
+        preliminary.set(doc.document_id, { doc, titleEv, semVal, lexScore, lexNorm, conceptLexScore, rawLexNorm, prelimScore, abbreviationEvidence, dynamicDrugHit });
       }
       const prelimList = [...preliminary.values()].sort((a, b) => b.prelimScore - a.prelimScore || (a.doc.document_id < b.doc.document_id ? -1 : 1));
       const scanLimit = Number.isFinite(rerankScanLimit) ? Math.max(1, Math.trunc(rerankScanLimit)) : 48;
@@ -933,7 +1194,22 @@ export class SearchEngine {
       }
       if (!conceptMode) {
         for (const item of prelimList) {
-          if (item.titleEv.matchedTokens > 0 || item.abbreviationEvidence) scanMap.set(item.doc.document_id, item.doc);
+          if (item.titleEv.matchedTokens > 0 || item.abbreviationEvidence || item.dynamicDrugHit) scanMap.set(item.doc.document_id, item.doc);
+        }
+      }
+      if (comparativeMixedDrugs) {
+        for (const item of prelimList.slice(0, 80)) {
+          if ((this.docMeta.get(item.doc.document_id)?.aliasGroups || []).some((group) => drugGroups.includes(group))) {
+            scanMap.set(item.doc.document_id, item.doc);
+          }
+        }
+      }
+      if (hasDynamicDrugEntity) {
+        for (const docId of drugAliasDocIds) {
+          const docIdx = this.docIndexById.get(docId);
+          if (docIdx === undefined || !allowedDocIndices.has(docIdx)) continue;
+          const doc = this.docById.get(docId);
+          if (doc) scanMap.set(docId, doc);
         }
       }
       const scanDocs = [...scanMap.values()];
@@ -955,6 +1231,70 @@ export class SearchEngine {
         // so skip the legacy focus chunk/description tokenization entirely.
         const descEv = conceptMode ? { fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] } : focusMatcher.scoreText(String(doc.description ?? ''));
         const chunkTexts = chunkTextsById.get(doc.document_id) || [];
+        let entityMention = false;
+        let entityTags = [];
+        let contextNeedsChunkConfirmation = false;
+        if (enforceDynamicEntityGuard) {
+          const isMatchedDictionaryDoc = drugAliasMatches.has(doc.document_id);
+          const curatedDocMatch = comparativeMixedDrugs
+            && (this.docMeta.get(doc.document_id)?.aliasGroups || []).some((group) => drugGroups.includes(group));
+          if (isMatchedDictionaryDoc) {
+            entityMention = true;
+            if (comparativeEntityMode) {
+              const matchedEntity = drugEntities.find((entity) => entity.document_id === doc.document_id);
+              if (matchedEntity) entityTags.push(`dyn:${matchedEntity.entity_id}`);
+            }
+          } else {
+            const primaryText = [doc.title, doc.description, doc.trial?.studyTitle, doc.source_id].filter(Boolean).join('\n');
+            const primaryEntities = drugEntities.filter((entity) => textMentionsAnyAlias(primaryText, entity.aliases, drugIndexLocale, { tokenFallback: false }));
+            const mentionText = [doc.title, doc.description, ...chunkTexts].filter(Boolean).join('\n');
+            const mentionEntities = drugEntities.filter((entity) => textMentionsAnyAlias(mentionText, entity.aliases, drugIndexLocale, { tokenFallback: false }));
+            entityMention = mentionEntities.length > 0 || curatedDocMatch;
+            if (!entityMention) continue;
+            const requiresPrimaryMention = doc.source_type === 'clinical_trial'
+              || externalDrugContext
+              || policy.reason === 'research_news'
+              || policy.reason === 'clinical_trial_search'
+              || policy.reason === 'country_clinical_research'
+              || policy.reason === 'drug_treatment';
+            if (requiresPrimaryMention && primaryEntities.length === 0 && !curatedDocMatch) {
+              // External context queries may be answered by a published passage
+              // whose drug alias is only in the body (e.g. a Dictionary term page
+              // with a verified drug-specific example in its tail). Keep the
+              // candidate only if the clause-level context matcher confirms a
+              // drug + agency/topic relation in that passage.
+              const genericDictionaryForAgencyQuery = doc.source_type === 'dictionary' && queryContext.regulators.length > 0;
+              if (contextActive && mentionEntities.length > 0 && !Array.isArray(policy.sourceTypes) && !genericDictionaryForAgencyQuery) {
+                contextNeedsChunkConfirmation = true;
+              } else {
+                continue;
+              }
+            }
+            if (comparativeEntityMode) {
+              const activeEntities = requiresPrimaryMention && !curatedDocMatch ? primaryEntities : mentionEntities;
+              for (const entity of activeEntities) entityTags.push(`dyn:${entity.entity_id}`);
+            }
+          }
+          if (comparativeEntityMode && curatedDocMatch) {
+            const groups = this.docMeta.get(doc.document_id)?.aliasGroups || [];
+            for (const group of drugGroups) if (groups.includes(group)) entityTags.push(`cur:${group}`);
+          }
+          entityTags = [...new Set(entityTags)];
+        }
+        let contextInfo = null;
+        if (contextActive) {
+          contextInfo = evaluateDocumentContext({
+            doc,
+            chunkTexts,
+            queryContext,
+            aliases: drugEntities.flatMap((entity) => entity.aliases || []),
+            drugGroupIds: drugGroups,
+            locale,
+          });
+          if (contextInfo.ok) contextInfoById.set(doc.document_id, contextInfo);
+        }
+        if (contextNeedsChunkConfirmation && !contextInfo?.ok) continue;
+        const contextOk = !contextActive || Boolean(contextInfo?.ok);
         let chunkEv = { fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] };
         if (!conceptMode && queryFocus.hasFocus && chunkTexts.length > 0) {
           for (const text of chunkTexts) {
@@ -978,6 +1318,7 @@ export class SearchEngine {
           }
           focusScore = Math.max(0, Math.min(0.96, focusScore));
           if (abbreviationEvidence) focusScore = Math.max(focusScore, 0.9);
+          if (hasDynamicDrugEntity && entityMention) focusScore = Math.max(focusScore, 0.78);
         }
         let conceptFamilies = [];
         let conceptBest = 0;
@@ -1011,18 +1352,31 @@ export class SearchEngine {
         const abbreviationWeight = abbreviationEvidence
           ? (abbreviationEvidence.direction === 'abbreviation' ? abbreviationBoost : abbreviationExpansionBoost)
           : 0;
+        const dynamicDrugWeight = entityMention
+          ? (allowDrugDictionaryBoost && drugAliasMatches.has(doc.document_id) ? (drugEntityDictionaryBoost ?? 0.32) : (drugAliasBoost ?? 0.12))
+          : 0;
+        const contextWeight = contextActive && contextInfo?.ok
+          ? (externalContextWeight ?? 0.25) * contextInfo.score
+          : 0;
         const score = semanticWeightRerank * (semVal ?? 0)
           + lexicalWeightRerank * lexNorm
           + focusWeightRerank * focusScore
           + contextWeightRerank * contextCoverage
           + typeBoostFor(doc)
           + abbreviationWeight
+          + dynamicDrugWeight
+          + contextWeight
           + exactTier * 0.5;
+        const contextDirect = contextActive && Boolean(contextInfo?.ok);
         const hasFocusEvidence = abbreviationEvidence
           ? true
-          : (conceptMode
-            ? conceptFamilies.some((f) => f.hit)
-            : titleEv.matchedTokens > 0 || descEv.matchedTokens > 0 || chunkEv.matchedTokens > 0);
+          : (hasDynamicDrugEntity && entityMention)
+            ? true
+            : contextDirect
+              ? true
+              : (conceptMode
+                ? conceptFamilies.some((f) => f.hit)
+                : titleEv.matchedTokens > 0 || descEv.matchedTokens > 0 || chunkEv.matchedTokens > 0);
         const conceptDirect = conceptMode && conceptBest >= conceptMinEvidence
           && (conceptTitleHit || conceptDescHit || conceptChunkHit);
         const titleCoverage = queryFocus.focusTokens.length > 0
@@ -1030,9 +1384,13 @@ export class SearchEngine {
           : 0;
         const directBase = abbreviationEvidence
           ? true
-          : (conceptMode ? conceptDirect
-            : (exactTier > 0 || titleEv.fraction >= 0.5 || titleEv.phraseHit
-              || (doc.source_type === 'article' && titleCoverage >= 0.5)));
+          : (hasDynamicDrugEntity && entityMention)
+            ? true
+            : contextDirect
+              ? true
+              : (conceptMode ? conceptDirect
+                : (exactTier > 0 || titleEv.fraction >= 0.5 || titleEv.phraseHit
+                  || (doc.source_type === 'article' && titleCoverage >= 0.5)));
         const articleChunkDirect = conceptMode
           ? doc.source_type === 'article' && conceptChunkHit && conceptBest >= conceptMinEvidence
           : doc.source_type === 'article' && chunkEv.fraction >= 0.5;
@@ -1047,6 +1405,8 @@ export class SearchEngine {
         scored.push({
           id: doc.document_id, doc, score, focusScore, exactTier,
           titleEv, descEv, chunkEv, hasFocusEvidence, directBase, articleChunkDirect, semVal, abbreviationEvidence,
+          entityMention, entityTags, dynamicDrugWeight,
+          contextOk, contextInfo,
           semanticPass: semanticOk || lexicalOk, lexicalOk,
           conceptFamilies, conceptBest, conceptTitleHit, conceptDescHit, conceptChunkHit, conceptDirect,
           rawLexNorm: item.rawLexNorm, effectiveLexNorm: lexNorm, conceptLexScore,
@@ -1058,6 +1418,8 @@ export class SearchEngine {
       const hasDirectWithEvidence = queryFocus.hasFocus && anyFocusEvidence
         && scored.some((s) => s.hasFocusEvidence && isDirectCandidate(s));
       const eligible = scored.filter((s) => {
+        if (contextActive && !s.contextOk) return false;
+        if (enforceDynamicEntityGuard) return s.entityMention;
         if (conceptMode) {
           return s.conceptDirect && s.conceptBest >= conceptMinEvidence
             && (s.semanticPass || s.conceptBest >= 0.5);
@@ -1076,7 +1438,7 @@ export class SearchEngine {
         && baseQuery.tokens.length <= (shortEntityMaxTokens ?? 2)
         && !/[?¿؟？]/u.test(query);
       let kept = eligible;
-      if (kept.length > 0 && !hasIdentifierFilter && !conceptMode) {
+      if (kept.length > 0 && !hasIdentifierFilter && !conceptMode && !skipEntityGuardForUnknownComparison) {
         const topScore = Math.max(...kept.map((s) => s.score));
         if (chronologicalNews) {
           const floor = topScore * Math.min(relativeGap ?? 0.55, 0.72);
@@ -1173,6 +1535,38 @@ export class SearchEngine {
         });
         kept = selected.slice(0, 5);
       }
+      if (comparativeEntityMode && kept.length > 0) {
+        const compareKeys = [];
+        for (const entity of drugEntities) compareKeys.push(`dyn:${entity.entity_id}`);
+        for (const group of drugGroups) compareKeys.push(`cur:${group}`);
+        const sortByScoreThenDate = (a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          const da = verifiedDocDateMs(a.doc);
+          const db = verifiedDocDateMs(b.doc);
+          if (da !== null && db !== null && da !== db) return db - da;
+          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+        };
+        const selected = [];
+        const addSelected = (item) => { if (item && !selected.some((s) => s.id === item.id)) selected.push(item); };
+        for (const key of compareKeys) {
+          const candidatesWithKey = kept.filter((s) => (s.entityTags || []).includes(key));
+          if (candidatesWithKey.length > 0) {
+            addSelected(candidatesWithKey.sort(sortByScoreThenDate)[0]);
+            continue;
+          }
+          const poolWithKey = scored
+            .filter((s) => (s.entityTags || []).includes(key))
+            .sort(sortByScoreThenDate);
+          if (poolWithKey.length > 0) addSelected(poolWithKey[0]);
+        }
+        if (selected.length === 0) addSelected(kept[0]);
+        const remainingSlots = Math.max(0, effectiveLimit - selected.length);
+        const extras = kept
+          .filter((s) => !selected.some((x) => x.id === s.id))
+          .sort(sortByScoreThenDate)
+          .slice(0, remainingSlots);
+        kept = [...selected, ...extras].sort(sortByScoreThenDate).slice(0, effectiveLimit);
+      }
       const preLimitTop = kept.slice(0, 30).map((s) => ({
         id: s.id, score: +s.score.toFixed(4), focus: +s.focusScore.toFixed(3),
         title_focus: +s.titleEv.fraction.toFixed(3), description_focus: +s.descEv.fraction.toFixed(3),
@@ -1180,8 +1574,13 @@ export class SearchEngine {
         concept: conceptMode ? +s.conceptBest.toFixed(3) : undefined,
         phrase: Boolean(s.titleEv.phraseHit), direct: s.directBase || s.articleChunkDirect,
         abbreviation: s.abbreviationEvidence ? `${s.abbreviationEvidence.direction}:${s.abbreviationEvidence.key}` : undefined,
+        context: s.contextInfo ? {
+          ok: s.contextInfo.ok, score: +s.contextInfo.score.toFixed(3),
+          primary: s.contextInfo.primaryMatch, evidence: s.contextInfo.evidence,
+          passage: s.contextInfo.passage ? s.contextInfo.passage.slice(0, 180) : null,
+        } : undefined,
       }));
-      if (!conceptMode) {
+      if (!conceptMode && !comparativeEntityMode && !skipEntityGuardForUnknownComparison) {
         if (definitionIntent && kept.length > 1) {
           kept = kept.slice(0, 1);
         } else if (!chronologicalNews && !hasIdentifierFilter && queryFocus.hasFocus
@@ -1214,6 +1613,7 @@ export class SearchEngine {
           focus_weights: Object.fromEntries(focusTokenWeights),
           any_focus_evidence: anyFocusEvidence,
           scored_count: scored.length,
+          eligible_count: eligible.length,
           kept_count: kept.length,
           pre_limit_top: preLimitTop,
           top: finalRanked.slice(0, 10).map((r) => ({
@@ -1264,33 +1664,51 @@ export class SearchEngine {
       if (doc.modified_at || doc.published_at) result.updatedAt = doc.modified_at || doc.published_at;
       if (doc.nct_ids && doc.nct_ids.length > 0) result.nctIds = doc.nct_ids;
       // Phase 9: safe answer passage from all verified chunks of this source.
-      // Chronological news / verified country trial lists are multi-card
-      // listings, not a single direct answer; skip passage selection there.
-      if (this.excerpts && semanticUsed && !chronologicalNews && !verifiedCountryTrialListing) {
-        const chunkTexts = chunkTextsById.get(doc.document_id) || [];
-        if (chunkTexts.length > 0) {
-          const abbreviationEvidence = abbreviationMatches.get(doc.document_id) || null;
-          let excerptFocus = queryFocus;
-          if (abbreviationEvidence?.direction === 'expansion' && abbreviationEvidence.abbreviation) {
-            const abbreviationToken = foldToken(abbreviationEvidence.abbreviation);
-            if (abbreviationToken && !queryFocus.focusTokens.includes(abbreviationToken)) {
-              const focusTokens = [...queryFocus.focusTokens, abbreviationToken];
-              excerptFocus = {
-                ...queryFocus,
-                focusTokens,
-                allTokens: [...new Set([...queryFocus.allTokens, abbreviationToken])],
-                hasFocus: true,
-              };
+      // Verified country trial lists are multi-card listings, not a single
+      // direct answer. Chronological news skips excerpts except drug-specific
+      // external-context queries, where the verified context passage is shown.
+      // Personalized medical-advice queries suppress excerpts entirely so no
+      // source sentence can read as personal suitability or dose advice.
+      const suppressAdviceExcerpt = notices.includes('medical_advice');
+      if (this.excerpts && semanticUsed && !verifiedCountryTrialListing && !suppressAdviceExcerpt
+        && (!chronologicalNews || contextActive)) {
+        if (contextActive) {
+          const contextInfo = contextInfoById.get(doc.document_id);
+          if (contextInfo?.passage) result.excerpt = contextInfo.passage;
+        } else {
+          const chunkTexts = chunkTextsById.get(doc.document_id) || [];
+          if (chunkTexts.length > 0) {
+            const abbreviationEvidence = abbreviationMatches.get(doc.document_id) || null;
+            let excerptFocus = drugExcerptAliasTokens.length > 0
+              ? { hasFocus: true, focusTokens: drugExcerptAliasTokens, allTokens: drugExcerptAliasTokens, phrases: [] }
+              : queryFocus;
+            if (abbreviationEvidence?.direction === 'expansion' && abbreviationEvidence.abbreviation) {
+              const abbreviationToken = foldToken(abbreviationEvidence.abbreviation);
+              if (abbreviationToken && !excerptFocus.focusTokens.includes(abbreviationToken)) {
+                const focusTokens = [...excerptFocus.focusTokens, abbreviationToken];
+                excerptFocus = {
+                  ...excerptFocus,
+                  focusTokens,
+                  allTokens: [...new Set([...excerptFocus.allTokens, abbreviationToken])],
+                  hasFocus: true,
+                };
+              }
             }
+            const excerptIntent = questionIntent === 'general' && hasDynamicDrugEntity && doc.source_type === 'dictionary'
+              ? 'definition'
+              : questionIntent;
+            const excerpt = selectAnswerPassage(chunkTexts, excerptFocus, {
+              locale,
+              tokenWeights: focusTokenWeights,
+              medicalContext: doc.source_type === 'dictionary' ? dictionaryMedicalContext : medicalContext,
+              definitionQuery: definitionIntent,
+              fallbackTokens: baseQuery.tokens,
+              intent: excerptIntent,
+              brandAliases: drugEntities.flatMap((entity) => entity.brandAliases || []),
+              genericAliases: drugEntities.flatMap((entity) => entity.genericAliases || []),
+            });
+            if (excerpt) result.excerpt = excerpt;
           }
-          const excerpt = selectAnswerPassage(chunkTexts, excerptFocus, {
-            locale,
-            tokenWeights: focusTokenWeights,
-            medicalContext: doc.source_type === 'dictionary' ? dictionaryMedicalContext : medicalContext,
-            definitionQuery: definitionIntent,
-            fallbackTokens: baseQuery.tokens,
-          });
-          if (excerpt) result.excerpt = excerpt;
         }
       }
       // Phase 4 app integration fields (only from published, verified source metadata).

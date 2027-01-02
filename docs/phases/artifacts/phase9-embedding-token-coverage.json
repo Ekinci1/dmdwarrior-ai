@@ -1,0 +1,271 @@
+{
+  "generatedAt": "2027-01-02T11:14:09.574Z",
+  "scope": "Pre-deployment embedding token coverage check on full-coverage snapshot (local, offline)",
+  "summary": {
+    "model": "Xenova/multilingual-e5-small",
+    "max_tokens_limit": 512,
+    "snapshot": "full-coverage-v1",
+    "chunks_checked": 84307,
+    "max_input_tokens": 372,
+    "max_chunk_only_tokens": 333,
+    "chunks_over_limit": 0,
+    "all_within_limit": true,
+    "tokenization_includes_e5_prefix_and_special_tokens": true,
+    "per_locale": {
+      "ar": {
+        "chunks": 7245,
+        "max_tokens": 363,
+        "max_chunk_only_tokens": 329,
+        "over_limit": 0,
+        "avg_tokens": 194.88
+      },
+      "de": {
+        "chunks": 9387,
+        "max_tokens": 360,
+        "max_chunk_only_tokens": 317,
+        "over_limit": 0,
+        "avg_tokens": 151.4
+      },
+      "en": {
+        "chunks": 8092,
+        "max_tokens": 369,
+        "max_chunk_only_tokens": 333,
+        "over_limit": 0,
+        "avg_tokens": 142.11
+      },
+      "es": {
+        "chunks": 9539,
+        "max_tokens": 370,
+        "max_chunk_only_tokens": 333,
+        "over_limit": 0,
+        "avg_tokens": 147.25
+      },
+      "fr": {
+        "chunks": 9801,
+        "max_tokens": 371,
+        "max_chunk_only_tokens": 331,
+        "over_limit": 0,
+        "avg_tokens": 164.18
+      },
+      "hi": {
+        "chunks": 8661,
+        "max_tokens": 372,
+        "max_chunk_only_tokens": 328,
+        "over_limit": 0,
+        "avg_tokens": 178.23
+      },
+      "pt": {
+        "chunks": 9063,
+        "max_tokens": 362,
+        "max_chunk_only_tokens": 326,
+        "over_limit": 0,
+        "avg_tokens": 151.76
+      },
+      "ru": {
+        "chunks": 9309,
+        "max_tokens": 361,
+        "max_chunk_only_tokens": 324,
+        "over_limit": 0,
+        "avg_tokens": 156.95
+      },
+      "tr": {
+        "chunks": 8675,
+        "max_tokens": 360,
+        "max_chunk_only_tokens": 325,
+        "over_limit": 0,
+        "avg_tokens": 151.89
+      },
+      "zh": {
+        "chunks": 4535,
+        "max_tokens": 345,
+        "max_chunk_only_tokens": 320,
+        "over_limit": 0,
+        "avg_tokens": 230.83
+      }
+    },
+    "longest_inputs": [
+      {
+        "tokens": 372,
+        "chunk_only_tokens": 328,
+        "locale": "hi",
+        "document_id": "article:hi:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:hi:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#5",
+        "chunk_chars": 664,
+        "title_chars": 142
+      },
+      {
+        "tokens": 371,
+        "chunk_only_tokens": 331,
+        "locale": "fr",
+        "document_id": "article:fr:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:fr:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#7",
+        "chunk_chars": 655,
+        "title_chars": 143
+      },
+      {
+        "tokens": 370,
+        "chunk_only_tokens": 333,
+        "locale": "es",
+        "document_id": "article:es:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:es:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#5",
+        "chunk_chars": 670,
+        "title_chars": 152
+      },
+      {
+        "tokens": 369,
+        "chunk_only_tokens": 333,
+        "locale": "en",
+        "document_id": "article:en:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:en:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#5",
+        "chunk_chars": 664,
+        "title_chars": 135
+      },
+      {
+        "tokens": 363,
+        "chunk_only_tokens": 329,
+        "locale": "ar",
+        "document_id": "article:ar:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:ar:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#4",
+        "chunk_chars": 678,
+        "title_chars": 100
+      },
+      {
+        "tokens": 362,
+        "chunk_only_tokens": 326,
+        "locale": "pt",
+        "document_id": "article:pt:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:pt:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#6",
+        "chunk_chars": 660,
+        "title_chars": 141
+      },
+      {
+        "tokens": 361,
+        "chunk_only_tokens": 324,
+        "locale": "ru",
+        "document_id": "article:ru:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:ru:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#6",
+        "chunk_chars": 644,
+        "title_chars": 135
+      },
+      {
+        "tokens": 360,
+        "chunk_only_tokens": 317,
+        "locale": "de",
+        "document_id": "article:de:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:de:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#7",
+        "chunk_chars": 650,
+        "title_chars": 151
+      },
+      {
+        "tokens": 360,
+        "chunk_only_tokens": 325,
+        "locale": "tr",
+        "document_id": "article:tr:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:tr:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#5",
+        "chunk_chars": 644,
+        "title_chars": 118
+      },
+      {
+        "tokens": 356,
+        "chunk_only_tokens": 312,
+        "locale": "hi",
+        "document_id": "article:hi:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:hi:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#6",
+        "chunk_chars": 626,
+        "title_chars": 142
+      },
+      {
+        "tokens": 353,
+        "chunk_only_tokens": 318,
+        "locale": "tr",
+        "document_id": "article:tr:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:tr:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#6",
+        "chunk_chars": 634,
+        "title_chars": 118
+      },
+      {
+        "tokens": 348,
+        "chunk_only_tokens": 312,
+        "locale": "en",
+        "document_id": "article:en:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:en:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#6",
+        "chunk_chars": 622,
+        "title_chars": 135
+      },
+      {
+        "tokens": 345,
+        "chunk_only_tokens": 302,
+        "locale": "de",
+        "document_id": "article:de:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:de:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#6",
+        "chunk_chars": 691,
+        "title_chars": 151
+      },
+      {
+        "tokens": 345,
+        "chunk_only_tokens": 305,
+        "locale": "fr",
+        "document_id": "article:fr:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health",
+        "chunk_id": "article:fr:turkish-dmd-patients-who-are-eligible-for-exon-51-skipping-treatment-request-their-medications-from-the-ministry-of-health#6",
+        "chunk_chars": 656,
+        "title_chars": 143
+      },
+      {
+        "tokens": 345,
+        "chunk_only_tokens": 313,
+        "locale": "zh",
+        "document_id": "article:zh:gastrostomy-tubes-in-duchenne-muscular-dystrophy",
+        "chunk_id": "article:zh:gastrostomy-tubes-in-duchenne-muscular-dystrophy#13",
+        "chunk_chars": 418,
+        "title_chars": 47
+      },
+      {
+        "tokens": 342,
+        "chunk_only_tokens": 314,
+        "locale": "hi",
+        "document_id": "article:hi:dmd-surgery-anesthesia",
+        "chunk_id": "article:hi:dmd-surgery-anesthesia#20",
+        "chunk_chars": 685,
+        "title_chars": 84
+      },
+      {
+        "tokens": 341,
+        "chunk_only_tokens": 312,
+        "locale": "zh",
+        "document_id": "article:zh:nucleotide-in-duchenne-muscular-dystrophy",
+        "chunk_id": "article:zh:nucleotide-in-duchenne-muscular-dystrophy#3",
+        "chunk_chars": 419,
+        "title_chars": 43
+      },
+      {
+        "tokens": 339,
+        "chunk_only_tokens": 315,
+        "locale": "zh",
+        "document_id": "article:zh:peak-flow-meter-in-duchenne-muscular-dystrophy",
+        "chunk_id": "article:zh:peak-flow-meter-in-duchenne-muscular-dystrophy#6",
+        "chunk_chars": 419,
+        "title_chars": 39
+      },
+      {
+        "tokens": 338,
+        "chunk_only_tokens": 306,
+        "locale": "zh",
+        "document_id": "article:zh:creatine-kinase-level-in-duchenne-muscular-dystrophy",
+        "chunk_id": "article:zh:creatine-kinase-level-in-duchenne-muscular-dystrophy#4",
+        "chunk_chars": 420,
+        "title_chars": 50
+      },
+      {
+        "tokens": 337,
+        "chunk_only_tokens": 312,
+        "locale": "zh",
+        "document_id": "article:zh:scoliosis-in-duchenne-muscular-dystrophy",
+        "chunk_id": "article:zh:scoliosis-in-duchenne-muscular-dystrophy#3",
+        "chunk_chars": 420,
+        "title_chars": 37
+      }
+    ],
+    "duration_ms": 159839,
+    "note": "Real tokenizer from local model-cache used with truncation:false; input is exactly \"passage: \" + title + \"\\n\" + chunk.text as passed to E5 embedPassages."
+  }
+}

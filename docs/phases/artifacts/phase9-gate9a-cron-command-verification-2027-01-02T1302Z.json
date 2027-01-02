@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2027-01-02T13:03:02.972Z",
+  "checkedAtUtc": "2027-01-02T13:02:14Z",
+  "scope": "Urgent read-only verification of Hostinger hPanel Cron command after schedule change; no production writes, no sync execution",
+  "observedCommand": "/opt/alt/alt-nodejs24/root/bin/node --env-file=/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/config/.env /home/u574320886/domains/ai.dmdwarrior.com/hbuilds/current/nodejs//bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+  "verdict": "INVALID — Node.js is invoked with a nonexistent app-relative shell path /home/.../current/nodejs//bin/sh as the JavaScript entrypoint. Cron will fail unless corrected before next run.",
+  "evidence": {
+    "node": "/opt/alt/alt-nodejs24/root/bin/node ELF x86-64, v24.24.0",
+    "binSh": "/bin/sh -> bash (system shell exists)",
+    "appRoot": "/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/current/nodejs (readlink resolves current -> versions/01a2d4e7-cc4f-76c0-9884-0407a1648d72)",
+    "nodeStyleTarget": "/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/current/nodejs/bin/sh does NOT exist (current/nodejs/bin directory does not exist)",
+    "nodeStyleTargetExists": false,
+    "wrapperPath": "/home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+    "wrapperType": "POSIX shell script, ASCII text executable",
+    "wrapperPermission": "-rw-r--r-- 0644 (NOT executable bit; must be invoked via /bin/sh)",
+    "wrapperSyntax": "/bin/sh -n phase9-cron.sh -> OK",
+    "wrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d (unchanged)",
+    "wrapperSelfContained": "exports DATA_DIR and MODEL_DIR; cd app root current/nodejs; exec node scripts/index/sync-live.mjs --max-pages 300 --max-duration-ms 300000 --concurrency 2 --rate-ms 350 --cron-interval-hours 4 --trigger cron >> cron.log",
+    "envFile": "/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/config/.env readable; keys include HOST,PORT,DATA_DIR,MODEL_DIR,SEARCH_MODE,TRUST_PROXY,MODEL_ENABLED,...; Node --env-file loads DATA_DIR/MODEL_DIR/HOST successfully (safe probe, no secret output)",
+    "metadata": {
+      "app_type": "express",
+      "runtime": "node",
+      "node_version": 24,
+      "entry_file": "src/server/index.js",
+      "build_id": "01a2d4e7-cc4f-76c0-9884-0407a1648d72"
+    },
+    "successfulHistory": "12:17 UTC scheduled run succeeded using the same unchanged wrapper and produced a valid sync job; therefore the previously successful Cron configuration could not have executed node against current/nodejs//bin/sh.",
+    "latestSyncJob": "sync-2027-01-02T12-17-01-699Z-oz5e.json (19 sync job files total at check)"
+  },
+  "analysis": {
+    "hostingerAutoPrepend": true,
+    "explanation": "Hostinger Node.js Cron configuration automatically prepends the Node binary and --env-file plus the application root (current/nodejs/) to the entered command. The entered command evidently begins with /bin/sh, producing /home/.../current/nodejs//bin/sh (double slash from concatenation). Node then tries to execute that nonexistent path as JavaScript.",
+    "nodeAttemptingShellAsJs": true,
+    "environmentLoading": "--env-file itself works on Node 24 and loads variables, but is irrelevant because the JavaScript entrypoint path is invalid. Wrapper also exports DATA_DIR/MODEL_DIR itself.",
+    "scheduleChangeModifiedCommand": true,
+    "scheduleChangeNote": "Previously successful 12:17 UTC run proves earlier effective command invoked the shell wrapper correctly (custom shell invocation), not node against nodejs//bin/sh. The schedule edit appears to have switched the job into / defaulted Hostinger Node.js Cron command construction, altering the effective command."
+  },
+  "correctConfiguration": {
+    "schedule": "17 * * * *",
+    "configurationType": "Custom / Shell command (NOT Node.js app entrypoint)",
+    "command": "/bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+    "notes": "Do not add node or env-file prefix. Wrapper is 0644, so invoke with /bin/sh rather than executing path directly. Wrapper already exports DATA_DIR/MODEL_DIR, cd to app root and redirects output to DATA_DIR/jobs/cron.log. Keep schedule hourly; do not create another Cron Job; preserve other Cron Jobs.",
+    "fallbackIfCustomUnavailable": "Only if hPanel offers no Custom/Shell type, Node.js type field must be a relative JS entrypoint such as scripts/index/sync-live.mjs --max-pages 300 --max-duration-ms 300000 --concurrency 2 --rate-ms 350 --cron-interval-hours 4 --trigger cron (Hostinger adds node+env-file+app root), but this bypasses wrapper logging; prefer Custom/Shell wrapper command."
+  },
+  "impact": {
+    "nextExpectedRunUtc": "2027-01-02T13:17:00Z",
+    "expectedIfUnfixed": "Cron output error (Cannot find module .../current/nodejs/bin/sh); no sync-*.json report; Gate 9A 13:17 verification fails; 13:22 automation will STOP and report.",
+    "productionModified": false,
+    "syncExecuted": false
+  }
+}

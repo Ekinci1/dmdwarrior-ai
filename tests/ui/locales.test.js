@@ -270,3 +270,12 @@ test('Phase 9 footer content is translated in all 10 locales without legacy foot
     }
   }
 });
+
+test('no_results wording is scoped to DMDWarrior sources in all 10 locales', async () => {
+  const locales = await loadLocales();
+  for (const locale of SUPPORTED_LOCALES) {
+    const data = locales[locale];
+    assert.match(data.noResultsTitle, /DMDWarrior/, `${locale}.noResultsTitle names DMDWarrior sources`);
+    assert.match(data.assistantNoResults, /DMDWarrior/, `${locale}.assistantNoResults names DMDWarrior content`);
+  }
+});

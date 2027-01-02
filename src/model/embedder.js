@@ -14,6 +14,22 @@ export const E5_MODEL_ID = 'Xenova/multilingual-e5-small';
 export const E5_DIMENSIONS = 384;
 export const E5_MAX_TOKENS = 512;
 
+/**
+ * Fail loudly instead of silently truncating an embedding input. The chunker
+ * and pre-deployment token audit guarantee every indexed passage fits within
+ * E5_MAX_TOKENS; this guard ensures future content cannot be silently cut.
+ */
+export function assertTokenLengthWithinLimit(sequenceLength, maxLength = E5_MAX_TOKENS) {
+  const len = Number(sequenceLength);
+  if (!Number.isFinite(len) || len < 1) {
+    throw new Error(`Invalid tokenized sequence length: ${sequenceLength}`);
+  }
+  if (len > maxLength) {
+    throw new Error(`Embedding input token length ${len} exceeds E5 limit ${maxLength}; refusing silent token truncation`);
+  }
+  return true;
+}
+
 /** Configure transformers.js for offline, local-only model loading. */
 export function configureLocalModelEnv(modelCacheDir) {
   const root = path.resolve(modelCacheDir);
@@ -118,9 +134,11 @@ export class E5Embedder {
   async #embedBatch(batch) {
     const inputs = await this.tokenizer(batch, {
       padding: true,
-      truncation: true,
-      max_length: this.maxLength,
+      truncation: false,
     });
+    const tokenDims = inputs.input_ids?.dims || [];
+    const tokenizedLength = tokenDims.length >= 2 ? Number(tokenDims[1]) : 0;
+    assertTokenLengthWithinLimit(tokenizedLength, this.maxLength);
     const outputs = await this.model({
       input_ids: inputs.input_ids,
       attention_mask: inputs.attention_mask,

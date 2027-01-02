@@ -14,7 +14,13 @@ import { buildInventory, summarizeInventory } from './sources/inventory.js';
 import { fetchPageOutcome } from './sources/fetch-page.js';
 import { createRateLimiter } from './sources/http.js';
 import { RecordStore, sha256Hex } from './records.js';
-import { planIndexJob, runIndexJob } from './job.js';
+import {
+  planIndexJob,
+  runIndexJob,
+  coverageExceptionReason,
+  DEFAULT_MIGRATION_MAX_PAGES,
+  MAX_MIGRATION_BLOCKED_FAILURES,
+} from './job.js';
 import { acquireLock } from './lock.js';
 import { resolveDataDir, resolveModelDir, resolveContentPaths, resolveIndexPaths } from '../config/paths.js';
 import { resolveSnapshotDir } from './snapshot.js';
@@ -24,6 +30,7 @@ import { validateSnapshotCandidate } from './snapshot-validation.js';
 import { promoteStagedSnapshot, removeStagedSnapshot, activateSnapshot } from './snapshot-writer.js';
 import { rotateFileIfNeeded, pruneJobReports, pruneSnapshots } from './log-rotation.js';
 import { E5_DIMENSIONS, E5_MODEL_ID } from '../model/embedder.js';
+import { CURRENT_CHUNKING_VERSION } from './normalize/chunk.js';
 
 function jobIdFor(now) {
   return `sync-${now.toISOString().replace(/[:.]/g, '-')}-${Math.random().toString(36).slice(2, 6)}`;
@@ -81,6 +88,95 @@ export async function readSnapshotDocuments(indexRoot) {
   return { dir: null, version: null, active: null, manifest: null, documents: null };
 }
 
+/**
+ * Compute progressive-migration progress metrics for job reports.
+ * `coverage_percentage` is the percentage of published documents that are on
+ * the current chunking version with full (>=100%) verified coverage and no
+ * truncation; it must not be reported as 100% before migration completes.
+ * @param {object} params
+ */
+export function computeMigrationProgress({
+  records,
+  migrationMaxPages = DEFAULT_MIGRATION_MAX_PAGES,
+  cronIntervalHours = 4,
+  now = new Date(),
+  failedDocuments = 0,
+  newContentWritten = 0,
+  newContentChunkingCurrent = true,
+} = {}) {
+  const list = records instanceof Map ? [...records.values()] : (Array.isArray(records) ? records : []);
+  const published = list.filter((rec) => rec && rec.status === 'published');
+  const total = published.length;
+  let legacy = 0;
+  let migratedSuccessfully = 0;
+  let totalChunks = 0;
+  let truncated = 0;
+  let coverageSum = 0;
+  let coverageCount = 0;
+  const coverageExceptions = [];
+  for (const rec of published) {
+    const chunks = Array.isArray(rec.chunks) ? rec.chunks.length : (Number.isInteger(rec.chunk_count) ? rec.chunk_count : 0);
+    totalChunks += chunks;
+    const coverage = Number.isFinite(rec.coverage_percentage) ? rec.coverage_percentage : null;
+    if (rec.chunking_version !== CURRENT_CHUNKING_VERSION) {
+      legacy++;
+      continue;
+    }
+    if (coverage !== null) {
+      coverageSum += coverage;
+      coverageCount++;
+    }
+    const exceptionReason = coverageExceptionReason(rec);
+    if (exceptionReason) {
+      if (rec.chunk_truncated === true) truncated++;
+      coverageExceptions.push({
+        document_id: rec.document_id || null,
+        reason: exceptionReason,
+        coverage_percentage: coverage,
+        chunk_truncated: rec.chunk_truncated === true,
+        truncation_reason: rec.truncation_reason ?? null,
+        chunk_count: chunks,
+      });
+    } else {
+      migratedSuccessfully++;
+    }
+  }
+  coverageExceptions.sort((a, b) => String(a.document_id).localeCompare(String(b.document_id)));
+  const remaining = legacy;
+  const unresolved = legacy + coverageExceptions.length;
+  const interval = Number.isFinite(cronIntervalHours) && cronIntervalHours > 0 ? cronIntervalHours : 4;
+  const limit = Math.max(1, Math.trunc(Number(migrationMaxPages) || DEFAULT_MIGRATION_MAX_PAGES));
+  const estimatedRuns = remaining > 0 ? Math.ceil(remaining / limit) : 0;
+  const baseDate = now instanceof Date ? now : new Date(now);
+  const baseMs = Number.isFinite(baseDate.getTime()) ? baseDate.getTime() : Date.now();
+  const estimatedCompletion = new Date(baseMs + estimatedRuns * interval * 3_600_000);
+  const failedCount = Math.max(0, Math.trunc(Number(failedDocuments) || 0));
+  return {
+    chunking_version: CURRENT_CHUNKING_VERSION,
+    total_documents: total,
+    migrated_documents: migratedSuccessfully,
+    remaining_legacy_documents: remaining,
+    unresolved_documents: unresolved,
+    migration_percentage: total > 0 ? Number(((migratedSuccessfully / total) * 100).toFixed(2)) : 100,
+    total_chunks: totalChunks,
+    fully_covered_documents: migratedSuccessfully,
+    coverage_exception_documents: coverageExceptions.length,
+    coverage_exceptions: coverageExceptions,
+    truncated_documents: truncated,
+    failed_documents: failedCount,
+    coverage_percentage: total > 0 ? Number(((migratedSuccessfully / total) * 100).toFixed(2)) : 100,
+    coverage_percentage_current_documents: coverageCount > 0 ? Number((coverageSum / coverageCount).toFixed(2)) : null,
+    blocking_coverage_exceptions: coverageExceptions.length,
+    coverage_gate_ready: remaining === 0 && coverageExceptions.length === 0 && truncated === 0 && failedCount === 0,
+    migration_batch_limit: limit,
+    cron_interval_hours: interval,
+    estimated_remaining_runs: estimatedRuns,
+    estimated_completion_date: remaining > 0 ? estimatedCompletion.toISOString() : new Date(baseMs).toISOString(),
+    new_content_written_documents: Math.max(0, Math.trunc(Number(newContentWritten) || 0)),
+    new_content_chunking_current: Boolean(newContentChunkingCurrent),
+  };
+}
+
 function summarizePublishedRecords(records) {
   const byLocale = {};
   const byType = {};
@@ -115,6 +211,8 @@ export async function runLiveSync({
   reconcileAfterHours = 168,
   cronIntervalHours = 4,
   unknownLastmodRefreshHours = 24,
+  migrationMaxPages = DEFAULT_MIGRATION_MAX_PAGES,
+  maxMigrationBlockedFailures = MAX_MIGRATION_BLOCKED_FAILURES,
   allowLargeRemoval = false,
   keepSnapshots = 5,
   forceRebuild = false,
@@ -171,6 +269,9 @@ export async function runLiveSync({
     lock: { acquired: false, path: null },
     plan: null,
     reconcile: null,
+    migration: null,
+    migration_progress: null,
+    migration_halted: null,
     batch: { max_pages: maxPages, processed: 0, deferred: 0, duration_limit_reached: false },
     counters: { added: 0, updated: 0, removed: 0, unchanged: 0, kept: 0, skipped_unchanged: 0, failed: 0, failed_transient: 0, failed_blocked: 0 },
     failures: [],
@@ -372,6 +473,7 @@ export async function runLiveSync({
       now: nowFn(),
       unknownLastmodRefreshHours,
       reconcileAfterHours,
+      migrationMaxPages,
     });
     report.plan = plan.summary;
     report.reconcile = {
@@ -389,6 +491,12 @@ export async function runLiveSync({
       report.batch.processed = 0;
       report.batch.deferred = plan.summary.deferred;
       report.counts = summarizePublishedRecords(recordsBefore);
+      report.migration_progress = computeMigrationProgress({
+        records: recordsBefore,
+        migrationMaxPages,
+        cronIntervalHours,
+        now: nowFn(),
+      });
       report.notes.push('Dry-run: no records, inventory, pending state, snapshot or job files were written.');
       return await finalize();
     }
@@ -419,6 +527,8 @@ export async function runLiveSync({
         signal: controller.signal,
         concurrency,
         jobId,
+        migrationMaxPages,
+        maxMigrationBlockedFailures,
       });
     } catch (err) {
       report.status = 'failed';
@@ -430,6 +540,21 @@ export async function runLiveSync({
       if (deadlineTimer) { clearTimeout(deadlineTimer); deadlineTimer = null; }
     }
     report.plan = jobResult.planned;
+    report.migration = {
+      chunking_version: CURRENT_CHUNKING_VERSION,
+      planned_upgrades: jobResult.planned?.reasons?.['refresh:chunking_version_upgrade'] || 0,
+      executed_upgrades_planned: Math.max(0, (jobResult.planned?.reasons?.['refresh:chunking_version_upgrade'] || 0)
+        - (jobResult.planned?.migration_batch_deferred || 0)),
+      batch_limit: jobResult.planned?.migration_batch_limit || migrationMaxPages,
+      batch_deferred_upgrades: jobResult.planned?.migration_batch_deferred || 0,
+      deferred_upgrades: jobResult.deferred || 0,
+    };
+    if (jobResult.migration_halted) {
+      report.migration_halted = {
+        reason: jobResult.migration_halted_reason || 'repeated_blocked_fetches',
+        failed_blocked: jobResult.counters?.failed_blocked ?? 0,
+      };
+    }
     report.reconcile = {
       ...(jobResult.reconcile || report.reconcile || {}),
       capacity: report.reconcile?.capacity || computeReconcileCapacity({
@@ -454,6 +579,52 @@ export async function runLiveSync({
     report.pending.after = pendingAfterJob;
     await writePendingState(contentPaths.pendingPath, pendingAfterJob, { now: nowFn(), activeVersion: activeInfo.version });
     report.counts = summarizePublishedRecords(recordsAfterJob);
+
+    const failedDocumentIds = new Set((jobResult.failures || []).map((f) => f.document_id).filter(Boolean));
+    const changedPublished = [...recordsAfterJob.values()].filter((after) => {
+      if (!after || after.status !== 'published') return false;
+      const before = recordsBefore.get(after.document_id);
+      return !before
+        || before.content_hash !== after.content_hash
+        || before.last_fetched_at !== after.last_fetched_at
+        || before.chunking_version !== after.chunking_version;
+    });
+    let upgradedRecords = 0;
+    for (const [docId, after] of recordsAfterJob.entries()) {
+      if (!after || after.status !== 'published') continue;
+      const before = recordsBefore.get(docId);
+      if (before && before.status === 'published'
+        && before.chunking_version !== CURRENT_CHUNKING_VERSION
+        && after.chunking_version === CURRENT_CHUNKING_VERSION) upgradedRecords++;
+    }
+    const newContentChunkingCurrent = changedPublished.every((rec) => rec.chunking_version === CURRENT_CHUNKING_VERSION);
+    report.migration = {
+      ...(report.migration || {
+        chunking_version: CURRENT_CHUNKING_VERSION,
+        planned_upgrades: 0,
+        deferred_upgrades: 0,
+        batch_limit: migrationMaxPages,
+      }),
+      upgraded_records: upgradedRecords,
+      remaining_legacy_records: computeMigrationProgress({ records: recordsAfterJob, migrationMaxPages, cronIntervalHours, now: nowFn() }).remaining_legacy_documents,
+    };
+    report.migration_progress = computeMigrationProgress({
+      records: recordsAfterJob,
+      migrationMaxPages,
+      cronIntervalHours,
+      now: nowFn(),
+      failedDocuments: failedDocumentIds.size,
+      newContentWritten: changedPublished.length,
+      newContentChunkingCurrent,
+    });
+
+    if (jobResult.migration_halted) {
+      report.status = 'failed';
+      report.error_class = 'migration_halted_repeated_blocked';
+      report.notes.push('Migration halted safely after repeated blocked page fetches; durable records and pending state are retained and the active snapshot is unchanged.');
+      exitCode = 1;
+      return await finalize();
+    }
 
     const snapshotNeeded = pendingAfterJob.total > 0 || forceRebuild;
     report.snapshot.needed = snapshotNeeded;
@@ -515,6 +686,10 @@ export async function runLiveSync({
     report.snapshot.documents = build.documentsCount;
     report.snapshot.chunks = build.chunksCount;
     report.snapshot.metrics = build.metrics;
+    const snapshotFilesMeta = build.manifest?.files || build.files || {};
+    const snapshotBytes = Object.values(snapshotFilesMeta).reduce((sum, f) => sum + (Number(f?.bytes) || 0), 0);
+    report.snapshot.bytes = snapshotBytes;
+    report.snapshot.mb = Number((snapshotBytes / 1048576).toFixed(2));
 
     // ---- Validation (before promotion/activation) ----
     const validation = await validateSnapshotCandidate({
@@ -579,6 +754,15 @@ export async function runLiveSync({
         activeVersion: newActiveInfo.version,
       });
       report.counts = summarizePublishedRecords(recordsFinal);
+      report.migration_progress = computeMigrationProgress({
+        records: recordsFinal,
+        migrationMaxPages,
+        cronIntervalHours,
+        now: nowFn(),
+        failedDocuments: failedDocumentIds.size,
+        newContentWritten: changedPublished.length,
+        newContentChunkingCurrent,
+      });
       // Retention while still holding the index ops lock.
       const activeName = version;
       let lastGoodName = null;

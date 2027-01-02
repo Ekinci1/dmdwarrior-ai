@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:41:49.943Z",
+  "generatedAt": "2027-01-02T11:21:51.940Z",
   "indexVersion": "phase9-relevance-local-v1",
   "modelReady": true,
   "summary": {
@@ -15,7 +15,7 @@
       "lang": "en",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14383,
+      "bytes": 14377,
       "title": "Duchenne Muscular Dystrophy AI Assistant | DMDWarrior",
       "description": "Free AI assistant for Duchenne muscular dystrophy (DMD). Explore articles, clinical trials, a dictionary and the exon deletion tool in 10 languages.",
       "h1": "AI-Powered Duchenne Information Assistant",
@@ -28,7 +28,7 @@
       "lang": "tr",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14642,
+      "bytes": 14635,
       "title": "Duchenne Musküler Distrofi: Yapay Zekâ Asistanı | DMDWarrior",
       "description": "Duchenne musküler distrofi (DMD) için ücretsiz yapay zekâ asistanı. 10 dilde makaleleri, klinik araştırmaları, sözlüğü ve ekzon delesyon aracını keşfedin.",
       "h1": "Yapay Zekâ Destekli Duchenne Bilgi Asistanı",
@@ -41,7 +41,7 @@
       "lang": "zh-Hans",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14418,
+      "bytes": 14412,
       "title": "杜氏肌营养不良（DMD）AI助手 | DMDWarrior",
       "description": "免费的杜氏肌营养不良（DMD）AI信息助手。支持10种语言，查找相关文章、临床试验、医学术语及外显子缺失分析工具。",
       "h1": "AI 驱动的杜氏肌营养不良信息助手",
@@ -54,7 +54,7 @@
       "lang": "hi",
       "dir": "ltr",
       "http": 200,
-      "bytes": 16965,
+      "bytes": 16958,
       "title": "ड्यूशेन मस्कुलर डिस्ट्रॉफी AI सहायक | DMDWarrior",
       "description": "ड्यूशेन मस्कुलर डिस्ट्रॉफी (DMD) के लिए मुफ़्त AI सहायक। 10 भाषाओं में लेख, क्लिनिकल ट्रायल, शब्दकोश और एक्सॉन डिलीशन टूल खोजें।",
       "h1": "AI-संचालित ड्यूशेन जानकारी सहायक",
@@ -67,7 +67,7 @@
       "lang": "es",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14677,
+      "bytes": 14673,
       "title": "Asistente de IA: distrofia muscular de Duchenne | DMDWarrior",
       "description": "IA gratuita para la distrofia muscular de Duchenne (DMD). Artículos, ensayos clínicos, diccionario y herramienta de deleción de exones en 10 idiomas.",
       "h1": "Asistente de información sobre Duchenne impulsado por IA",
@@ -80,7 +80,7 @@
       "lang": "fr",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14819,
+      "bytes": 14803,
       "title": "Assistant IA – Dystrophie musculaire de Duchenne | DMDWarrior",
       "description": "Assistant IA gratuit pour la dystrophie musculaire de Duchenne (DMD). Articles, essais cliniques, dictionnaire et outil de délétion d’exons en 10 langues.",
       "h1": "Assistant d'information sur Duchenne propulsé par l'IA",
@@ -93,7 +93,7 @@
       "lang": "de",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14562,
+      "bytes": 14556,
       "title": "KI-Assistent für Duchenne-Muskeldystrophie | DMDWarrior",
       "description": "Kostenloser KI-Assistent für Duchenne-Muskeldystrophie (DMD). Artikel, klinische Studien, Wörterbuch und Exon-Deletions-Tool in 10 Sprachen.",
       "h1": "KI-gestützter Duchenne-Informationsassistent",
@@ -106,7 +106,7 @@
       "lang": "pt-BR",
       "dir": "ltr",
       "http": 200,
-      "bytes": 14702,
+      "bytes": 14697,
       "title": "Assistente de IA: distrofia muscular de Duchenne | DMDWarrior",
       "description": "IA gratuita para distrofia muscular de Duchenne (DMD). Explore artigos, ensaios clínicos, dicionário e ferramenta de deleção de éxons em 10 idiomas.",
       "h1": "Assistente de informações sobre Duchenne com tecnologia de IA",
@@ -119,7 +119,7 @@
       "lang": "ru",
       "dir": "ltr",
       "http": 200,
-      "bytes": 16282,
+      "bytes": 16267,
       "title": "ИИ-ассистент по миодистрофии Дюшенна | DMDWarrior",
       "description": "Бесплатный ИИ-ассистент по миодистрофии Дюшенна (ДМД). Статьи, клинические исследования, словарь и инструмент анализа делеций экзонов на 10 языках.",
       "h1": "ИИ-ассистент по информации о Дюшенне",
@@ -132,7 +132,7 @@
       "lang": "ar",
       "dir": "rtl",
       "http": 200,
-      "bytes": 15661,
+      "bytes": 15650,
       "title": "مساعد الذكاء الاصطناعي للحثل العضلي الدوشيني | DMDWarrior",
       "description": "مساعد ذكاء اصطناعي مجاني للحثل العضلي الدوشيني (DMD). استكشف المقالات والتجارب السريرية والقاموس وأداة تحليل حذف الإكسونات بـ10 لغات.",
       "h1": "مساعد معلومات دوشين المدعوم بالذكاء الاصطناعي",
@@ -148,29 +148,29 @@
   "performance": {
     "landingRequests": {
       "count": 30,
-      "p50Ms": 15.4,
-      "p95Ms": 17.4,
-      "maxMs": 18.9
+      "p50Ms": 14.2,
+      "p95Ms": 17.3,
+      "maxMs": 19.3
     },
     "apiRequests": {
       "count": 10,
-      "p50Ms": 19.1,
-      "p95Ms": 33.2,
-      "maxMs": 33.2
+      "p50Ms": 17.1,
+      "p95Ms": 31.1,
+      "maxMs": 31.1
     },
     "cpu": {
-      "userMs": 1891,
+      "userMs": 1985,
       "systemMs": 0,
-      "wallMs": 670
+      "wallMs": 575
     },
     "memory": {
-      "rssMB": 721.4,
-      "heapUsedMB": 188.6,
-      "maxRssMB": 721.4
+      "rssMB": 738.3,
+      "heapUsedMB": 219.8,
+      "maxRssMB": 738.3
     },
     "ssrHtml": {
-      "rawBytes": 14383,
-      "gzipBytes": 4095
+      "rawBytes": 14377,
+      "gzipBytes": 4091
     },
     "assets": [
       {
@@ -200,8 +200,8 @@
       },
       {
         "route": "/ui/locales/en.json",
-        "rawBytes": 7783,
-        "gzipBytes": 2832
+        "rawBytes": 7799,
+        "gzipBytes": 2833
       },
       {
         "route": "/embed/loader.js",
@@ -1263,20 +1263,20 @@
       "ok": true,
       "detail": {
         "ssr": {
-          "rawBytes": 14383,
-          "gzipBytes": 4095
+          "rawBytes": 14377,
+          "gzipBytes": 4091
         },
         "landing": {
           "count": 30,
-          "p50Ms": 15.4,
-          "p95Ms": 17.4,
-          "maxMs": 18.9
+          "p50Ms": 14.2,
+          "p95Ms": 17.3,
+          "maxMs": 19.3
         },
         "api": {
           "count": 10,
-          "p50Ms": 19.1,
-          "p95Ms": 33.2,
-          "maxMs": 33.2
+          "p50Ms": 17.1,
+          "p95Ms": 31.1,
+          "maxMs": 31.1
         }
       }
     }

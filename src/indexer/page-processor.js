@@ -10,11 +10,26 @@ import {
   extractMetadata,
   summarizeText,
 } from './normalize/html.js';
-import { chunkText } from './normalize/chunk.js';
+import {
+  CHUNKING_VERSION,
+  chunkTextFull,
+  cleanMainTextForIndexing,
+  maxCharsForLocale,
+} from './normalize/chunk.js';
 import { runAppAdapter } from './sources/adapters/index.js';
 
-export const RECORD_SCHEMA = 1;
+export const RECORD_SCHEMA = 2;
 export const APP_SOURCE_TYPES = new Set(['clinical_trial', 'dictionary', 'tool']);
+
+/**
+ * Stable hash of a chunk list (text hashes), used by pending/diff detection to
+ * notice chunking changes even when the page content hash is unchanged.
+ * @param {Array<{text_hash?: string, text?: string}>} chunks
+ */
+export function chunkManifestHash(chunks) {
+  const lines = (chunks || []).map((c, i) => `${i}:${c?.text_hash || sha256(String(c?.text ?? ''))}`);
+  return sha256(lines.join('\n'));
+}
 
 /**
  * Apply the Phase 4 app adapter (Clinical Trials / Dictionary / Exon Tool) to a
@@ -67,8 +82,10 @@ export function processPageToRecord({ entry, html, finalUrl = entry.url, previou
   }
   nctIds = [...new Set(nctIds.filter((n) => /^NCT\d{8}$/.test(n)))].sort();
 
-  const maxChars = entry.locale === 'zh' ? 420 : 700;
-  const chunks = chunkText(mainText, { maxChars, maxChunks: 5 }).map((text, idx) => ({
+  const maxChars = maxCharsForLocale(entry.locale);
+  const cleaned = cleanMainTextForIndexing(mainText, { locale: entry.locale });
+  const chunked = chunkTextFull(cleaned.text, { maxChars, locale: entry.locale });
+  const chunks = chunked.chunks.map((text, idx) => ({
     chunk_id: `${entry.document_id}#${idx + 1}`,
     document_id: entry.document_id,
     section_title: null,
@@ -76,6 +93,7 @@ export function processPageToRecord({ entry, html, finalUrl = entry.url, previou
     text,
     text_hash: sha256(text),
   }));
+  const coverage = chunked.metadata;
   const contentHash = sha256(JSON.stringify({ title, description, mainText }));
   const nowIso = now.toISOString();
   const canonicalNorm = canonical ? canonical : null;
@@ -112,7 +130,20 @@ export function processPageToRecord({ entry, html, finalUrl = entry.url, previou
     canonical: canonicalNorm,
     canonical_matches_url: canonicalMatchesUrl,
     hreflang_count: alternates.length,
-    main_text_chars: mainText.length,
+    // Coverage metadata (Phase 9 full-content index). `main_text_chars` is the
+    // cleaned indexable main text length; raw extracted length is retained for
+    // auditability and boilerplate removal is never silent.
+    chunking_version: CHUNKING_VERSION,
+    chunk_manifest_hash: chunkManifestHash(chunks),
+    main_text_chars: coverage.main_text_chars,
+    raw_main_text_chars: mainText.length,
+    removed_boilerplate_chars: cleaned.removed_chars,
+    content_chars: coverage.content_chars,
+    indexed_chars: coverage.indexed_chars,
+    coverage_percentage: coverage.coverage_percentage,
+    chunk_count: chunks.length,
+    chunk_truncated: coverage.chunk_truncated,
+    truncation_reason: coverage.truncation_reason,
     chunks,
   };
   if (APP_SOURCE_TYPES.has(record.source_type)) {
@@ -142,6 +173,17 @@ export function buildUnavailableRecord({ previous, reason, httpStatus = null, no
     title: previous.title,
     description: previous.description,
     content_hash: previous.content_hash,
+    chunking_version: previous.chunking_version ?? null,
+    chunk_manifest_hash: null,
+    main_text_chars: previous.main_text_chars ?? null,
+    raw_main_text_chars: previous.raw_main_text_chars ?? null,
+    removed_boilerplate_chars: previous.removed_boilerplate_chars ?? null,
+    content_chars: previous.content_chars ?? null,
+    indexed_chars: 0,
+    coverage_percentage: 0,
+    chunk_count: 0,
+    chunk_truncated: false,
+    truncation_reason: null,
     chunks: [],
   };
 }

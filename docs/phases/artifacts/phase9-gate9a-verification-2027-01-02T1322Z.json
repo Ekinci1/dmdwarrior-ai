@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2027-01-02T13:22:27.788Z",
+  "checkedAtUtc": "2027-01-02T13:22:08Z",
+  "scope": "Gate 9A accelerated hourly scheduled Cron verification (read-only SSH)",
+  "gate9A": {
+    "passed": true,
+    "twoConsecutiveSuccessfulScheduledRuns": true
+  },
+  "ownerHpanelEvidence": {
+    "source": "product-owner-provided Hostinger hPanel screenshot evidence",
+    "schedule": "17 * * * *",
+    "command": "/bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+    "configurationType": "Custom / Shell command",
+    "nodePrefixRemoved": true,
+    "exactlyOneAiCronJob": true,
+    "otherCronJobsPreserved": [
+      "Clinical Trials Sync",
+      "PublishPilot Keepalive"
+    ],
+    "originalScheduleToRestore": "17 */4 * * *"
+  },
+  "productionState": {
+    "activeDeployVersion": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+    "productionCommit": "4c99d2a",
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z",
+    "lastGoodVerifiedAtUtc": "2027-01-02T12:45:01.010Z",
+    "recordStoreJsonFiles": 9040,
+    "pendingFiles": 0,
+    "snapshots": [
+      "live-20270101T081714Z",
+      "live-20261231T063806Z",
+      "live-20261230T183009Z",
+      "phase4-full-v1",
+      "phase3-full-v1"
+    ],
+    "snapshotCount": 5,
+    "cronWrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "cronWrapperUnchanged": true,
+    "modelCacheHashesUnchanged": true,
+    "noManualSyncAfter0539": true,
+    "cronLogStat": {
+      "bytes": 43872,
+      "mtimeUtc": "2027-01-02T13:17:10.583169528Z"
+    }
+  },
+  "jobsAfter0539Utc": [
+    {
+      "jobId": "sync-2027-01-02T08-17-02-422Z-1hr0",
+      "trigger": "cron",
+      "status": "failed",
+      "errorClass": "sitemap_fetch_failed",
+      "httpStatus": 403,
+      "startedAt": "2027-01-02T08:17:02.422Z",
+      "finishedAt": "2027-01-02T08:17:03.945Z",
+      "durationMs": 1523
+    },
+    {
+      "jobId": "sync-2027-01-02T12-17-01-699Z-oz5e",
+      "trigger": "cron",
+      "status": "success",
+      "errorClass": null,
+      "startedAt": "2027-01-02T12:17:01.699Z",
+      "finishedAt": "2027-01-02T12:17:14.041Z",
+      "durationMs": 12341,
+      "plan": {
+        "add": 0,
+        "refresh": 0,
+        "skip": 9040,
+        "deferred": 0
+      },
+      "pendingBefore": 0,
+      "pendingAfter": 0,
+      "deadlineExceeded": false,
+      "failures": 0,
+      "noHttp403": true
+    },
+    {
+      "jobId": "sync-2027-01-02T13-17-01-933Z-z8gp",
+      "trigger": "cron",
+      "status": "success",
+      "errorClass": null,
+      "startedAt": "2027-01-02T13:17:01.933Z",
+      "finishedAt": "2027-01-02T13:17:10.579Z",
+      "durationMs": 8646,
+      "plan": {
+        "add": 0,
+        "refresh": 0,
+        "skip": 9040,
+        "deferred": 0
+      },
+      "pendingBefore": 0,
+      "pendingAfter": 0,
+      "deadlineExceeded": false,
+      "failures": 0,
+      "resources": {
+        "rssPeakMb": 528.1,
+        "cpuUserMs": 4769.3,
+        "cpuSystemMs": 2806.9
+      },
+      "noHttp403": true
+    }
+  ],
+  "consecutiveSequence": "12:17 UTC SUCCESS (trigger cron) -> 13:17 UTC SUCCESS (trigger cron)",
+  "conclusion": "Gate 9A PASS. All pre-deployment criteria remain PASS; proceed under existing conditional product-owner approval with single-flight guard.",
+  "productionWritesInThisVerification": false
+}

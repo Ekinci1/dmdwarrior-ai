@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2027-01-02T12:53:26.980Z",
+  "scope": "Gate 9A 16:17 UTC Cron pre-check (read-only SSH; no production writes)",
+  "checkedAtUtc": "2027-01-02T12:52:59Z",
+  "status": "PENDING_16_17_SCHEDULED_RUN_NOT_DUE_YET",
+  "currentUtcAtCheck": "2027-01-02T12:52:59Z",
+  "scheduledSecondRunDueUtc": "2027-01-02T16:17:00Z",
+  "explanation": "At the time of this read-only verification (12:52:59 UTC) the 16:17 UTC scheduled Cron run had not occurred yet (about 3h24m in the future). Only the 08:17 failed and 12:17 successful sync jobs existed in production jobs after 05:39Z.",
+  "observedJobsAfter0539": [
+    {
+      "jobId": "sync-2027-01-02T08-17-02-422Z-1hr0",
+      "trigger": "cron",
+      "status": "failed",
+      "errorClass": "sitemap_fetch_failed",
+      "httpStatus": 403,
+      "startedAt": "2027-01-02T08:17:02.422Z",
+      "finishedAt": "2027-01-02T08:17:03.945Z"
+    },
+    {
+      "jobId": "sync-2027-01-02T12-17-01-699Z-oz5e",
+      "trigger": "cron",
+      "status": "success",
+      "errorClass": null,
+      "startedAt": "2027-01-02T12:17:01.699Z",
+      "finishedAt": "2027-01-02T12:17:14.041Z",
+      "plan": {
+        "add": 0,
+        "refresh": 0,
+        "skip": 9040,
+        "deferred": 0
+      },
+      "pendingBefore": 0,
+      "pendingAfter": 0,
+      "failures": 0
+    }
+  ],
+  "productionState": {
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z",
+    "lastGoodVerifiedAtUtc": "2027-01-02T12:45:01.010Z",
+    "recordStoreJsonFiles": 9040,
+    "pendingState": 0,
+    "snapshots": [
+      "live-20270101T081714Z",
+      "live-20261231T063806Z",
+      "live-20261230T183009Z",
+      "phase4-full-v1",
+      "phase3-full-v1"
+    ],
+    "snapshotCount": 5,
+    "cronWrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "cronWrapperUnchanged": true,
+    "modelCacheFileCount": 8,
+    "modelCacheHashesUnchangedFrom1222Check": true
+  },
+  "automationTimestampInvestigation": {
+    "previouslyReportedNextDueAt": "2026-01-02T16:22:00Z",
+    "actualAutomationId": "aut_2d6095e31001R0u5z0heUmSzKP",
+    "actualStatus": "active",
+    "actualTrigger": {
+      "type": "at",
+      "at": "2027-01-02T16:22:00",
+      "tz": "UTC"
+    },
+    "actualNextDueAt": "2027-01-02T16:22:00.000+00:00",
+    "actualSessionID": "ses_d39e9ab31ffdBK3g3uu1n41D8W",
+    "conclusion": "Reporting typo (year 2026 in prior summary); actual automation scheduling is correct for 2027-01-02T16:22:00Z and remains active. No scheduling error."
+  },
+  "gate9A": {
+    "passed": false,
+    "pending": true,
+    "run12_17": "SUCCESS (trigger cron, error_class null)",
+    "run16_17": "NOT_RUN_YET (due 2027-01-02T16:17:00Z)",
+    "twoConsecutiveSuccessfulScheduledRuns": false
+  },
+  "accessClarification": {
+    "sshKey": "publishpilot_vps key works; login uid=574320886; read-only inspection performed",
+    "productionBackupWritable": true,
+    "productionBackupEvidence": "test -w /home/u574320886/dmdwarrior-ai-runtime/local-data/backups -> yes; content -> yes; no backup created in this read-only check",
+    "gitRemote": "origin https://github.com/Ekinci1/dmdwarrior-ai.git",
+    "gitPushDryRun": "git push --dry-run origin HEAD:main exit 0 (Everything up-to-date); push auth available, no push performed",
+    "deploymentAccess": "Hostinger auto-deploy is triggered by push to main per docs/deployment/DEPLOYMENT.md; push auth available so deploy path exists, no deploy performed",
+    "hPanelCronAccess": "No hPanel/API access from this environment; manual hPanel Cron Jobs edit will be required for 17 */4 * * * -> 17 * * * * unless access is provided"
+  },
+  "actionTaken": "No production writes, no backup, no commit/push/deploy, no Cron config changes, no manual sync/force-rebuild/seed.",
+  "nextSafeStep": "Wait for the actual 2027-01-02T16:17:00Z scheduled Cron run; existing active automation aut_2d6095e31001R0u5z0heUmSzKP is correctly scheduled for 2027-01-02T16:22:00Z read-only verification. Only if 12:17 and 16:17 are both trigger=cron, status=success, error_class=null, no HTTP 403 may deployment proceed under the existing conditional approval. If 16:17 fails, STOP and report."
+}

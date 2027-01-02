@@ -45,6 +45,9 @@ export function computePendingIndexChanges({ records, activeDocuments = null }) 
         || active.title !== rec.title
         || active.locale !== rec.locale
         || active.source_type !== rec.source_type
+        || (active.chunking_version || null) !== (rec.chunking_version || null)
+        || (active.chunk_manifest_hash || null) !== (rec.chunk_manifest_hash || null)
+        || (active.chunk_count ?? null) !== (Array.isArray(rec.chunks) ? rec.chunks.length : (rec.chunk_count ?? null))
       ) {
         updateIds.push(rec.document_id);
       }

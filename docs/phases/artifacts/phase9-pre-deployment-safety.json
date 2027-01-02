@@ -1,0 +1,256 @@
+{
+  "generatedAt": "2027-01-02T11:38:39.869Z",
+  "scope": "Phase 9 final pre-deployment safety checks (local, offline)",
+  "summary": {
+    "checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "allPass": true
+  },
+  "checks": [
+    {
+      "name": "coverage.same_normalized_source",
+      "ok": true,
+      "detail": {
+        "old_method_a_avg": 65.63,
+        "old_method_b_avg": 64.84,
+        "old_method_b_min": 4.49,
+        "old_method_b_truncated": 6581,
+        "after_min": 100
+      }
+    },
+    {
+      "name": "coverage.whitespace_and_overlap_not_misleading",
+      "ok": true,
+      "detail": {
+        "old_nominal_avg": 65.27,
+        "after_compact_min": 100,
+        "after_nominal_min": 91.62,
+        "overlap_docs": 28,
+        "overlap_excess_chars": 2284,
+        "naive_exceed_100_docs": 28,
+        "note": "Nominal after min is below 100% only because newlines/whitespace are collapsed; compact content coverage is 100%."
+      }
+    },
+    {
+      "name": "coverage.boilerplate_explicit",
+      "ok": true
+    },
+    {
+      "name": "coverage.audit_matches_snapshot",
+      "ok": true
+    },
+    {
+      "name": "embedding_token.all_chunks_within_e5_limit",
+      "ok": true,
+      "detail": {
+        "chunks_checked": 84307,
+        "max_input_tokens": 372,
+        "limit": 512,
+        "max_chunk_only_tokens": 333,
+        "per_locale_max": {
+          "ar": 363,
+          "de": 360,
+          "en": 369,
+          "es": 370,
+          "fr": 371,
+          "hi": 372,
+          "pt": 362,
+          "ru": 361,
+          "tr": 360,
+          "zh": 345
+        },
+        "per_locale_chunks": {
+          "ar": 7245,
+          "de": 9387,
+          "en": 8092,
+          "es": 9539,
+          "fr": 9801,
+          "hi": 8661,
+          "pt": 9063,
+          "ru": 9309,
+          "tr": 8675,
+          "zh": 4535
+        }
+      }
+    },
+    {
+      "name": "embedding_token.ten_locales_covered",
+      "ok": true
+    },
+    {
+      "name": "retention.bounded_live_snapshots_and_protected_kept",
+      "ok": true,
+      "detail": {
+        "keep_non_protected_live": 5,
+        "max_live_snapshots_kept": 7,
+        "protected_bases_always_kept": true,
+        "simulated_migration_runs": 70,
+        "max_live_disk_mb_estimate": 2197.37,
+        "note": "ACTIVE and LAST_GOOD are always protected in addition to retained live snapshots; old live snapshots beyond keep are pruned each activation; stale temp dirs are removed."
+      }
+    },
+    {
+      "name": "migration.loop_protection",
+      "ok": true,
+      "detail": {
+        "legacy_needs_upgrade": true,
+        "current_version_permanent_issues_not_requeued": true
+      }
+    },
+    {
+      "name": "migration.coverage_exceptions_visible_and_not_counted_migrated",
+      "ok": true,
+      "detail": {
+        "migrated_documents": 1,
+        "coverage_exception_documents": 3,
+        "coverage_exceptions": [
+          {
+            "document_id": "empty",
+            "reason": "missing_or_empty_chunks",
+            "coverage_percentage": 100,
+            "chunk_truncated": false,
+            "truncation_reason": null,
+            "chunk_count": 0
+          },
+          {
+            "document_id": "low",
+            "reason": "coverage_below_100",
+            "coverage_percentage": 90,
+            "chunk_truncated": false,
+            "truncation_reason": null,
+            "chunk_count": 1
+          },
+          {
+            "document_id": "trunc",
+            "reason": "max_chunks_safety_limit",
+            "coverage_percentage": 80,
+            "chunk_truncated": true,
+            "truncation_reason": "max_chunks_safety_limit",
+            "chunk_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "migration.batch_limit_300_respects_total_limit_and_new_content_first",
+      "ok": true,
+      "detail": {
+        "executed": 300,
+        "migration_executed": 299,
+        "deferred": 51,
+        "batch_limit": 300
+      }
+    },
+    {
+      "name": "errors.transient_and_permanent_separated",
+      "ok": true,
+      "detail": {
+        "counters": {
+          "added": 0,
+          "updated": 0,
+          "unchanged": 0,
+          "removed": 1,
+          "kept": 0,
+          "failed": 2,
+          "failed_transient": 1,
+          "failed_blocked": 1,
+          "fetched": 3,
+          "skipped_unchanged": 0
+        },
+        "permanent_404_marked_unavailable": true,
+        "transient_503_kept_published": true,
+        "blocked_403_kept_published": true
+      }
+    },
+    {
+      "name": "regulatory.ema_assessment_not_approval",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "regulatory.chmp_opinion_not_ec_final_and_ec_final_is_final",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "regulatory.ambiguous_agency_attribution_not_promoted",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "no_results.wording_scoped_to_dmdwarrior",
+      "ok": true,
+      "detail": {
+        "locales": {
+          "en": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "No matching content found in DMDWarrior sources"
+          },
+          "tr": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "DMDWarrior kaynaklarında eşleşen içerik bulunamadı"
+          },
+          "zh": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "在 DMDWarrior 来源中未找到匹配内容"
+          },
+          "hi": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "DMDWarrior स्रोतों में कोई मेल खाती सामग्री नहीं मिली"
+          },
+          "es": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "No se encontró contenido coincidente en las fuentes de DMDWarrior"
+          },
+          "fr": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "Aucun contenu correspondant dans les sources DMDWarrior"
+          },
+          "de": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "Keine passenden Inhalte in den DMDWarrior-Quellen gefunden"
+          },
+          "pt": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "Nenhum conteúdo correspondente encontrado nas fontes do DMDWarrior"
+          },
+          "ru": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "В источниках DMDWarrior не найдено подходящих материалов"
+          },
+          "ar": {
+            "titleOk": true,
+            "assistantOk": true,
+            "noResultsTitle": "لم يتم العثور على محتوى مطابق في مصادر DMDWarrior"
+          }
+        }
+      }
+    },
+    {
+      "name": "disk_quota.verified_and_sufficient",
+      "ok": true,
+      "detail": {
+        "source": "product-owner-provided Hostinger hPanel evidence",
+        "totalQuotaGb": 250,
+        "currentDiskUsageGb": 8.79,
+        "availableDiskSpaceGb": 241.21,
+        "totalInodeLimit": 3000000,
+        "usedInodes": 152021,
+        "availableInodes": 2847979,
+        "estimated_ai_peak_storage_mb": 3239.62,
+        "available_minus_peak_mb": 243759.42
+      }
+    }
+  ],
+  "failed": []
+}

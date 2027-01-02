@@ -23,7 +23,7 @@
   "resultsTitle": "نتائج البحث",
   "resultsFor": "نتائج البحث عن «{query}»",
   "resultCount": "النتائج: {count}",
-  "noResultsTitle": "لم يتم العثور على محتوى مطابق",
+  "noResultsTitle": "لم يتم العثور على محتوى مطابق في مصادر DMDWarrior",
   "noResultsBody": "جرّب كلمة مفتاحية أخرى، أو تحقق من الإملاء، أو استخدم رقم إكسون أو رقم NCT أو اسم دواء.",
   "errorTitle": "تعذّر إكمال البحث",
   "errorNetwork": "تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",

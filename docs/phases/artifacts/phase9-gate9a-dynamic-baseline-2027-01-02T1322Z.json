@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2027-01-02T13:23:29.520Z",
+  "capturedAtUtc": "2027-01-02T13:22:41Z",
+  "scope": "Dynamic pre-deployment baseline refresh + production record-store backup verification (Gate 9A passed)",
+  "gate9aArtifact": "docs/phases/artifacts/phase9-gate9a-verification-2027-01-02T1322Z.json",
+  "production": {
+    "deployVersionActive": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+    "deployTarget": "/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/versions/01a2d4e7-cc4f-76c0-9884-0407a1648d72/nodejs",
+    "productionCommit": "4c99d2a",
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z",
+    "lastGoodVerifiedAtUtc": "2027-01-02T12:45:01.010Z",
+    "recordStoreJsonFiles": 9040,
+    "pendingJson": {
+      "schema": 1,
+      "generated_at": "2027-01-02T13:17:10.558Z",
+      "pending": 0,
+      "add": 0,
+      "update": 0,
+      "remove": 0,
+      "orphan_active": 0
+    },
+    "snapshotSizesMb": {
+      "live-20270101T081714Z": 159,
+      "live-20261231T063806Z": 159,
+      "live-20261230T183009Z": 159,
+      "phase3-full-v1": 130,
+      "phase4-full-v1": 130
+    },
+    "snapshotCount": 5,
+    "diskUsageMb": {
+      "runtimeTotal": 1110,
+      "localData": 845,
+      "index": 735,
+      "content": 76,
+      "modelCache": 134,
+      "localDataBackups": 18,
+      "runtimeBackups": 27
+    },
+    "filesystem": {
+      "device": "/dev/sda4",
+      "sizeKb": 14872914224,
+      "usedKb": 5337965636,
+      "availKb": 9519940004,
+      "usePercent": 36,
+      "sharedHostNote": "df filesystem values, not account quota; verified account quota remains 250 GB from owner hPanel evidence"
+    },
+    "inodeFilesystem": {
+      "inodes": 468508672,
+      "iused": 81718858,
+      "ifree": 386789814,
+      "usePercent": 18
+    },
+    "accountQuotaOwnerEvidence": {
+      "totalQuotaGb": 250,
+      "currentDiskUsageGb": 8.79,
+      "availableDiskSpaceGb": 241.21,
+      "totalInodeLimit": 3000000,
+      "usedInodes": 152021,
+      "availableInodes": 2847979,
+      "sufficientForPeakEstimateMb": 3239.62
+    },
+    "cronWrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "cronConfigOwnerEvidence": {
+      "schedule": "17 * * * *",
+      "command": "/bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+      "type": "Custom / Shell command",
+      "otherJobs": [
+        "Clinical Trials Sync",
+        "PublishPilot Keepalive"
+      ]
+    }
+  },
+  "recordStoreBackup": {
+    "path": "/home/u574320886/dmdwarrior-ai-runtime/local-data/backups/records-pre-fullcoverage-20270102T1322Z.tar.gz",
+    "createdAtUtc": "2027-01-02T13:22:43.558077982Z",
+    "format": "tar.gz of DATA_DIR/content/records directory tree",
+    "sizeBytes": 13582960,
+    "sha256": "df8326e951748bac5fdffc14f5f1af6cb575cb472844b332d578b41d56b65cb7",
+    "sourceRecordJsonCount": 9040,
+    "backupTarRecordJsonCount": 9040,
+    "extractedRecordJsonCount": 9040,
+    "gzipIntegrityOk": true,
+    "sha256AllRecordsVerifiedAfterExtract": true,
+    "manifestRecordCount": 9040,
+    "preservedExistingBackups": [
+      "trial-countries-20261231T063806Z",
+      "pre-first-rebuild.tar.gz (runtime backups)",
+      "pre-relevance-20261231T062915Z.tar.gz (runtime backups)"
+    ],
+    "verificationMethod": "Generated sha256 manifest of all 9,040 source JSON records recursively, extracted backup to temp dir, compared all 9,040 checksums (all OK), verified tar listing count, removed temp dir; backup retained.",
+    "note": "Initial count check used maxdepth 1 and returned 0 because records are nested by type/locale; corrected recursive verification confirmed 9,040/9,040. Backup file was created once and verified; existing backups untouched."
+  },
+  "rollbackTargets": {
+    "primary": {
+      "commit": "4c99d2a",
+      "deployment": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+      "snapshot": "live-20270101T081714Z",
+      "recordStoreBackup": "records-pre-fullcoverage-20270102T1322Z.tar.gz",
+      "verified": true
+    },
+    "secondaryEmergency": {
+      "commit": "25695ca",
+      "deployment": "01a2cd8a-4114-77fb-8321-6e9044355cd5",
+      "snapshot": "live-20270101T081714Z",
+      "recordStoreBackup": "records-pre-fullcoverage-20270102T1322Z.tar.gz",
+      "verified": true
+    }
+  },
+  "deploymentGuard": {
+    "path": "C:\\Users\\ekinc\\AppData\\Local\\Temp\\opencode\\gate9-fix\\gate9-deploy-state.json",
+    "statusAtBaseline": "deploying"
+  },
+  "preDeploymentSafety": {
+    "artifact": "docs/phases/artifacts/phase9-pre-deployment-safety.json",
+    "checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "allPass": true
+  }
+}

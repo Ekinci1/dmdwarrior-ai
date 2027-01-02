@@ -46,6 +46,156 @@ import { detectCountries } from './countries.js';
 import { tokenize } from './text.js';
 import { analyzeQueryFocus } from './query-focus.js';
 
+export const QUESTION_INTENTS = [
+  'definition',
+  'meaning',
+  'function',
+  'usage',
+  'purpose',
+  'mechanism',
+  'active_ingredient',
+  'overview',
+  'general',
+];
+
+export const DRUG_INFO_QUESTION_INTENTS = new Set([
+  'definition',
+  'meaning',
+  'function',
+  'usage',
+  'purpose',
+  'mechanism',
+  'active_ingredient',
+  'overview',
+]);
+
+function normalizeQuestionText(rawQuery) {
+  // Lowercase + NFC keeps Devanagari matras, Cyrillic й and other combining
+  // marks intact. Arabic diacritics/alef variants are normalized separately.
+  return String(rawQuery ?? '')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/gu, '')
+    .replace(/[\u0623\u0625\u0622]/gu, '\u0627')
+    .replace(/\u0649/gu, '\u064A');
+}
+
+// Baseline question-pattern cues only (the broader semantic intent architecture
+// remains Phase 10 work). Order is most-specific to most-general so that e.g.
+// "What is the active ingredient of X?" is not swallowed by "what is".
+const QUESTION_PATTERN_GROUPS = [
+  ['active_ingredient', [
+    /\bactive\s+(?:ingredient|substance)\b/i,
+    /\betkin\s+madde|aktif\s+madde|etken\s+madde/i,
+    /有效成分|活性成分|主要成分|有效成份/,
+    /सक्रिय\s+घटक|सक्रिय\s+तत्व|मुख्य\s+घटक/,
+    /\bprincipio\s+activo\b|\bingrediente\s+activo\b/i,
+    /\bprincipe\s+actif\b|\bingr[ée]dient\s+actif\b/i,
+    /\bwirkstoff\b|\baktiver\s+inhaltsstoff\b/i,
+    /\bprinc[íi]pio\s+ativo\b|\bingrediente\s+ativo\b/i,
+    /действующее\s+вещество|активное\s+вещество/iu,
+    /المادة\s+الفعالة|العنصر\s+النشط/iu,
+  ]],
+  ['mechanism', [
+    /\bhow\s+(?:does|do|is|are)\b[^?.!]{0,60}\bwork\b|\bmechanism\s+of\s+action\b/i,
+    /nas[ıi]l\s+[çc]al[ıi][şs]|etki\s+mekanizma|mekanizmas[ıi]/i,
+    /如何.{0,6}(?:发挥)?作用|作用机制|工作机制/,
+    /कैसे\s+काम\s+करत|कार्य\s+कैसे/,
+    /\bc[oó]mo\s+funciona\b|\bmecanismo\s+de\s+acci[oó]n\b/i,
+    /\bcomment\s+fonctionne\b|\bm[ée]canisme\s+d['’]action\b/i,
+    /\bwie\s+funktioniert\b|\bwirkmechanismus\b/i,
+    /\bcomo\s+funciona\b|\bmecanismo\s+de\s+a[çc][ãa]o\b/i,
+    /как\s+работает|механизм\s+действия/iu,
+    /كيف\s+يعمل|كيف\s+تعمل|آلية\s+العمل/iu,
+  ]],
+  ['usage', [
+    /\b(?:what\s+is\b[^?.!]{0,60}\bused\s+for|used\s+for|indication)\b/i,
+    /ne\s+[iıi]?[çc]in\s+kullan[ıi]l|neye\s+kullan[ıi]l|kullan[ıi]m\s+endikasyon/i,
+    /用于什么|用来做什么|用于治疗什么/,
+    /किस\s+लिए\s+(?:उपयोग|प्रयोग|इस्तेमाल)|किस\s+काम\s+में/,
+    /\bpara\s+qu[ée]\s+se\s+usa\b|\bpara\s+qu[ée]\s+sirve\b|\bse\s+usa\s+para\b/i,
+    /[àa]\s+quoi\s+sert|\butilis[ée]\s+pour|\bsert\s+[àa](?!\p{L})/iu,
+    /\bwof[üu]r\s+wird\b|\bwozu\s+wird\b|\bverwendet\s+f[üu]r\b/i,
+    /\bpara\s+que\s+[ée]\s+usado\b|\bpara\s+que\s+serve\b|\busado\s+para\b/i,
+    /для\s+чего\s+используется|для\s+чего\s+применяется|используется\s+для/iu,
+    /ما\s+استخدامات|ماذا\s+يستخدم|يستخدم\s+لعلاج|ما\s+الاستخدامات/iu,
+  ]],
+  ['purpose', [
+    /\bpurpose\b|\bgoal\s+of\b/i,
+    /kullan[ıi]m\s+amac[ıi]|amac[ıi]\s+nedir|ne\s+ama[çc]la/i,
+    /用途|目的/,
+    /उद्देश्य|प्रयोजन/,
+    /\bprop[oó]sito\b|\bobjetivo\b|\bfinalidad\b/i,
+    /\bobjectif\b|\bbut\b|\bfinalit[ée]\b/i,
+    /\bverwendungszweck\b|\bzweck\b|\bziel\b/i,
+    /\bfinalidade\b|\bobjetivo\b|\bprop[oó]sito\b/i,
+    /цель\s+применения|назначение|цель/iu,
+    /الغرض|الهدف/iu,
+  ]],
+  ['meaning', [
+    /\bwhat\s+does\b[^?.!]{0,60}\bmean\b|\bmeaning\b/i,
+    /ne\s+anlama|anlam[ıi]\s+nedir/i,
+    /是什么意思|什么意思|含义|含義/,
+    /क्या\s+अर्थ|मतलब/,
+    /\bqu[ée]\s+significa\b|\bsignificado\b/i,
+    /\bque\s+signifie\b|\bsignification\b/i,
+    /\bwas\s+bedeutet\b|\bbedeutung\b/i,
+    /\bo\s+que\s+significa\b|\bsignificado\b/i,
+    /что\s+означает|значение/iu,
+    /ماذا\s+يعني|ما\s+معنى|معنى/iu,
+  ]],
+  ['function', [
+    /\bwhat\s+(?:does|do)\b[^?.!]{0,60}\bdo\b|\bwhat\s+does\s+\S+\s+do\b/i,
+    /ne\s+[iıi]?[şs]e\s+yarar|ne\s+yapar|ne\s+[iıi]?[şs]lev/i,
+    /有什么作用|起什么作用|有什么效果/,
+    /क्या\s+करता\s+है|क्या\s+काम\s+करता/,
+    /\bqu[ée]\s+hace\b/i,
+    /\bque\s+fait\b/i,
+    /\bwas\s+bewirkt\b|\bwas\s+macht\b/i,
+    /\bo\s+que\b.*\bfaz\b|\bque\s+faz\b/i,
+    /что\s+делает/iu,
+    /ماذا\s+يفعل|ما\s+تأثيره/iu,
+  ]],
+  ['overview', [
+    /\btell\s+me\s+about\b|\binformation\s+about\b|\boverview\b|\bwhat\s+can\s+you\s+tell\b/i,
+    /hakk[ıi]nda\s+bilgi|bilgi\s+verir\s+misin|anlat[ıi]r\s+mas[ıi]n|bahseder\s+misin/i,
+    /介绍一下|请介绍|关于.{0,40}介绍/,
+    /जानकारी\s+दे|बारे\s+में\s+(?:बताइए|जानकारी|बताएं)/,
+    /\binformaci[oó]n\s+sobre\b|\bhablame\s+de\b|\bcu[ée]ntame\s+sobre\b/i,
+    /\binformations?\s+sur\b|\bparlez.?moi\s+de\b|\bdonner\s+des\s+informations\b/i,
+    /\binformationen\s+[üu]ber\b|\berz[äa]hlen\s+sie\s+mir\b|\bgeben\s+sie\s+mir\s+informationen\b/i,
+    /\binforma[çc][õo]es\s+sobre\b|\bfale.?me\s+sobre\b|\bdar.?me\s+informa[çc][õo]es\b/i,
+    /расскажите\s+о|рассказать\s+о|информация\s+о/iu,
+    /[أا]خبرني\s+عن|اخباري\s+عن|معلومات\s+عن|حدثني\s+عن/iu,
+  ]],
+  ['definition', [
+    /\bwhat\s+(?:is|are)\b/i,
+    /\bdefine\b|\bdefinition\b/i,
+    /\bnedir\b|\bne\s+demek\b|\btan[ıi]m[ıi]\b/i,
+    /是什么|什么是|是指|定义/,
+    /क्या\s+है|क्या\s+होता\s+है/,
+    /\bqu[ée]\s+es\b|\bqu[ée]\s+son\b|\bdefinici[oó]n\b/i,
+    /\bqu['’]est-ce\s+(?:que|qu['’])|\bqu['’]est\b|\bc['’]est\s+quoi\b/i,
+    /\bwas\s+(?:ist|sind)\b/i,
+    /\bo\s+que\s+[ée](?!\p{L})|\bque\s+[ée](?!\p{L})/iu,
+    /что\s+такое|что\s+это/iu,
+    /ما\s+(?:هو|هي|هذا)/iu,
+  ]],
+];
+
+/**
+ * Baseline localized question-pattern classifier (Phase 9 fix). This is a
+ * narrow deterministic correction for common question forms across the 10
+ * locales; broader multilingual semantic intent understanding stays in Phase 10.
+ */
+export function classifyQuestionPattern(rawQuery, _locale = 'en') {
+  const normalized = normalizeQuestionText(rawQuery);
+  for (const [id, patterns] of QUESTION_PATTERN_GROUPS) {
+    if (patterns.some((re) => re.test(normalized))) return { id };
+  }
+  return { id: 'general' };
+}
+
 export const QUERY_INTENTS = [
   'general_duchenne_info',
   'medical_term',
@@ -65,6 +215,9 @@ const NON_DEFINITION_CONTEXT_RE = /(?:latest|news|updates?|developments?|breakin
 
 export function isDefinitionQuery(query, locale = 'en') {
   const q = String(query ?? '').toLowerCase();
+  if (hasNonDefinitionDrugLookup(query)) return false;
+  const question = classifyQuestionPattern(query, locale);
+  if (question.id !== 'general' && question.id !== 'definition' && question.id !== 'meaning') return false;
   if (!DEFINITION_PATTERNS.some((re) => re.test(q))) return false;
   if (NON_DEFINITION_CONTEXT_RE.test(String(query ?? ''))) return false;
   // Generic English "what are ..." is a definition only for a single focus term
@@ -217,6 +370,27 @@ const DAILY_CARE_PATTERNS = [
   /رعاية\s+يومية|رعاية|إمساك|علاج\s+طبيعي|تغذية|نوم|تنفس|منشطات|تمارين/,
 ];
 
+const EXTERNAL_DRUG_CONTEXT_RE = /(?:news|latest|recent|update|updates|approval|approve[ds]?|reimburs\w*|coverage|pricing?|\bprice\b|\bcosts?\b|funding|access|launch|market|recall|shortage|patent|clinical\s+trial\w*|\btrials?\b|\bstud(?:y|ies)\b|recruit\w*|\bvs\b|\bversus\b|\bcompar(?:e|ison|ing)\b|haber\w*|g[üu]ncel|son\s+gel[iı][şs]me\w*|geli[şs]me\w*|onay\w*|ruhsat\w*|geri\s+[öo]deme|fiyat\w*|[üu]cret\w*|maliyet\w*|eri[şs]im\w*|sat[iı][şs]\w*|klinik\s+ara[şs]t[iı]rma\w*|ara[şs]t[iı]rma\w*|deneme\w*|kar[şs][iı]la[şs]t[iı]r\w*|noticias?|[úu]ltim\w*|actualizaci[oó]n\w*|aprobaci[oó]n\w*|aprobad[oa]s?|reembolso\w*|cobertura\w*|precio\w*|costo\w*|acceso\w*|ensay\w*|estudi\w*|investigaci[oó]n\w*|compar\w*|actualit[ée]\w*|derni[èe]re\w*|mise\s+[àa]\s+jour|approbation\w*|approuv[ée]e?s?|remboursement\w*|couverture\w*|prix|co[ûu]t\w*|acc[èe]s|essai\w*|[ée]tude\w*|nachricht\w*|neuigkeit\w*|neueste\w*|aktuell\w*|zulassung\w*|zugelassen\w*|erstattung\w*|kosten|preis\w*|zugang\w*|studie\w*|pr[üu]fung\w*|not[íi]cia\w*|[úu]ltim\w*|atualiza[çc][ãa]o\w*|aprova[çc][ãa]o\w*|aprovad[oa]s?|reembolso\w*|cobertura\w*|pre[çc]o\w*|custo\w*|acesso\w*|ensaio\w*|estudo\w*|новост\w*|последн\w*|обновлен\w*|одобрен\w*|одобр\w*|возмещ\w*|покрыт\w*|цен\w*|стоимост\w*|доступ\w*|исследован\w*|испытан\w*|أخبار|اخبار|أحدث|احدث|تحديث\w*|موافقة\w*|موافقه\w*|موافق\w*|سداد|تعويض\w*|تغطية\w*|تغطيه\w*|سعر\w*|تكلفة\w*|تكلفه\w*|وصول\w*|تجربة\w*|تجارب|دراسة\w*|دراسه\w*|समाचार|खबर\w*|ताज़ा|ताजा|अपडेट\w*|अनुमोदन\w*|स्वीकृति\w*|मंजूरी\w*|प्रतिपूर्ति\w*|कवरेज|कीमत\w*|मूल्य\w*|लागत\w*|पहुंच\w*|परीक्षण\w*|अध्ययन\w*|新闻|新聞|最新|动态|動態|更新|进展|進展|批准|获批|獲批|审批|报销|報銷|覆盖|覆蓋|价格|價格|费用|費用|准入|试验|試驗|临床|臨床|比[较較]|对比|對比)/iu;
+
+const DRUG_COMPARISON_RE = /(?:\b(?:vs|versus|compare|compares|comparing|comparison|compared)\b|kar[şs][iı]la[şs]t[iı]r\w*|comparar\w*|comparaci[oó]n\w*|comparaison\w*|vergleich\w*|сравн\w*|مقارن\w*|तुलना|तुलनात्मक|对比|對比|比较|比較|비교)/iu;
+
+const NON_DEFINITION_DRUG_LOOKUP_RE = /(?:news|latest|recent|update|updates|approval|approve[ds]?|reimburs\w*|coverage|pricing?|\bprice\b|\bcosts?\b|funding|access|\bcompar(?:e|es|ing|ison|ed)\b|\bvs\b|\bversus\b|haber\w*|g[üu]ncel|son\s+gel[iı][şs]me\w*|geli[şs]me\w*|onay\w*|ruhsat\w*|geri\s+[öo]deme|fiyat\w*|[üu]cret\w*|maliyet\w*|eri[şs]im\w*|kar[şs][iı]la[şs]t[iı]r\w*|noticias?|[úu]ltim\w*|actualizaci[oó]n\w*|aprobaci[oó]n\w*|aprobad[oa]s?|reembolso\w*|cobertura\w*|precio\w*|costo\w*|acceso\w*|actualit[ée]\w*|derni[èe]re\w*|mise\s+[àa]\s+jour|approbation\w*|approuv[ée]e?s?|remboursement\w*|couverture\w*|prix|co[ûu]t\w*|acc[èe]s|nachricht\w*|neuigkeit\w*|neueste\w*|aktuell\w*|zulassung\w*|zugelassen\w*|erstattung\w*|kosten|preis\w*|zugang\w*|not[íi]cia\w*|[úu]ltim\w*|atualiza[çc][ãa]o\w*|aprova[çc][ãa]o\w*|aprovad[oa]s?|reembolso\w*|cobertura\w*|pre[çc]o\w*|custo\w*|acesso\w*|новост\w*|последн\w*|обновлен\w*|одобрен\w*|одобр\w*|возмещ\w*|покрыт\w*|цен\w*|стоимост\w*|доступ\w*|أخبار|اخبار|أحدث|احدث|تحديث\w*|موافقة\w*|موافقه\w*|موافق\w*|سداد|تعويض\w*|تغطية\w*|تغطيه\w*|سعر\w*|تكلفة\w*|تكلفه\w*|وصول\w*|समाचार|खबर\w*|ताज़ा|ताजा|अपडेट\w*|अनुमोदन\w*|स्वीकृति\w*|मंजूरी\w*|प्रतिपूर्ति\w*|कवरेज|कीमत\w*|मूल्य\w*|लागत\w*|पहुंच\w*|新闻|新聞|最新|动态|動態|更新|进展|進展|批准|获批|獲批|审批|报销|報銷|覆盖|覆蓋|价格|價格|费用|費用|准入|比[较較]|对比|對比)/iu;
+
+/** True for news/update/approval/reimbursement/comparison drug queries that must not be treated as definition lookups. */
+export function hasNonDefinitionDrugLookup(rawQuery) {
+  return NON_DEFINITION_DRUG_LOOKUP_RE.test(String(rawQuery ?? ''));
+}
+
+/** True when a query is about external news/approval/reimbursement/trial/comparison context, not a drug definition lookup. */
+export function hasExternalDrugContext(rawQuery) {
+  return EXTERNAL_DRUG_CONTEXT_RE.test(String(rawQuery ?? ''));
+}
+
+/** True when the query explicitly compares multiple drugs/treatments. */
+export function hasDrugComparisonCue(rawQuery) {
+  return DRUG_COMPARISON_RE.test(String(rawQuery ?? ''));
+}
+
 function matchesAny(patterns, text) {
   return patterns.some((re) => re.test(text));
 }
@@ -269,6 +443,7 @@ export function classifyQueryIntent(rawQuery, locale = 'en') {
   return {
     primary,
     intents: matched,
+    question: classifyQuestionPattern(query, locale),
     exact: { nct: exactNct, exons: exactExons, drugs: exactDrugs },
     countries,
     locale,

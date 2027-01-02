@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2027-01-02T05:43:42.299Z",
+  "general": "No results response asks the visitor to rephrase when an abbreviation is ambiguous; no source cards are shown.",
+  "cases": [
+    {
+      "url": "https://ai.dmdwarrior.com/",
+      "locale": "en",
+      "query": "BMD",
+      "expected": "I couldn't find enough published DMDWarrior content for that question. Could you try rephrasing it or asking about a different topic?",
+      "assistantText": "I couldn't find enough published DMDWarrior content for that question. Could you try rephrasing it or asking about a different topic?",
+      "cardCount": 0,
+      "conversationHidden": false,
+      "welcomeHidden": true,
+      "userText": [
+        "BMD"
+      ],
+      "assistantCount": 1,
+      "matchesExpected": true,
+      "pass": true
+    },
+    {
+      "url": "https://ai.dmdwarrior.com/tr",
+      "locale": "tr",
+      "query": "BMD",
+      "expected": "Bu soru için yeterli yayımlanmış DMDWarrior içeriği bulamadım. Sorunuzu farklı bir şekilde ifade etmeyi veya başka bir konu sormayı deneyebilir misiniz?",
+      "assistantText": "Bu soru için yeterli yayımlanmış DMDWarrior içeriği bulamadım. Sorunuzu farklı bir şekilde ifade etmeyi veya başka bir konu sormayı deneyebilir misiniz?",
+      "cardCount": 0,
+      "conversationHidden": false,
+      "welcomeHidden": true,
+      "userText": [
+        "BMD"
+      ],
+      "assistantCount": 1,
+      "matchesExpected": true,
+      "pass": true
+    }
+  ]
+}

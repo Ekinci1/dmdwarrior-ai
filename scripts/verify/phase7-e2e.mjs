@@ -188,7 +188,12 @@ try {
     const { stdout } = await execFileAsync(process.execPath, ['scripts/index/run-job.mjs', '--mode', 'incremental', '--dry-run', '--cached-sitemaps'], { cwd: ROOT, maxBuffer: 8 * 1024 * 1024, timeout: 60_000 });
     const jsonStart = stdout.indexOf('{');
     const job = JSON.parse(stdout.slice(jsonStart));
-    check('cron:incremental-dry-run', job.dry_run === true && job.planned?.totalRecords === 9030 && job.planned?.skip === 9030 && job.planned?.add === 0 && job.planned?.refresh === 0 && job.planned?.verify_removed === 0, { planned: job.planned ? { total: job.planned.totalRecords, skip: job.planned.skip, add: job.planned.add, refresh: job.planned.refresh } : null });
+    const migrationPlanned = job.planned?.refresh === 9030 && job.planned?.skip === 0
+      && job.planned?.reasons?.['refresh:chunking_version_upgrade'] === 9030;
+    const noopPlanned = job.planned?.skip === 9030 && job.planned?.refresh === 0;
+    check('cron:incremental-dry-run', job.dry_run === true && job.planned?.totalRecords === 9030
+      && job.planned?.add === 0 && job.planned?.verify_removed === 0
+      && (noopPlanned || migrationPlanned), { planned: job.planned ? { total: job.planned.totalRecords, skip: job.planned.skip, add: job.planned.add, refresh: job.planned.refresh, reasons: job.planned.reasons } : null });
   } catch (err) {
     check('cron:incremental-dry-run', false, String(err?.message || err));
   }

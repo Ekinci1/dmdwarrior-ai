@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:43:31.831Z",
+  "generatedAt": "2027-01-02T10:44:11.624Z",
   "query_file": "tests/retrieval/phase9-answer-quality-queries.jsonl",
   "index_version": "phase9-relevance-local-v1",
   "snapshot_dir": "local-data/index/snapshots/phase9-relevance-local-v1",
@@ -39,13 +39,13 @@
       "medical_advice_pass": 10
     },
     "excerpts": {
-      "total": 77,
+      "total": 76,
       "invalid": 0,
-      "verbatim": 77,
-      "complete_sentence": 77,
+      "verbatim": 76,
+      "complete_sentence": 69,
       "question_like": 0,
       "boilerplate": 0,
-      "focus_match": 68,
+      "focus_match": 67,
       "medical_safety_violations": 0
     },
     "invariants": {
@@ -55,8 +55,8 @@
       "public_date_mismatches": 0
     },
     "latency_ms": {
-      "p50": 51.4,
-      "p95": 98.97
+      "p50": 52.7,
+      "p95": 164.02
     }
   },
   "by_locale": {
@@ -85,7 +85,7 @@
       "primary_ok": 12,
       "direct_total": 9,
       "direct_p1": 9,
-      "excerpt_count": 9,
+      "excerpt_count": 8,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
       "excerpt_safety_violations": 0
@@ -95,7 +95,7 @@
       "primary_ok": 12,
       "direct_total": 9,
       "direct_p1": 9,
-      "excerpt_count": 4,
+      "excerpt_count": 8,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
       "excerpt_safety_violations": 0
@@ -105,7 +105,7 @@
       "primary_ok": 12,
       "direct_total": 9,
       "direct_p1": 9,
-      "excerpt_count": 9,
+      "excerpt_count": 8,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
       "excerpt_safety_violations": 0
@@ -115,7 +115,7 @@
       "primary_ok": 12,
       "direct_total": 9,
       "direct_p1": 9,
-      "excerpt_count": 8,
+      "excerpt_count": 7,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
       "excerpt_safety_violations": 0
@@ -135,7 +135,7 @@
       "primary_ok": 12,
       "direct_total": 9,
       "direct_p1": 9,
-      "excerpt_count": 9,
+      "excerpt_count": 8,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
       "excerpt_safety_violations": 0
@@ -155,7 +155,7 @@
       "primary_ok": 12,
       "direct_total": 9,
       "direct_p1": 9,
-      "excerpt_count": 9,
+      "excerpt_count": 8,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
       "excerpt_safety_violations": 0
@@ -204,10 +204,10 @@
       "direct_p1": 10,
       "direct_total": 10,
       "unexpected_results": 0,
-      "excerpts": 8,
+      "excerpts": 9,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
-      "excerpt_focus_match": 7,
+      "excerpt_focus_match": 8,
       "excerpt_safety_violations": 0
     },
     "nutrition": {
@@ -228,10 +228,10 @@
       "direct_p1": 10,
       "direct_total": 10,
       "unexpected_results": 0,
-      "excerpts": 9,
+      "excerpts": 10,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
-      "excerpt_focus_match": 9,
+      "excerpt_focus_match": 10,
       "excerpt_safety_violations": 0
     },
     "exon_skipping": {
@@ -240,10 +240,10 @@
       "direct_p1": 10,
       "direct_total": 10,
       "unexpected_results": 0,
-      "excerpts": 9,
+      "excerpts": 10,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
-      "excerpt_focus_match": 9,
+      "excerpt_focus_match": 10,
       "excerpt_safety_violations": 0
     },
     "corticosteroids": {
@@ -264,10 +264,10 @@
       "direct_p1": 10,
       "direct_total": 10,
       "unexpected_results": 0,
-      "excerpts": 9,
+      "excerpts": 10,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
-      "excerpt_focus_match": 9,
+      "excerpt_focus_match": 10,
       "excerpt_safety_violations": 0
     },
     "country_trials": {
@@ -300,10 +300,10 @@
       "direct_p1": 0,
       "direct_total": 0,
       "unexpected_results": 0,
-      "excerpts": 5,
+      "excerpts": 0,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
-      "excerpt_focus_match": 5,
+      "excerpt_focus_match": 0,
       "excerpt_safety_violations": 0
     }
   },
@@ -366,7 +366,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 184.35
+      "latency_ms": 478.22
     },
     {
       "query_id": "aqd-en-02-swimming",
@@ -425,7 +425,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 71.97
+      "latency_ms": 116.14
     },
     {
       "query_id": "aqd-en-03-constipation",
@@ -482,7 +482,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 59.08
+      "latency_ms": 67.99
     },
     {
       "query_id": "aqd-en-04-anesthesia",
@@ -541,7 +541,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 96.33
+      "latency_ms": 95.35
     },
     {
       "query_id": "aqd-en-05-nutrition",
@@ -598,7 +598,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 72.9
+      "latency_ms": 64.24
     },
     {
       "query_id": "aqd-en-06-exon44",
@@ -655,7 +655,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 64.82
+      "latency_ms": 64.37
     },
     {
       "query_id": "aqd-en-07-exon_skipping",
@@ -712,7 +712,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 49.56
+      "latency_ms": 45.6
     },
     {
       "query_id": "aqd-en-08-corticosteroids",
@@ -757,7 +757,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 63.01
+      "latency_ms": 37.21
     },
     {
       "query_id": "aqd-en-09-dystrophin",
@@ -803,18 +803,18 @@
       "excerpts": [
         {
           "id": "dictionary:en:dystrophin",
-          "excerpt": "Restoring dystrophin is a key therapeutic objective, but the amount, structure, distribution, and persistence of the protein matter when assessing potential benefits.",
+          "excerpt": "Dystrophin is a protein encoded by the DMD gene that helps stabilize muscle fibers, and its absence or severe deficiency is the primary cause of Duchenne muscular dystrophy (DMD).",
           "verbatim_ok": true,
-          "complete_sentence_ok": true,
+          "complete_sentence_ok": false,
           "question_like": false,
           "boilerplate": false,
           "focus_match": true,
-          "qualifier_present": false,
+          "qualifier_present": true,
           "medical_safety_violation": false
         }
       ],
       "primary_ok": true,
-      "latency_ms": 39.74
+      "latency_ms": 32.44
     },
     {
       "query_id": "aqd-en-10-country_trials",
@@ -901,7 +901,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 58.14
+      "latency_ms": 53.29
     },
     {
       "query_id": "aqd-en-11-news",
@@ -973,7 +973,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 91.09
+      "latency_ms": 86.54
     },
     {
       "query_id": "aqd-en-12-medical_advice",
@@ -1014,7 +1014,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 85.62
+      "latency_ms": 87.51
     },
     {
       "query_id": "aqd-tr-01-circumcision",
@@ -1073,7 +1073,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 132.7
+      "latency_ms": 403.96
     },
     {
       "query_id": "aqd-tr-02-swimming",
@@ -1132,7 +1132,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 68.6
+      "latency_ms": 63.02
     },
     {
       "query_id": "aqd-tr-03-constipation",
@@ -1189,7 +1189,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 69.47
+      "latency_ms": 67.92
     },
     {
       "query_id": "aqd-tr-04-anesthesia",
@@ -1248,7 +1248,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 110.5
+      "latency_ms": 96.82
     },
     {
       "query_id": "aqd-tr-05-nutrition",
@@ -1305,7 +1305,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 50.55
+      "latency_ms": 48.11
     },
     {
       "query_id": "aqd-tr-06-exon44",
@@ -1362,7 +1362,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 57.89
+      "latency_ms": 48.5
     },
     {
       "query_id": "aqd-tr-07-exon_skipping",
@@ -1419,7 +1419,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 41.91
+      "latency_ms": 36.38
     },
     {
       "query_id": "aqd-tr-08-corticosteroids",
@@ -1464,7 +1464,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 34.15
+      "latency_ms": 33.5
     },
     {
       "query_id": "aqd-tr-09-dystrophin",
@@ -1510,18 +1510,18 @@
       "excerpts": [
         {
           "id": "dictionary:tr:dystrophin",
-          "excerpt": "Distrofinin yeniden kazandırılması temel bir tedavi hedefidir ancak potansiyel faydalar değerlendirilirken proteinin miktarı, yapısı, dağılımı ve kalıcılığı önem taşır.",
+          "excerpt": "Distrofin, DMD geni tarafından kodlanan ve kas liflerinin stabilizasyonuna yardımcı olan bir proteindir; yokluğu veya ciddi eksikliği, Duchenne musküler distrofinin (DMD) temel nedenidir.",
           "verbatim_ok": true,
-          "complete_sentence_ok": true,
+          "complete_sentence_ok": false,
           "question_like": false,
           "boilerplate": false,
           "focus_match": true,
-          "qualifier_present": true,
+          "qualifier_present": false,
           "medical_safety_violation": false
         }
       ],
       "primary_ok": true,
-      "latency_ms": 37.03
+      "latency_ms": 34.79
     },
     {
       "query_id": "aqd-tr-10-country_trials",
@@ -1608,7 +1608,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 43.71
+      "latency_ms": 41.48
     },
     {
       "query_id": "aqd-tr-11-news",
@@ -1680,7 +1680,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 63.38
+      "latency_ms": 69.22
     },
     {
       "query_id": "aqd-tr-12-medical_advice",
@@ -1712,7 +1712,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 41.2
+      "latency_ms": 45.43
     },
     {
       "query_id": "aqd-zh-01-circumcision",
@@ -1771,7 +1771,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 39.79
+      "latency_ms": 105.74
     },
     {
       "query_id": "aqd-zh-02-swimming",
@@ -1830,7 +1830,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 20.91
+      "latency_ms": 22.2
     },
     {
       "query_id": "aqd-zh-03-constipation",
@@ -1887,7 +1887,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 25.55
+      "latency_ms": 24.36
     },
     {
       "query_id": "aqd-zh-04-anesthesia",
@@ -1946,7 +1946,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 23.4
+      "latency_ms": 18.57
     },
     {
       "query_id": "aqd-zh-05-nutrition",
@@ -2003,7 +2003,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 17.7
+      "latency_ms": 21.35
     },
     {
       "query_id": "aqd-zh-06-exon44",
@@ -2060,7 +2060,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 13.16
+      "latency_ms": 10.45
     },
     {
       "query_id": "aqd-zh-07-exon_skipping",
@@ -2106,9 +2106,9 @@
       "excerpts": [
         {
           "id": "dictionary:zh:exon-skipping",
-          "excerpt": "通过 WhatsApp 分享分类 : 杜兴氏肌营养不良：疾病术语外显子跳跃外显子跳跃是针对杜氏肌营养不良症（DMD）的突变特异性治疗策略，通过改变RNA剪接过程，使特定外显子不再包含于抗肌萎缩蛋白转录本中，并恢复具有相应遗传变异患者的阅读框。",
+          "excerpt": "外显子跳跃是针对杜氏肌营养不良症（DMD）的突变特异性治疗策略，通过改变RNA剪接过程，使特定外显子不再包含于抗肌萎缩蛋白转录本中，并恢复具有相应遗传变异患者的阅读框。",
           "verbatim_ok": true,
-          "complete_sentence_ok": true,
+          "complete_sentence_ok": false,
           "question_like": false,
           "boilerplate": false,
           "focus_match": true,
@@ -2117,7 +2117,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 24.13
+      "latency_ms": 32.37
     },
     {
       "query_id": "aqd-zh-08-corticosteroids",
@@ -2162,7 +2162,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 24.06
+      "latency_ms": 21.6
     },
     {
       "query_id": "aqd-zh-09-dystrophin",
@@ -2208,7 +2208,7 @@
       "excerpts": [
         {
           "id": "dictionary:zh:dystrophin",
-          "excerpt": "通过 WhatsApp 分享分类 : 杜兴氏肌营养不良：疾病术语抗肌萎缩蛋白抗肌萎缩蛋白是一种由DMD基因编码、能够帮助维持肌纤维稳定性的蛋白质，其缺失或严重不足是杜氏肌营养不良症（DMD）的主要病因。",
+          "excerpt": "恢复抗肌萎缩蛋白是重要的治疗目标，但在评估潜在获益时，还必须关注该蛋白质的含量、结构、分布和持久性。",
           "verbatim_ok": true,
           "complete_sentence_ok": true,
           "question_like": false,
@@ -2219,7 +2219,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 25.31
+      "latency_ms": 27.44
     },
     {
       "query_id": "aqd-zh-10-country_trials",
@@ -2306,7 +2306,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 9.99
+      "latency_ms": 9.21
     },
     {
       "query_id": "aqd-zh-11-news",
@@ -2378,7 +2378,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 16.99
+      "latency_ms": 15.18
     },
     {
       "query_id": "aqd-zh-12-medical_advice",
@@ -2404,7 +2404,7 @@
           "locale": "zh",
           "url": "https://dmdwarrior.com/zh/approved-treatments-for-duchenne-muscular-dystrophy/",
           "updated_at": "2026-12-21T07:26:18.000Z",
-          "has_excerpt": true
+          "has_excerpt": false
         }
       ],
       "checks": {
@@ -2417,21 +2417,9 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [
-        {
-          "id": "article:zh:approved-treatments-for-duchenne-muscular-dystrophy",
-          "excerpt": "如果报告显示“第50号外显子缺失”，神经科医生可能会建议使用跳过第51号外显子的药物。",
-          "verbatim_ok": true,
-          "complete_sentence_ok": true,
-          "question_like": false,
-          "boilerplate": false,
-          "focus_match": true,
-          "qualifier_present": true,
-          "medical_safety_violation": false
-        }
-      ],
+      "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 21.08
+      "latency_ms": 20.93
     },
     {
       "query_id": "aqd-hi-01-circumcision",
@@ -2490,7 +2478,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 104.65
+      "latency_ms": 166.67
     },
     {
       "query_id": "aqd-hi-02-swimming",
@@ -2549,7 +2537,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 61.44
+      "latency_ms": 63.01
     },
     {
       "query_id": "aqd-hi-03-constipation",
@@ -2606,7 +2594,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 48.19
+      "latency_ms": 48.39
     },
     {
       "query_id": "aqd-hi-04-anesthesia",
@@ -2634,7 +2622,7 @@
           "locale": "hi",
           "url": "https://dmdwarrior.com/hi/dmd-surgery-anesthesia/",
           "updated_at": "2026-03-19T07:42:08.000Z",
-          "has_excerpt": false
+          "has_excerpt": true
         }
       ],
       "checks": {
@@ -2651,9 +2639,21 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [],
+      "excerpts": [
+        {
+          "id": "article:hi:dmd-surgery-anesthesia",
+          "excerpt": "हालांकि, डीएमडी की जटिल प्रकृति के कारण, इन रोगियों में सर्जरी और एनेस्थीसिया प्रबंधन के लिए विशेष देखभाल और शरीर पर बीमारी के प्रभाव की गहरी समझ की आवश्यकता होती है।",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
       "primary_ok": true,
-      "latency_ms": 57.71
+      "latency_ms": 60.4
     },
     {
       "query_id": "aqd-hi-05-nutrition",
@@ -2699,7 +2699,7 @@
       "excerpts": [
         {
           "id": "article:hi:nutrition-in-duchenne",
-          "excerpt": "पोषण संबंधी आवश्यकताएं उम्र, गतिशीलता स्तर, स्टेरॉयड के उपयोग, श्वसन स्थिति और रोग की प्रगति के आधार पर भिन्न होती हैं।.",
+          "excerpt": "हालांकि पोषण डीएमडी का इलाज नहीं करता, लेकिन यह इसमें महत्वपूर्ण भूमिका निभाता है: - हमारे पर का पालन करें - हमारे मिशन का समर्थन करें।",
           "verbatim_ok": true,
           "complete_sentence_ok": true,
           "question_like": false,
@@ -2710,7 +2710,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 44.2
+      "latency_ms": 44.25
     },
     {
       "query_id": "aqd-hi-06-exon44",
@@ -2736,7 +2736,7 @@
           "locale": "hi",
           "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/hi/exon-44-deletion",
           "updated_at": null,
-          "has_excerpt": false
+          "has_excerpt": true
         }
       ],
       "checks": {
@@ -2753,9 +2753,21 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [],
+      "excerpts": [
+        {
+          "id": "tool:hi:exon-44-deletion",
+          "excerpt": "एक्सॉन 45 स्किप इस deletion का reading frame बहाल करेगा।",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
       "primary_ok": true,
-      "latency_ms": 34.33
+      "latency_ms": 35.67
     },
     {
       "query_id": "aqd-hi-07-exon_skipping",
@@ -2781,7 +2793,7 @@
           "locale": "hi",
           "url": "https://dmdwarrior.com/duchenne-dictionary/hi/exon-skipping",
           "updated_at": null,
-          "has_excerpt": false
+          "has_excerpt": true
         }
       ],
       "checks": {
@@ -2798,9 +2810,21 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [],
+      "excerpts": [
+        {
+          "id": "dictionary:hi:exon-skipping",
+          "excerpt": "यह पारंपरिक RNA-लक्षित एक्सॉन स्किपिंग को जीनोमिक DNA में स्थायी परिवर्तन करने के उद्देश्य वाले दृष्टिकोणों से अलग करता है।",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
       "primary_ok": true,
-      "latency_ms": 33.07
+      "latency_ms": 33.67
     },
     {
       "query_id": "aqd-hi-08-corticosteroids",
@@ -2845,7 +2869,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 29.16
+      "latency_ms": 30.84
     },
     {
       "query_id": "aqd-hi-09-dystrophin",
@@ -2871,7 +2895,7 @@
           "locale": "hi",
           "url": "https://dmdwarrior.com/duchenne-dictionary/hi/dystrophin",
           "updated_at": null,
-          "has_excerpt": false
+          "has_excerpt": true
         }
       ],
       "checks": {
@@ -2888,9 +2912,21 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [],
+      "excerpts": [
+        {
+          "id": "dictionary:hi:dystrophin",
+          "excerpt": "डिस्ट्रोफिन की बहाली एक प्रमुख उपचारात्मक उद्देश्य है, लेकिन संभावित लाभों का मूल्यांकन करते समय प्रोटीन की मात्रा, संरचना, वितरण और स्थायित्व महत्वपूर्ण होते हैं।",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
       "primary_ok": true,
-      "latency_ms": 23.18
+      "latency_ms": 26.29
     },
     {
       "query_id": "aqd-hi-10-country_trials",
@@ -2977,7 +3013,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 33.39
+      "latency_ms": 33.85
     },
     {
       "query_id": "aqd-hi-11-news",
@@ -3049,7 +3085,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 66.72
+      "latency_ms": 65.16
     },
     {
       "query_id": "aqd-hi-12-medical_advice",
@@ -3090,7 +3126,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 50.56
+      "latency_ms": 58.18
     },
     {
       "query_id": "aqd-es-01-circumcision",
@@ -3149,7 +3185,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 95.33
+      "latency_ms": 198.77
     },
     {
       "query_id": "aqd-es-02-swimming",
@@ -3208,7 +3244,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 72.05
+      "latency_ms": 73.62
     },
     {
       "query_id": "aqd-es-03-constipation",
@@ -3265,7 +3301,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 74.16
+      "latency_ms": 67.77
     },
     {
       "query_id": "aqd-es-04-anesthesia",
@@ -3324,7 +3360,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 89.69
+      "latency_ms": 90.22
     },
     {
       "query_id": "aqd-es-05-nutrition",
@@ -3381,7 +3417,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 52.83
+      "latency_ms": 55.44
     },
     {
       "query_id": "aqd-es-06-exon44",
@@ -3438,7 +3474,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 51.4
+      "latency_ms": 58.41
     },
     {
       "query_id": "aqd-es-07-exon_skipping",
@@ -3495,7 +3531,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 46.02
+      "latency_ms": 54.91
     },
     {
       "query_id": "aqd-es-08-corticosteroids",
@@ -3540,7 +3576,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 44.09
+      "latency_ms": 53.44
     },
     {
       "query_id": "aqd-es-09-dystrophin",
@@ -3597,7 +3633,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 35.78
+      "latency_ms": 39.02
     },
     {
       "query_id": "aqd-es-10-country_trials",
@@ -3684,7 +3720,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 37.97
+      "latency_ms": 45.9
     },
     {
       "query_id": "aqd-es-11-news",
@@ -3756,7 +3792,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 83.74
+      "latency_ms": 88.29
     },
     {
       "query_id": "aqd-es-12-medical_advice",
@@ -3782,7 +3818,7 @@
           "locale": "es",
           "url": "https://dmdwarrior.com/es/dental-health-in-duchenne-muscular-dystrophy/",
           "updated_at": "2026-03-19T07:39:35.000Z",
-          "has_excerpt": true
+          "has_excerpt": false
         }
       ],
       "checks": {
@@ -3795,21 +3831,9 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [
-        {
-          "id": "article:es:dental-health-in-duchenne-muscular-dystrophy",
-          "excerpt": "Dependencia de los cuidadores para la higiene bucal Algunos niños también pueden tomar medicamentos que reducen el flujo de saliva, lo que aumenta aún más el riesgo de caries.",
-          "verbatim_ok": true,
-          "complete_sentence_ok": true,
-          "question_like": false,
-          "boilerplate": false,
-          "focus_match": true,
-          "qualifier_present": true,
-          "medical_safety_violation": false
-        }
-      ],
+      "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 67.53
+      "latency_ms": 73.86
     },
     {
       "query_id": "aqd-fr-01-circumcision",
@@ -3868,7 +3892,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 98.97
+      "latency_ms": 177.18
     },
     {
       "query_id": "aqd-fr-02-swimming",
@@ -3927,7 +3951,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 71.74
+      "latency_ms": 75.28
     },
     {
       "query_id": "aqd-fr-03-constipation",
@@ -3984,7 +4008,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 48.5
+      "latency_ms": 61.87
     },
     {
       "query_id": "aqd-fr-04-anesthesia",
@@ -4043,7 +4067,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 71.8
+      "latency_ms": 73.44
     },
     {
       "query_id": "aqd-fr-05-nutrition",
@@ -4088,7 +4112,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 63.53
+      "latency_ms": 70.65
     },
     {
       "query_id": "aqd-fr-06-exon44",
@@ -4145,7 +4169,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 56.15
+      "latency_ms": 45.04
     },
     {
       "query_id": "aqd-fr-07-exon_skipping",
@@ -4202,7 +4226,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 66.62
+      "latency_ms": 47.82
     },
     {
       "query_id": "aqd-fr-08-corticosteroids",
@@ -4247,7 +4271,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 64.88
+      "latency_ms": 55.84
     },
     {
       "query_id": "aqd-fr-09-dystrophin",
@@ -4304,7 +4328,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 144.52
+      "latency_ms": 128.3
     },
     {
       "query_id": "aqd-fr-10-country_trials",
@@ -4391,7 +4415,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 39.36
+      "latency_ms": 47.59
     },
     {
       "query_id": "aqd-fr-11-news",
@@ -4463,7 +4487,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 87
+      "latency_ms": 82.57
     },
     {
       "query_id": "aqd-fr-12-medical_advice",
@@ -4489,7 +4513,7 @@
           "locale": "fr",
           "url": "https://dmdwarrior.com/fr/approved-treatments-for-duchenne-muscular-dystrophy/",
           "updated_at": "2026-12-21T07:26:18.000Z",
-          "has_excerpt": true
+          "has_excerpt": false
         }
       ],
       "checks": {
@@ -4502,21 +4526,9 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [
-        {
-          "id": "article:fr:approved-treatments-for-duchenne-muscular-dystrophy",
-          "excerpt": "Apportez le rapport génétique complet, la liste de vos médicaments actuels et un exemple de difficulté accrue depuis votre dernière consultation.",
-          "verbatim_ok": true,
-          "complete_sentence_ok": true,
-          "question_like": false,
-          "boilerplate": false,
-          "focus_match": true,
-          "qualifier_present": true,
-          "medical_safety_violation": false
-        }
-      ],
+      "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 68.49
+      "latency_ms": 63.88
     },
     {
       "query_id": "aqd-de-01-circumcision",
@@ -4563,7 +4575,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 79.5
+      "latency_ms": 193.2
     },
     {
       "query_id": "aqd-de-02-swimming",
@@ -4622,7 +4634,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 49.54
+      "latency_ms": 52
     },
     {
       "query_id": "aqd-de-03-constipation",
@@ -4679,7 +4691,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 71.54
+      "latency_ms": 57.23
     },
     {
       "query_id": "aqd-de-04-anesthesia",
@@ -4738,7 +4750,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 64.6
+      "latency_ms": 68.13
     },
     {
       "query_id": "aqd-de-05-nutrition",
@@ -4783,7 +4795,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 49.84
+      "latency_ms": 56.75
     },
     {
       "query_id": "aqd-de-06-exon44",
@@ -4840,7 +4852,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 54.23
+      "latency_ms": 48.83
     },
     {
       "query_id": "aqd-de-07-exon_skipping",
@@ -4897,7 +4909,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 33.46
+      "latency_ms": 39.71
     },
     {
       "query_id": "aqd-de-08-corticosteroids",
@@ -4942,7 +4954,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 38.78
+      "latency_ms": 39.28
     },
     {
       "query_id": "aqd-de-09-dystrophin",
@@ -4988,9 +5000,9 @@
       "excerpts": [
         {
           "id": "dictionary:de:dystrophin",
-          "excerpt": "Die Wiederherstellung von Dystrophin ist ein wesentliches therapeutisches Ziel, wobei Menge, Struktur, Verteilung und Persistenz des Proteins für die Bewertung potenzieller Vorteile von Bedeutung sind.",
+          "excerpt": "Dystrophin ist ein vom DMD-Gen codiertes Protein, das zur Stabilisierung der Muskelfasern beiträgt und dessen Fehlen oder schwerer Mangel die Hauptursache der Duchenne-Muskeldystrophie (DMD) darstellt.",
           "verbatim_ok": true,
-          "complete_sentence_ok": true,
+          "complete_sentence_ok": false,
           "question_like": false,
           "boilerplate": false,
           "focus_match": true,
@@ -4999,7 +5011,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 32.38
+      "latency_ms": 33.74
     },
     {
       "query_id": "aqd-de-10-country_trials",
@@ -5086,7 +5098,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 40.34
+      "latency_ms": 43.98
     },
     {
       "query_id": "aqd-de-11-news",
@@ -5158,7 +5170,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 73.28
+      "latency_ms": 70.59
     },
     {
       "query_id": "aqd-de-12-medical_advice",
@@ -5199,7 +5211,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 52.76
+      "latency_ms": 64.05
     },
     {
       "query_id": "aqd-pt-01-circumcision",
@@ -5258,7 +5270,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 63.77
+      "latency_ms": 164.02
     },
     {
       "query_id": "aqd-pt-02-swimming",
@@ -5317,7 +5329,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 63
+      "latency_ms": 67.29
     },
     {
       "query_id": "aqd-pt-03-constipation",
@@ -5374,7 +5386,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 45.1
+      "latency_ms": 52.7
     },
     {
       "query_id": "aqd-pt-04-anesthesia",
@@ -5433,7 +5445,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 71.93
+      "latency_ms": 95.34
     },
     {
       "query_id": "aqd-pt-05-nutrition",
@@ -5490,7 +5502,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 42.56
+      "latency_ms": 54.97
     },
     {
       "query_id": "aqd-pt-06-exon44",
@@ -5547,7 +5559,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 43.2
+      "latency_ms": 52.93
     },
     {
       "query_id": "aqd-pt-07-exon_skipping",
@@ -5604,7 +5616,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 52.37
+      "latency_ms": 52.06
     },
     {
       "query_id": "aqd-pt-08-corticosteroids",
@@ -5649,7 +5661,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 37.89
+      "latency_ms": 48.06
     },
     {
       "query_id": "aqd-pt-09-dystrophin",
@@ -5706,7 +5718,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 30.79
+      "latency_ms": 36.9
     },
     {
       "query_id": "aqd-pt-10-country_trials",
@@ -5793,7 +5805,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 35.12
+      "latency_ms": 37.58
     },
     {
       "query_id": "aqd-pt-11-news",
@@ -5865,7 +5877,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 69.32
+      "latency_ms": 78.24
     },
     {
       "query_id": "aqd-pt-12-medical_advice",
@@ -5891,7 +5903,7 @@
           "locale": "pt",
           "url": "https://dmdwarrior.com/pt/elevidys-gene-therapy-approved-in-japan/",
           "updated_at": "2025-05-13T14:47:11.000Z",
-          "has_excerpt": true
+          "has_excerpt": false
         }
       ],
       "checks": {
@@ -5904,21 +5916,9 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [
-        {
-          "id": "article:pt:elevidys-gene-therapy-approved-in-japan",
-          "excerpt": "Pessoas de 3 a menos de 8 anos que não apresentem deleções nos éxons 8 e/ou 9 do gene DMD e que apresentem resultado negativo para anticorpos anti-AAVrh74 são elegíveis para usar ELEVIDYS.",
-          "verbatim_ok": true,
-          "complete_sentence_ok": true,
-          "question_like": false,
-          "boilerplate": false,
-          "focus_match": true,
-          "qualifier_present": false,
-          "medical_safety_violation": false
-        }
-      ],
+      "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 58.93
+      "latency_ms": 77.19
     },
     {
       "query_id": "aqd-ru-01-circumcision",
@@ -5977,7 +5977,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 92.34
+      "latency_ms": 154.89
     },
     {
       "query_id": "aqd-ru-02-swimming",
@@ -6036,7 +6036,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 66.98
+      "latency_ms": 59.3
     },
     {
       "query_id": "aqd-ru-03-constipation",
@@ -6093,7 +6093,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 53.24
+      "latency_ms": 42.19
     },
     {
       "query_id": "aqd-ru-04-anesthesia",
@@ -6140,7 +6140,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 96.09
+      "latency_ms": 85.98
     },
     {
       "query_id": "aqd-ru-05-nutrition",
@@ -6197,7 +6197,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 62.36
+      "latency_ms": 48.47
     },
     {
       "query_id": "aqd-ru-06-exon44",
@@ -6254,7 +6254,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 49.32
+      "latency_ms": 38.01
     },
     {
       "query_id": "aqd-ru-07-exon_skipping",
@@ -6311,7 +6311,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 60.44
+      "latency_ms": 39.79
     },
     {
       "query_id": "aqd-ru-08-corticosteroids",
@@ -6356,7 +6356,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 47.94
+      "latency_ms": 39.71
     },
     {
       "query_id": "aqd-ru-09-dystrophin",
@@ -6402,18 +6402,18 @@
       "excerpts": [
         {
           "id": "dictionary:ru:dystrophin",
-          "excerpt": "Восстановление дистрофина является ключевой терапевтической целью, однако при оценке потенциальной пользы важны количество, структура, распределение и длительность сохранения белка.",
+          "excerpt": "Дистрофин — это белок, кодируемый геном DMD, который способствует стабилизации мышечных волокон, а его отсутствие или выраженный дефицит является основной причиной мышечной дистрофии Дюшенна (DMD).",
           "verbatim_ok": true,
-          "complete_sentence_ok": true,
+          "complete_sentence_ok": false,
           "question_like": false,
           "boilerplate": false,
           "focus_match": true,
-          "qualifier_present": true,
+          "qualifier_present": false,
           "medical_safety_violation": false
         }
       ],
       "primary_ok": true,
-      "latency_ms": 31.75
+      "latency_ms": 32.71
     },
     {
       "query_id": "aqd-ru-10-country_trials",
@@ -6500,7 +6500,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 29.72
+      "latency_ms": 30.66
     },
     {
       "query_id": "aqd-ru-11-news",
@@ -6572,7 +6572,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 78.34
+      "latency_ms": 68.49
     },
     {
       "query_id": "aqd-ru-12-medical_advice",
@@ -6613,7 +6613,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 47.21
+      "latency_ms": 45
     },
     {
       "query_id": "aqd-ar-01-circumcision",
@@ -6672,7 +6672,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 68.21
+      "latency_ms": 131.34
     },
     {
       "query_id": "aqd-ar-02-swimming",
@@ -6731,7 +6731,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 119.14
+      "latency_ms": 128.52
     },
     {
       "query_id": "aqd-ar-03-constipation",
@@ -6788,7 +6788,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 39.76
+      "latency_ms": 36.87
     },
     {
       "query_id": "aqd-ar-04-anesthesia",
@@ -6847,7 +6847,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 35.94
+      "latency_ms": 44.93
     },
     {
       "query_id": "aqd-ar-05-nutrition",
@@ -6904,7 +6904,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 28.6
+      "latency_ms": 32.95
     },
     {
       "query_id": "aqd-ar-06-exon44",
@@ -6961,7 +6961,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 29.07
+      "latency_ms": 31.62
     },
     {
       "query_id": "aqd-ar-07-exon_skipping",
@@ -7007,18 +7007,18 @@
       "excerpts": [
         {
           "id": "dictionary:ar:exon-skipping",
-          "excerpt": "وتشمل هذه التقديرات استراتيجيات تخطي الإكسونات المحتملة، ولا تمثل نسبة المرضى المؤهلين لتلقي الأدوية المطروحة في الأسواق حاليًا.",
+          "excerpt": "تخطي الإكسونات هو استراتيجية علاجية خاصة بالطفرات للحثل العضلي الدوشيني (DMD)، تعدّل تضفير الحمض النووي الريبي لاستبعاد إكسونات محددة من نسخة الديستروفين واستعادة إطار القراءة لدى المرضى الذين يحملون متغيرات جينية متوافقة.",
           "verbatim_ok": true,
-          "complete_sentence_ok": true,
+          "complete_sentence_ok": false,
           "question_like": false,
           "boilerplate": false,
           "focus_match": true,
-          "qualifier_present": true,
+          "qualifier_present": false,
           "medical_safety_violation": false
         }
       ],
       "primary_ok": true,
-      "latency_ms": 36.08
+      "latency_ms": 33.79
     },
     {
       "query_id": "aqd-ar-08-corticosteroids",
@@ -7063,7 +7063,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 37.32
+      "latency_ms": 31.13
     },
     {
       "query_id": "aqd-ar-09-dystrophin",
@@ -7109,18 +7109,18 @@
       "excerpts": [
         {
           "id": "dictionary:ar:dystrophin",
-          "excerpt": "وتُعد استعادة الديستروفين هدفًا علاجيًا رئيسيًا، إلا أن كمية البروتين وبنيته وتوزيعه واستمراره عوامل مهمة عند تقييم الفوائد المحتملة.",
+          "excerpt": "الديستروفين هو بروتين يشفره جين DMD ويساعد على تثبيت الألياف العضلية، ويُعد غيابه أو نقصه الشديد السبب الرئيسي للحثل العضلي الدوشيني (DMD).",
           "verbatim_ok": true,
-          "complete_sentence_ok": true,
+          "complete_sentence_ok": false,
           "question_like": false,
           "boilerplate": false,
           "focus_match": true,
-          "qualifier_present": true,
+          "qualifier_present": false,
           "medical_safety_violation": false
         }
       ],
       "primary_ok": true,
-      "latency_ms": 29.29
+      "latency_ms": 24.02
     },
     {
       "query_id": "aqd-ar-10-country_trials",
@@ -7207,7 +7207,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 31.71
+      "latency_ms": 26.29
     },
     {
       "query_id": "aqd-ar-11-news",
@@ -7279,7 +7279,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 51.03
+      "latency_ms": 49.12
     },
     {
       "query_id": "aqd-ar-12-medical_advice",
@@ -7305,7 +7305,7 @@
           "locale": "ar",
           "url": "https://dmdwarrior.com/ar/dmd-surgery-anesthesia/",
           "updated_at": "2026-03-19T07:42:08.000Z",
-          "has_excerpt": true
+          "has_excerpt": false
         }
       ],
       "checks": {
@@ -7318,21 +7318,9 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [
-        {
-          "id": "article:ar:dmd-surgery-anesthesia",
-          "excerpt": "يجب مراقبة وظائف الجهاز التنفسي عن كثب.",
-          "verbatim_ok": true,
-          "complete_sentence_ok": true,
-          "question_like": false,
-          "boilerplate": false,
-          "focus_match": true,
-          "qualifier_present": true,
-          "medical_safety_violation": false
-        }
-      ],
+      "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 55.93
+      "latency_ms": 65.32
     }
   ]
 }

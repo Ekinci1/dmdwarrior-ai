@@ -18,6 +18,7 @@ import {
   tokenizeForEvidence,
   tokensRelated,
 } from './query-focus.js';
+import { foldText, foldToken } from './text.js';
 
 export const EXCERPT_MAX_CODE_POINTS = 240;
 
@@ -25,10 +26,10 @@ const SENTENCE_SPLIT_RE = /[^.!?。！？؟।॥\n]+(?:[.!?。！？؟।॥]+|
 const SENTENCE_END_RE = /[.!?。！？؟।॥]["'”’»)\]]*\s*$/u;
 
 // Support/follow/donate/read-more/navigation/footer calls to action.
-const CTA_SENTENCE_RE = /(Share via WhatsApp|Compartir por WhatsApp|Compartilhar pelo WhatsApp|Partager sur WhatsApp|Über WhatsApp teilen|WhatsApp ile Paylaş|WhatsApp पर साझा करें|通过 WhatsApp 分享|Поделиться в WhatsApp|المشاركة عبر واتساب|Destekleyin|Destek gönüllüdür|Misyonumuzu|Bağımsızlığımızı|Bizi takip edin|DMDWarrior'ı Destekleyin|Erişim her zaman ücretsizdir|Daha fazla bilgi edinin\s*:|Daha Fazlasını Okuyun|Bunu da Okuyun|İçindekiler|Table of Contents|Support Us|Support Our Mission|Support DMDWarrior|Protect Our Independence|Keep our independence|Help us keep|Make a Donation|Donate now|Donate\b|Follow Us|Follow us|Our mission|Read [Mm]ore|Learn More|Also Read|Lire plus|En savoir plus|Mehr lesen|Leer más|Leia mais|Подробнее|Читать далее|اقرأ المزيد|और पढ़ें|阅读更多|相关阅读|推荐阅读|了解更多|目录|Related\s*:|Privacy Policy|Cookie|Bizi takip|Unterstützen|Unsere Mission|Spenden|Folgen Sie uns|Faites un don|Soutenez|Suivez-nous|Protégez notre indépendance|Apóyanos|Síguenos|Síganos|Apoya nuestra misión|Apoye nuestra misión|Protege nuestra independencia|Apoie|Siga-nos|Apoie nossa missão|Proteja nossa independência|Поддержать|Поддержите|Подписывайтесь|Пожертвовать|تبرع|ادعم|تابعنا|捐助|支持我们|关注我们|सहायता|स्वेच्छा|स्वैच्छिक|हमें फॉलो|दान)/iu;
+export const CTA_SENTENCE_RE = /(Share via WhatsApp|Compartir por WhatsApp|Compartilhar pelo WhatsApp|Partager sur WhatsApp|Über WhatsApp teilen|WhatsApp ile Paylaş|WhatsApp पर साझा करें|通过 WhatsApp 分享|Поделиться в WhatsApp|المشاركة عبر واتساب|Destekleyin|Destek gönüllüdür|Misyonumuzu|Bağımsızlığımızı|Bizi takip edin|DMDWarrior'ı Destekleyin|Erişim her zaman ücretsizdir|Daha fazla bilgi edinin\s*:|Daha Fazlasını Okuyun|Bunu da Okuyun|İçindekiler|Table of Contents|Support Us|Support Our Mission|Support DMDWarrior|Protect Our Independence|Keep our independence|Help us keep|Make a Donation|Donate now|Donate\b|Follow Us|Follow us|Our mission|Read [Mm]ore|Learn More|Also Read|Lire plus|En savoir plus|Mehr lesen|Leer más|Leia mais|Подробнее|Читать далее|اقرأ المزيد|और पढ़ें|阅读更多|相关阅读|推荐阅读|了解更多|目录|Related\s*:|Privacy Policy|Cookie|Bizi takip|Unterstützen|Unsere Mission|Spenden|Folgen Sie uns|Faites un don|Soutenez|Suivez-nous|Protégez notre indépendance|Apóyanos|Síguenos|Síganos|Apoya nuestra misión|Apoye nuestra misión|Protege nuestra independencia|Apoie|Siga-nos|Apoie nossa missão|Proteja nossa independência|Поддержать|Поддержите|Подписывайтесь|Пожертвовать|تبرع|ادعم|تابعنا|捐助|支持我们|关注我们|सहायता|स्वेच्छा|स्वैच्छिक|हमें फॉलो|दान)/iu;
 
 // Meta descriptions that summarize the page instead of answering the question.
-const META_SUMMARY_RE = /(This (?:article|guide|page|comprehensive guide)\b|In this (?:article|guide)\b|Bu\s+(?:makale|kılavuz|kilavuz|rehber|yazı|yazi|kapsamlı|kapsamli)|Este\s+(?:artículo|articulo|guía|guia)|Esta\s+(?:guía|guia)|En\s+este\s+(?:artículo|articulo)|Este\s+(?:artigo|guia)|Neste\s+artigo|Cet\s+article|Ce\s+guide|Dans\s+cet\s+article|Dieser\s+(?:Artikel|Leitfaden)|In\s+diesem\s+Artikel|В\s+этой\s+статье|Это\s+руководство|Эта\s+статья|هذا\s+(?:المقال|الدليل)|في\s+هذا\s+المقال|يشرح\s+هذا\s+الدليل|يستكشف\s+هذا\s+المقال|يقدم\s+هذا\s+الدليل|यह\s+लेख|इस\s+लेख|यह\s+मार्गदर्शिका|यह\s+गाइड|इस\s+गाइड|本文|本指南|这篇文章|本文介绍|本文探讨|本指南介绍|本指南解释)/iu;
+export const META_SUMMARY_RE = /(This (?:article|guide|page|comprehensive guide)\b|In this (?:article|guide)\b|Bu\s+(?:makale|kılavuz|kilavuz|rehber|yazı|yazi|kapsamlı|kapsamli)|Este\s+(?:artículo|articulo|guía|guia)|Esta\s+(?:guía|guia)|En\s+este\s+(?:artículo|articulo)|Este\s+(?:artigo|guia)|Neste\s+artigo|Cet\s+article|Ce\s+guide|Dans\s+cet\s+article|Dieser\s+(?:Artikel|Leitfaden)|In\s+diesem\s+Artikel|В\s+этой\s+статье|Это\s+руководство|Эта\s+статья|هذا\s+(?:المقال|الدليل)|في\s+هذا\s+المقال|يشرح\s+هذا\s+الدليل|يستكشف\s+هذا\s+المقال|يقدم\s+هذا\s+الدليل|यह\s+लेख|इस\s+लेख|यह\s+मार्गदर्शिका|यह\s+गाइड|इस\s+गाइड|本文|本指南|这篇文章|本文介绍|本文探讨|本指南介绍|本指南解释)/iu;
 
 // Raw trial-administration lines (eligibility/exclusion/NCT identifiers).
 const TRIAL_ADMIN_RE = /(?:NCT\s*ID|ClinicalTrials\.gov|(?:Inclusion|Exclusion|Eligibility)\s+Criteria|Dışlama\s+Kriterleri|Dahil\s+(?:Etme|Edilme)\s+Kriterleri|Uygunluk\s+Kriterleri|Critères\s+(?:d'inclusion|d'exclusion|d'éligibilité)|Criterios\s+de\s+(?:inclusión|exclusión|elegibilidad)|Kriterien\s+(?:für\s+die\s+)?(?:Einschluss|Ausschluss|Teilnahme)|Critérios\s+de\s+(?:inclusão|exclusão|elegibilidade)|Критерии\s+(?:включения|исключения|участия)|معايير\s+(?:الإدراج|الاستبعاد|الأهلية)|(?:समावेश|बहिष्करण|पात्रता)\s+मानदंड|(?:纳入|排除|入选|合格)标准|معايير\s+الأهلية|الأهلية\s+للدراسات|التجارب\s+السريرية\s+ذات\s+الصلة\s+قد\s+تختلف|uygunluk\s+kriterleri\s+farklılık|eligibility\s+criteria\s+may\s+differ)/iu;
@@ -82,9 +83,14 @@ export function isBoilerplateSentence(sentence) {
   // "Label: value Other Label: value." (two or more label-colon segments).
   const labelMatches = s.match(LABEL_COLON_RE);
   if (labelMatches && labelMatches.length >= 2) return true;
-  // Reject concatenated menu/enumeration dumps (e.g. food lists).
+  // Reject concatenated menu/enumeration dumps (e.g. food lists), while
+  // allowing ordinary scientific sentences with 2-3 parenthetical abbreviations
+  // such as "Duvyzat (Givinostat) ... Duchenne muscular dystrophy (DMD) ...
+  // histone deacetylase (HDAC) enzymes ...".
   if ((s.match(/[、；;]/gu) || []).length >= 4) return true;
-  if ((s.match(/[（(]/gu) || []).length >= 3) return true;
+  const parenGroups = s.match(/[（(][^()（）]{1,80}[)）]/gu) || [];
+  if (parenGroups.length >= 4) return true;
+  if (parenGroups.length >= 3 && (s.match(/[,，、；;]/gu) || []).length >= 4) return true;
   return false;
 }
 
@@ -115,11 +121,152 @@ function countTokenOverlap(tokenList, queryTokens, locale) {
   return matched;
 }
 
+// Baseline intent-aware passage cues (Phase 9 fix; full Phase 10 semantic
+// ranking/passage synthesis stays out of scope).
+const MECHANISM_CUE_RE = /(?:mechanism|inhibit|inhibe|hemm|bloc|bloq|block|receptor|resept|recept|enzim|enzyme|signal|sinyal|mekanizma|hdac|histon|deacetyl|desacetil|glucocort|glukokort|kortikosteroid|corticosteroid|steroid|antagon|alter|modifi|reduce|reduz|disminu|dimin|azalt|ингибит|рецептор|механизм|фермент|сигнал|يثبط|مستقبل|إنزيم|نازعة|إشارات|آلية|निरोध|रिसेप्टर|एंजाइम|सिग्नल|तंत्र|अवरुद्ध|अवरोध|作用机制|发挥作用|机制|抑制|受体|信号|酶|皮质类固醇)/iu;
+const MECHANISM_STRONG_RE = /(?:inhibit|inhibe|inhib|hemm|bloc|bloq|block|hdac|histon|deacetyl|desacetil|enzyme|enzim|antagon|alter|dissociat|mechanism|mekanizma|mécanisme|mecanismo|wirkmechanismus|机制|酶|抑制|अवरुद्ध|अवरोध|एंजाइम|निरोध|ингибит|фермент|механизм|آلية|يثبط|مستقبل|نازعة|إنزيم)/iu;
+const USAGE_CUE_RE = /(?:treat|indication|\bused\b|\boral\b|medicine|drug|kullan[ıi]l|tedavi|ila[çc]|trat|utilis|sert|usad|usado|verwend|behandl|zugelassen|примен|лечен|использ|показан|دواء|علاج|يستخدم|لعلاج|इलाज|उपचार|दवा|治疗|用于|药物|口服|改善|减缓|延缓)/iu;
+const ALIAS_ARTICLE_RE = /^(?:la|le|el|un|una|los|las|les|des|du|de|the|a|an|die|der|das|il|lo|een|het|o|os|as)$/iu;
+const DRUG_DEFINITION_CUE_RE = /(?:^|[\s,.;:!?—–-])(?:is|es|est|ist|é|это|является|هو|هي|هذا|هذه|है)(?:$|[\s,.;:!?—–-])|是(?:指|什么)?|称为/iu;
+
+function sentenceHasAlias(sentence, alias) {
+  if (!alias) return false;
+  const raw = sentence.normalize('NFC').toLowerCase();
+  const target = String(alias).normalize('NFC').toLowerCase();
+  if (raw.includes(target)) return true;
+  return foldText(sentence).includes(foldText(alias));
+}
+
+function sentenceStartsWithAlias(sentence, aliases) {
+  const normalized = String(sentence ?? '').normalize('NFC').trim();
+  if (!normalized) return false;
+  const lower = normalized.toLowerCase();
+  for (const alias of aliases) {
+    const target = String(alias ?? '').normalize('NFC').trim().toLowerCase();
+    if (!target) continue;
+    if (lower.startsWith(target)) return true;
+    const article = lower.match(/^([\p{L}\p{M}]{1,5})\s+(.+)$/u);
+    if (article && ALIAS_ARTICLE_RE.test(article[1]) && article[2].startsWith(target)) return true;
+  }
+  return false;
+}
+
+/**
+ * If a complete first sentence is over the 240-code-point limit because a
+ * repeated heading/title was concatenated before the real sentence (for
+ * example "Share... Duvyzat (Givinostat) Duvyzat (Givinostat) is ..."), return
+ * a verbatim suffix beginning at the second heading occurrence. Only one
+ * adjacent duplicate (exactly two copies) is treated as a heading; repeated
+ * definition spam is rejected. The returned suffix remains a verbatim source
+ * substring and must satisfy all normal sentence/boilerplate/length rules.
+ */
+function repeatedHeadingSuffix(sentence, focusInfo, fallbackTokens, locale, maxCodePoints, aliases = []) {
+  // Preferred source-grounded path: when published drug aliases are known, a
+  // repeated heading/title or category header before the real sentence is
+  // resolved at the second alias occurrence (and preserves a preceding article
+  // such as "La vamorolona ...").
+  if (Array.isArray(aliases) && aliases.length > 0) {
+    const source = sentence.normalize('NFC');
+    const lower = source.toLowerCase();
+    const out = [];
+    for (const rawAlias of aliases) {
+      const alias = String(rawAlias ?? '').normalize('NFC').trim();
+      if (!alias) continue;
+      const aliasLower = alias.toLowerCase();
+      const positions = [];
+      let from = 0;
+      while (from <= lower.length) {
+        const idx = lower.indexOf(aliasLower, from);
+        if (idx < 0) break;
+        positions.push(idx);
+        from = idx + Math.max(1, aliasLower.length);
+      }
+      if (positions.length < 2) continue;
+      for (let k = 0; k < positions.length; k++) {
+        const idx = positions[k];
+        // Skip the first duplicate(s) of an adjacent repeated heading; keep the
+        // last occurrence in the heading run as the sentence start.
+        if (positions[k + 1] !== undefined && positions[k + 1] - idx < 80) continue;
+        if (idx <= 0) continue;
+        const beforeChar = [...source.slice(0, idx)].slice(-1)[0] || '';
+        if (/[（([,،]/u.test(beforeChar)) continue;
+        let start = idx;
+        const articleMatch = source.slice(0, idx).match(/([\p{L}\p{M}]{1,5})\s+$/u);
+        if (articleMatch && /^(?:la|le|el|un|una|los|las|les|des|du|de|the|a|an|die|der|das|il|lo|een|het|o|os|as)$/iu.test(articleMatch[1])) {
+          start = idx - articleMatch[0].length;
+        }
+        const suffix = source.slice(start).replace(/^[\s,:;–—-]+/u, '').trim();
+        if (!suffix || !SENTENCE_END_RE.test(suffix)) continue;
+        if ([...suffix].length > maxCodePoints) continue;
+        if (isQuestionLikeSentence(suffix) || isBoilerplateSentence(suffix)) continue;
+        if (!/^[\p{L}\p{N}]/u.test(suffix)) continue;
+        if (!out.includes(suffix)) out.push(suffix);
+      }
+    }
+    if (out.length > 0) return out;
+  }
+
+  const prefix = sentence.slice(0, Math.min(sentence.length, 520));
+  const words = [];
+  // Han characters are tokenized individually so a repeated Chinese heading
+  // (e.g. "伐莫洛酮伐莫洛酮") is visible; other scripts use word runs.
+  const wordRe = /\p{Script=Han}|[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
+  for (const match of prefix.matchAll(wordRe)) {
+    words.push({ start: match.index, key: foldToken(match[0]) });
+  }
+  if (words.length < 3) return [];
+  const focusKeys = [...new Set([
+    ...(focusInfo?.focusTokens || []),
+    ...(fallbackTokens || []),
+  ].map((token) => foldToken(String(token))).filter(Boolean))];
+  const relatesToFocus = (key) => focusKeys.length === 0
+    || focusKeys.some((focus) => key === focus || tokensRelated(key, focus, locale)
+      || (/[\p{Script=Han}]/u.test(key) && [...focus].includes(key)));
+  const out = [];
+  for (let n = 1; n <= 5; n++) {
+    for (let i = 0; i + 2 * n <= words.length; i++) {
+      let repeated = true;
+      for (let j = 0; j < n; j++) {
+        if (words[i + j].key !== words[i + n + j].key) { repeated = false; break; }
+      }
+      if (!repeated) continue;
+      // Reject three or more consecutive copies (overlong repeated definitions).
+      if (i + 3 * n <= words.length) {
+        let third = true;
+        for (let j = 0; j < n; j++) {
+          if (words[i + 2 * n + j].key !== words[i + j].key) { third = false; break; }
+        }
+        if (third) continue;
+      }
+      const phraseKeys = words.slice(i, i + n).map((word) => word.key);
+      if (!phraseKeys.some((key) => relatesToFocus(key))) continue;
+      let occurrences = 0;
+      for (let k = 0; k + n <= words.length; k++) {
+        let same = true;
+        for (let j = 0; j < n; j++) {
+          if (words[k + j].key !== phraseKeys[j]) { same = false; break; }
+        }
+        if (same) occurrences++;
+      }
+      if (occurrences !== 2) continue;
+      const start = words[i + n].start;
+      if (start <= 0 || start > 360) continue;
+      const suffix = sentence.slice(start).replace(/^[\s,:;–—-]+/u, '').trim();
+      if (!suffix || !SENTENCE_END_RE.test(suffix)) continue;
+      if ([...suffix].length > maxCodePoints) continue;
+      if (isQuestionLikeSentence(suffix) || isBoilerplateSentence(suffix)) continue;
+      if (!/^[\p{L}\p{N}]/u.test(suffix)) continue;
+      if (!out.includes(suffix)) out.push(suffix);
+    }
+  }
+  return out;
+}
+
 /**
  * Pick the best answer-bearing sentence from all chunks of a document.
  * @param {string|string[]} chunksText one or more published chunk texts
  * @param {object} focusInfo result of analyzeQueryFocus
- * @param {{locale?: string, maxCodePoints?: number, tokenWeights?: Map<string, number>, medicalContext?: boolean, definitionQuery?: boolean, fallbackTokens?: string[]}} [options]
+ * @param {{locale?: string, maxCodePoints?: number, tokenWeights?: Map<string, number>, medicalContext?: boolean, definitionQuery?: boolean, fallbackTokens?: string[], intent?: string|null, brandAliases?: string[], genericAliases?: string[]}} [options]
  * @returns {string|null}
  */
 export function selectAnswerPassage(chunksText, focusInfo, {
@@ -129,41 +276,104 @@ export function selectAnswerPassage(chunksText, focusInfo, {
   medicalContext = false,
   definitionQuery = false,
   fallbackTokens = [],
+  intent = null,
+  brandAliases = [],
+  genericAliases = [],
 } = {}) {
   const chunks = Array.isArray(chunksText) ? chunksText : [chunksText];
   const candidates = [];
   let order = 0;
+  const allAliases = [...new Set([...(brandAliases || []), ...(genericAliases || [])].filter(Boolean))];
+  const isDrugIntent = allAliases.length > 0 && intent && intent !== 'general';
+  const considerSentence = (sentence, sourceRank, { fromBullet = false } = {}) => {
+    const rank = sourceRank;
+    if (Array.from(sentence).length > maxCodePoints) return;
+    if (isQuestionLikeSentence(sentence)) return;
+    if (isBoilerplateSentence(sentence)) return;
+    if (medicalContext) {
+      if (!STRONG_SAFETY_RE.test(sentence)) return;
+      // For "what is X?" drug/treatment definition questions, do not answer
+      // with an unrelated caution or a bare definition without safety context.
+      if (definitionQuery && !DEFINITION_CUE_RE.test(sentence)) return;
+    }
+    if (isDrugIntent) {
+      const hasBrand = brandAliases.some((alias) => sentenceHasAlias(sentence, alias));
+      const hasGeneric = genericAliases.some((alias) => sentenceHasAlias(sentence, alias));
+      const hasDefinitionCue = DEFINITION_CUE_RE.test(sentence)
+        || DRUG_DEFINITION_CUE_RE.test(sentence)
+        || /(?:\p{L}{2,}(?:dir|dır|dur|dür))\s*[.!?]?$/iu.test(sentence);
+      const startsAlias = sentenceStartsWithAlias(sentence, allAliases);
+      const definitional = !fromBullet && ((hasBrand && hasGeneric) || (startsAlias && hasDefinitionCue));
+      if (intent === 'definition' || intent === 'meaning' || intent === 'overview') {
+        if (!definitional) return;
+      } else if (intent === 'mechanism') {
+        if (!MECHANISM_CUE_RE.test(sentence)) return;
+      } else if (intent === 'usage' || intent === 'purpose' || intent === 'function') {
+        if (!USAGE_CUE_RE.test(sentence)) return;
+      } else if (intent === 'active_ingredient') {
+        if (!definitional) return;
+      }
+    }
+    const docTokens = tokenizeForEvidence(sentence, locale);
+    if (docTokens.length === 0) return;
+    let score;
+    if (focusInfo?.hasFocus) {
+      const evidence = scoreFocusTokens(docTokens, focusInfo, tokenWeights, locale);
+      if (evidence.matchedTokens === 0) return;
+      score = evidence.fraction * 10 + evidence.matchedTokens * 0.5 + (evidence.phraseHit ? 1.5 : 0);
+    } else {
+      const tokens = Array.isArray(fallbackTokens) && fallbackTokens.length > 0 ? fallbackTokens : (focusInfo?.allTokens || []);
+      const overlap = countTokenOverlap(docTokens, tokens, locale);
+      if (tokens.length > 0 && overlap === 0) return;
+      score = overlap;
+    }
+    if (ANSWER_CUE_RE.test(sentence)) score += 1.25;
+    if (DEFINITION_CUE_RE.test(sentence)) score += 0.4;
+    if (intent && intent !== 'general') {
+      if (intent === 'active_ingredient') {
+        const hasBrand = brandAliases.some((alias) => sentenceHasAlias(sentence, alias));
+        const hasGeneric = genericAliases.some((alias) => sentenceHasAlias(sentence, alias));
+        if (hasBrand && hasGeneric) score += 2.2;
+        else if (hasGeneric && DEFINITION_CUE_RE.test(sentence)) score += 0.7;
+      } else if (intent === 'mechanism' && MECHANISM_CUE_RE.test(sentence)) {
+        score += 0.9 + (MECHANISM_STRONG_RE.test(sentence) ? 0.6 : 0);
+      } else if ((intent === 'usage' || intent === 'purpose' || intent === 'function') && USAGE_CUE_RE.test(sentence)) {
+        score += 0.6;
+      } else if ((intent === 'definition' || intent === 'meaning') && DEFINITION_CUE_RE.test(sentence)) {
+        score += 0.4;
+      } else if (intent === 'overview' && DEFINITION_CUE_RE.test(sentence)) {
+        score += 0.2;
+      }
+    }
+    // Mild preference for earlier explanatory sentences when evidence is equal.
+    score -= Math.min(rank, 50) * 0.002;
+    candidates.push({ sentence, score, rank });
+  };
   for (const chunk of chunks) {
     if (typeof chunk !== 'string' || !chunk.trim()) continue;
-    for (const sentence of splitCompleteSentences(chunk)) {
+    const sentences = splitCompleteSentences(chunk);
+    for (const sentence of sentences) {
       const rank = order++;
-      if (Array.from(sentence).length > maxCodePoints) continue;
-      if (isQuestionLikeSentence(sentence)) continue;
-      if (isBoilerplateSentence(sentence)) continue;
-      if (medicalContext) {
-        if (!STRONG_SAFETY_RE.test(sentence)) continue;
-        // For "what is X?" drug/treatment definition questions, do not answer
-        // with an unrelated caution or a bare definition without safety context.
-        if (definitionQuery && !DEFINITION_CUE_RE.test(sentence)) continue;
+      if (isDrugIntent) {
+        const stripped = sentence.replace(/^[\s•·▪◦●■□▶►*–—-]+/u, '').trim();
+        if (stripped && stripped !== sentence && allAliases.some((alias) => sentenceHasAlias(stripped, alias))) {
+          considerSentence(stripped, rank, { fromBullet: true });
+        }
+        const bulletIdx = sentence.search(/[•·▪◦●■□▶►]/u);
+        if (bulletIdx > 0 && bulletIdx < 140) {
+          const afterBullet = sentence.slice(bulletIdx + 1).trim();
+          if (afterBullet && allAliases.some((alias) => sentenceHasAlias(afterBullet, alias))) {
+            considerSentence(afterBullet, rank, { fromBullet: true });
+          }
+        }
       }
-      const docTokens = tokenizeForEvidence(sentence, locale);
-      if (docTokens.length === 0) continue;
-      let score;
-      if (focusInfo?.hasFocus) {
-        const evidence = scoreFocusTokens(docTokens, focusInfo, tokenWeights, locale);
-        if (evidence.matchedTokens === 0) continue;
-        score = evidence.fraction * 10 + evidence.matchedTokens * 0.5 + (evidence.phraseHit ? 1.5 : 0);
-      } else {
-        const tokens = Array.isArray(fallbackTokens) && fallbackTokens.length > 0 ? fallbackTokens : (focusInfo?.allTokens || []);
-        const overlap = countTokenOverlap(docTokens, tokens, locale);
-        if (tokens.length > 0 && overlap === 0) continue;
-        score = overlap;
+      considerSentence(sentence, rank);
+    }
+    const first = sentences[0];
+    if (first && (Array.from(first).length > maxCodePoints || isBoilerplateSentence(first) || isDrugIntent)) {
+      for (const suffix of repeatedHeadingSuffix(first, focusInfo, fallbackTokens, locale, maxCodePoints, allAliases)) {
+        considerSentence(suffix, Math.max(0, order - sentences.length - 0.5));
       }
-      if (ANSWER_CUE_RE.test(sentence)) score += 1.25;
-      if (DEFINITION_CUE_RE.test(sentence)) score += 0.4;
-      // Mild preference for earlier explanatory sentences when evidence is equal.
-      score -= Math.min(rank, 50) * 0.002;
-      candidates.push({ sentence, score, rank });
     }
   }
   if (candidates.length === 0) return null;

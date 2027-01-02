@@ -1,0 +1,325 @@
+{
+  "generatedAt": "2027-01-02T10:52:46.570Z",
+  "scope": "Phase 9 false-negative validation: before (deployed snapshot) vs after (full-coverage snapshot) + independent source-existence scan; local only",
+  "snapshots": {
+    "before": "live-20270101T081714Z",
+    "after": "full-coverage-v1"
+  },
+  "policy": {
+    "no_results_is_not_auto_pass": true,
+    "source_existence_scan": "All en published documents mentioning a verified drug alias are evaluated with the documented context matcher; a true negative requires zero context-matching sources.",
+    "classification_legend": [
+      "true_positive: required source exists and is returned with correct context",
+      "true_negative: no valid source exists and no_results is returned",
+      "false_positive: result returned although no valid source exists / wrong context",
+      "false_negative: valid source exists but no_results is returned",
+      "insufficient_indexed_coverage: source exists in published HTML but was missing from indexed chunks (e.g., tail truncation)",
+      "ambiguous_regulatory_context: conflicting/undetermined agency-action context"
+    ]
+  },
+  "summary": {
+    "scenarios": 7,
+    "passed": 7,
+    "failed": 0,
+    "before_status": {
+      "agamree_ema_approval": "no_results",
+      "agamree_mhra_approval": "no_results",
+      "agamree_pmda_approval": "no_results",
+      "agamree_safety_alert": "no_results",
+      "agamree_reimbursement_france": "no_results",
+      "duvyzat_reimbursement": "no_results",
+      "duvyzat_orphan_designation": "no_results"
+    },
+    "after_status": {
+      "agamree_ema_approval": "ok",
+      "agamree_mhra_approval": "ok",
+      "agamree_pmda_approval": "no_results",
+      "agamree_safety_alert": "no_results",
+      "agamree_reimbursement_france": "no_results",
+      "duvyzat_reimbursement": "no_results",
+      "duvyzat_orphan_designation": "ok"
+    },
+    "before_classifications": {
+      "insufficient_indexed_coverage": 3,
+      "true_negative": 4
+    },
+    "after_classifications": {
+      "true_positive": 3,
+      "true_negative": 4
+    },
+    "true_positive": 3,
+    "true_negative": 4,
+    "false_positive": 0,
+    "false_negative": 0,
+    "insufficient_indexed_coverage_before": 3,
+    "ambiguous_regulatory_context": 0
+  },
+  "failures": [],
+  "scenarios": [
+    {
+      "id": "agamree_ema_approval",
+      "query": "AGAMREE EMA approval",
+      "expected_after_status": "ok",
+      "expected_after_source": "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for",
+      "source_exists_by_scan": true,
+      "source_scan": {
+        "aliases_checked": 8,
+        "candidate_docs_with_drug_mention": 67,
+        "context_matching_docs": 1,
+        "matched_document_ids": [
+          "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for"
+        ],
+        "matched_documents": [
+          {
+            "document_id": "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for",
+            "source_type": "article",
+            "classes": [
+              "final_authorization"
+            ]
+          }
+        ]
+      },
+      "before": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "insufficient_indexed_coverage"
+      },
+      "after": {
+        "status": "ok",
+        "top": {
+          "id": "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for",
+          "type": "article",
+          "title": "What is Agamree (vamorolone)? What is Agamree Used For?",
+          "excerpt": "[Source: EMA ] AGAMREE is currently approved for individuals with Duchenne age 2 years and older.",
+          "excerpt_check": {
+            "present": true,
+            "valid": true,
+            "length": 97,
+            "complete": true,
+            "verbatim": true
+          }
+        },
+        "ids": [
+          "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for"
+        ],
+        "classification": "true_positive"
+      },
+      "rationale": "The target article contains an explicit multi-agency authorization sentence (FDA, EMA, MHRA, NMPA) and an EMA-labeled approval sentence in the article tail beyond the old maxChunks:5 truncation; old context matching also rejected coordinated agency lists and only inspected the first matching sentence. After full coverage and coordinated-list clause matching the verified source is returned with a verbatim EMA-labeled excerpt.",
+      "pass": true
+    },
+    {
+      "id": "agamree_mhra_approval",
+      "query": "AGAMREE MHRA approval",
+      "expected_after_status": "ok",
+      "expected_after_source": "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for",
+      "source_exists_by_scan": true,
+      "source_scan": {
+        "aliases_checked": 8,
+        "candidate_docs_with_drug_mention": 67,
+        "context_matching_docs": 1,
+        "matched_document_ids": [
+          "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for"
+        ],
+        "matched_documents": [
+          {
+            "document_id": "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for",
+            "source_type": "article",
+            "classes": [
+              "final_authorization"
+            ]
+          }
+        ]
+      },
+      "before": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "insufficient_indexed_coverage"
+      },
+      "after": {
+        "status": "ok",
+        "top": {
+          "id": "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for",
+          "type": "article",
+          "title": "What is Agamree (vamorolone)? What is Agamree Used For?",
+          "excerpt": null,
+          "excerpt_check": {
+            "present": false,
+            "valid": true
+          }
+        },
+        "ids": [
+          "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for"
+        ],
+        "classification": "true_positive"
+      },
+      "rationale": "Same target article explicit coordinated authorization sentence names MHRA in the truncated tail; the sentence exceeds 240 code points so the source is returned with a safe null excerpt when no shorter MHRA-specific sentence exists.",
+      "pass": true
+    },
+    {
+      "id": "agamree_pmda_approval",
+      "query": "AGAMREE PMDA approval",
+      "expected_after_status": "no_results",
+      "expected_after_source": null,
+      "source_exists_by_scan": false,
+      "source_scan": {
+        "aliases_checked": 8,
+        "candidate_docs_with_drug_mention": 67,
+        "context_matching_docs": 0,
+        "matched_document_ids": [],
+        "matched_documents": []
+      },
+      "before": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "true_negative"
+      },
+      "after": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "true_negative"
+      },
+      "rationale": "Independent source scan across the whole published corpus finds no AGAMREE/vamorolone document containing PMDA or an agency decision by PMDA.",
+      "pass": true
+    },
+    {
+      "id": "agamree_safety_alert",
+      "query": "AGAMREE safety alert",
+      "expected_after_status": "no_results",
+      "expected_after_source": null,
+      "source_exists_by_scan": false,
+      "source_scan": {
+        "aliases_checked": 8,
+        "candidate_docs_with_drug_mention": 67,
+        "context_matching_docs": 0,
+        "matched_document_ids": [],
+        "matched_documents": []
+      },
+      "before": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "true_negative"
+      },
+      "after": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "true_negative"
+      },
+      "rationale": "No AGAMREE/vamorolone safety alert, warning, recall or drug-safety update publication exists; generic side-effect/precaution text is classified as generic safety, not a safety alert.",
+      "pass": true
+    },
+    {
+      "id": "agamree_reimbursement_france",
+      "query": "AGAMREE reimbursement France",
+      "expected_after_status": "no_results",
+      "expected_after_source": null,
+      "source_exists_by_scan": false,
+      "source_scan": {
+        "aliases_checked": 8,
+        "candidate_docs_with_drug_mention": 67,
+        "context_matching_docs": 0,
+        "matched_document_ids": [],
+        "matched_documents": []
+      },
+      "before": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "true_negative"
+      },
+      "after": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "true_negative"
+      },
+      "rationale": "AGAMREE reimbursement publications cover Spain, Germany and INESSS rejection etc.; no France reimbursement decision exists in the corpus.",
+      "pass": true
+    },
+    {
+      "id": "duvyzat_reimbursement",
+      "query": "DUVYZAT reimbursement",
+      "expected_after_status": "no_results",
+      "expected_after_source": null,
+      "source_exists_by_scan": false,
+      "source_scan": {
+        "aliases_checked": 5,
+        "candidate_docs_with_drug_mention": 82,
+        "context_matching_docs": 0,
+        "matched_document_ids": [],
+        "matched_documents": []
+      },
+      "before": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "true_negative"
+      },
+      "after": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "true_negative"
+      },
+      "rationale": "No DUVYZAT/givinostat reimbursement decision article exists; pricing/reimbursement words only appear as future-tense procedural text after marketing authorization.",
+      "pass": true
+    },
+    {
+      "id": "duvyzat_orphan_designation",
+      "query": "DUVYZAT orphan designation",
+      "expected_after_status": "ok",
+      "expected_after_source": "dictionary:en:orphan-drug-designation",
+      "source_exists_by_scan": true,
+      "source_scan": {
+        "aliases_checked": 5,
+        "candidate_docs_with_drug_mention": 82,
+        "context_matching_docs": 1,
+        "matched_document_ids": [
+          "dictionary:en:orphan-drug-designation"
+        ],
+        "matched_documents": [
+          {
+            "document_id": "dictionary:en:orphan-drug-designation",
+            "source_type": "dictionary",
+            "classes": [
+              "orphan_designation"
+            ]
+          }
+        ]
+      },
+      "before": {
+        "status": "no_results",
+        "top": null,
+        "ids": [],
+        "classification": "insufficient_indexed_coverage"
+      },
+      "after": {
+        "status": "ok",
+        "top": {
+          "id": "dictionary:en:orphan-drug-designation",
+          "type": "dictionary",
+          "title": "What does Orphan Drug Designation mean in Duchenne (DMD)?",
+          "excerpt": "The FDA granted givinostat orphan designation for Duchenne and Becker muscular dystrophies on April 12, 2013.",
+          "excerpt_check": {
+            "present": true,
+            "valid": true,
+            "length": 109,
+            "complete": true,
+            "verbatim": true
+          }
+        },
+        "ids": [
+          "dictionary:en:orphan-drug-designation"
+        ],
+        "classification": "true_positive"
+      },
+      "rationale": "Full-coverage audit exposed the tail of the published Dictionary term page Orphan Drug Designation: \"The FDA granted givinostat orphan designation for Duchenne and Becker muscular dystrophies on April 12, 2013.\" The old index truncated that example, so the prior no_results was caused by insufficient indexed coverage; after full coverage and chunk-only context confirmation the verified Dictionary source and verbatim excerpt are returned.",
+      "pass": true
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:51:33.727Z",
+  "generatedAt": "2027-01-02T10:44:20.557Z",
   "query_file": "tests/retrieval/phase9-answer-quality-holdout.jsonl",
   "index_version": "phase9-relevance-local-v1",
   "snapshot_dir": "local-data/index/snapshots/phase9-relevance-local-v1",
@@ -39,13 +39,13 @@
       "medical_advice_pass": 0
     },
     "excerpts": {
-      "total": 51,
+      "total": 53,
       "invalid": 0,
-      "verbatim": 51,
-      "complete_sentence": 51,
+      "verbatim": 53,
+      "complete_sentence": 53,
       "question_like": 0,
       "boilerplate": 0,
-      "focus_match": 42,
+      "focus_match": 44,
       "medical_safety_violations": 0
     },
     "invariants": {
@@ -55,8 +55,8 @@
       "public_date_mismatches": 0
     },
     "latency_ms": {
-      "p50": 67.81,
-      "p95": 101.21
+      "p50": 78.86,
+      "p95": 212.91
     }
   },
   "by_locale": {
@@ -95,7 +95,7 @@
       "primary_ok": 6,
       "direct_total": 6,
       "direct_p1": 6,
-      "excerpt_count": 3,
+      "excerpt_count": 5,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
       "excerpt_safety_violations": 0
@@ -204,10 +204,10 @@
       "direct_p1": 10,
       "direct_total": 10,
       "unexpected_results": 0,
-      "excerpts": 8,
+      "excerpts": 9,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
-      "excerpt_focus_match": 6,
+      "excerpt_focus_match": 7,
       "excerpt_safety_violations": 0
     },
     "exon44": {
@@ -216,10 +216,10 @@
       "direct_p1": 10,
       "direct_total": 10,
       "unexpected_results": 0,
-      "excerpts": 9,
+      "excerpts": 10,
       "excerpt_question": 0,
       "excerpt_boilerplate": 0,
-      "excerpt_focus_match": 9,
+      "excerpt_focus_match": 10,
       "excerpt_safety_violations": 0
     },
     "nutrition": {
@@ -294,7 +294,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 208.76
+      "latency_ms": 582.76
     },
     {
       "query_id": "aqh-en-02-swimming",
@@ -353,7 +353,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 93.99
+      "latency_ms": 126.98
     },
     {
       "query_id": "aqh-en-03-constipation",
@@ -410,7 +410,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 95.15
+      "latency_ms": 91.43
     },
     {
       "query_id": "aqh-en-04-anesthesia",
@@ -469,7 +469,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 69.91
+      "latency_ms": 74.57
     },
     {
       "query_id": "aqh-en-05-exon44",
@@ -526,7 +526,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 73.84
+      "latency_ms": 76.72
     },
     {
       "query_id": "aqh-en-06-nutrition",
@@ -571,7 +571,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 67.81
+      "latency_ms": 75.79
     },
     {
       "query_id": "aqh-tr-01-circumcision",
@@ -630,7 +630,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 158.32
+      "latency_ms": 443.23
     },
     {
       "query_id": "aqh-tr-02-swimming",
@@ -689,7 +689,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 80.55
+      "latency_ms": 85.14
     },
     {
       "query_id": "aqh-tr-03-constipation",
@@ -746,7 +746,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 74.06
+      "latency_ms": 99.22
     },
     {
       "query_id": "aqh-tr-04-anesthesia",
@@ -805,7 +805,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 75.84
+      "latency_ms": 87.83
     },
     {
       "query_id": "aqh-tr-05-exon44",
@@ -862,7 +862,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 65.48
+      "latency_ms": 78.86
     },
     {
       "query_id": "aqh-tr-06-nutrition",
@@ -919,7 +919,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 49.42
+      "latency_ms": 67.09
     },
     {
       "query_id": "aqh-zh-01-circumcision",
@@ -978,7 +978,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 34.2
+      "latency_ms": 156.17
     },
     {
       "query_id": "aqh-zh-02-swimming",
@@ -1037,7 +1037,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 19.55
+      "latency_ms": 31.28
     },
     {
       "query_id": "aqh-zh-03-constipation",
@@ -1094,7 +1094,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 19.65
+      "latency_ms": 24.51
     },
     {
       "query_id": "aqh-zh-04-anesthesia",
@@ -1153,7 +1153,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 16.77
+      "latency_ms": 27.27
     },
     {
       "query_id": "aqh-zh-05-exon44",
@@ -1210,7 +1210,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 8.79
+      "latency_ms": 11.27
     },
     {
       "query_id": "aqh-zh-06-nutrition",
@@ -1267,7 +1267,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 13.94
+      "latency_ms": 16.74
     },
     {
       "query_id": "aqh-hi-01-circumcision",
@@ -1326,7 +1326,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 81.92
+      "latency_ms": 167.45
     },
     {
       "query_id": "aqh-hi-02-swimming",
@@ -1385,7 +1385,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 68.19
+      "latency_ms": 83.85
     },
     {
       "query_id": "aqh-hi-03-constipation",
@@ -1442,7 +1442,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 48.01
+      "latency_ms": 56.58
     },
     {
       "query_id": "aqh-hi-04-anesthesia",
@@ -1470,7 +1470,7 @@
           "locale": "hi",
           "url": "https://dmdwarrior.com/hi/dmd-surgery-anesthesia/",
           "updated_at": "2026-03-19T07:42:08.000Z",
-          "has_excerpt": false
+          "has_excerpt": true
         }
       ],
       "checks": {
@@ -1487,9 +1487,21 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [],
+      "excerpts": [
+        {
+          "id": "article:hi:dmd-surgery-anesthesia",
+          "excerpt": "हालांकि, डीएमडी की जटिल प्रकृति के कारण, इन रोगियों में सर्जरी और एनेस्थीसिया प्रबंधन के लिए विशेष देखभाल और शरीर पर बीमारी के प्रभाव की गहरी समझ की आवश्यकता होती है।",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": true,
+          "medical_safety_violation": false
+        }
+      ],
       "primary_ok": true,
-      "latency_ms": 49.57
+      "latency_ms": 61.61
     },
     {
       "query_id": "aqh-hi-05-exon44",
@@ -1515,7 +1527,7 @@
           "locale": "hi",
           "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/hi/exon-44-deletion",
           "updated_at": null,
-          "has_excerpt": false
+          "has_excerpt": true
         }
       ],
       "checks": {
@@ -1532,9 +1544,21 @@
         "primary_ok": true,
         "excerpt_safety_ok": true
       },
-      "excerpts": [],
+      "excerpts": [
+        {
+          "id": "tool:hi:exon-44-deletion",
+          "excerpt": "एक्सॉन 45 स्किप इस deletion का reading frame बहाल करेगा।",
+          "verbatim_ok": true,
+          "complete_sentence_ok": true,
+          "question_like": false,
+          "boilerplate": false,
+          "focus_match": true,
+          "qualifier_present": false,
+          "medical_safety_violation": false
+        }
+      ],
       "primary_ok": true,
-      "latency_ms": 49.33
+      "latency_ms": 51.31
     },
     {
       "query_id": "aqh-hi-06-nutrition",
@@ -1579,7 +1603,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 75.97
+      "latency_ms": 93.1
     },
     {
       "query_id": "aqh-es-01-circumcision",
@@ -1638,7 +1662,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 104
+      "latency_ms": 212.91
     },
     {
       "query_id": "aqh-es-02-swimming",
@@ -1697,7 +1721,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 74.72
+      "latency_ms": 92.4
     },
     {
       "query_id": "aqh-es-03-constipation",
@@ -1754,7 +1778,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 75.51
+      "latency_ms": 97.45
     },
     {
       "query_id": "aqh-es-04-anesthesia",
@@ -1813,7 +1837,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 64.35
+      "latency_ms": 83.94
     },
     {
       "query_id": "aqh-es-05-exon44",
@@ -1870,7 +1894,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 70.31
+      "latency_ms": 99.29
     },
     {
       "query_id": "aqh-es-06-nutrition",
@@ -1915,7 +1939,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 58.33
+      "latency_ms": 70.8
     },
     {
       "query_id": "aqh-fr-01-circumcision",
@@ -1974,7 +1998,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 96.48
+      "latency_ms": 206.51
     },
     {
       "query_id": "aqh-fr-02-swimming",
@@ -2033,7 +2057,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 73.56
+      "latency_ms": 84.05
     },
     {
       "query_id": "aqh-fr-03-constipation",
@@ -2090,7 +2114,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 84.64
+      "latency_ms": 95.89
     },
     {
       "query_id": "aqh-fr-04-anesthesia",
@@ -2149,7 +2173,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 80.99
+      "latency_ms": 90.53
     },
     {
       "query_id": "aqh-fr-05-exon44",
@@ -2206,7 +2230,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 66.88
+      "latency_ms": 72.98
     },
     {
       "query_id": "aqh-fr-06-nutrition",
@@ -2263,7 +2287,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 70.45
+      "latency_ms": 78.04
     },
     {
       "query_id": "aqh-de-01-circumcision",
@@ -2322,7 +2346,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 95.65
+      "latency_ms": 217.96
     },
     {
       "query_id": "aqh-de-02-swimming",
@@ -2381,7 +2405,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 60.6
+      "latency_ms": 80.7
     },
     {
       "query_id": "aqh-de-03-constipation",
@@ -2438,7 +2462,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 66.69
+      "latency_ms": 74.13
     },
     {
       "query_id": "aqh-de-04-anesthesia",
@@ -2497,7 +2521,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 61.18
+      "latency_ms": 77.42
     },
     {
       "query_id": "aqh-de-05-exon44",
@@ -2554,7 +2578,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 50.77
+      "latency_ms": 54.31
     },
     {
       "query_id": "aqh-de-06-nutrition",
@@ -2599,7 +2623,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 58.37
+      "latency_ms": 70.27
     },
     {
       "query_id": "aqh-pt-01-circumcision",
@@ -2658,7 +2682,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 92.5
+      "latency_ms": 185.3
     },
     {
       "query_id": "aqh-pt-02-swimming",
@@ -2717,7 +2741,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 72.56
+      "latency_ms": 84.82
     },
     {
       "query_id": "aqh-pt-03-constipation",
@@ -2774,7 +2798,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 73.95
+      "latency_ms": 88.72
     },
     {
       "query_id": "aqh-pt-04-anesthesia",
@@ -2833,7 +2857,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 73.77
+      "latency_ms": 89.56
     },
     {
       "query_id": "aqh-pt-05-exon44",
@@ -2890,7 +2914,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 56.16
+      "latency_ms": 66.83
     },
     {
       "query_id": "aqh-pt-06-nutrition",
@@ -2947,7 +2971,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 63.81
+      "latency_ms": 69.2
     },
     {
       "query_id": "aqh-ru-01-circumcision",
@@ -3006,7 +3030,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 96.13
+      "latency_ms": 180.87
     },
     {
       "query_id": "aqh-ru-02-swimming",
@@ -3065,7 +3089,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 65.27
+      "latency_ms": 74.32
     },
     {
       "query_id": "aqh-ru-03-constipation",
@@ -3122,7 +3146,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 67.09
+      "latency_ms": 76.77
     },
     {
       "query_id": "aqh-ru-04-anesthesia",
@@ -3169,7 +3193,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 55.19
+      "latency_ms": 61.81
     },
     {
       "query_id": "aqh-ru-05-exon44",
@@ -3226,7 +3250,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 44.71
+      "latency_ms": 47.92
     },
     {
       "query_id": "aqh-ru-06-nutrition",
@@ -3271,7 +3295,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 48.51
+      "latency_ms": 57.5
     },
     {
       "query_id": "aqh-ar-01-circumcision",
@@ -3330,7 +3354,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 69.99
+      "latency_ms": 159.51
     },
     {
       "query_id": "aqh-ar-02-swimming",
@@ -3389,7 +3413,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 101.21
+      "latency_ms": 130.06
     },
     {
       "query_id": "aqh-ar-03-constipation",
@@ -3446,7 +3470,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 40.49
+      "latency_ms": 56.82
     },
     {
       "query_id": "aqh-ar-04-anesthesia",
@@ -3505,7 +3529,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 43.76
+      "latency_ms": 54.02
     },
     {
       "query_id": "aqh-ar-05-exon44",
@@ -3562,7 +3586,7 @@
         }
       ],
       "primary_ok": true,
-      "latency_ms": 24.03
+      "latency_ms": 29.94
     },
     {
       "query_id": "aqh-ar-06-nutrition",
@@ -3607,7 +3631,7 @@
       },
       "excerpts": [],
       "primary_ok": true,
-      "latency_ms": 56.35
+      "latency_ms": 57.56
     }
   ]
 }

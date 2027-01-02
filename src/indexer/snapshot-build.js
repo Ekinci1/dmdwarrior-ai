@@ -16,6 +16,7 @@ import { prepareIndexInputs } from './build.js';
 import { buildLexicalIndex } from '../search/lexical-index.js';
 import { stageSnapshot, removeStagedSnapshot } from './snapshot-writer.js';
 import { collectGarbage } from './gc.js';
+import { CURRENT_CHUNKING_VERSION } from './normalize/chunk.js';
 
 export function defaultSnapshotVersion(now = new Date()) {
   return `live-${now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')}`;
@@ -225,6 +226,7 @@ export async function buildIncrementalSnapshot({
         embedded_chunks: toEmbed.length,
         reuse_source: reuseSource,
       },
+      chunking_version: CURRENT_CHUNKING_VERSION,
       source_inventory: { file: inventoryPath || null, sha256: inventorySha, generated_at: inventoryGeneratedAt },
       model_manifest_sha256: modelManifestSha,
     },

@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2027-01-02T11:38:54.587Z",
+  "scope": "Phase 9 pre-deployment acceptance matrix (conditional production approval; no production writes)",
+  "overallStatus": "PREDEPLOY_CHECKS_PASS_DEPLOY_BLOCKED_PENDING_SCHEDULED_CRON",
+  "gate9Closure": "OPEN",
+  "cloudflareRuleId": "258e80493aad437f99f40f52892dac87",
+  "migrationBatchLimit": 300,
+  "cronIntervalHours": 4,
+  "syncDeadlineMs": 300000,
+  "permanentRamAcceptanceLimitMb": 6144,
+  "temporaryRamCapacityMb": 12288,
+  "additionalMonthlyBudgetUsd": 0,
+  "accountDiskQuota": {
+    "verified": true,
+    "source": "product-owner-provided Hostinger hPanel evidence",
+    "verifiedAtUtc": "2027-01-02",
+    "totalQuotaGb": 250,
+    "currentDiskUsageGb": 8.79,
+    "availableDiskSpaceGb": 241.21,
+    "totalInodeLimit": 3000000,
+    "usedInodes": 152021,
+    "availableInodes": 2847979,
+    "estimatedAiPeakStorageMb": 3239.62,
+    "estimatedAiPeakStorageGb": 3.16,
+    "headroomAfterEstimatedAiPeakGb": 238.05,
+    "sufficientForPlannedProgressiveMigration": true,
+    "verificationGap": null,
+    "verificationNote": "Actual Hostinger account quota verified by product owner through hPanel; available disk (241.21 GB) and inodes (2,847,979) are far above the conservative AI peak estimate (~3,239 MB / ~3.16 GB). Shared-host df filesystem free space (8.9 TB) is still not used as account quota."
+  },
+  "rows": [
+    {
+      "gate": "cloudflare_sitemap_exception",
+      "status": "PASS",
+      "evidence": "rule 258e80493aad437f99f40f52892dac87 active; Cloudflare unchanged"
+    },
+    {
+      "gate": "coverage_measurement_consistency",
+      "status": "PASS",
+      "evidence": "phase9-coverage-method-check.json"
+    },
+    {
+      "gate": "embedding_token_coverage",
+      "status": "PASS",
+      "evidence": "phase9-embedding-token-coverage.json; 84307 chunks max 372 <= 512"
+    },
+    {
+      "gate": "snapshot_retention_bounded",
+      "status": "PASS",
+      "evidence": "70-run simulation max 7 live snapshots, protected kept"
+    },
+    {
+      "gate": "migration_loop_protection_and_coverage_exceptions",
+      "status": "PASS",
+      "evidence": "no refresh loop; exceptions visible/not counted migrated"
+    },
+    {
+      "gate": "error_handling_transient_vs_permanent",
+      "status": "PASS",
+      "evidence": "404/410 unavailable; 503/403 kept; blocked halt"
+    },
+    {
+      "gate": "regulatory_context_and_no_results",
+      "status": "PASS",
+      "evidence": "213/213 regulatory; 10-locale no_results scoped"
+    },
+    {
+      "gate": "rollback_compatibility",
+      "status": "PASS",
+      "evidence": "phase9-rollback-compatibility.json; primary 4c99d2a, secondary 25695ca"
+    },
+    {
+      "gate": "hostinger_account_disk_quota",
+      "status": "PASS",
+      "evidence": {
+        "verified": true,
+        "source": "product-owner-provided Hostinger hPanel evidence",
+        "verifiedAtUtc": "2027-01-02",
+        "totalQuotaGb": 250,
+        "currentDiskUsageGb": 8.79,
+        "availableDiskSpaceGb": 241.21,
+        "totalInodeLimit": 3000000,
+        "usedInodes": 152021,
+        "availableInodes": 2847979,
+        "estimatedAiPeakStorageMb": 3239.62,
+        "estimatedAiPeakStorageGb": 3.16,
+        "headroomAfterEstimatedAiPeakGb": 238.05,
+        "sufficientForPlannedProgressiveMigration": true,
+        "verificationGap": null,
+        "verificationNote": "Actual Hostinger account quota verified by product owner through hPanel; available disk (241.21 GB) and inodes (2,847,979) are far above the conservative AI peak estimate (~3,239 MB / ~3.16 GB). Shared-host df filesystem free space (8.9 TB) is still not used as account quota."
+      }
+    },
+    {
+      "gate": "migration_batch_300_cron_4h_sync_deadline_unchanged",
+      "status": "PASS",
+      "evidence": "batch 300; cron 4h; deadline 300000ms; new content priority"
+    },
+    {
+      "gate": "resource_and_budget_limits",
+      "status": "PASS",
+      "evidence": "temporary RAM 12288 MB; permanent acceptance 6144 MB; 0 USD; no upgrade; no load test"
+    },
+    {
+      "gate": "phase_scope_preserved",
+      "status": "PASS",
+      "evidence": "43 Phase 10 backlog items + DeepSeek scope preserved; no Phase 10/11"
+    },
+    {
+      "gate": "pre_deployment_safety_checks",
+      "status": "PASS",
+      "evidence": {
+        "checks": 16,
+        "passed": 16,
+        "failed": 0,
+        "allPass": true
+      }
+    },
+    {
+      "gate": "local_automated_verification",
+      "status": "PASS",
+      "evidence": "npm test 359/359; lint 0; build OK; verify:phase9 55/55"
+    },
+    {
+      "gate": "dynamic_pre_deploy_baseline_and_backup_integrity",
+      "status": "PENDING_AT_DEPLOY_TIME",
+      "evidence": "refresh baseline immediately before backup/deploy; verify backup against actual record inventory; do not assume 9040"
+    },
+    {
+      "gate": "cron_run_1_12_17_utc",
+      "status": "PASS",
+      "evidence": "12:17 UTC job verified read-only: trigger cron, status success, error_class null, no 403; 9040 skip, pending 0."
+    },
+    {
+      "gate": "cron_run_2_13_17_utc_accelerated",
+      "status": "PENDING",
+      "evidence": "13:17 UTC hourly scheduled run pending; read-only verification automation aut_2d67ad811001VM7Xy15uflExl8 scheduled 2027-01-02T13:22:00Z; 16:22 fallback aut_2d6095e31001R0u5z0heUmSzKP preserved; single-flight guard pending."
+    },
+    {
+      "gate": "temporary_hourly_cron_acceleration",
+      "status": "PENDING_AFTER_DEPLOY_AND_SMOKE",
+      "evidence": "Approved 2 Jan 2027: only after Gate 9A + deploy + low-volume smoke change existing AI Cron 17 */4 * * * -> 17 * * * *; preserve command/wrapper, no duplicate, other Cron Jobs/Cloudflare unchanged; restore 17 */4 * * * after migration completion/validation; manual hPanel action if authorized access unavailable"
+    },
+    {
+      "gate": "gate9_final_closure",
+      "status": "PENDING",
+      "evidence": "requires deploy, progressive migration, live checks, no unresolved critical coverage defects, final owner approval"
+    },
+    {
+      "gate": "cron_command_and_schedule_corrected_hpanel",
+      "status": "PASS",
+      "evidence": "Owner hPanel screenshot: schedule 17 * * * *; command /bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh; incorrect Node.js prefix removed; wrapper unchanged."
+    }
+  ],
+  "pending": [
+    "dynamic_pre_deploy_baseline_and_backup_integrity",
+    "cron_run_2_13_17_utc_accelerated",
+    "temporary_hourly_cron_acceleration",
+    "gate9_final_closure"
+  ],
+  "failedChecks": [],
+  "temporaryHourlyCronApproved": true,
+  "currentCronSchedule": "17 * * * *",
+  "temporaryHourlyCronSchedule": "17 * * * *",
+  "gate9A": {
+    "status": "PENDING_13_17_UTC",
+    "run12_17": "SUCCESS",
+    "run13_17": "PENDING",
+    "ownerHpanelEvidence": "17 * * * * with /bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh (incorrect Node prefix removed)",
+    "verificationAutomation": "aut_2d67ad811001VM7Xy15uflExl8 @ 2027-01-02T13:22:00Z",
+    "fallbackAutomation": "aut_2d6095e31001R0u5z0heUmSzKP @ 2027-01-02T16:22:00Z"
+  },
+  "originalCronSchedule": "17 */4 * * *",
+  "ownerHpanelCronEvidence": {
+    "source": "product-owner-provided Hostinger hPanel screenshot evidence (2 January 2027)",
+    "schedule": "17 * * * *",
+    "command": "/bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+    "configurationType": "Custom / Shell command",
+    "nodePrefixRemoved": true,
+    "previousIncorrectCommand": "/opt/alt/alt-nodejs24/root/bin/node --env-file=/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/config/.env /home/u574320886/domains/ai.dmdwarrior.com/hbuilds/current/nodejs//bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+    "correctionVerifiedByOwner": true,
+    "originalCronScheduleToRestore": "17 */4 * * *"
+  },
+  "currentCronCommand": "/bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+  "currentCronConfigurationType": "Custom / Shell command"
+}

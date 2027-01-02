@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:52:23.908Z",
+  "generatedAt": "2027-01-02T10:47:33.133Z",
   "snapshot": {
     "active": "snapshots/phase9-relevance-local-v1",
     "index_version": "phase9-relevance-local-v1",
@@ -74,6 +74,11 @@
     "lexicalWeightRerank": 0.08,
     "focusWeightRerank": 0.55,
     "contextWeightRerank": 0.04,
+    "abbreviationBoost": 0.32,
+    "abbreviationExpansionBoost": 0.06,
+    "drugEntityDictionaryBoost": 0.32,
+    "drugAliasBoost": 0.12,
+    "externalContextWeight": 0.25,
     "maxResults": 5
   },
   "summaries": {
@@ -124,12 +129,12 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 44.25,
-        "p95": 129
+        "p50": 53.92,
+        "p95": 202.26
       },
       "excerpts": {
-        "results_with_excerpt": 197,
-        "queries_with_excerpt": 104
+        "results_with_excerpt": 209,
+        "queries_with_excerpt": 107
       },
       "by_locale": {
         "en": {
@@ -403,8 +408,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 27.43,
-        "p95": 91.57
+        "p50": 34.1,
+        "p95": 155.54
       },
       "excerpts": {
         "results_with_excerpt": 0,
@@ -682,12 +687,12 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 43.97,
-        "p95": 119.42
+        "p50": 54.08,
+        "p95": 193.17
       },
       "excerpts": {
-        "results_with_excerpt": 197,
-        "queries_with_excerpt": 104
+        "results_with_excerpt": 209,
+        "queries_with_excerpt": 107
       },
       "by_locale": {
         "en": {

@@ -23,7 +23,7 @@
   "resultsTitle": "Arama sonuçları",
   "resultsFor": "“{query}” için sonuçlar",
   "resultCount": "Sonuç sayısı: {count}",
-  "noResultsTitle": "Eşleşen içerik bulunamadı",
+  "noResultsTitle": "DMDWarrior kaynaklarında eşleşen içerik bulunamadı",
   "noResultsBody": "Farklı bir anahtar kelime deneyin, yazımı kontrol edin veya ekzon numarası, NCT numarası ya da ilaç adı kullanın.",
   "errorTitle": "Arama tamamlanamadı",
   "errorNetwork": "İnternet bağlantınızı kontrol edip tekrar deneyin.",

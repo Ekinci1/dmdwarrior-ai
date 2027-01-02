@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2027-01-02T11:30:51.594Z",
+  "scope": "Phase 9 rollback target compatibility verification (local worktrees at production commits; no production writes)",
+  "productionBaseline": {
+    "commit": "4c99d2a",
+    "deployment": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z"
+  },
+  "primaryRollback": {
+    "commit": "4c99d2a",
+    "deployment": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+    "role": "primary - actual working production deployment immediately preceding new deployment",
+    "targets": {
+      "snapshot": "live-20270101T081714Z",
+      "recordStore": "pre-migration backup (and/or current durable store; both readable)"
+    },
+    "verification": {
+      "rollbackTarget": "4c99d2a",
+      "checks": {
+        "loadsOldSnapshot": true,
+        "oldSnapshotCounts": {
+          "docs": 9040,
+          "chunks": 40785
+        },
+        "oldSnapshotLexicalSearch": true,
+        "oldSnapshotLexicalTop": "article:en:what-is-agamree-vamorolone-what-is-agamree-used-for",
+        "loadsNewFormatSnapshot": true,
+        "newSnapshotCounts": {
+          "docs": 9040,
+          "chunks": 84307
+        },
+        "newFormatSnapshotLexicalSearch": true,
+        "readsNewRecordStore": true,
+        "buildsIndexInputsFromNewRecords": true,
+        "preparedCounts": {
+          "records": 9040,
+          "documents": 9040,
+          "chunks": 84307
+        }
+      },
+      "allPass": true
+    },
+    "allPass": true
+  },
+  "secondaryEmergencyRollback": {
+    "commit": "25695ca",
+    "deployment": "01a2cd8a-4114-77fb-8321-6e9044355cd5",
+    "role": "secondary emergency only",
+    "targets": {
+      "snapshot": "live-20270101T081714Z",
+      "recordStore": "pre-migration record store backup"
+    },
+    "verification": {
+      "rollbackTarget": "25695ca",
+      "role": "secondary_emergency",
+      "checks": {
+        "loadsOldSnapshot": true,
+        "oldSnapshotLexicalSearch": true,
+        "readsOldRecordStoreBackup": true,
+        "buildsInputsFromOldRecords": true,
+        "oldRecordCounts": {
+          "records": 9040,
+          "documents": 9040,
+          "chunks": 40785
+        }
+      },
+      "allPass": true
+    },
+    "allPass": true
+  },
+  "compatibilityNotes": [
+    "Snapshot schema remains schema 1; old code loads both the old live snapshot (9040 docs/40785 chunks) and the new full-coverage-format snapshot (9040 docs/84307 chunks).",
+    "New records are readable by old code; prepareIndexInputs builds 9040 documents/84307 chunks with 4c99d2a from the new record store, and builds 9040 documents/40785 chunks from the old record store backup.",
+    "Primary rollback restores code 4c99d2a plus ACTIVE/LAST_GOOD snapshot live-20270101T081714Z (and record store backup for exact prior state); old code ignores extra chunking metadata and has no automatic migration loop.",
+    "Secondary emergency rollback to 25695ca requires restoring snapshot live-20270101T081714Z and pre-migration record store backup; it was verified against the old snapshot and 9040-record backup.",
+    "Backup integrity will be verified against the refreshed production record inventory count immediately before deployment; do not assume count remains 9,040."
+  ],
+  "allPass": true
+}

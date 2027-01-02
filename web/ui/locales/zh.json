@@ -23,7 +23,7 @@
   "resultsTitle": "搜索结果",
   "resultsFor": "“{query}”的搜索结果",
   "resultCount": "结果数：{count}",
-  "noResultsTitle": "未找到匹配内容",
+  "noResultsTitle": "在 DMDWarrior 来源中未找到匹配内容",
   "noResultsBody": "请尝试其他关键词、检查拼写，或使用外显子编号、NCT 编号或药物名称。",
   "errorTitle": "无法完成搜索",
   "errorNetwork": "请检查网络连接后重试。",

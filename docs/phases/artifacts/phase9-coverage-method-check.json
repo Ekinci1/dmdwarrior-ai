@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2027-01-02T11:18:04.762Z",
+  "scope": "Pre-deployment coverage measurement consistency check (local; 9,040 docs exact raw HTML)",
+  "old_snapshot": "live-20270101T081714Z",
+  "new_snapshot": "full-coverage-v1",
+  "summary": {
+    "documents": 9040,
+    "missing_raw": 0,
+    "normalized_source_chars": {
+      "raw_compact": 38060963,
+      "cleaned_compact": 37572942,
+      "removed_boilerplate_chars": 575983,
+      "raw_whitespace_chars": 6196918,
+      "cleaned_whitespace_chars": 6109572
+    },
+    "old_method_a_raw_compact_vs_old_chunks": {
+      "definition": "audit report: compact(old deployed chunks) / compact(raw extracted main text)",
+      "avg_coverage_percentage": 65.63,
+      "min_coverage_percentage": 5.01,
+      "truncated_documents_below_98_5pct": 6382
+    },
+    "old_method_b_same_cleaned_source": {
+      "definition": "apples-to-apples: clean(old deployed chunks) compact / compact(cleaned normalized main text), same normalization as after",
+      "avg_coverage_percentage": 64.84,
+      "min_coverage_percentage": 4.49,
+      "truncated_documents_below_98_5pct": 6581
+    },
+    "old_nominal_with_whitespace": {
+      "definition": "nominal character lengths (chunk lengths / raw main text length, whitespace included)",
+      "avg_coverage_percentage": 65.27,
+      "min_coverage_percentage": 4.99
+    },
+    "after": {
+      "definition": "union/source-span compact coverage on cleaned normalized source (metadata indexed_chars/content_chars)",
+      "compact_coverage_min_percentage": 100,
+      "nominal_coverage_min_percentage": 91.62,
+      "non_full_documents": 0,
+      "metadata_mismatches_vs_audit_artifact": 0,
+      "snapshot_chunk_count_mismatches": 0,
+      "chunk_sum_compact_chars": 37575226,
+      "union_indexed_compact_chars": 37572942,
+      "overlap_excess_chars": 2284,
+      "overlap_documents": 28,
+      "documents_where_naive_chunk_sum_would_exceed_100": 28,
+      "max_overlap_excess": {
+        "document_id": "article:fr:capricor-therapeutics-submits-application-for-treatment-of-dmd-cardiomyopathy",
+        "excess": 198,
+        "locale": "fr"
+      }
+    },
+    "consistency_checks": {
+      "same_cleaned_normalized_source_conclusion_preserved": true,
+      "whitespace_does_not_change_conclusion": true,
+      "overlap_excluded_from_coverage_union": true,
+      "boilerplate_removed_explicitly": true,
+      "audit_and_snapshot_match_recomputation": true,
+      "all_after_documents_100_percent": true
+    },
+    "all_checks_pass": true,
+    "digest_sha256": "6bea46bc3a9456da434602deba8709c7c5ad3432565d29559b13a295f308ca9c",
+    "anomalies": [],
+    "note": "Method B is the apples-to-apples before/after comparison on cleaned normalized main text; Method A is the original deployed-chunk-vs-raw audit metric. Overlap excess is counted in naive chunk sums but excluded from span-union coverage."
+  }
+}

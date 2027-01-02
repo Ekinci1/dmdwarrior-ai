@@ -23,7 +23,7 @@
   "resultsTitle": "Search results",
   "resultsFor": "Results for “{query}”",
   "resultCount": "Results: {count}",
-  "noResultsTitle": "No matching content found",
+  "noResultsTitle": "No matching content found in DMDWarrior sources",
   "noResultsBody": "Try a different keyword, check the spelling, or use an exon number, NCT number or drug name.",
   "errorTitle": "Search could not be completed",
   "errorNetwork": "Check your internet connection and try again.",

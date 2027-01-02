@@ -4,6 +4,7 @@
  * medical advice it attaches a localized notice key for the UI layer (Phase 5).
  */
 import { foldText } from './text.js';
+import { matchesExtraAdvice } from './advice-extra.js';
 
 const ADVICE_PATTERNS = [
   // English
@@ -57,6 +58,6 @@ const ADVICE_PATTERNS = [
 export function detectNotices(rawQuery) {
   const folded = foldText(rawQuery);
   const notices = [];
-  if (ADVICE_PATTERNS.some((re) => re.test(rawQuery) || re.test(folded))) notices.push('medical_advice');
+  if (ADVICE_PATTERNS.some((re) => re.test(rawQuery) || re.test(folded)) || matchesExtraAdvice(rawQuery)) notices.push('medical_advice');
   return notices;
 }

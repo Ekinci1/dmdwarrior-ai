@@ -1,0 +1,620 @@
+{
+  "generatedAt": "2027-01-02T10:38:17.710Z",
+  "scope": "local only - NO live/staging load test; current deployed snapshot copy vs simulated full-coverage snapshot using local E5 q8 model",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "cpuCount": 16,
+    "totalMemoryMb": 16125,
+    "hosting_limits_reference": {
+      "ram_mb": 6144,
+      "cost_usd": 0,
+      "shared_sites": 9
+    }
+  },
+  "full_coverage_migration_build": {
+    "documents": 9040,
+    "chunks": 84307,
+    "counts": {
+      "totalRecords": 9040,
+      "publishedRecords": 9040,
+      "unavailableExcluded": 0,
+      "skippedEmptyChunks": 0,
+      "documentsIndexed": 9040,
+      "chunks": 84307,
+      "reusedChunks": 25944,
+      "embeddedChunks": 58363
+    },
+    "metrics": {
+      "model_load_ms": 3189,
+      "embedding_ms": 1827070,
+      "lexical_build_ms": 11860,
+      "total_build_ms": 1851092,
+      "phase_timings_ms": {
+        "records_load_ms": 1771,
+        "prepare_inputs_ms": 2943,
+        "reuse_load_map_copy_ms": 2314,
+        "lexical_build_ms": 11860,
+        "stage_write_verify_ms": 1697
+      },
+      "phase_rss_mb": {
+        "records_load_ms": 291,
+        "prepare_inputs_ms": 353,
+        "reuse_load_map_copy_ms": 682,
+        "after_lexical": 788,
+        "after_stage": 665
+      }
+    },
+    "lexical": {
+      "totalPostings": 5437298,
+      "totalVocab": 262442,
+      "binBytes": 34179472
+    },
+    "validation": {
+      "ok": true,
+      "passed": 26,
+      "failed": [],
+      "checks": 26,
+      "details": {
+        "previous": {
+          "documents": 9040,
+          "current_documents": 9040,
+          "added": 0,
+          "removed": 0,
+          "drop_limit": 181
+        },
+        "counts": {
+          "documents": 9040,
+          "chunks": 84307,
+          "by_locale": {
+            "ar": 904,
+            "de": 904,
+            "en": 904,
+            "es": 904,
+            "fr": 904,
+            "hi": 904,
+            "pt": 904,
+            "ru": 904,
+            "tr": 904,
+            "zh": 904
+          },
+          "by_type": {
+            "article": 4180,
+            "clinical_trial": 520,
+            "dictionary": 3950,
+            "tool": 390
+          }
+        },
+        "has_excerpts": true,
+        "excerpts": {
+          "present": true,
+          "chunks": 84307
+        }
+      }
+    },
+    "manifest_files": {
+      "documents.json": {
+        "sha256": "1b6cc290be7f7d67a914bb5528619c6589af1a1eda38a4684c69cc3b1eda0209",
+        "bytes": 12370379
+      },
+      "chunks.json": {
+        "sha256": "30313a44312ff975037f954b4932d7092eb8aea1b29e93e1aedacf97146c1d9d",
+        "bytes": 87713385
+      },
+      "vectors.f32": {
+        "sha256": "5d9116a0e046a52f783324305636f56fed0d893cd1d49a477b8438072e7169f7",
+        "bytes": 129495552
+      },
+      "lexical.json": {
+        "sha256": "035ad0784008834aa29ffeb52713c425ba414cd293dc09729500f6d303228c20",
+        "bytes": 3699716
+      },
+      "lexical.bin": {
+        "sha256": "21a3a27e6318dcb7efb40d9edf1f2e1f5ecf257720fa322c65144a2f9cc48a37",
+        "bytes": 34179472
+      },
+      "excerpts.json": {
+        "sha256": "96465d21bf711cae60405ae1c5fb44c1c05c5c821d23aee8057679f37bc1d7e5",
+        "bytes": 1264611
+      },
+      "excerpts.bin": {
+        "sha256": "0c61de4f2aa32a1104927cabaf9314a95958cbd7f8f3a28972ab010dc300e333",
+        "bytes": 60429126
+      }
+    },
+    "records_ms": 45279,
+    "total_ms": 1852970
+  },
+  "current": {
+    "label": "current",
+    "dataset": {
+      "snapshot_version": "live-20270101T081714Z",
+      "documents": 9040,
+      "chunks": 40785,
+      "base_snapshot_mb": 158.48,
+      "base_snapshot_files_bytes": {
+        "documents.json": 10802041,
+        "chunks.json": 43037868,
+        "vectors.f32": 62645760,
+        "lexical.json": 2459692,
+        "lexical.bin": 16970432,
+        "excerpts.json": 606052,
+        "excerpts.bin": 29655671,
+        "manifest.json": 2992
+      },
+      "records_mb": 55.85,
+      "simulated_change": {
+        "type": "updated_existing_document",
+        "document_id": "article:ar:3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns",
+        "changed_chunks": 1
+      },
+      "temp_copy_ms": 21952.8
+    },
+    "incremental_build": {
+      "build_ms": 18856.1,
+      "validation_ms": 849.2,
+      "promote_ms": 1.7,
+      "total_ms": 19707,
+      "embedded_chunks": 1,
+      "reused_chunks": 40784,
+      "documents": 9040,
+      "chunks": 40785,
+      "build_metrics": {
+        "model_load_ms": 1172,
+        "embedding_ms": 21,
+        "lexical_build_ms": 7115,
+        "total_build_ms": 18856,
+        "phase_timings_ms": {
+          "records_load_ms": 7540,
+          "prepare_inputs_ms": 1070,
+          "reuse_load_map_copy_ms": 919,
+          "lexical_build_ms": 7115,
+          "stage_write_verify_ms": 920
+        },
+        "phase_rss_mb": {
+          "records_load_ms": 234,
+          "prepare_inputs_ms": 281,
+          "reuse_load_map_copy_ms": 547,
+          "after_lexical": 672,
+          "after_stage": 792
+        }
+      },
+      "validation": {
+        "ok": true,
+        "checks": 26,
+        "passed": 26,
+        "failed": []
+      },
+      "snapshot_mb": 158.5,
+      "excerpts_mb": 28.3,
+      "resources": {
+        "rss_start_mb": 73.7,
+        "rss_peak_mb": 835.1,
+        "rss_end_mb": 566,
+        "heap_start_mb": 17.4,
+        "heap_peak_mb": 273.9,
+        "heap_end_mb": 167.1
+      },
+      "cpu_user_ms": 18109,
+      "cpu_system_ms": 2579,
+      "cpu_total_ms": 20688
+    },
+    "hot_reload": {
+      "startup_ms": 1335.7,
+      "reload_ms": 315.1,
+      "total_ms": 1865.1,
+      "reload": {
+        "reloaded": true
+      },
+      "health_before": {
+        "ready": true,
+        "phase": "ready",
+        "failed": false,
+        "index_version": "live-20270101T081714Z",
+        "documents": 9040,
+        "chunks": 40785,
+        "modelReady": true
+      },
+      "health_after": {
+        "ready": true,
+        "phase": "ready",
+        "failed": false,
+        "index_version": "bench-fullcov-next-v1",
+        "documents": 9040,
+        "chunks": 40785,
+        "modelReady": true
+      },
+      "rss_after_start_mb": 535.2,
+      "resources": {
+        "rss_start_mb": 74.1,
+        "rss_peak_mb": 725.5,
+        "rss_end_mb": 725.5,
+        "heap_start_mb": 17.4,
+        "heap_peak_mb": 155.7,
+        "heap_end_mb": 155.7
+      },
+      "cpu_total_ms": 4188,
+      "reload_cpu_total_ms": 1203
+    },
+    "cold_start": {
+      "startup_ms": 1286.8,
+      "health": {
+        "ready": true,
+        "phase": "ready",
+        "failed": false,
+        "index_version": "bench-fullcov-next-v1",
+        "documents": 9040,
+        "chunks": 40785,
+        "modelReady": true
+      },
+      "search": {
+        "status": "ok",
+        "count": 1,
+        "first_type": "clinical_trial"
+      },
+      "resources": {
+        "rss_start_mb": 73.7,
+        "rss_peak_mb": 537,
+        "rss_end_mb": 531.9,
+        "heap_start_mb": 17.3,
+        "heap_peak_mb": 132.1,
+        "heap_end_mb": 132.1
+      },
+      "cpu_total_ms": 2828
+    },
+    "search_latency_serial": {
+      "mode": "latency",
+      "snapshot": "live-20270101T081714Z",
+      "documents": 9040,
+      "chunks": 40785,
+      "queries_per_round": 120,
+      "rounds": 2,
+      "samples": 240,
+      "ok": 218,
+      "no_results": 22,
+      "errors": 0,
+      "load_ms": 279,
+      "model_load_ms": 973.2,
+      "warmup_ms": 522.8,
+      "latency_ms": {
+        "mean": 30.78,
+        "p50": 26.11,
+        "p95": 63.8,
+        "p99": 134.58,
+        "min": 1.18,
+        "max": 290.49
+      },
+      "resources": {
+        "rss_start_mb": 67.1,
+        "rss_peak_mb": 741.6,
+        "rss_end_mb": 741.6,
+        "heap_peak_mb": 250
+      },
+      "cpu": {
+        "user_ms": 59438,
+        "system_ms": 938,
+        "total_ms": 60376
+      },
+      "total_ms": 9176.7
+    },
+    "concurrent_api_and_sync": {
+      "search_latency_while_build": {
+        "mode": "latency",
+        "snapshot": "live-20270101T081714Z",
+        "documents": 9040,
+        "chunks": 40785,
+        "queries_per_round": 120,
+        "rounds": 1,
+        "samples": 120,
+        "ok": 109,
+        "no_results": 11,
+        "errors": 0,
+        "load_ms": 321.1,
+        "model_load_ms": 1349.5,
+        "warmup_ms": 580.6,
+        "latency_ms": {
+          "mean": 41.25,
+          "p50": 32.8,
+          "p95": 86.58,
+          "p99": 244.74,
+          "min": 2.79,
+          "max": 317.08
+        },
+        "resources": {
+          "rss_start_mb": 67.7,
+          "rss_peak_mb": 714.1,
+          "rss_end_mb": 708.3,
+          "heap_peak_mb": 220.4
+        },
+        "cpu": {
+          "user_ms": 38937,
+          "system_ms": 1125,
+          "total_ms": 40062
+        },
+        "total_ms": 7223.7
+      },
+      "build_peak_rss_mb": 835.1,
+      "search_peak_rss_mb": 714.1,
+      "combined_peak_rss_mb": 1549.2,
+      "build_cpu_total_ms": 20688,
+      "search_cpu_total_ms": 40062,
+      "note": "Two separate local child processes (sync build + runtime search) measured on the same machine; combined peak RSS is the sum of both process peaks."
+    }
+  },
+  "proposed": {
+    "label": "proposed",
+    "dataset": {
+      "snapshot_version": "full-coverage-v1",
+      "documents": 9040,
+      "chunks": 84307,
+      "base_snapshot_mb": 313.91,
+      "base_snapshot_files_bytes": {
+        "documents.json": 12370379,
+        "chunks.json": 87713385,
+        "vectors.f32": 129495552,
+        "lexical.json": 3699716,
+        "lexical.bin": 34179472,
+        "excerpts.json": 1264611,
+        "excerpts.bin": 60429126,
+        "manifest.json": 2941
+      },
+      "records_mb": 101.34,
+      "simulated_change": {
+        "type": "updated_existing_document",
+        "document_id": "article:ar:3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns",
+        "changed_chunks": 1
+      },
+      "temp_copy_ms": 13116.6
+    },
+    "incremental_build": {
+      "build_ms": 32723,
+      "validation_ms": 1924.7,
+      "promote_ms": 2.2,
+      "total_ms": 34649.9,
+      "embedded_chunks": 1,
+      "reused_chunks": 84306,
+      "documents": 9040,
+      "chunks": 84307,
+      "build_metrics": {
+        "model_load_ms": 1108,
+        "embedding_ms": 27,
+        "lexical_build_ms": 13797,
+        "total_build_ms": 32723,
+        "phase_timings_ms": {
+          "records_load_ms": 11585,
+          "prepare_inputs_ms": 2196,
+          "reuse_load_map_copy_ms": 1866,
+          "lexical_build_ms": 13797,
+          "stage_write_verify_ms": 2001
+        },
+        "phase_rss_mb": {
+          "records_load_ms": 273,
+          "prepare_inputs_ms": 348,
+          "reuse_load_map_copy_ms": 914,
+          "after_lexical": 934,
+          "after_stage": 963
+        }
+      },
+      "validation": {
+        "ok": true,
+        "checks": 26,
+        "passed": 26,
+        "failed": []
+      },
+      "snapshot_mb": 314,
+      "excerpts_mb": 57.6,
+      "resources": {
+        "rss_start_mb": 74,
+        "rss_peak_mb": 1182.7,
+        "rss_end_mb": 880.3,
+        "heap_start_mb": 17.3,
+        "heap_peak_mb": 347.8,
+        "heap_end_mb": 306.8
+      },
+      "cpu_user_ms": 32031,
+      "cpu_system_ms": 5344,
+      "cpu_total_ms": 37375
+    },
+    "hot_reload": {
+      "startup_ms": 1834.7,
+      "reload_ms": 727.1,
+      "total_ms": 2769.7,
+      "reload": {
+        "reloaded": true
+      },
+      "health_before": {
+        "ready": true,
+        "phase": "ready",
+        "failed": false,
+        "index_version": "full-coverage-v1",
+        "documents": 9040,
+        "chunks": 84307,
+        "modelReady": true
+      },
+      "health_after": {
+        "ready": true,
+        "phase": "ready",
+        "failed": false,
+        "index_version": "bench-fullcov-next-v1",
+        "documents": 9040,
+        "chunks": 84307,
+        "modelReady": true
+      },
+      "rss_after_start_mb": 718.9,
+      "resources": {
+        "rss_start_mb": 73.7,
+        "rss_peak_mb": 813.8,
+        "rss_end_mb": 785.9,
+        "heap_start_mb": 17.4,
+        "heap_peak_mb": 170.7,
+        "heap_end_mb": 170.7
+      },
+      "cpu_total_ms": 5906,
+      "reload_cpu_total_ms": 1797
+    },
+    "cold_start": {
+      "startup_ms": 1705.8,
+      "health": {
+        "ready": true,
+        "phase": "ready",
+        "failed": false,
+        "index_version": "bench-fullcov-next-v1",
+        "documents": 9040,
+        "chunks": 84307,
+        "modelReady": true
+      },
+      "search": {
+        "status": "ok",
+        "count": 1,
+        "first_type": "clinical_trial"
+      },
+      "resources": {
+        "rss_start_mb": 73.7,
+        "rss_peak_mb": 716.8,
+        "rss_end_mb": 716.8,
+        "heap_start_mb": 17.3,
+        "heap_peak_mb": 143.6,
+        "heap_end_mb": 143.6
+      },
+      "cpu_total_ms": 3750
+    },
+    "search_latency_serial": {
+      "mode": "latency",
+      "snapshot": "full-coverage-v1",
+      "documents": 9040,
+      "chunks": 84307,
+      "queries_per_round": 120,
+      "rounds": 2,
+      "samples": 240,
+      "ok": 218,
+      "no_results": 22,
+      "errors": 0,
+      "load_ms": 505,
+      "model_load_ms": 1040,
+      "warmup_ms": 528,
+      "latency_ms": {
+        "mean": 56.74,
+        "p50": 36.5,
+        "p95": 162.83,
+        "p99": 253.21,
+        "min": 2.77,
+        "max": 316.11
+      },
+      "resources": {
+        "rss_start_mb": 67.2,
+        "rss_peak_mb": 781.7,
+        "rss_end_mb": 746.5,
+        "heap_peak_mb": 281.7
+      },
+      "cpu": {
+        "user_ms": 89781,
+        "system_ms": 2469,
+        "total_ms": 92250
+      },
+      "total_ms": 15747.1
+    },
+    "concurrent_api_and_sync": {
+      "search_latency_while_build": {
+        "mode": "latency",
+        "snapshot": "full-coverage-v1",
+        "documents": 9040,
+        "chunks": 84307,
+        "queries_per_round": 120,
+        "rounds": 1,
+        "samples": 120,
+        "ok": 109,
+        "no_results": 11,
+        "errors": 0,
+        "load_ms": 739.6,
+        "model_load_ms": 1766.2,
+        "warmup_ms": 789.9,
+        "latency_ms": {
+          "mean": 66.85,
+          "p50": 42.29,
+          "p95": 209.84,
+          "p99": 291.88,
+          "min": 2.22,
+          "max": 367.66
+        },
+        "resources": {
+          "rss_start_mb": 68,
+          "rss_peak_mb": 844.8,
+          "rss_end_mb": 844.8,
+          "heap_peak_mb": 271.4
+        },
+        "cpu": {
+          "user_ms": 52234,
+          "system_ms": 2125,
+          "total_ms": 54359
+        },
+        "total_ms": 11376.1
+      },
+      "build_peak_rss_mb": 1182.7,
+      "search_peak_rss_mb": 844.8,
+      "combined_peak_rss_mb": 2027.5,
+      "build_cpu_total_ms": 37375,
+      "search_cpu_total_ms": 54359,
+      "note": "Two separate local child processes (sync build + runtime search) measured on the same machine; combined peak RSS is the sum of both process peaks."
+    }
+  },
+  "comparison": {
+    "documents": {
+      "current": 9040,
+      "proposed": 9040
+    },
+    "chunks": {
+      "current": 40785,
+      "proposed": 84307
+    },
+    "snapshot_mb": {
+      "current": 158.48,
+      "proposed": 313.91
+    },
+    "records_mb": {
+      "current": 55.85,
+      "proposed": 101.34
+    },
+    "incremental_build_ms": {
+      "current": 19707,
+      "proposed": 34649.9
+    },
+    "incremental_build_rss_peak_mb": {
+      "current": 835.1,
+      "proposed": 1182.7
+    },
+    "cold_start_ms": {
+      "current": 1286.8,
+      "proposed": 1705.8
+    },
+    "cold_start_rss_peak_mb": {
+      "current": 537,
+      "proposed": 716.8
+    },
+    "hot_reload_ms": {
+      "current": 315.1,
+      "proposed": 727.1
+    },
+    "search_p50_ms": {
+      "current": 26.11,
+      "proposed": 36.5
+    },
+    "search_p95_ms": {
+      "current": 63.8,
+      "proposed": 162.83
+    },
+    "search_p99_ms": {
+      "current": 134.58,
+      "proposed": 253.21
+    },
+    "concurrent_p95_ms": {
+      "current": 86.58,
+      "proposed": 209.84
+    },
+    "concurrent_combined_peak_rss_mb": {
+      "current": 1549.2,
+      "proposed": 2027.5
+    }
+  }
+}

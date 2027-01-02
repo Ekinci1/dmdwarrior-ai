@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2027-01-02T11:20:53.729Z",
+  "scope": "Phase 9 conditional production pre-deployment baseline (read-only SSH preflight; no production writes)",
+  "capturedAtUtc": "2027-01-02T11:20:31Z",
+  "production": {
+    "deployVersionActive": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+    "deployTarget": "/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/versions/01a2d4e7-cc4f-76c0-9884-0407a1648d72/nodejs",
+    "productionCommit": "4c99d2a",
+    "availableDeployVersionsNewestFirst": [
+      "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+      "01a2cd8a-4114-77fb-8321-6e9044355cd5",
+      "01a2cd89-4fc8-751a-af2b-7aa7fe0e09ee"
+    ],
+    "active": {
+      "active": "snapshots/live-20270101T081714Z",
+      "index_version": "live-20270101T081714Z",
+      "updated_at": "2027-01-01T08:17:30.582Z"
+    },
+    "lastGood": {
+      "schema": 1,
+      "active": "snapshots/live-20270101T081714Z",
+      "index_version": "live-20270101T081714Z",
+      "verified_at": "2027-01-02T11:15:46.338Z"
+    },
+    "snapshotsDiskMb": [
+      {
+        "name": "live-20261230T183009Z",
+        "mb": 159
+      },
+      {
+        "name": "live-20261231T063806Z",
+        "mb": 159
+      },
+      {
+        "name": "live-20270101T081714Z",
+        "mb": 159
+      },
+      {
+        "name": "phase3-full-v1",
+        "mb": 130
+      },
+      {
+        "name": "phase4-full-v1",
+        "mb": 130
+      }
+    ],
+    "recordStoreJsonFiles": 9040,
+    "localDataMb": 832,
+    "modelCacheMb": 134,
+    "disk": {
+      "device": "/dev/sda4",
+      "size": "14T",
+      "used": "5.0T",
+      "avail": "8.9T",
+      "usePercent": "36%"
+    },
+    "cronWrapperPath": "/home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh",
+    "cronWrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "cronWrapperArgs": "--max-pages 300 --max-duration-ms 300000 --concurrency 2 --rate-ms 350 --cron-interval-hours 4 --trigger cron",
+    "cronLogBytes": 39055,
+    "cronLogMtimeUtc": "2027-01-02T08:17:03.949076713Z",
+    "backups": [
+      "trial-countries-20261231T063806Z"
+    ],
+    "runningProcesses": [
+      {
+        "pid": 70479,
+        "rssKb": 569076,
+        "vszKb": 6643888,
+        "etime": "04:48",
+        "cmd": "lsnode:/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/current/node"
+      },
+      {
+        "pid": 4178223,
+        "rssKb": 130032,
+        "vszKb": 10170880,
+        "etime": "07:00:29",
+        "cmd": "lsnode:/home/u574320886/domains/automation.dmdwarrior.com/hbuilds/curr"
+      }
+    ],
+    "baselineResourceNote": "Hostinger hPanel RAM/CPU plan graphs are NOT accessible via SSH in this environment; process RSS and job-report RSS/CPU are the available baselines. Hostinger Cloud Professional limit 6,144 MB RAM, shared hosting, 0 USD additional cost."
+  },
+  "rollbackTargets": {
+    "primaryRollbackTarget": {
+      "commit": "4c99d2a",
+      "deployment": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+      "role": "primary rollback: actual working production deployment immediately preceding the new deployment",
+      "snapshot": "live-20270101T081714Z",
+      "recordStore": "pre-migration record-store backup",
+      "compatibilityArtifact": "docs/phases/artifacts/phase9-rollback-compatibility.json",
+      "verified": true
+    },
+    "secondaryEmergencyRollbackTarget": {
+      "commit": "25695ca",
+      "deployment": "01a2cd8a-4114-77fb-8321-6e9044355cd5",
+      "role": "secondary emergency rollback only",
+      "snapshot": "live-20270101T081714Z",
+      "recordStore": "pre-migration record-store backup",
+      "verified": true
+    },
+    "note": "Primary rollback uses 4c99d2a (baseline production); 25695ca is emergency only. Restore matching snapshot/record store backup and verify integrity."
+  },
+  "preDeploymentSafety": {
+    "artifact": "docs/phases/artifacts/phase9-pre-deployment-safety.json",
+    "summary": {
+      "checks": 16,
+      "passed": 16,
+      "failed": 0,
+      "allPass": true
+    },
+    "coverageMethodArtifact": "docs/phases/artifacts/phase9-coverage-method-check.json",
+    "embeddingTokenArtifact": "docs/phases/artifacts/phase9-embedding-token-coverage.json",
+    "acceptanceMatrix": "docs/phases/PHASE-9-PRE-DEPLOYMENT-ACCEPTANCE-MATRIX.md"
+  },
+  "deployPreconditions": {
+    "cloudflareRuleId": "258e80493aad437f99f40f52892dac87",
+    "requiredCronRunsUtc": [
+      "2027-01-02T12:17:00Z",
+      "2027-01-02T16:17:00Z"
+    ],
+    "cronRunsVerified": false,
+    "preDeploymentSafetyPassed": true,
+    "productionDeploymentAuthorizedConditionally": true,
+    "migrationBatchLimitApproved": 300,
+    "oneShotFullMigrationApproved": false,
+    "backupRecordStoreBeforeDeploy": "At approved deploy time: refresh baseline dynamically, count actual production records (do not assume 9,040), create record-store backup under DATA_DIR/backups or runtime backups, verify backup tar/copy inventory/checksum against production record inventory before deploy, preserve existing backups.",
+    "costUsd": 0,
+    "accountQuotaVerified": true,
+    "ramAcceptanceLimitMb": 6144,
+    "temporaryRam12288MbIsPermanentRequirement": false,
+    "note": "Temporary 12,288 MB RAM capacity is not a permanent production requirement; acceptance limit remains 6,144 MB with shared host resources and 0 USD budget.",
+    "migrationBatchLimitNote": "Updated 2 January 2027 by product owner from 150 to 300 documents per scheduled Cron Job; do not increase beyond 300. Respects existing maxPages=300 and unchanged sync deadline; new/updated content prioritized; checkpoint/resume on deadline; Cron 4h unchanged.",
+    "temporaryRamCapacityMb": 12288,
+    "permanentRamAcceptanceLimitMb": 6144,
+    "additionalMonthlyBudgetUsd": 0,
+    "estimatedMigrationDurationDays": 5.2,
+    "notToDo": [
+      "do not increase batch beyond 300",
+      "do not change Cron schedule",
+      "do not extend sync deadline",
+      "do not perform production load testing",
+      "do not permanently upgrade hosting resources"
+    ],
+    "accountQuotaSource": "product-owner-provided Hostinger hPanel evidence"
+  },
+  "snapshotType": "preliminary_preflight_requires_refresh_immediately_before_backup_and_deploy",
+  "refreshRequirement": "Immediately before production backup/deployment, re-run read-only production baseline collection; do not assume 9,040 records; verify backup integrity against actual record inventory; record latest ACTIVE/LAST_GOOD/commit/deployment at that time.",
+  "productionDiskObservation": {
+    "capturedAtUtc": "2027-01-02T11:30:58Z",
+    "localDataSubdirectoriesMb": {
+      "index": 735,
+      "content": 76,
+      "raw": 10,
+      "inventory": 8,
+      "backups": 5,
+      "jobs": 1
+    },
+    "snapshotSizesMb": {
+      "live-20261230T183009Z": 159,
+      "live-20261231T063806Z": 159,
+      "live-20270101T081714Z": 159,
+      "phase3-full-v1": 130,
+      "phase4-full-v1": 130
+    },
+    "recordStoreMb": 76,
+    "modelCacheMb": 134,
+    "runtimeExtrasMb": {
+      "seedUpload": 104,
+      "runtimeBackups": 27,
+      "migrationKitUpload": 1
+    },
+    "homeDirectoryTotalMb": 9005,
+    "filesystemFreeSharedTb": 8.9,
+    "filesystemNote": "8.9 TB is shared-host filesystem free space reported by df, NOT the Hostinger account disk quota; do not use as quota."
+  },
+  "accountDiskQuota": {
+    "verified": true,
+    "source": "product-owner-provided Hostinger hPanel evidence",
+    "verifiedAtUtc": "2027-01-02",
+    "totalQuotaGb": 250,
+    "currentDiskUsageGb": 8.79,
+    "availableDiskSpaceGb": 241.21,
+    "totalInodeLimit": 3000000,
+    "usedInodes": 152021,
+    "availableInodes": 2847979,
+    "estimatedAiPeakStorageMb": 3239.62,
+    "estimatedAiPeakStorageGb": 3.16,
+    "headroomAfterEstimatedAiPeakGb": 238.05,
+    "sufficientForPlannedProgressiveMigration": true,
+    "verificationGap": null,
+    "verificationNote": "Actual Hostinger account quota verified by product owner through hPanel; available disk (241.21 GB) and inodes (2,847,979) are far above the conservative AI peak estimate (~3,239 MB / ~3.16 GB). Shared-host df filesystem free space (8.9 TB) is still not used as account quota."
+  },
+  "storageRequirementEstimate": {
+    "assumptions": "Proposed snapshot measured size 313.91 MB; retention keep=5 + protected ACTIVE/LAST_GOOD => max 7 live snapshots; protected baselines phase3/phase4 = 260 MB; new record store measured 101.34 MB; temporary staged candidate ~314 MB; existing local-data backups 5 MB + runtime backups 27 MB; new record backup estimated 76 MB (actual current production record store block usage; dynamic count verified immediately before backup); model cache 134 MB; other local-data raw+inventory+jobs ~20 MB; runtime extras seed-upload104+migration-kit1=105 MB.",
+    "active_and_retained_live_snapshots_peak_mb": 2197.37,
+    "protected_baseline_snapshots_mb": 260,
+    "record_store_after_migration_mb": 101.34,
+    "backups_mb": 108,
+    "model_cache_mb": 134,
+    "temporary_build_staging_files_mb": 313.91,
+    "other_local_data_mb": 20,
+    "runtime_extras_static_mb": 105,
+    "total_peak_estimate_mb": 3239.62,
+    "total_peak_estimate_gb": 3.16,
+    "steady_state_after_first_migration_batch_note": "Early batches retain old live snapshots (159 MB) alongside new 314 MB snapshots; peak estimate above uses 313.91 MB for all 7 live slots conservatively. Verified Hostinger account quota is 250 GB total with 241.21 GB available and 2,847,979 available inodes (product-owner hPanel evidence), sufficient for the ~3,239 MB (~3.16 GB) peak estimate."
+  }
+}

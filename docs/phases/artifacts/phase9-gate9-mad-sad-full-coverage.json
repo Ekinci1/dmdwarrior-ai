@@ -1,0 +1,1567 @@
+{
+  "generatedAt": "2027-01-02T10:51:30.185Z",
+  "scope": "Phase 9 MAD/SAD local validation on full-coverage snapshot (no live requests/load test)",
+  "snapshot": "full-coverage-v1",
+  "source_queries": "docs/phases/artifacts/phase9-gate9-live-search.json",
+  "previous_live_summary": {
+    "requests": 40,
+    "madQueries": 30,
+    "madTopOk": 21,
+    "madExcerptOk": 19,
+    "madNoSad": 30,
+    "madNoUnrelated": 21,
+    "sadQueries": 10,
+    "sadTopNotMad": 10,
+    "sadNoMad": 10
+  },
+  "summary": {
+    "madQueries": 30,
+    "madTopOk": 30,
+    "madExactOneSource": 30,
+    "madExcerptPresent": 29,
+    "madExcerptValid": 29,
+    "madNoSad": 30,
+    "madNoUnrelated": 30,
+    "sadQueries": 10,
+    "sadTopNotMad": 10,
+    "sadNoMad": 10,
+    "sadNoUnrelated": 10,
+    "allTopOk": true,
+    "allNoCrossContamination": true,
+    "allNoUnrelated": true,
+    "allExcerptsValid": true
+  },
+  "failures": [],
+  "madRows": [
+    {
+      "locale": "en",
+      "query": "Multiple Ascending Dose",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:en:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "en",
+        "title": "What does Multiple Ascending Dose mean in Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/multiple-ascending-dose",
+        "excerpt": "Unlike a Single Ascending Dose (SAD) study, which examines one administration per participant, a MAD study examines repeated exposure.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 134,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:en:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "en",
+      "query": "What is Multiple Ascending Dose?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:en:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "en",
+        "title": "What does Multiple Ascending Dose mean in Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/multiple-ascending-dose",
+        "excerpt": "Unlike a Single Ascending Dose (SAD) study, which examines one administration per participant, a MAD study examines repeated exposure.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 134,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:en:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "en",
+      "query": "What does MAD mean in clinical trials?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:en:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "en",
+        "title": "What does Multiple Ascending Dose mean in Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/multiple-ascending-dose",
+        "excerpt": "Unlike a Single Ascending Dose (SAD) study, which examines one administration per participant, a MAD study examines repeated exposure.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 134,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:en:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "tr",
+      "query": "Çoklu Artan Doz",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:tr:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "tr",
+        "title": "Çoklu Artan Doz Duchenne'de (DMD) ne anlama gelir?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/tr/multiple-ascending-dose",
+        "excerpt": "Çoklu Artan Doz (MAD), Duchenne musküler distrofi (DMD) tedavilerine ilişkin araştırmalarda kullanılan erken aşama bir klinik çalışma tasarımıdır.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 146,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:tr:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/tr/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "tr",
+      "query": "Çoklu Artan Doz nedir?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:tr:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "tr",
+        "title": "Çoklu Artan Doz Duchenne'de (DMD) ne anlama gelir?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/tr/multiple-ascending-dose",
+        "excerpt": "Çoklu Artan Doz (MAD), Duchenne musküler distrofi (DMD) tedavilerine ilişkin araştırmalarda kullanılan erken aşama bir klinik çalışma tasarımıdır.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 146,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:tr:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/tr/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "tr",
+      "query": "Klinik çalışmalarda MAD ne anlama gelir?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:tr:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "tr",
+        "title": "Çoklu Artan Doz Duchenne'de (DMD) ne anlama gelir?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/tr/multiple-ascending-dose",
+        "excerpt": "Çoklu Artan Doz (MAD), Duchenne musküler distrofi (DMD) tedavilerine ilişkin araştırmalarda kullanılan erken aşama bir klinik çalışma tasarımıdır.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 146,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:tr:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/tr/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "zh",
+      "query": "多次递增剂量",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:zh:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "zh",
+        "title": "多次递增剂量在杜兴氏肌营养不良（DMD）中是什么意思？",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/zh/multiple-ascending-dose",
+        "excerpt": "分类 : 临床试验设计与研究术语多次递增剂量多次递增剂量（MAD）是用于杜氏肌营养不良症（DMD）治疗研究的一种早期临床试验设计。",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 65,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:zh:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/zh/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "zh",
+      "query": "什么是多次递增剂量？",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:zh:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "zh",
+        "title": "多次递增剂量在杜兴氏肌营养不良（DMD）中是什么意思？",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/zh/multiple-ascending-dose",
+        "excerpt": "分类 : 临床试验设计与研究术语多次递增剂量多次递增剂量（MAD）是用于杜氏肌营养不良症（DMD）治疗研究的一种早期临床试验设计。",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 65,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:zh:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/zh/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "zh",
+      "query": "临床试验中 MAD 是什么意思？",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:zh:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "zh",
+        "title": "多次递增剂量在杜兴氏肌营养不良（DMD）中是什么意思？",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/zh/multiple-ascending-dose",
+        "excerpt": "分类 : 临床试验设计与研究术语多次递增剂量多次递增剂量（MAD）是用于杜氏肌营养不良症（DMD）治疗研究的一种早期临床试验设计。",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 65,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:zh:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/zh/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "hi",
+      "query": "एकाधिक आरोही खुराक",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:hi:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "hi",
+        "title": "ड्यूशेन (DMD) में एकाधिक आरोही खुराक का क्या अर्थ है?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/hi/multiple-ascending-dose",
+        "excerpt": "एकल आरोही खुराक (SAD) अध्ययन में प्रत्येक प्रतिभागी को एक बार दवा देने का अध्ययन किया जाता है, जबकि MAD अध्ययन बार-बार होने वाले दवा के संपर्क की जांच करता है।",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 159,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:hi:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/hi/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "hi",
+      "query": "एकाधिक आरोही खुराक क्या है?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:hi:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "hi",
+        "title": "ड्यूशेन (DMD) में एकाधिक आरोही खुराक का क्या अर्थ है?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/hi/multiple-ascending-dose",
+        "excerpt": null,
+        "excerpt_check": {
+          "present": false,
+          "valid": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:hi:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/hi/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": false,
+      "excerptPresent": false,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "hi",
+      "query": "नैदानिक परीक्षणों में MAD का क्या अर्थ है?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:hi:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "hi",
+        "title": "ड्यूशेन (DMD) में एकाधिक आरोही खुराक का क्या अर्थ है?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/hi/multiple-ascending-dose",
+        "excerpt": "एकल आरोही खुराक (SAD) अध्ययन में प्रत्येक प्रतिभागी को एक बार दवा देने का अध्ययन किया जाता है, जबकि MAD अध्ययन बार-बार होने वाले दवा के संपर्क की जांच करता है।",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 159,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:hi:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/hi/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "es",
+      "query": "Dosis múltiples ascendentes",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:es:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "es",
+        "title": "¿Qué significa Dosis múltiples ascendentes en Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/es/multiple-ascending-dose",
+        "excerpt": "A diferencia de un estudio de dosis únicas ascendentes (SAD), que examina una administración por participante, un estudio MAD examina la exposición repetida.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 157,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:es:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/es/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "es",
+      "query": "¿Qué son las dosis múltiples ascendentes?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:es:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "es",
+        "title": "¿Qué significa Dosis múltiples ascendentes en Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/es/multiple-ascending-dose",
+        "excerpt": "A diferencia de un estudio de dosis únicas ascendentes (SAD), que examina una administración por participante, un estudio MAD examina la exposición repetida.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 157,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:es:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/es/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "es",
+      "query": "¿Qué significa MAD en los ensayos clínicos?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:es:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "es",
+        "title": "¿Qué significa Dosis múltiples ascendentes en Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/es/multiple-ascending-dose",
+        "excerpt": "A diferencia de un estudio de dosis únicas ascendentes (SAD), que examina una administración por participante, un estudio MAD examina la exposición repetida.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 157,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:es:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/es/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "fr",
+      "query": "Doses multiples croissantes",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:fr:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "fr",
+        "title": "Que signifie Doses multiples croissantes dans la dystrophie de Duchenne (DMD) ?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/fr/multiple-ascending-dose",
+        "excerpt": "Contrairement à une étude à doses uniques croissantes (SAD), qui examine une administration par participant, une étude MAD examine une exposition répétée.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 154,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:fr:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/fr/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "fr",
+      "query": "Qu'est-ce que les doses multiples croissantes ?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:fr:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "fr",
+        "title": "Que signifie Doses multiples croissantes dans la dystrophie de Duchenne (DMD) ?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/fr/multiple-ascending-dose",
+        "excerpt": "Contrairement à une étude à doses uniques croissantes (SAD), qui examine une administration par participant, une étude MAD examine une exposition répétée.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 154,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:fr:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/fr/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "fr",
+      "query": "Que signifie MAD dans les essais cliniques ?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:fr:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "fr",
+        "title": "Que signifie Doses multiples croissantes dans la dystrophie de Duchenne (DMD) ?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/fr/multiple-ascending-dose",
+        "excerpt": "Contrairement à une étude à doses uniques croissantes (SAD), qui examine une administration par participant, une étude MAD examine une exposition répétée.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 154,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:fr:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/fr/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "de",
+      "query": "Mehrfachdosierung mit Dosissteigerung",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:de:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "de",
+        "title": "Was bedeutet Mehrfachdosierung mit Dosissteigerung bei Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/de/multiple-ascending-dose",
+        "excerpt": "Anders als eine Studie mit Einzeldosierung und Dosissteigerung (SAD), die eine Verabreichung pro Person untersucht, erfasst eine MAD-Studie die wiederholte Exposition.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 167,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:de:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/de/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "de",
+      "query": "Was ist Mehrfachdosierung mit Dosissteigerung?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:de:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "de",
+        "title": "Was bedeutet Mehrfachdosierung mit Dosissteigerung bei Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/de/multiple-ascending-dose",
+        "excerpt": "Anders als eine Studie mit Einzeldosierung und Dosissteigerung (SAD), die eine Verabreichung pro Person untersucht, erfasst eine MAD-Studie die wiederholte Exposition.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 167,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:de:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/de/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "de",
+      "query": "Was bedeutet MAD in klinischen Studien?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:de:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "de",
+        "title": "Was bedeutet Mehrfachdosierung mit Dosissteigerung bei Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/de/multiple-ascending-dose",
+        "excerpt": "Anders als eine Studie mit Einzeldosierung und Dosissteigerung (SAD), die eine Verabreichung pro Person untersucht, erfasst eine MAD-Studie die wiederholte Exposition.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 167,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:de:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/de/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "pt",
+      "query": "Doses múltiplas ascendentes",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:pt:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "pt",
+        "title": "O que significa Doses múltiplas ascendentes na distrofia muscular de Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/pt/multiple-ascending-dose",
+        "excerpt": "Diferentemente de um estudo de doses únicas ascendentes (SAD), que analisa uma administração por participante, um estudo MAD analisa a exposição repetida.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 154,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:pt:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/pt/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "pt",
+      "query": "O que são doses múltiplas ascendentes?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:pt:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "pt",
+        "title": "O que significa Doses múltiplas ascendentes na distrofia muscular de Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/pt/multiple-ascending-dose",
+        "excerpt": "Diferentemente de um estudo de doses únicas ascendentes (SAD), que analisa uma administração por participante, um estudo MAD analisa a exposição repetida.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 154,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:pt:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/pt/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "pt",
+      "query": "O que significa MAD em ensaios clínicos?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:pt:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "pt",
+        "title": "O que significa Doses múltiplas ascendentes na distrofia muscular de Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/pt/multiple-ascending-dose",
+        "excerpt": "Diferentemente de um estudo de doses únicas ascendentes (SAD), que analisa uma administração por participante, um estudo MAD analisa a exposição repetida.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 154,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:pt:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/pt/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "ru",
+      "query": "Многократное введение возрастающих доз",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:ru:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "ru",
+        "title": "Что означает Многократное введение возрастающих доз при болезни Дюшенна (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ru/multiple-ascending-dose",
+        "excerpt": "В отличие от исследования однократного введения возрастающих доз (SAD), в котором изучается одно введение на каждого участника, исследование MAD изучает повторную экспозицию.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 174,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:ru:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/ru/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "ru",
+      "query": "Что такое многократное введение возрастающих доз?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:ru:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "ru",
+        "title": "Что означает Многократное введение возрастающих доз при болезни Дюшенна (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ru/multiple-ascending-dose",
+        "excerpt": "В отличие от исследования однократного введения возрастающих доз (SAD), в котором изучается одно введение на каждого участника, исследование MAD изучает повторную экспозицию.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 174,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:ru:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/ru/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "ru",
+      "query": "Что означает MAD в клинических исследованиях?",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:ru:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "ru",
+        "title": "Что означает Многократное введение возрастающих доз при болезни Дюшенна (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ru/multiple-ascending-dose",
+        "excerpt": "В отличие от исследования однократного введения возрастающих доз (SAD), в котором изучается одно введение на каждого участника, исследование MAD изучает повторную экспозицию.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 174,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:ru:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/ru/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "ar",
+      "query": "الجرعات المتعددة التصاعدية",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:ar:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "ar",
+        "title": "ماذا يعني الجرعات المتعددة التصاعدية في ضمور دوشين العضلي (DMD)؟",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ar/multiple-ascending-dose",
+        "excerpt": "الجرعات المتعددة التصاعدية (MAD) هي تصميم للتجارب السريرية المبكرة يُستخدم في دراسات علاجات الحثل العضلي الدوشيني (DMD)، ويتلقى فيه المشاركون جرعات متكررة من علاج قيد البحث، عادةً ضمن مجموعات متعاقبة تُخصص لها مستويات جرعات متزايدة.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 232,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:ar:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/ar/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "ar",
+      "query": "ما هي الجرعات المتعددة التصاعدية؟",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:ar:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "ar",
+        "title": "ماذا يعني الجرعات المتعددة التصاعدية في ضمور دوشين العضلي (DMD)؟",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ar/multiple-ascending-dose",
+        "excerpt": "الجرعات المتعددة التصاعدية (MAD) هي تصميم للتجارب السريرية المبكرة يُستخدم في دراسات علاجات الحثل العضلي الدوشيني (DMD)، ويتلقى فيه المشاركون جرعات متكررة من علاج قيد البحث، عادةً ضمن مجموعات متعاقبة تُخصص لها مستويات جرعات متزايدة.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 232,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:ar:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/ar/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    },
+    {
+      "locale": "ar",
+      "query": "ماذا يعني MAD في التجارب السريرية؟",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:ar:multiple-ascending-dose",
+        "type": "dictionary",
+        "locale": "ar",
+        "title": "ماذا يعني الجرعات المتعددة التصاعدية في ضمور دوشين العضلي (DMD)؟",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ar/multiple-ascending-dose",
+        "excerpt": "وعلى خلاف دراسة الجرعة الواحدة التصاعدية (SAD)، التي تدرس إعطاء جرعة واحدة لكل مشارك، تدرس تجربة MAD التعرض المتكرر للدواء.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 123,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:ar:multiple-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/ar/multiple-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "excerptOk": true,
+      "excerptPresent": true,
+      "sadInResults": false,
+      "unrelated": false,
+      "exactOneSource": true
+    }
+  ],
+  "sadIsolation": [
+    {
+      "locale": "en",
+      "query": "Single Ascending Dose",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:en:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "en",
+        "title": "What does Single Ascending Dose mean in Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/single-ascending-dose",
+        "excerpt": "For treatments intended for regular dosing, single-dose results can help select the doses for subsequent repeated-dose studies, which investigate issues such as accumulation and whether drug concentrations stabilize over time.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 226,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:en:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 226,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "tr",
+      "query": "Tek Artan Doz",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:tr:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "tr",
+        "title": "Tek Artan Doz Duchenne'de (DMD) ne anlama gelir?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/tr/single-ascending-dose",
+        "excerpt": "Tipik bir SAD çalışmasında doz artışı, aynı kişinin dozunun tekrar tekrar artırılması yerine birbirini izleyen kohortlar arasında gerçekleştirilir.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 147,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:tr:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/tr/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 147,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "zh",
+      "query": "单次递增剂量",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:zh:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "zh",
+        "title": "单次递增剂量在杜兴氏肌营养不良（DMD）中是什么意思？",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/zh/single-ascending-dose",
+        "excerpt": "分类 : 临床试验设计与研究术语单次递增剂量单次递增剂量（SAD）是一种用于开发杜氏肌营养不良症（DMD）研究性疗法的早期临床试验设计，其中不同受试者组通常依次接受逐步提高剂量水平的单次给药。",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 96,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:zh:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/zh/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 96,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "hi",
+      "query": "एकल आरोही खुराक",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:hi:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "hi",
+        "title": "ड्यूशेन (DMD) में एकल आरोही खुराक का क्या अर्थ है?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/hi/single-ascending-dose",
+        "excerpt": "नियमित रूप से दिए जाने वाले उपचारों के लिए एकल खुराक के परिणाम बाद के बार-बार खुराक देने वाले अध्ययनों हेतु खुराकें चुनने में मदद कर सकते हैं।",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 142,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:hi:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/hi/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 142,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "es",
+      "query": "Dosis única ascendente",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:es:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "es",
+        "title": "¿Qué significa Dosis única ascendente en Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/es/single-ascending-dose",
+        "excerpt": "En un ensayo SAD típico, el aumento de dosis se produce entre cohortes sucesivas, en lugar de aumentar repetidamente la dosis de una misma persona.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 147,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:es:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/es/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 147,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "fr",
+      "query": "Dose unique croissante",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:fr:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "fr",
+        "title": "Que signifie Dose unique croissante dans la dystrophie de Duchenne (DMD) ?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/fr/single-ascending-dose",
+        "excerpt": "Dans un essai SAD typique, l'augmentation de dose s'effectue entre des cohortes successives plutôt qu'en augmentant à plusieurs reprises la dose d'une même personne.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 165,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:fr:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/fr/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 165,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "de",
+      "query": "Ansteigende Einzeldosis",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:de:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "de",
+        "title": "Was bedeutet Ansteigende Einzeldosis bei Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/de/single-ascending-dose",
+        "excerpt": "In einer typischen SAD-Studie erfolgt die Dosissteigerung zwischen aufeinanderfolgenden Kohorten, anstatt die Dosis einer einzelnen Person wiederholt zu erhöhen.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 161,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:de:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/de/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 161,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "pt",
+      "query": "Dose única ascendente",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:pt:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "pt",
+        "title": "O que significa Dose única ascendente na distrofia muscular de Duchenne (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/pt/single-ascending-dose",
+        "excerpt": "Em um ensaio SAD típico, o aumento da dose ocorre entre coortes sucessivas, em vez de aumentar repetidamente a dose de um mesmo indivíduo.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 138,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:pt:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/pt/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 138,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "ru",
+      "query": "Однократная возрастающая доза",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:ru:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "ru",
+        "title": "Что означает Однократная возрастающая доза при болезни Дюшенна (DMD)?",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ru/single-ascending-dose",
+        "excerpt": "В типичном исследовании SAD дозу повышают между последовательными когортами, а не путем многократного увеличения дозы у одного человека.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 136,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:ru:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/ru/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 136,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    },
+    {
+      "locale": "ar",
+      "query": "الجرعة المفردة التصاعدية",
+      "status": "ok",
+      "count": 1,
+      "top": {
+        "id": "dictionary:ar:single-ascending-dose",
+        "type": "dictionary",
+        "locale": "ar",
+        "title": "ماذا يعني الجرعة المفردة التصاعدية في ضمور دوشين العضلي (DMD)؟",
+        "url": "https://dmdwarrior.com/duchenne-dictionary/ar/single-ascending-dose",
+        "excerpt": "الجرعة المفردة التصاعدية (SAD) هي تصميم لتجربة سريرية مبكرة يُستخدم في تطوير العلاجات قيد البحث لمرض الحثل العضلي الدوشيني (DMD)، وتتلقى فيه مجموعات متتالية من المشاركين عادةً جرعة واحدة بمستويات جرعات تزداد تدريجيًا.",
+        "excerpt_check": {
+          "present": true,
+          "valid": true,
+          "length": 217,
+          "complete": true,
+          "verbatim": true,
+          "reason": null
+        }
+      },
+      "ids": [
+        "dictionary:ar:single-ascending-dose"
+      ],
+      "urls": [
+        "https://dmdwarrior.com/duchenne-dictionary/ar/single-ascending-dose"
+      ],
+      "types": [
+        "dictionary"
+      ],
+      "topOk": true,
+      "madInResults": false,
+      "unrelated": false,
+      "excerpt_check": {
+        "present": true,
+        "valid": true,
+        "length": 217,
+        "complete": true,
+        "verbatim": true,
+        "reason": null
+      }
+    }
+  ],
+  "uniqueWrongTopIds": []
+}
