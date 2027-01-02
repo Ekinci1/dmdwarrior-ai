@@ -104,6 +104,7 @@ export async function runLiveSync({
   modelDir = null,
   mode = 'incremental',
   dryRun = false,
+  trigger = 'manual',
   maxPages = 300,
   maxDurationMs = 300_000,
   concurrency = 2,
@@ -123,6 +124,9 @@ export async function runLiveSync({
   allowEmptyRecords = false,
   deps = {},
 } = {}) {
+  if (trigger !== 'cron' && trigger !== 'manual') {
+    throw new Error(`Invalid trigger "${String(trigger)}" (expected "cron" or "manual")`);
+  }
   const nowFn = deps.now || (() => new Date());
   const startedAtDate = nowFn();
   const jobId = jobIdFor(startedAtDate);
@@ -155,7 +159,7 @@ export async function runLiveSync({
 
   const report = {
     job_id: jobId,
-    trigger: deps.trigger || 'manual',
+    trigger,
     mode,
     dry_run: Boolean(dryRun),
     started_at: startedAtDate.toISOString(),
@@ -311,12 +315,31 @@ export async function runLiveSync({
         useCache: false,
         saveCache: !dryRun,
         minIntervalMs: 250,
+        timeoutMs: Math.max(timeoutMs, 30_000),
+        retries,
+        baseDelayMs,
+        deadlineAt,
       });
     } catch (err) {
-      report.status = 'failed';
-      report.error_class = 'sitemap_fetch_failed';
-      report.notes.push('Sitemap fetch failed; no content was removed and the active snapshot is unchanged.');
-      exitCode = 1;
+      const kind = err?.kind || err?.code || err?.name || 'unknown';
+      report.sitemap_fetch = {
+        error_kind: kind,
+        http_status: err?.httpStatus ?? null,
+        attempts: err?.attempts ?? null,
+        retry_limit: retries,
+      };
+      if (kind === 'deadline_exceeded') {
+        report.status = 'interrupted';
+        report.error_class = 'deadline_exceeded';
+        report.deadline.exceeded = true;
+        report.deadline.exceeded_phase = 'sitemap';
+        report.notes.push('Sitemap fetch stopped at the job deadline; no content was removed and the active snapshot is unchanged.');
+      } else {
+        report.status = 'failed';
+        report.error_class = 'sitemap_fetch_failed';
+        report.notes.push(`Sitemap fetch failed (${kind}${err?.attempts ? `, attempts ${err.attempts}` : ''}); no content was removed and the active snapshot is unchanged.`);
+        exitCode = 1;
+      }
       return await finalize();
     }
     if (!sitemapResult || !Array.isArray(sitemapResult.entries) || sitemapResult.entries.length === 0) {

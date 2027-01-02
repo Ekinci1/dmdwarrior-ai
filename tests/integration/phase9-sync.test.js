@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { runLiveSync, readSnapshotDocuments } from '../../src/indexer/sync.js';
+import { parseTriggerArg } from '../../scripts/index/sync-live.mjs';
 import { resolveContentPaths, resolveIndexPaths } from '../../src/config/paths.js';
 import { makeHtml } from '../helpers/phase2.js';
 import { E5_DIMENSIONS, E5_MODEL_ID } from '../../src/model/embedder.js';
@@ -113,6 +114,47 @@ test('live sync: initial build activates snapshot with excerpts; unchanged rerun
   }
 });
 
+test('live sync trigger reporting: default manual, explicit cron/manual, CLI parser forwards --trigger', async () => {
+  assert.equal(parseTriggerArg([]), 'manual');
+  assert.equal(parseTriggerArg(['--trigger', 'cron']), 'cron');
+  assert.equal(parseTriggerArg(['--trigger', 'manual']), 'manual');
+  assert.throws(() => parseTriggerArg(['--trigger', 'automatic']), /Invalid --trigger/);
+  const tmp = await tmpDir();
+  try {
+    const entry = sitemapEntry('trigger-page', { title: 'Trigger page' });
+    const pages = { [entry.loc]: pageHtml('Trigger page', 'Trigger page about exon skipping in Duchenne muscular dystrophy.') };
+    const { deps, state } = makeDeps({ entries: [entry], pages });
+    const indexPaths = resolveIndexPaths(tmp);
+    const contentPaths = resolveContentPaths(tmp);
+
+    const first = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, deps });
+    assert.equal(first.report.status, 'success');
+    assert.equal(first.report.trigger, 'manual', 'default trigger is manual');
+    assert.equal(JSON.parse(await readFile(path.join(contentPaths.jobsDir, 'latest.json'), 'utf8')).trigger, 'manual');
+
+    const cronRun = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, allowEmptyRecords: false, trigger: 'cron', deps });
+    assert.equal(cronRun.report.status, 'success');
+    assert.equal(cronRun.report.trigger, 'cron');
+    assert.equal(JSON.parse(await readFile(path.join(contentPaths.jobsDir, 'latest.json'), 'utf8')).trigger, 'cron');
+    assert.equal(JSON.parse(await readFile(path.join(contentPaths.jobsDir, 'last-success.json'), 'utf8')).trigger, 'cron');
+
+    state.entries = [entry, sitemapEntry('trigger-page-2', { title: 'Trigger2' })];
+    state.pages['https://dmdwarrior.com/trigger-page-2/'] = pageHtml('Trigger2', 'Trigger2 about new gene therapy.');
+    const manualRun = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, allowEmptyRecords: false, trigger: 'manual', deps });
+    assert.equal(manualRun.report.status, 'success');
+    assert.equal(manualRun.report.trigger, 'manual');
+    assert.equal(JSON.parse(await readFile(path.join(contentPaths.jobsDir, 'latest.json'), 'utf8')).trigger, 'manual');
+    assert.ok(JSON.parse(await readFile(path.join(indexPaths.indexRoot, 'ACTIVE.json'), 'utf8')).index_version);
+
+    await assert.rejects(
+      () => runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, allowEmptyRecords: false, trigger: 'automatic', deps }),
+      /Invalid trigger/,
+    );
+  } finally {
+    await rm(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+});
+
 test('live sync dry-run passes saveCache:false and writes no runtime files', async () => {
   const tmp = await tmpDir();
   try {
@@ -132,6 +174,9 @@ test('live sync dry-run passes saveCache:false and writes no runtime files', asy
     assert.equal(res.report.dry_run, true);
     assert.equal(captured.useCache, false);
     assert.equal(captured.saveCache, false, 'dry-run must not write sitemap cache metadata into DATA_DIR');
+    assert.equal(captured.retries, BASE_OPTIONS.retries);
+    assert.equal(captured.baseDelayMs, 1000);
+    assert.equal(typeof captured.deadlineAt, 'number');
     const contentPaths = resolveContentPaths(tmp);
     await assert.rejects(() => stat(contentPaths.rawDir), 'dry-run must not create DATA_DIR/raw');
     await assert.rejects(() => stat(contentPaths.jobsDir), 'dry-run must not create DATA_DIR/jobs');
@@ -178,6 +223,53 @@ test('live sync: new content detected, snapshot incrementally built, only new ch
     assert.equal(res.status, 'ok');
     assert.ok(res.results.some((r) => r.id === 'article:en:new-gene-therapy'));
     assert.equal(res.results[0].excerpt, undefined, 'legacy lexical path may fall back; excerpt requires semantic best chunk');
+  } finally {
+    await rm(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+});
+
+test('sitemap failure is reported accurately and preserves ACTIVE, LAST_GOOD and durable records', async () => {
+  const tmp = await tmpDir();
+  try {
+    const entry = sitemapEntry('keep-page', { title: 'Keep page' });
+    const pages = { [entry.loc]: pageHtml('Keep page', 'Keep page about exon skipping in Duchenne muscular dystrophy.') };
+    const { deps } = makeDeps({ entries: [entry], pages });
+    const first = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, deps });
+    assert.equal(first.report.status, 'success');
+    const indexPaths = resolveIndexPaths(tmp);
+    const contentPaths = resolveContentPaths(tmp);
+    const { buildRuntime } = await import('../../src/server/runtime.js');
+    const runtime = await buildRuntime({ env: { DATA_DIR: tmp, MODEL_ENABLED: 'false', INDEX_WATCH_ENABLED: 'false' }, rootDir: process.cwd() });
+    runtime.indexHolder.stopWatching();
+    const activeBefore = await readFile(path.join(indexPaths.indexRoot, 'ACTIVE.json'), 'utf8');
+    const lastGoodBefore = await readFile(path.join(indexPaths.indexRoot, 'LAST_GOOD.json'), 'utf8');
+    const store = new RecordStore(contentPaths.recordsDir);
+    const recordsBefore = await store.loadMap();
+
+    const failing = {
+      ...deps,
+      collectSitemapEntries: async () => {
+        throw Object.assign(new Error('fetch failed'), { kind: 'network_error', attempts: 3 });
+      },
+    };
+    const res = await runLiveSync({ env: { DATA_DIR: tmp }, rootDir: process.cwd(), ...BASE_OPTIONS, allowEmptyRecords: false, trigger: 'cron', deps: failing });
+    assert.equal(res.exitCode, 1);
+    assert.equal(res.report.status, 'failed');
+    assert.equal(res.report.trigger, 'cron');
+    assert.equal(res.report.error_class, 'sitemap_fetch_failed');
+    assert.deepEqual(res.report.sitemap_fetch, {
+      error_kind: 'network_error',
+      http_status: null,
+      attempts: 3,
+      retry_limit: BASE_OPTIONS.retries,
+    });
+    assert.ok(res.report.notes.some((n) => n.includes('network_error') && n.includes('attempts 3')));
+    assert.equal(res.report.snapshot.activated, false);
+    assert.equal(await readFile(path.join(indexPaths.indexRoot, 'ACTIVE.json'), 'utf8'), activeBefore);
+    assert.equal(await readFile(path.join(indexPaths.indexRoot, 'LAST_GOOD.json'), 'utf8'), lastGoodBefore);
+    const recordsAfter = await store.loadMap();
+    assert.equal(recordsAfter.size, recordsBefore.size);
+    assert.equal(recordsAfter.get('article:en:keep-page').content_hash, recordsBefore.get('article:en:keep-page').content_hash);
   } finally {
     await rm(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }

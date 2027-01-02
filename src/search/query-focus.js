@@ -242,7 +242,7 @@ export function stripDomainPhrases(query, locale) {
   return out;
 }
 
-function isBackgroundToken(token, locale) {
+export function isBackgroundToken(token, locale) {
   const list = BACKGROUND_BY_LOCALE[locale] || BACKGROUND_BY_LOCALE.en;
   const stop = stopwordsForLocale(locale);
   const folded = foldToken(token);
@@ -375,8 +375,18 @@ export function createFocusMatcher(focusInfo, tokenWeights, locale = 'en') {
   if (!focusInfo?.hasFocus) {
     return { scoreText: () => ({ fraction: 0, matchedTokens: 0, phraseHit: false, matches: [] }) };
   }
+  const escapeFocusRe = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const zhDescriptors = locale === 'zh'
-    ? focusInfo.focusTokens.map((q) => ({ q, w: tokenWeights?.get(q) ?? 1, fq: foldText(q) }))
+    ? focusInfo.focusTokens.map((q) => {
+        const fq = foldText(q);
+        const latin = /^[a-z0-9-]+$/.test(fq);
+        return {
+          q,
+          w: tokenWeights?.get(q) ?? 1,
+          fq,
+          latinPattern: latin ? new RegExp(`(?<![a-z0-9])${escapeFocusRe(fq)}(?![a-z0-9])`) : null,
+        };
+      })
     : null;
   const descriptors = locale === 'zh' ? null : focusInfo.focusTokens.map((q) => {
     const qn = foldToken(q);
@@ -395,6 +405,9 @@ export function createFocusMatcher(focusInfo, tokenWeights, locale = 'en') {
   const matchesWord = (word, d) => {
     if (word.length < 2 && d.qn.length > 1) return false;
     if (word === d.qn || word === d.root) return true;
+    // Short Latin tokens (including acronyms) must match a whole token; never
+    // match inside another word such as SMAD7 or "madde".
+    if (/^[a-z0-9-]{1,3}$/.test(d.qn) && locale !== 'tr') return false;
     if (locale === 'tr') {
       if (d.root.length >= 3 && word.startsWith(d.root)) {
         if (d.root.length >= 4) return true;
@@ -428,7 +441,8 @@ export function createFocusMatcher(focusInfo, tokenWeights, locale = 'en') {
       let matchedWeight = 0;
       if (zhDescriptors) {
         for (const d of zhDescriptors) {
-          if (d.fq && normalized.includes(d.fq)) { matched.push(d.q); matchedWeight += d.w; }
+          const hit = d.latinPattern ? d.latinPattern.test(normalized) : Boolean(d.fq && normalized.includes(d.fq));
+          if (hit) { matched.push(d.q); matchedWeight += d.w; }
         }
         return { fraction: totalWeight > 0 ? matchedWeight / totalWeight : 0, matchedTokens: matched.length, phraseHit: false, matches: matched };
       }

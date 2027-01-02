@@ -119,7 +119,7 @@ export async function fetchText(inputUrl, {
       }
       const contentType = res.headers.get('content-type') || '';
       const headers = {};
-      for (const key of ['x-wp-total', 'x-wp-totalpages', 'last-modified', 'content-type']) {
+      for (const key of ['x-wp-total', 'x-wp-totalpages', 'last-modified', 'content-type', 'retry-after']) {
         const v = res.headers.get(key);
         if (v) headers[key] = v;
       }

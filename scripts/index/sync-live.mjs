@@ -25,9 +25,17 @@ function num(name, fallback) {
 }
 const flag = (name) => process.argv.includes(`--${name}`);
 
+/** Parse --trigger for cron/manual reporting; default manual for direct CLI runs. */
+export function parseTriggerArg(argv = process.argv.slice(2)) {
+  const i = argv.indexOf('--trigger');
+  const raw = i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : 'manual';
+  if (raw !== 'cron' && raw !== 'manual') throw new Error(`Invalid --trigger: ${raw} (expected cron|manual)`);
+  return raw;
+}
+
 async function main() {
   if (flag('help')) {
-    console.log('Usage: node scripts/index/sync-live.mjs [--dry-run] [--mode incremental|full] [--max-pages 300] [--max-duration-ms 300000] [--concurrency 2] [--rate-ms 350] [--cron-interval-hours 4] [--reconcile-after-hours 168] [--keep 5] [--data-dir <dir>] [--model-dir <dir>] [--force-rebuild] [--allow-large-removal]');
+    console.log('Usage: node scripts/index/sync-live.mjs [--dry-run] [--mode incremental|full] [--trigger cron|manual] [--max-pages 300] [--max-duration-ms 300000] [--concurrency 2] [--rate-ms 350] [--cron-interval-hours 4] [--reconcile-after-hours 168] [--keep 5] [--data-dir <dir>] [--model-dir <dir>] [--force-rebuild] [--allow-large-removal]');
     return;
   }
   const mode = arg('mode', 'incremental');
@@ -52,11 +60,12 @@ async function main() {
     allowLargeRemoval: flag('allow-large-removal'),
     keepSnapshots: num('keep', 5),
     forceRebuild: flag('force-rebuild'),
-    trigger: arg('trigger', 'cron'),
+    trigger: parseTriggerArg(),
   });
   const { report, exitCode } = result;
   const printable = {
     job_id: report.job_id,
+    trigger: report.trigger,
     status: report.status,
     error_class: report.error_class,
     dry_run: report.dry_run,
@@ -88,7 +97,9 @@ async function main() {
   process.exitCode = exitCode;
 }
 
-main().catch((err) => {
-  console.error(`[sync] failed (${err?.name || 'Error'}): ${err?.message || 'unknown'}`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(`[sync] failed (${err?.name || 'Error'}): ${err?.message || 'unknown'}`);
+    process.exitCode = 1;
+  });
+}

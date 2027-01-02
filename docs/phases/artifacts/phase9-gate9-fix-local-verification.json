@@ -1,0 +1,762 @@
+{
+  "generatedAt": "2027-01-02T05:28:18.864Z",
+  "note": "Local deterministic verification against a read-only copy of the 2027-01-01 production snapshot with the local offline E5 model; no live requests, no production writes.",
+  "summary": {
+    "sourceSnapshot": "live-20270101T081714Z (local read-only copy used for verification; not production mutation)",
+    "model": "local offline E5 q8 (model-cache)",
+    "modes": "hybrid",
+    "madQueries": 30,
+    "madTopOk": 30,
+    "madExcerptOk": 30,
+    "madNoSad": 30,
+    "madNoUnrelated": 30,
+    "sadQueries": 10,
+    "sadTopNotMad": 10,
+    "sadNoMad": 10,
+    "sadExcerptOk": 10
+  },
+  "locales": [
+    {
+      "locale": "en",
+      "query": "Multiple Ascending Dose",
+      "status": "ok",
+      "topId": "dictionary:en:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:en:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:en:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Unlike a Single Ascending Dose (SAD) study, which examines one administration per participant, a MAD study examines repeated exposure.",
+      "excerptLength": 134,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "en",
+      "query": "What is Multiple Ascending Dose?",
+      "status": "ok",
+      "topId": "dictionary:en:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:en:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:en:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Unlike a Single Ascending Dose (SAD) study, which examines one administration per participant, a MAD study examines repeated exposure.",
+      "excerptLength": 134,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "en",
+      "query": "What does MAD mean in clinical trials?",
+      "status": "ok",
+      "topId": "dictionary:en:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:en:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:en:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Unlike a Single Ascending Dose (SAD) study, which examines one administration per participant, a MAD study examines repeated exposure.",
+      "excerptLength": 134,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "tr",
+      "query": "Çoklu Artan Doz",
+      "status": "ok",
+      "topId": "dictionary:tr:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:tr:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:tr:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Çoklu Artan Doz (MAD), Duchenne musküler distrofi (DMD) tedavilerine ilişkin araştırmalarda kullanılan erken aşama bir klinik çalışma tasarımıdır.",
+      "excerptLength": 146,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "tr",
+      "query": "Çoklu Artan Doz nedir?",
+      "status": "ok",
+      "topId": "dictionary:tr:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:tr:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:tr:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Çoklu Artan Doz (MAD), Duchenne musküler distrofi (DMD) tedavilerine ilişkin araştırmalarda kullanılan erken aşama bir klinik çalışma tasarımıdır.",
+      "excerptLength": 146,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "tr",
+      "query": "Klinik çalışmalarda MAD ne anlama gelir?",
+      "status": "ok",
+      "topId": "dictionary:tr:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:tr:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:tr:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Çoklu Artan Doz (MAD), Duchenne musküler distrofi (DMD) tedavilerine ilişkin araştırmalarda kullanılan erken aşama bir klinik çalışma tasarımıdır.",
+      "excerptLength": 146,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "zh",
+      "query": "多次递增剂量",
+      "status": "ok",
+      "topId": "dictionary:zh:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:zh:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:zh:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "与研究每位参与者单次给药情况的单次递增剂量（SAD）试验不同，MAD试验研究重复暴露。",
+      "excerptLength": 43,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "zh",
+      "query": "什么是多次递增剂量？",
+      "status": "ok",
+      "topId": "dictionary:zh:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:zh:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:zh:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "与研究每位参与者单次给药情况的单次递增剂量（SAD）试验不同，MAD试验研究重复暴露。",
+      "excerptLength": 43,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "zh",
+      "query": "临床试验中 MAD 是什么意思？",
+      "status": "ok",
+      "topId": "dictionary:zh:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:zh:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:zh:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "与研究每位参与者单次给药情况的单次递增剂量（SAD）试验不同，MAD试验研究重复暴露。",
+      "excerptLength": 43,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "hi",
+      "query": "एकाधिक आरोही खुराक",
+      "status": "ok",
+      "topId": "dictionary:hi:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:hi:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:hi:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "एकल आरोही खुराक (SAD) अध्ययन में प्रत्येक प्रतिभागी को एक बार दवा देने का अध्ययन किया जाता है, जबकि MAD अध्ययन बार-बार होने वाले दवा के संपर्क की जांच करता है।",
+      "excerptLength": 159,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "hi",
+      "query": "एकाधिक आरोही खुराक क्या है?",
+      "status": "ok",
+      "topId": "dictionary:hi:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:hi:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:hi:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "एकल आरोही खुराक (SAD) अध्ययन में प्रत्येक प्रतिभागी को एक बार दवा देने का अध्ययन किया जाता है, जबकि MAD अध्ययन बार-बार होने वाले दवा के संपर्क की जांच करता है।",
+      "excerptLength": 159,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "hi",
+      "query": "नैदानिक परीक्षणों में MAD का क्या अर्थ है?",
+      "status": "ok",
+      "topId": "dictionary:hi:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:hi:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:hi:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "एकल आरोही खुराक (SAD) अध्ययन में प्रत्येक प्रतिभागी को एक बार दवा देने का अध्ययन किया जाता है, जबकि MAD अध्ययन बार-बार होने वाले दवा के संपर्क की जांच करता है।",
+      "excerptLength": 159,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "es",
+      "query": "Dosis múltiples ascendentes",
+      "status": "ok",
+      "topId": "dictionary:es:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:es:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:es:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "A diferencia de un estudio de dosis únicas ascendentes (SAD), que examina una administración por participante, un estudio MAD examina la exposición repetida.",
+      "excerptLength": 157,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "es",
+      "query": "¿Qué son las dosis múltiples ascendentes?",
+      "status": "ok",
+      "topId": "dictionary:es:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:es:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:es:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "A diferencia de un estudio de dosis únicas ascendentes (SAD), que examina una administración por participante, un estudio MAD examina la exposición repetida.",
+      "excerptLength": 157,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "es",
+      "query": "¿Qué significa MAD en los ensayos clínicos?",
+      "status": "ok",
+      "topId": "dictionary:es:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:es:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:es:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "A diferencia de un estudio de dosis únicas ascendentes (SAD), que examina una administración por participante, un estudio MAD examina la exposición repetida.",
+      "excerptLength": 157,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "fr",
+      "query": "Doses multiples croissantes",
+      "status": "ok",
+      "topId": "dictionary:fr:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:fr:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:fr:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Contrairement à une étude à doses uniques croissantes (SAD), qui examine une administration par participant, une étude MAD examine une exposition répétée.",
+      "excerptLength": 154,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "fr",
+      "query": "Qu'est-ce que les doses multiples croissantes ?",
+      "status": "ok",
+      "topId": "dictionary:fr:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:fr:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:fr:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Contrairement à une étude à doses uniques croissantes (SAD), qui examine une administration par participant, une étude MAD examine une exposition répétée.",
+      "excerptLength": 154,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "fr",
+      "query": "Que signifie MAD dans les essais cliniques ?",
+      "status": "ok",
+      "topId": "dictionary:fr:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:fr:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:fr:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Contrairement à une étude à doses uniques croissantes (SAD), qui examine une administration par participant, une étude MAD examine une exposition répétée.",
+      "excerptLength": 154,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "de",
+      "query": "Mehrfachdosierung mit Dosissteigerung",
+      "status": "ok",
+      "topId": "dictionary:de:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:de:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:de:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Anders als eine Studie mit Einzeldosierung und Dosissteigerung (SAD), die eine Verabreichung pro Person untersucht, erfasst eine MAD-Studie die wiederholte Exposition.",
+      "excerptLength": 167,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "de",
+      "query": "Was ist Mehrfachdosierung mit Dosissteigerung?",
+      "status": "ok",
+      "topId": "dictionary:de:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:de:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:de:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Anders als eine Studie mit Einzeldosierung und Dosissteigerung (SAD), die eine Verabreichung pro Person untersucht, erfasst eine MAD-Studie die wiederholte Exposition.",
+      "excerptLength": 167,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "de",
+      "query": "Was bedeutet MAD in klinischen Studien?",
+      "status": "ok",
+      "topId": "dictionary:de:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:de:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:de:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Anders als eine Studie mit Einzeldosierung und Dosissteigerung (SAD), die eine Verabreichung pro Person untersucht, erfasst eine MAD-Studie die wiederholte Exposition.",
+      "excerptLength": 167,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "pt",
+      "query": "Doses múltiplas ascendentes",
+      "status": "ok",
+      "topId": "dictionary:pt:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:pt:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:pt:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Diferentemente de um estudo de doses únicas ascendentes (SAD), que analisa uma administração por participante, um estudo MAD analisa a exposição repetida.",
+      "excerptLength": 154,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "pt",
+      "query": "O que são doses múltiplas ascendentes?",
+      "status": "ok",
+      "topId": "dictionary:pt:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:pt:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:pt:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Diferentemente de um estudo de doses únicas ascendentes (SAD), que analisa uma administração por participante, um estudo MAD analisa a exposição repetida.",
+      "excerptLength": 154,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "pt",
+      "query": "O que significa MAD em ensaios clínicos?",
+      "status": "ok",
+      "topId": "dictionary:pt:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:pt:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:pt:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "Diferentemente de um estudo de doses únicas ascendentes (SAD), que analisa uma administração por participante, um estudo MAD analisa a exposição repetida.",
+      "excerptLength": 154,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "ru",
+      "query": "Многократное введение возрастающих доз",
+      "status": "ok",
+      "topId": "dictionary:ru:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:ru:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:ru:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "В отличие от исследования однократного введения возрастающих доз (SAD), в котором изучается одно введение на каждого участника, исследование MAD изучает повторную экспозицию.",
+      "excerptLength": 174,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "ru",
+      "query": "Что такое многократное введение возрастающих доз?",
+      "status": "ok",
+      "topId": "dictionary:ru:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:ru:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:ru:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "В отличие от исследования однократного введения возрастающих доз (SAD), в котором изучается одно введение на каждого участника, исследование MAD изучает повторную экспозицию.",
+      "excerptLength": 174,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "ru",
+      "query": "Что означает MAD в клинических исследованиях?",
+      "status": "ok",
+      "topId": "dictionary:ru:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:ru:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:ru:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "В отличие от исследования однократного введения возрастающих доз (SAD), в котором изучается одно введение на каждого участника, исследование MAD изучает повторную экспозицию.",
+      "excerptLength": 174,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "ar",
+      "query": "الجرعات المتعددة التصاعدية",
+      "status": "ok",
+      "topId": "dictionary:ar:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:ar:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:ar:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "وعلى خلاف دراسة الجرعة الواحدة التصاعدية (SAD)، التي تدرس إعطاء جرعة واحدة لكل مشارك، تدرس تجربة MAD التعرض المتكرر للدواء.",
+      "excerptLength": 123,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "ar",
+      "query": "ما هي الجرعات المتعددة التصاعدية؟",
+      "status": "ok",
+      "topId": "dictionary:ar:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:ar:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:ar:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "وعلى خلاف دراسة الجرعة الواحدة التصاعدية (SAD)، التي تدرس إعطاء جرعة واحدة لكل مشارك، تدرس تجربة MAD التعرض المتكرر للدواء.",
+      "excerptLength": 123,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    },
+    {
+      "locale": "ar",
+      "query": "ماذا يعني MAD في التجارب السريرية؟",
+      "status": "ok",
+      "topId": "dictionary:ar:multiple-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:ar:multiple-ascending-dose"
+      ],
+      "expectedId": "dictionary:ar:multiple-ascending-dose",
+      "topOk": true,
+      "excerpt": "وعلى خلاف دراسة الجرعة الواحدة التصاعدية (SAD)، التي تدرس إعطاء جرعة واحدة لكل مشارك، تدرس تجربة MAD التعرض المتكرر للدواء.",
+      "excerptLength": 123,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": true,
+      "containsSad": false
+    }
+  ],
+  "sadIsolation": [
+    {
+      "locale": "en",
+      "query": "Single Ascending Dose",
+      "status": "ok",
+      "topId": "dictionary:en:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:en:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:en:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "In a typical SAD trial, escalation occurs between successive cohorts, rather than by repeatedly increasing an individual's dose.",
+      "excerptLength": 128,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "tr",
+      "query": "Tek Artan Doz",
+      "status": "ok",
+      "topId": "dictionary:tr:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:tr:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:tr:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "Tipik bir SAD çalışmasında doz artışı, aynı kişinin dozunun tekrar tekrar artırılması yerine birbirini izleyen kohortlar arasında gerçekleştirilir.",
+      "excerptLength": 147,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "zh",
+      "query": "单次递增剂量",
+      "status": "ok",
+      "topId": "dictionary:zh:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:zh:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:zh:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "对于计划定期给药的治疗，单次给药结果有助于选择后续重复给药研究的剂量，这些研究考察药物蓄积以及药物浓度是否随时间趋于稳定等问题。",
+      "excerptLength": 64,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "hi",
+      "query": "एकल आरोही खुराक",
+      "status": "ok",
+      "topId": "dictionary:hi:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:hi:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:hi:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "एक सामान्य SAD परीक्षण में किसी एक व्यक्ति की खुराक बार-बार बढ़ाने के बजाय क्रमिक कोहोर्ट के बीच खुराक बढ़ाई जाती है।",
+      "excerptLength": 117,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "es",
+      "query": "Dosis única ascendente",
+      "status": "ok",
+      "topId": "dictionary:es:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:es:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:es:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "En un ensayo SAD típico, el aumento de dosis se produce entre cohortes sucesivas, en lugar de aumentar repetidamente la dosis de una misma persona.",
+      "excerptLength": 147,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "fr",
+      "query": "Dose unique croissante",
+      "status": "ok",
+      "topId": "dictionary:fr:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:fr:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:fr:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "Dans un essai SAD typique, l'augmentation de dose s'effectue entre des cohortes successives plutôt qu'en augmentant à plusieurs reprises la dose d'une même personne.",
+      "excerptLength": 165,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "de",
+      "query": "Ansteigende Einzeldosis",
+      "status": "ok",
+      "topId": "dictionary:de:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:de:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:de:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "In einer typischen SAD-Studie erfolgt die Dosissteigerung zwischen aufeinanderfolgenden Kohorten, anstatt die Dosis einer einzelnen Person wiederholt zu erhöhen.",
+      "excerptLength": 161,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "pt",
+      "query": "Dose única ascendente",
+      "status": "ok",
+      "topId": "dictionary:pt:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:pt:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:pt:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "Em um ensaio SAD típico, o aumento da dose ocorre entre coortes sucessivas, em vez de aumentar repetidamente a dose de um mesmo indivíduo.",
+      "excerptLength": 138,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "ru",
+      "query": "Однократная возрастающая доза",
+      "status": "ok",
+      "topId": "dictionary:ru:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:ru:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:ru:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "В типичном исследовании SAD дозу повышают между последовательными когортами, а не путем многократного увеличения дозы у одного человека.",
+      "excerptLength": 136,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    },
+    {
+      "locale": "ar",
+      "query": "الجرعة المفردة التصاعدية",
+      "status": "ok",
+      "topId": "dictionary:ar:single-ascending-dose",
+      "count": 1,
+      "ids": [
+        "dictionary:ar:single-ascending-dose"
+      ],
+      "expectedId": "dictionary:ar:single-ascending-dose",
+      "topOk": true,
+      "excerpt": "وبالنسبة للعلاجات التي يُقصد إعطاؤها بانتظام، يمكن أن تساعد نتائج الجرعة المفردة على اختيار الجرعات لدراسات الإعطاء المتكرر اللاحقة، التي تبحث في مسائل مثل تراكم الدواء وما إذا كانت تركيزاته تستقر بمرور الوقت.",
+      "excerptLength": 209,
+      "excerptVerbatim": true,
+      "excerptCompleteSentence": true,
+      "containsMad": false,
+      "containsSad": true,
+      "topNotMad": true,
+      "noMad": true
+    }
+  ]
+}

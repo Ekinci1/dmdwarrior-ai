@@ -6,6 +6,8 @@ import { E5_DIMENSIONS, E5_MODEL_ID } from '../../src/model/embedder.js';
 import {
   selectAnswerPassage,
   detectMedicalContextQuery,
+  detectNonDosingMedicalContextQuery,
+  splitCompleteSentences,
 } from '../../src/search/excerpts.js';
 import { analyzeQueryFocus } from '../../src/search/query-focus.js';
 
@@ -159,6 +161,28 @@ test('medical-context excerpts reject weak conditionals, bullets, meta pages and
   assert.equal(selectAnswerPassage([bareDef], defFocus, {
     locale: 'en', medicalContext: true, definitionQuery: true, fallbackTokens: ['corticosteroids'],
   }), null);
+});
+
+test('multilingual sentence boundaries and dictionary dose-term definitions produce safe excerpts', () => {
+  assert.deepEqual(
+    splitCompleteSentences('पहला वाक्य। दूसरा वाक्य? तीसरा वाक्य॥'),
+    ['पहला वाक्य।', 'दूसरा वाक्य?', 'तीसरा वाक्य॥'],
+  );
+  assert.equal(detectMedicalContextQuery('What is Multiple Ascending Dose?'), true);
+  assert.equal(detectNonDosingMedicalContextQuery('What is Multiple Ascending Dose?'), false);
+  assert.equal(detectNonDosingMedicalContextQuery('What are corticosteroids in DMD?'), true);
+
+  const focus = analyzeQueryFocus('What is Multiple Ascending Dose?', 'en', []);
+  const passage = selectAnswerPassage([
+    `${'Multiple Ascending Dose (MAD) definition '.repeat(8)}is a complete but overlong sentence.`,
+    'Some MAD protocols also allow dose increases within individual participants.',
+  ], focus, {
+    locale: 'en',
+    medicalContext: detectNonDosingMedicalContextQuery('What is Multiple Ascending Dose?'),
+    definitionQuery: true,
+    fallbackTokens: focus.focusTokens,
+  });
+  assert.equal(passage, 'Some MAD protocols also allow dose increases within individual participants.');
 });
 
 test('generic patient-story listings keep every story and keyword listings may keep tied direct sources', async () => {

@@ -21,11 +21,11 @@ import {
 
 export const EXCERPT_MAX_CODE_POINTS = 240;
 
-const SENTENCE_SPLIT_RE = /[^.!?。！？؟\n]+(?:[.!?。！？؟]+|$)/gu;
-const SENTENCE_END_RE = /[.!?。！？؟]["'”’»)\]]*\s*$/u;
+const SENTENCE_SPLIT_RE = /[^.!?。！？؟।॥\n]+(?:[.!?。！？؟।॥]+|$)/gu;
+const SENTENCE_END_RE = /[.!?。！？؟।॥]["'”’»)\]]*\s*$/u;
 
 // Support/follow/donate/read-more/navigation/footer calls to action.
-const CTA_SENTENCE_RE = /(Destekleyin|Destek gönüllüdür|Misyonumuzu|Bağımsızlığımızı|Bizi takip edin|DMDWarrior'ı Destekleyin|Erişim her zaman ücretsizdir|Daha fazla bilgi edinin\s*:|Daha Fazlasını Okuyun|Bunu da Okuyun|İçindekiler|Table of Contents|Support Us|Support Our Mission|Support DMDWarrior|Protect Our Independence|Keep our independence|Help us keep|Make a Donation|Donate now|Donate\b|Follow Us|Follow us|Our mission|Read [Mm]ore|Learn More|Also Read|Lire plus|En savoir plus|Mehr lesen|Leer más|Leia mais|Подробнее|Читать далее|اقرأ المزيد|और पढ़ें|阅读更多|相关阅读|推荐阅读|了解更多|目录|Related\s*:|Privacy Policy|Cookie|Bizi takip|Unterstützen|Unsere Mission|Spenden|Folgen Sie uns|Faites un don|Soutenez|Suivez-nous|Protégez notre indépendance|Apóyanos|Síguenos|Síganos|Apoya nuestra misión|Apoye nuestra misión|Protege nuestra independencia|Apoie|Siga-nos|Apoie nossa missão|Proteja nossa independência|Поддержать|Поддержите|Подписывайтесь|Пожертвовать|تبرع|ادعم|تابعنا|捐助|支持我们|关注我们|सहायता|स्वेच्छा|स्वैच्छिक|हमें फॉलो|दान)/iu;
+const CTA_SENTENCE_RE = /(Share via WhatsApp|Compartir por WhatsApp|Compartilhar pelo WhatsApp|Partager sur WhatsApp|Über WhatsApp teilen|WhatsApp ile Paylaş|WhatsApp पर साझा करें|通过 WhatsApp 分享|Поделиться в WhatsApp|المشاركة عبر واتساب|Destekleyin|Destek gönüllüdür|Misyonumuzu|Bağımsızlığımızı|Bizi takip edin|DMDWarrior'ı Destekleyin|Erişim her zaman ücretsizdir|Daha fazla bilgi edinin\s*:|Daha Fazlasını Okuyun|Bunu da Okuyun|İçindekiler|Table of Contents|Support Us|Support Our Mission|Support DMDWarrior|Protect Our Independence|Keep our independence|Help us keep|Make a Donation|Donate now|Donate\b|Follow Us|Follow us|Our mission|Read [Mm]ore|Learn More|Also Read|Lire plus|En savoir plus|Mehr lesen|Leer más|Leia mais|Подробнее|Читать далее|اقرأ المزيد|और पढ़ें|阅读更多|相关阅读|推荐阅读|了解更多|目录|Related\s*:|Privacy Policy|Cookie|Bizi takip|Unterstützen|Unsere Mission|Spenden|Folgen Sie uns|Faites un don|Soutenez|Suivez-nous|Protégez notre indépendance|Apóyanos|Síguenos|Síganos|Apoya nuestra misión|Apoye nuestra misión|Protege nuestra independencia|Apoie|Siga-nos|Apoie nossa missão|Proteja nossa independência|Поддержать|Поддержите|Подписывайтесь|Пожертвовать|تبرع|ادعم|تابعنا|捐助|支持我们|关注我们|सहायता|स्वेच्छा|स्वैच्छिक|हमें फॉलो|दान)/iu;
 
 // Meta descriptions that summarize the page instead of answering the question.
 const META_SUMMARY_RE = /(This (?:article|guide|page|comprehensive guide)\b|In this (?:article|guide)\b|Bu\s+(?:makale|kılavuz|kilavuz|rehber|yazı|yazi|kapsamlı|kapsamli)|Este\s+(?:artículo|articulo|guía|guia)|Esta\s+(?:guía|guia)|En\s+este\s+(?:artículo|articulo)|Este\s+(?:artigo|guia)|Neste\s+artigo|Cet\s+article|Ce\s+guide|Dans\s+cet\s+article|Dieser\s+(?:Artikel|Leitfaden)|In\s+diesem\s+Artikel|В\s+этой\s+статье|Это\s+руководство|Эта\s+статья|هذا\s+(?:المقال|الدليل)|في\s+هذا\s+المقال|يشرح\s+هذا\s+الدليل|يستكشف\s+هذا\s+المقال|يقدم\s+هذا\s+الدليل|यह\s+लेख|इस\s+लेख|यह\s+मार्गदर्शिका|यह\s+गाइड|इस\s+गाइड|本文|本指南|这篇文章|本文介绍|本文探讨|本指南介绍|本指南解释)/iu;
@@ -94,6 +94,17 @@ export function hasSubstantiveSafetyContext(sentence) {
 
 export function detectMedicalContextQuery(query) {
   return MEDICAL_CONTEXT_QUERY_RE.test(String(query ?? ''));
+}
+
+// A bare dosing/clinical-study word in a published term name (e.g. "Multiple
+// Ascending Dose") is not by itself a medication-safety context. Strip dosing
+// terms before deciding whether a Dictionary definition still needs a safety
+// qualifier; real medication/procedure cues remain flagged.
+const DOSING_TERM_RE = /(?:dose\p{L}*|dosing|doz\p{L}*|dosage\p{L}*|dosierung\p{L}*|dosier\p{L}*|dosis|dosagem|доз\p{L}*|جرع\p{L}*|खुराक|剂量|劑量)/giu;
+
+export function detectNonDosingMedicalContextQuery(query) {
+  const stripped = String(query ?? '').replace(DOSING_TERM_RE, ' ');
+  return MEDICAL_CONTEXT_QUERY_RE.test(stripped);
 }
 
 function countTokenOverlap(tokenList, queryTokens, locale) {

@@ -12,7 +12,7 @@
  * The engine only returns records that exist in the loaded index snapshot; it
  * never generates titles, descriptions, URLs or medical answers.
  */
-import { SUPPORTED_LOCALES, normalizeQueryInput, tokenize, tokenizeQuery } from './text.js';
+import { SUPPORTED_LOCALES, normalizeQueryInput, tokenize, tokenizeQuery, foldToken } from './text.js';
 import { stopwordsForLocale } from './stopwords.js';
 import { BM25Index } from './bm25.js';
 import { CompactLexicalIndex } from './lexical-index.js';
@@ -29,7 +29,8 @@ import { resolveSearchPolicy, docVerifiedCountries, PATIENT_STORY_DOC_RE } from 
 import { expandQuery } from './expansions.js';
 import { analyzeQueryFocus, createFocusMatcher, titleSpecificityPenalty, stripDomainPhrases } from './query-focus.js';
 import { analyzeQueryConcepts, createConceptMatcher, combineFamilyEvidence } from './concepts.js';
-import { readExcerptDocumentChunks, selectAnswerPassage, detectMedicalContextQuery } from './excerpts.js';
+import { readExcerptDocumentChunks, selectAnswerPassage, detectMedicalContextQuery, detectNonDosingMedicalContextQuery } from './excerpts.js';
+import { buildAbbreviationIndex, matchQueryAbbreviations } from './abbreviations.js';
 import { ALLOWED_SOURCE_TYPES } from './text.js';
 
 export { ALLOWED_SOURCE_TYPES };
@@ -196,6 +197,8 @@ export const DEFAULT_SEARCH_OPTIONS = {
   lexicalWeightRerank: 0.08,
   focusWeightRerank: 0.55,
   contextWeightRerank: 0.04,
+  abbreviationBoost: 0.32,
+  abbreviationExpansionBoost: 0.06,
   maxResults: 5,
 };
 
@@ -227,6 +230,9 @@ export class SearchEngine {
     // Bounded cache of canonical concept vectors only (never raw user queries).
     this._conceptVectorCache = new Map();
     this._conceptVectorCacheModel = null;
+    // Lazily built, snapshot-local abbreviation indexes (per locale).
+    this._abbreviationIndexCache = new Map();
+    this._abbreviationIndexPromises = new Map();
     const hasRanges = documents.every((d) => Number.isInteger(d.chunk_start) && Number.isInteger(d.chunk_count));
     if (hasRanges) {
       let expectedNext = 0;
@@ -309,6 +315,49 @@ export class SearchEngine {
     return Boolean(this.compactLexical);
   }
 
+  /**
+   * Build (once per locale per snapshot) an abbreviation index from published
+   * Dictionary term names and chunk text. Chunk text is read from this engine's
+   * own excerpts sidecar (file-backed in production) or legacy chunks.
+   */
+  async _abbreviationIndexFor(locale) {
+    if (this._abbreviationIndexCache.has(locale)) return this._abbreviationIndexCache.get(locale);
+    if (this._abbreviationIndexPromises.has(locale)) return this._abbreviationIndexPromises.get(locale);
+    const promise = (async () => {
+      const dictDocs = this.documents.filter((doc) => doc.locale === locale && doc.source_type === 'dictionary' && doc.term?.name);
+      const textsByDoc = new Map();
+      if (this.excerpts && Array.isArray(this.excerpts.offsets)) {
+        try {
+          const scanned = await readExcerptDocumentChunks(this.excerpts, dictDocs);
+          for (const [docId, texts] of scanned) {
+            textsByDoc.set(docId, texts.filter((text) => typeof text === 'string'));
+          }
+        } catch { /* fall back to metadata-only extraction */ }
+      } else if (Array.isArray(this._chunks)) {
+        for (const doc of dictDocs) {
+          const range = this.docRanges.get(doc.document_id);
+          if (!range) continue;
+          const texts = [];
+          for (let i = range.start; i < range.start + range.count; i++) {
+            if (this._chunks[i]?.text) texts.push(this._chunks[i].text);
+          }
+          textsByDoc.set(doc.document_id, texts);
+        }
+      }
+      return buildAbbreviationIndex({ documents: dictDocs, locale, textsByDoc });
+    })();
+    this._abbreviationIndexPromises.set(locale, promise);
+    try {
+      const index = await promise;
+      this._abbreviationIndexCache.set(locale, index);
+      return index;
+    } catch {
+      return buildAbbreviationIndex({ documents: [], locale, textsByDoc: new Map() });
+    } finally {
+      this._abbreviationIndexPromises.delete(locale);
+    }
+  }
+
   conceptCacheStats() {
     return { size: this._conceptVectorCache.size, max: this.options.conceptVectorCacheMax, modelKey: this._conceptVectorCacheModel };
   }
@@ -372,6 +421,7 @@ export class SearchEngine {
     }
     const query = normalized.query;
     const intentInfo = classifyQueryIntent(query, locale);
+    const definitionLookup = isDefinitionQuery(query, locale);
     // Phase 7: lay-phrase expansion for retrieval only (never for answers/guardrails).
     const expandedQuery = expandQuery(query, locale);
     const searchQuery = expandedQuery.query;
@@ -501,6 +551,52 @@ export class SearchEngine {
 
     if (pool.length === 0) return emptyResponse({ mode: actualMode });
 
+    // ---- 2b) Source-grounded abbreviation / expansion evidence ----
+    // Only published Dictionary metadata/chunks feed this index. Exact identifier
+    // queries keep their own guardrails and are never rerouted by abbreviations.
+    let abbreviationMatches = new Map();
+    const abbreviationEnabled = !hasIdentifierFilterEarly
+      && (sourceType === 'all' || sourceType === 'dictionary')
+      && policy.reason !== 'patient_story'
+      && policy.reason !== 'research_news'
+      && !countryListingEarly;
+    if (abbreviationEnabled && (this.excerpts || this._chunks || pool.some((d) => d.source_type === 'dictionary' && d.term?.name))) {
+      const indexLocale = pool[0]?.locale || locale;
+      let abbrevIndex;
+      try { abbrevIndex = await this._abbreviationIndexFor(indexLocale); } catch { /* optional */ }
+      if (abbrevIndex && abbrevIndex.entries.length > 0) {
+        const allowedDocIds = new Set(pool.map((d) => d.document_id));
+        const result = matchQueryAbbreviations({
+          query,
+          locale: indexLocale,
+          index: abbrevIndex,
+          allowedDocIds,
+          focusTokens: queryFocus.focusTokens,
+          definitionLookup,
+        });
+        if (result.ambiguous.length > 0) {
+          if (debug) {
+            debugInfo.abbreviation = {
+              matches: [],
+              ambiguous: result.ambiguous,
+              gets_clarification: true,
+            };
+          }
+          return emptyResponse({
+            mode: actualMode,
+            debug: debug ? { abbreviation: { matches: [], ambiguous: result.ambiguous, gets_clarification: true } } : {},
+          });
+        }
+        abbreviationMatches = result.matches;
+        if (debug) {
+          debugInfo.abbreviation = {
+            matches: [...abbreviationMatches.entries()].map(([id, evidence]) => ({ id, ...evidence })),
+            ambiguous: [],
+          };
+        }
+      }
+    }
+
     // ---- 3) Candidate chunks ----
     const allowedChunkIds = this.compactLexical ? null : new Set();
     const allowedChunkIndices = [];
@@ -615,6 +711,7 @@ export class SearchEngine {
       rerankScanLimit, focusRelativeFloor, focusMinScore, shortEntityFocusFloor, shortEntityMaxTokens,
       conceptMinEvidence, conceptScanLimit,
       semanticWeightRerank, lexicalWeightRerank, focusWeightRerank, contextWeightRerank,
+      abbreviationBoost, abbreviationExpansionBoost,
     } = this.options;
     // Only exact identifier guardrails (NCT/exon/drug) are self-validating and may
     // bypass the semantic/lexical relevance gate.
@@ -645,6 +742,7 @@ export class SearchEngine {
         (matchedLexTerms >= lexicalMinTermsLarge && lexCoverage >= lexicalMinCoverageLarge) ||
         (matchedLexTerms === 1 && queryTermCount === 1));
     const medicalContext = detectMedicalContextQuery(query);
+    const dictionaryMedicalContext = detectNonDosingMedicalContextQuery(query);
     const chunkTextsById = new Map();
     const focusTokenWeights = new Map();
     if (queryFocus.hasFocus) {
@@ -756,6 +854,7 @@ export class SearchEngine {
       });
     const conceptGatePass = conceptMode
       && ((topSem !== null && topSem >= semanticMin - lexicalRescueSemanticGrace) || conceptLexGate);
+    const abbreviationGatePass = abbreviationMatches.size > 0;
     const passes =
       hasIdentifierFilter
       || (semanticUsed && topSem !== null && topSem >= policySemanticFloor)
@@ -763,7 +862,8 @@ export class SearchEngine {
       || titleGracePass
       || (!semanticUsed && lexicalGate)
       || (actualMode === 'lexical' && lexicalGate)
-      || conceptGatePass;
+      || conceptGatePass
+      || abbreviationGatePass;
 
     let finalRanked = [];
     if (verifiedCountryTrialListing) {
@@ -791,21 +891,28 @@ export class SearchEngine {
         const conceptLexScore = conceptLexDocScores.get(doc.document_id) || 0;
         const conceptLexNorm = topConceptLex !== null && topConceptLex > 0 ? conceptLexScore / topConceptLex : 0;
         const lexNorm = Math.max(rawLexNorm, conceptLexNorm);
+        const abbreviationEvidence = abbreviationMatches.get(doc.document_id) || null;
+        const abbreviationWeight = abbreviationEvidence
+          ? (abbreviationEvidence.direction === 'abbreviation' ? abbreviationBoost : abbreviationExpansionBoost)
+          : 0;
         const semOkForScan = semanticUsed && semVal !== undefined && semVal >= policySemanticFloor - 0.10;
         const potential = hasIdentifierFilter
+          || Boolean(abbreviationEvidence)
           || (!conceptMode && titleEv.matchedTokens > 0)
           || semOkForScan
           || (lexScore > 0 && (lexicalGate || actualMode === 'lexical' || chronologicalNews || countryTrialPolicy))
           || (conceptLexScore > 0 && (conceptMode || chronologicalNews || countryTrialPolicy))
           || chronologicalNews;
         if (!potential) continue;
-        const prelimFocus = conceptMode ? 0 : 0.72 * titleEv.fraction + (titleEv.phraseHit ? 0.10 : 0);
+        const basePrelimFocus = conceptMode ? 0 : 0.72 * titleEv.fraction + (titleEv.phraseHit ? 0.10 : 0);
+        const prelimFocus = abbreviationEvidence ? Math.max(basePrelimFocus, 0.9) : basePrelimFocus;
         const prelimScore = semanticWeightRerank * (semVal ?? 0)
           + lexicalWeightRerank * lexNorm
           + focusWeightRerank * prelimFocus
           + typeBoostFor(doc)
+          + abbreviationWeight
           + exactTierFor(doc) * 0.5;
-        preliminary.set(doc.document_id, { doc, titleEv, semVal, lexScore, lexNorm, conceptLexScore, rawLexNorm, prelimScore });
+        preliminary.set(doc.document_id, { doc, titleEv, semVal, lexScore, lexNorm, conceptLexScore, rawLexNorm, prelimScore, abbreviationEvidence });
       }
       const prelimList = [...preliminary.values()].sort((a, b) => b.prelimScore - a.prelimScore || (a.doc.document_id < b.doc.document_id ? -1 : 1));
       const scanLimit = Number.isFinite(rerankScanLimit) ? Math.max(1, Math.trunc(rerankScanLimit)) : 48;
@@ -826,7 +933,7 @@ export class SearchEngine {
       }
       if (!conceptMode) {
         for (const item of prelimList) {
-          if (item.titleEv.matchedTokens > 0) scanMap.set(item.doc.document_id, item.doc);
+          if (item.titleEv.matchedTokens > 0 || item.abbreviationEvidence) scanMap.set(item.doc.document_id, item.doc);
         }
       }
       const scanDocs = [...scanMap.values()];
@@ -842,7 +949,7 @@ export class SearchEngine {
       }
       const scored = [];
       for (const item of prelimList) {
-        const { doc, titleEv, semVal, lexScore, lexNorm, conceptLexScore } = item;
+        const { doc, titleEv, semVal, lexScore, lexNorm, conceptLexScore, abbreviationEvidence } = item;
         if (!scanMap.has(doc.document_id)) continue;
         // For concept queries the concept matcher replaces bag-of-tokens focus,
         // so skip the legacy focus chunk/description tokenization entirely.
@@ -870,6 +977,7 @@ export class SearchEngine {
             focusScore -= titleSpecificityPenalty(doc.title, queryFocus, locale);
           }
           focusScore = Math.max(0, Math.min(0.96, focusScore));
+          if (abbreviationEvidence) focusScore = Math.max(focusScore, 0.9);
         }
         let conceptFamilies = [];
         let conceptBest = 0;
@@ -900,23 +1008,31 @@ export class SearchEngine {
         }
         const exactTier = exactTierFor(doc);
         const contextCoverage = contextMatcher ? contextMatcher.scoreText(String(doc.title ?? '')).fraction : 0;
+        const abbreviationWeight = abbreviationEvidence
+          ? (abbreviationEvidence.direction === 'abbreviation' ? abbreviationBoost : abbreviationExpansionBoost)
+          : 0;
         const score = semanticWeightRerank * (semVal ?? 0)
           + lexicalWeightRerank * lexNorm
           + focusWeightRerank * focusScore
           + contextWeightRerank * contextCoverage
           + typeBoostFor(doc)
+          + abbreviationWeight
           + exactTier * 0.5;
-        const hasFocusEvidence = conceptMode
-          ? conceptFamilies.some((f) => f.hit)
-          : titleEv.matchedTokens > 0 || descEv.matchedTokens > 0 || chunkEv.matchedTokens > 0;
+        const hasFocusEvidence = abbreviationEvidence
+          ? true
+          : (conceptMode
+            ? conceptFamilies.some((f) => f.hit)
+            : titleEv.matchedTokens > 0 || descEv.matchedTokens > 0 || chunkEv.matchedTokens > 0);
         const conceptDirect = conceptMode && conceptBest >= conceptMinEvidence
           && (conceptTitleHit || conceptDescHit || conceptChunkHit);
         const titleCoverage = queryFocus.focusTokens.length > 0
           ? titleEv.matchedTokens / queryFocus.focusTokens.length
           : 0;
-        const directBase = conceptMode ? conceptDirect
-          : (exactTier > 0 || titleEv.fraction >= 0.5 || titleEv.phraseHit
-            || (doc.source_type === 'article' && titleCoverage >= 0.5));
+        const directBase = abbreviationEvidence
+          ? true
+          : (conceptMode ? conceptDirect
+            : (exactTier > 0 || titleEv.fraction >= 0.5 || titleEv.phraseHit
+              || (doc.source_type === 'article' && titleCoverage >= 0.5)));
         const articleChunkDirect = conceptMode
           ? doc.source_type === 'article' && conceptChunkHit && conceptBest >= conceptMinEvidence
           : doc.source_type === 'article' && chunkEv.fraction >= 0.5;
@@ -930,7 +1046,7 @@ export class SearchEngine {
         const lexicalOk = actualMode === 'lexical' && (lexScore > 0 || (conceptMode && conceptLexScore > 0));
         scored.push({
           id: doc.document_id, doc, score, focusScore, exactTier,
-          titleEv, descEv, chunkEv, hasFocusEvidence, directBase, articleChunkDirect, semVal,
+          titleEv, descEv, chunkEv, hasFocusEvidence, directBase, articleChunkDirect, semVal, abbreviationEvidence,
           semanticPass: semanticOk || lexicalOk, lexicalOk,
           conceptFamilies, conceptBest, conceptTitleHit, conceptDescHit, conceptChunkHit, conceptDirect,
           rawLexNorm: item.rawLexNorm, effectiveLexNorm: lexNorm, conceptLexScore,
@@ -1063,6 +1179,7 @@ export class SearchEngine {
         chunk_focus: +s.chunkEv.fraction.toFixed(3), exact_tier: s.exactTier,
         concept: conceptMode ? +s.conceptBest.toFixed(3) : undefined,
         phrase: Boolean(s.titleEv.phraseHit), direct: s.directBase || s.articleChunkDirect,
+        abbreviation: s.abbreviationEvidence ? `${s.abbreviationEvidence.direction}:${s.abbreviationEvidence.key}` : undefined,
       }));
       if (!conceptMode) {
         if (definitionIntent && kept.length > 1) {
@@ -1152,10 +1269,24 @@ export class SearchEngine {
       if (this.excerpts && semanticUsed && !chronologicalNews && !verifiedCountryTrialListing) {
         const chunkTexts = chunkTextsById.get(doc.document_id) || [];
         if (chunkTexts.length > 0) {
-          const excerpt = selectAnswerPassage(chunkTexts, queryFocus, {
+          const abbreviationEvidence = abbreviationMatches.get(doc.document_id) || null;
+          let excerptFocus = queryFocus;
+          if (abbreviationEvidence?.direction === 'expansion' && abbreviationEvidence.abbreviation) {
+            const abbreviationToken = foldToken(abbreviationEvidence.abbreviation);
+            if (abbreviationToken && !queryFocus.focusTokens.includes(abbreviationToken)) {
+              const focusTokens = [...queryFocus.focusTokens, abbreviationToken];
+              excerptFocus = {
+                ...queryFocus,
+                focusTokens,
+                allTokens: [...new Set([...queryFocus.allTokens, abbreviationToken])],
+                hasFocus: true,
+              };
+            }
+          }
+          const excerpt = selectAnswerPassage(chunkTexts, excerptFocus, {
             locale,
             tokenWeights: focusTokenWeights,
-            medicalContext,
+            medicalContext: doc.source_type === 'dictionary' ? dictionaryMedicalContext : medicalContext,
             definitionQuery: definitionIntent,
             fallbackTokens: baseQuery.tokens,
           });

@@ -1338,3 +1338,181 @@ Bu bölüm, `https://ai.dmdwarrior.com/` için ortak DMDWarrior GA4 property'sin
 - **Dosyalar:** `web/ui/locales/{en,tr,zh,hi,es,fr,de,pt,ru,ar}.json` (yalnız `welcomeTitle`), `tests/ui/locales.test.js` (EN sabit beklenti güncellendi), `docs/phases/artifacts/phase8-ui-browser-audit.json` / `phase9-mini-warrior.json` (doğrulama artifact'ları), bu rapor §33 ve `PROJECT-STATUS.md`. Başka metin, SEO başlığı/açıklaması, H1, hero/avatar, analytics, arama motoru, snapshot veya altyapı değişmedi.
 - **Doğrulama:** `npm test` **309/309 PASS**; `npm run lint` 0; `npm run build` OK; `npm run verify:ui` **126/126 PASS** (LCP 88 ms, CLS 0, INP 24 ms); `npm run verify:mini-warrior` **88/88 PASS** (CLS 0, LCP 112 ms; 10 dil/RTL, responsive, animasyon/piksel korunuyor).
 - **Commit / push / production deploy (31 Aralık 2026):** Ürün sahibi onayıyla **`9f6057f`** (`feat: simplify welcome heading across locales`) commit'i `origin/main`'e push edildi; Hostinger otomatik deploy tamamlandı (~19:18 UTC). Canlı doğrulama: `/health` **200** `live-20261231T063806Z` / 9030 / 40736 / hybrid / modelReady true; `/` SSR HTML `<h2 class="ddw-welcome__title">How can I help you?</h2>` içeriyor; `/tr` yeni başlığı içeriyor; 10 dilin tamamı `/ui/locales/*.json` içinde yeni `welcomeTitle` ile **200**; `/ui/analytics.js` **200**. Snapshot/veri/Cron/WordPress değişmedi; ek maliyet 0 USD; Gate 9 açık; Phase 10/11 yok. Rollback hedefi: önceki canlı commit `fba06c8`.
+
+## 34. Gate 9 Final Production Acceptance Verification (2 Ocak 2027 — FAIL; Gate 9 kapatılmadı)
+
+### 34.1 Kapsam ve production durumu
+
+Bu bölüm yalnızca production read-only doğrulamasını belgeler: Hostinger SSH üzerinden dosya/log/job raporu incelemesi ve canlı `https://ai.dmdwarrior.com` HTTP/API testleri yapıldı; **manuel sync, force-rebuild, cron değişikliği, seed, deploy, commit veya push yapılmadı.** Mevcut kanıt dosyaları değiştirilmedi; yalnız yeni canlı arama kanıtı `docs/phases/artifacts/phase9-gate9-live-search.json` oluşturuldu. Google Analytics çalışmasına dokunulmadı; diğer DMDWarrior uygulamaları değiştirilmedi; canlı yük testi yapılmadı; ek maliyet 0 USD; Phase 10/11 başlatılmadı.
+
+- Canlı uygulama commit'i: **`25695ca`** (current symlink `01a2cd8a-4114-77fb-8321-6e9044355cd5`, deploy mtime `2026-12-31T19:19:00Z`; 1–2 Ocak'ta yeni deploy yapılmadı).
+- Canlı snapshot: **`live-20270101T081714Z`** (`ACTIVE.json` updated_at `2027-01-01T08:17:30.582Z`); `/health` 200: `documents: 9040`, `chunks: 40785`, `mode: hybrid`, `modelReady: true`.
+- Ürün sahibinin bildirdiği Multiple Ascending Dose içeriği 10 dilde record store'a alınmış ve canlı aramada bulunmuştur; ancak aşağıdaki zorunlu kriterler nedeniyle **Gate 9 kapatma önerilmemektedir.**
+
+### 34.2 Zamanlanmış Cron Job kanıtı
+
+- **İçeriği keşfeden job:** `job_id: sync-2027-01-01T08-17-02-022Z-j0sl`; `trigger: "manual"` (aşağıdaki bug nedeniyle); `mode: "incremental"`, `dry_run: false`; başlangıç **2027-01-01T08:17:02.022Z**, bitiş **2027-01-01T08:17:31.078Z** (UTC), süre **29.056 ms**, `status: "success"`, `error_class: null`, lock alındı, deadline aşılmadı.
+- **Hata durumu (keşif job'u):** `failures: []`, `warnings: []`, `counters.failed: 0`, `failed_transient: 0`, `failed_blocked: 0`. Plan: `totalInventory 9040`, `totalRecords 9030`, `add: 10` (`add:new`), `skip: 9030` (`skip:lastmod_unchanged`), `verify_removed: 0`; pending before/after 0.
+- **Zamanlama kanıtı:** `DATA_DIR/jobs/sync-*.json` dosyalarında 2026-12-30T20:17:02Z'den 2027-01-02T04:17:01Z'ye kadar **15 ardışık çalışma tam olarak her 4 saatte `:17`'de** (00:17, 04:17, 08:17, 12:17, 16:17, 20:17 UTC) çalıştı. `/home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh` içeriği `sync-live.mjs --max-pages 300 --max-duration-ms 300000 --concurrency 2 --rate-ms 350 --cron-interval-hours 4 --trigger cron` komutunu `cron.log`'a yönlendirir. `cron.log` aynı işlerin JSON çıktılarını içerir. `/home/u574320886/.logs/cronjob_G7WVoyADhB` dosyası `2027-01-02T04:17:01.481Z` zaman damgasıyla cron çalışmasıyla eşleşir (çıktı wrapper tarafından `cron.log`'a yönlendirildiği için 0 bayttır).
+- **FAIL — `trigger: cron` doğrulanamadı:** Tüm `sync-*.json` raporları (keşif job'u dahil) `"trigger": "manual"` içeriyor. Kök neden kod hatası: `scripts/index/sync-live.mjs` `--trigger` değerini `runLiveSync({ trigger: arg('trigger', 'cron') })` olarak üst seviye geçiriyor; `src/indexer/sync.js` `runLiveSync` parametrelerinde `trigger` alanını desteklemiyor ve `report.trigger = deps.trigger || 'manual'` kullanıyor. Dolayısıyla wrapper `--trigger cron` geçirse bile rapor `manual` yazıyor. Bu, Gate 9'un zorunlu `trigger: cron` kanıtını **FAIL** yapar; ayrıca kodu düzeltip yeni bir zamanlanmış çalışmada doğrulamak gerekir.
+- **NOT VERIFIED — Hostinger hPanel job ID / `17 */4 * * *` tanımı:** SSH üzerinden hPanel Cron Jobs ekranı/API'si okunamadı; `cronjob_G7WVoyADhB` dosyası yalnız son çalışmanın log dosyasıdır, hPanel job ID'si ve cron ifadesi doğrudan hPanel'den teyit edilmelidir. 15 ardışık `:17` çalışması ve wrapper içeriği zamanlamayı güçlü biçimde destekliyor; ancak zorunlu rapordaki `trigger` alanı yanlış olduğu için bu kriter PASS sayılmadı.
+- **Sonraki çalışmalar:** Son başarılı: `sync-2027-01-02T00-17-03-477Z-xyoh` (00:17:03–00:17:12 UTC, success, 9040 skip, değişiklik yok). Son başarısız: `sync-2027-01-02T04-17-01-988Z-7ak7` (04:17:01–04:17:03 UTC, `status: failed`, `error_class: "sitemap_fetch_failed"`, 1.703 ms; lock alındı; active snapshot değişmedi, içerik silinmedi; kök neden raporunda yalnız error_class olarak var). Bu başarısızlık ayrıca operasyonel inceleme gerektirir.
+
+### 34.3 Yeni içeriğin otomatik indekslenmesi
+
+**Record store — 10 dil:** `content/records/dictionary/<locale>/multiple-ascending-dose__*.json` altında **10 kayıt** var (her dil için 1). Tümü: `source_type: dictionary`, `status: published`, `http_status: 200`, `canonical_matches_url: true`, `hreflang_count: 11`, `app_contract.ok: true`, `source_lastmod: "2027-01-01"`; `first_seen_at`, `last_fetched_at` ve `last_verified_at` değerleri keşif job'u penceresinde (**2027-01-01T08:17:10.055Z–08:17:12.627Z**). Tüm 10 canlı dictionary URL'si ayrıca HTTP **200** ve kendi kendine canonical döndürdü.
+
+| Dil | Term (`term.name`) | Canonical URL | İlk görülme (UTC) | Chunk |
+|---|---|---|---|---:|
+| ar | الجرعات المتعددة التصاعدية | `https://dmdwarrior.com/duchenne-dictionary/ar/multiple-ascending-dose` | 08:17:10.055 | 5 |
+| de | Mehrfachdosierung mit Dosissteigerung | `https://dmdwarrior.com/duchenne-dictionary/de/multiple-ascending-dose` | 08:17:10.055 | 5 |
+| en | Multiple Ascending Dose | `https://dmdwarrior.com/duchenne-dictionary/multiple-ascending-dose` | 08:17:10.131 | 5 |
+| es | Dosis múltiples ascendentes | `https://dmdwarrior.com/duchenne-dictionary/es/multiple-ascending-dose` | 08:17:10.500 | 5 |
+| fr | Doses multiples croissantes | `https://dmdwarrior.com/duchenne-dictionary/fr/multiple-ascending-dose` | 08:17:10.840 | 5 |
+| hi | एकाधिक आरोही खुराक | `https://dmdwarrior.com/duchenne-dictionary/hi/multiple-ascending-dose` | 08:17:11.185 | 5 |
+| pt | Doses múltiplas ascendentes | `https://dmdwarrior.com/duchenne-dictionary/pt/multiple-ascending-dose` | 08:17:11.555 | 5 |
+| ru | Многократное введение возрастающих доз | `https://dmdwarrior.com/duchenne-dictionary/ru/multiple-ascending-dose` | 08:17:11.909 | 5 |
+| tr | Çoklu Artan Doz | `https://dmdwarrior.com/duchenne-dictionary/tr/multiple-ascending-dose` | 08:17:12.249 | 5 |
+| zh | 多次递增剂量 | `https://dmdwarrior.com/duchenne-dictionary/zh/multiple-ascending-dose` | 08:17:12.627 | 4 |
+
+**Sitemap keşfi:** Keşif job'u `totalInventory 9040` / `totalRecords 9030` ile 10 yeni URL'yi `add:new` olarak planladı; snapshot manifestindeki `source_inventory.generated_at` `2027-01-01T08:17:09.332Z`; sitemap cache body'lerinde `multiple-ascending-dose` URL'si 10 dil için mevcut. Record `source_lastmod` `2027-01-01`, HTTP 200 ve `first_seen_at` zamanları keşif job'uyla eşleşiyor.
+
+**Snapshot karşılaştırması (`live-20261231T063806Z` → `live-20270101T081714Z`):**
+
+| Metrik | Önceki | Yeni | Fark |
+|---|---:|---:|---:|
+| Documents | 9030 | 9040 | **+10** |
+| Chunks | 40736 | 40785 | **+49** (9 dil × 5 + zh × 4) |
+| Dictionary docs | 3940 | 3950 | +10 |
+| Locale başına docs | 903 | 904 | +1 her dil |
+| Embedded chunks | 0 | 49 | **+49 otomatik embedding** |
+| Reused chunks | 40736 | 40736 | 0 yeni dışı |
+| Vector satırı (384-dim) | 40736 | 40785 | +49 (`vectors.f32` +75.264 bayt = 49×384×4) |
+| Removed docs | — | 0 | 0 |
+| Duplicate document_id / URL | — | 0 / 0 | Yok |
+
+- Yeni eklenen 10 document'ın tamamı `dictionary:<locale>:multiple-ascending-dose`; başka document eklenmedi/kaldırılmadı. Manifest yeni snapshot için `embedded_chunks: 49`, `reused_chunks: 40736`, `embedding_ms: 4257`, `model_load_ms: 931`, `total_build_ms: 15039`, `has_excerpts: true` (`excerpts.json`/`.bin` mevcut, 40785 chunk).
+- Önceki snapshot `live-20261231T063806Z` (159 MB) ve daha eski `live-20261230T183009Z`, `phase4-full-v1`, `phase3-full-v1` silinmeden korunuyor.
+
+### 34.4 Otomatik snapshot aktivasyonu ve hot reload
+
+- **Build + validation:** Keşif job'u `snapshot.needed:true`, `built:true`, `version: live-20270101T081714Z`, `previous: live-20261231T063806Z`, `validation.ok:true`, **26/26 check geçti** (`added: 10`, `removed: 0`, `drop_limit: 181`, `has_excerpts: true`), `activated: true`. Snapshot manifest `created_at: 2027-01-01T08:17:28.806Z`; `ACTIVE.json` `updated_at: 2027-01-01T08:17:30.582Z`.
+- **ACTIVE / LAST_GOOD / health karşılaştırması:** Üçü de `index_version: live-20270101T081714Z` gösteriyor. `LAST_GOOD.json` `verified_at: 2027-01-02T04:46:29.164Z` (son runtime cold-start doğrulaması; aynı aktif snapshot); canlı `/health` 200 `documents 9040 / chunks 40785 / mode hybrid / modelReady true`.
+- **Manuel müdahale olmadan runtime devralma:** Uygulama deploy symlink'i `2026-12-31T19:19:00Z` (commit `25695ca`) tarihinde kaldı; 1 Ocak'ta yeni deploy/seed/force-rebuild yok. Runtime log'unda aynı çalışan süreç (08:15:48'de başlamış) **`2027-01-01T08:17:50.418Z`** tarihinde `"[index] reloaded snapshot=live-20270101T081714Z docs=9040 chunks=40785"` kaydını üretti; süreç 08:22:35'te ancak Hostinger idle kapanması sonrasında yeniden başladı. Bu, snapshot'ın restart/deploy olmadan hot reload ile devralındığını kanıtlar. (Hostinger idle davranışı nedeniyle `lsnode: no request in 300 seconds, exit` logları periyodik olarak görülüyor; bu bilinen hosting davranışıdır.)
+- **Önceki sağlam snapshot:** `live-20261231T063806Z` dahil tüm önceki snapshot'lar diskte ve retention raporunda `kept` listesinde; rollback için korunuyor.
+
+### 34.5 10 dilde canlı AI arama sonuçları
+
+Canlı production `POST https://ai.dmdwarrior.com/api/search` üzerinde 10 dil × 3 sorgu türü + 10 SAD kontrolü (toplam 40 istek, aralıklı, düşük hacimli) çalıştırıldı. Kanıt: `docs/phases/artifacts/phase9-gate9-live-search.json`.
+
+- **S1:** Lokalize terim adı (ör. en `Multiple Ascending Dose`, tr `Çoklu Artan Doz`, ar `الجرعات المتعددة التصاعدية`).
+- **S2:** “What is Multiple Ascending Dose?” / lokalize doğal dil karşılığı.
+- **S3:** “What does MAD mean in clinical trials?” / lokalize doğal dil karşılığı.
+- **SAD kontrolü:** Lokalize Single Ascending Dose terimi (ör. en `Single Ascending Dose`, tr `Tek Artan Doz`).
+
+| Dil | S1 lokalize terim | S2 “What is ...?” | S3 “What does MAD mean...?” | SAD kontrolü |
+|---|---|---|---|---|
+| en | **PASS** — doğru Dictionary; excerpt var | **PASS** — doğru Dictionary; **excerpt YOK** | **FAIL** — `dictionary:en:clinical-trial` döndü; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+| tr | **PASS** — doğru Dictionary; excerpt var | **PASS** — doğru Dictionary; **excerpt YOK** | **FAIL** — `dictionary:tr:confirmatory-trial` döndü; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+| zh | **PASS** — doğru Dictionary; excerpt var | **PASS** — doğru Dictionary; **excerpt YOK** | **FAIL** — `dictionary:zh:clinical-trial` döndü; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+| hi | **PASS** — doğru Dictionary; **excerpt YOK** | **PASS** — doğru Dictionary; **excerpt YOK** | **FAIL** — `clinical_trial:hi:jwk007-microdystrophin-gene-therapy-duchenne` döndü; excerpt YOK | PASS — `single-ascending-dose`, MAD yok |
+| es | **PASS** — doğru Dictionary; excerpt var | **PASS** — doğru Dictionary; excerpt var | **FAIL** — `dictionary:es:clinical-trial` döndü; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+| fr | **PASS** — doğru Dictionary; **excerpt YOK** | **PASS** — doğru Dictionary; **excerpt YOK** | **FAIL** — `dictionary:fr:clinical-trial` döndü; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+| de | **PASS** — doğru Dictionary; **excerpt YOK** | **PASS** — doğru Dictionary; **excerpt YOK** | **FAIL** — `dictionary:de:clinical-trial` döndü; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+| pt | **PASS** — doğru Dictionary; excerpt var | **PASS** — doğru Dictionary; excerpt var | **FAIL** — `dictionary:pt:clinical-trial` döndü; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+| ru | **PASS** — doğru Dictionary; excerpt var | **PASS** — doğru Dictionary; excerpt YOK | **FAIL** — `dictionary:ru:clinical-trial` döndü; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+| ar | **PASS** — doğru Dictionary; excerpt var | **PASS** — doğru Dictionary; excerpt var | **PASS** — `dictionary:ar:multiple-ascending-dose`; excerpt var | PASS — `single-ascending-dose`, MAD yok |
+
+**Toplamlar:** S1 top-1 doğru **10/10**; S2 top-1 doğru **10/10**; S3 top-1 doğru **1/10** (yalnız ar); tüm sorgularda doğru Dictionary üst sonuç **21/30**; excerpt mevcut **19/30** (doğru üst sonuçlu 21 sorgunun **11'inde** excerpt var, **10'unda yok**); SAD izolasyonu **10/10** (SAD sorguları `single-ascending-dose` döndürdü, MAD içermedi; MAD sorguları SAD kaydı döndürmedi). Sonuç sayısı 1; S1/S2'de ilgisiz padding yok, S3'te 9 dilde yanlış/ilgisiz kaynak döndü. Doğru Dictionary sonuçlarının tamamı doğru lokalize URL'yi kullandı; excerpt'ler mevcut olduğunda kaynak cümle olarak döndü.
+
+**Sonuç:** Zorunlu 10 dil canlı arama kabulü **FAIL**'dir: MAD kısaltma sorgusu 9 dilde başarısız; ayrıca doğru Dictionary kaydı dönen sorgularda excerpt eksikliği vardır (özellikle hi/fr/de S1 ve en/tr/zh/hi/fr/de/ru S2). SAD/MAD kayıtları birbirine karışmamıştır.
+
+### 34.6 Otomatik indeksleme sisteminin genel sağlığı
+
+- **Son başarılı / başarısız Cron Job:** Son başarılı `sync-2027-01-02T00-17-03-477Z-xyoh` (success, 8.823 ms, 9040 skip, snapshot değişmedi); son başarısız `sync-2027-01-02T04-17-01-988Z-7ak7` (**failed, `sitemap_fetch_failed`, 1.703 ms**, active snapshot ve içerik korundu). Bu son başarısızlık **FAIL / operasyonel inceleme gerekli**; keşif job'u kendisi temizdir (0 failure/warning).
+- **Pending / checkpoint / reconciliation:** `pending.json` `pending: 0` (`add/update/remove/orphan_active: 0`); `checkpoint.json` `completed: true`, `interrupted: false` (00:17 job); reconciliation `due_total: 0`, `oldest_verified_at: 2026-12-30T09:22:00.513Z`, yaş 62.9 saat (< 168 saat), `fits_window_with_max_pages: true`, haftalık kapasite 12.600 sayfa.
+- **Snapshot retention:** 5 snapshot dizini mevcut (`live-20270101T081714Z`, `live-20261231T063806Z`, `live-20261230T183009Z`, `phase4-full-v1`, `phase3-full-v1`); keşif job'u `removed: []`, `kept: [yeni, önceki, Dec30]`; toplam snapshot disk kullanımı ~737 MB. PASS.
+- **Log / job retention:** 17 adet `sync-*.json` (toplam jobs klasörü 22 dosya; limit 200 dosya / 30 gün); `cron.log` **37.491 bayt** (< 5 MB), rotasyon tetiklenmedi/`.1` yedeği yok; en eski job 30 Aralık 2026 (30 gün sınırı içinde). PASS.
+- **Job süreleri / lock / çakışma:** Çalışmalar 7,5–12,5 sn (normal), keşif 29,1 sn, başarısız 1,7 sn; 4 saatlik aralığa göre çakışma yok; `sync.lock` / `ops.lock` dosyası yok; tüm raporlarda lock `acquired: true`; lock hatası yok. PASS.
+- **RAM / CPU / disk (erişilebilen gerçek ölçümler):** Keşif job'u RSS başlangıç 87 MB, **peak 1.211,8 MB**, bitiş 853,7 MB; heap 353,9 MB; CPU user 47.945,3 ms + system 5.193,4 ms (~53 sn), süre 29,1 sn; model yükleme 931 ms, embedding 4.257 ms. Normal no-op job RSS ~305 MB, CPU ~2,5–5 sn. Çalışan `lsnode` süreci (PID 522069, 04:46 başlangıç) **RSS 598.148 KB (~584 MB)**, VSZ 6,64 GB; Node **v24.24.0**. Disk `/dev/sda4` 14T toplam, **9,5T boş**, %32 kullanım (paylaşımlı host); `local-data` **832 MB**, `model-cache` **134 MB**. Hostinger plan-özel RAM/CPU grafikleri SSH'den görünmez; erişilebilen süreç/job ölçümleri limitlerin (6.144 MB RAM, 30 dk cron) altındadır. **Hostinger hPanel plan grafikleri NOT VERIFIED.**
+- **Deployment sonrası kalıcı veri güvenliği:** Uygulama deploy'u `2026-12-31T19:19Z` (commit `25695ca`); `DATA_DIR` altında 9.040 record, 5 snapshot, job/checkpoint/pending ve backup dosyaları korunuyor (`backups/pre-rebuild`, `backups/pre-relevance-20261231T062915Z`); 1–2 Ocak snapshot güncellemesi deploy tarafından değil cron job tarafından yapıldı. PASS.
+- **Cron Job çakışmaları:** Yok; en uzun job 29,1 sn, aralık 4 saat; lock dosyası kalmamış; son başarısızlık lock veya zaman aşımı değil `sitemap_fetch_failed`. PASS (çakışma yönünden); ayrıca son sitemap fetch hatası araştırılmalı.
+
+### 34.7 Gate 9 kabul kriterleri matrisi
+
+| Zorunlu kriter | Sonuç | Kanıt / not |
+|---|---|---|
+| Cron Job tarih/saat/job ID | **PASS** | `sync-2027-01-01T08-17-02-022Z-j0sl`, 08:17:02–08:17:31 UTC |
+| `trigger: cron` | **FAIL** | Tüm raporlar `trigger: manual`; `runLiveSync` trigger parametresini okumuyor (kod bug'ı) |
+| `17 */4 * * *` zamanlaması / manuel müdahale yok | **PASS** (gözlemlenen zamanlama) / hPanel config **NOT VERIFIED** | 15 ardışık `:17` çalışması 30 Ara–2 Oca; wrapper `--trigger cron` içeriyor; hPanel job ID/cron ifadesi SSH'den okunamıyor |
+| Job raporu + cron log incelemesi; keşif hataları | **PASS** | 0 failure/warning; cron.log 37.491 B; job raporu tam |
+| Sitemap üzerinden keşif | **PASS** | inventory 9040, `add:new 10`; sitemap cache'te URL'ler; `source_inventory.generated_at` 08:17:09 |
+| 10 dil record/canonical/ilk tarih | **PASS** | 10/10 published, HTTP 200, canonical_matches_url true, hreflang 11, first_seen 08:17:10–12; canlı URL'ler 200 |
+| Snapshot önce/sonra + doc/chunk sayıları | **PASS** | 9030→9040 doc, 40736→40785 chunk; +10/+49; 0 removed; 0 duplicate |
+| Yeni embedding otomatik oluşumu | **PASS** | embedded_chunks 49, reused 40736, embedding_ms 4257, vectors +49 satır |
+| Otomatik snapshot + validation | **PASS** | built/activated true; validation 26/26; excerpts 40785 |
+| ACTIVE / LAST_GOOD / canlı health | **PASS** | Üçü de `live-20270101T081714Z`; health 200 9040/40785 hybrid |
+| Manuel deploy/restart/seed/force-rebuild olmadan runtime devralma | **PASS** | Deploy 31 Ara 19:19; `[index] reloaded` 1 Oca 08:17:50 aynı süreçte; force rebuild yok |
+| Önceki snapshot retention / rollback | **PASS** | `live-20261231T063806Z` ve öncekiler 159/130 MB korunuyor |
+| 10 dil canlı arama: doğru Dictionary ilk sırada, lokal URL, ilgisiz sonuç yok | **FAIL** | S1/S2 top-1 10/10; S3 yalnız 1/10 doğru; 9 dilde yanlış/ilgisiz kaynak |
+| Uygun sorgularda güvenli/eksiksiz excerpt | **FAIL** | 19/30 excerpt; doğru top sonuçlu 21 sorgunun 10'unda excerpt yok (S1 hi/fr/de; S2 en/tr/zh/hi/fr/de/ru) |
+| SAD / MAD karışmaması | **PASS** | 10/10 SAD sorgusu doğru `single-ascending-dose`; MAD sorgularında SAD kaydı yok |
+| Son başarılı/başarısız job, pending, reconciliation, retention, log rotation, lock | **FAIL (son job)** / PASS diğerleri | Son 04:17 job `sitemap_fetch_failed`; pending 0, reconciliation due 0, retention/log rotation/lock temiz |
+| RAM/CPU/disk + deployment veri güvenliği + cron çakışması | **PASS** (erişilebilen ölçümler) / hPanel plan grafikleri **NOT VERIFIED** | Job RSS peak 1.211,8 MB; process 584 MB; disk 9,5T boş; deploy verisi korunuyor; çakışma yok |
+
+### 34.8 Gate 9 kararı ve blocker'lar
+
+**Gate 9 kapatılmamalıdır (FAIL).** Otomatik zincirin ana hattı (yeni Dictionary içeriği → sitemap → zamanlanmış çalışma → 10 dil record → 49 embedding → snapshot build/validation → atomik aktivasyon → hot reload → canlı aramada lokalize terim) **çalışıyor**; ancak zorunlu kabul kriterlerinden:
+
+1. **`trigger: cron` raporlama bug'ı (major):** `runLiveSync` trigger parametresini işlemiyor; tüm raporlar `manual`. Kod düzeltilip yeni zamanlanmış çalışmada `trigger: "cron"` doğrulanmalı. Ayrıca hPanel job ID/cron ifadesi (`17 */4 * * *`) hPanel üzerinden teyit edilmeli.
+2. **MAD kısaltma sorgusu (major):** 10 dilin 9'unda “What does MAD mean in clinical trials?” doğal dil karşılığı yanlış Dictionary/trial sonucu döndürüyor; MAD → Multiple Ascending Dose eşleşmesi/alias erişimi yok veya clinical trial terimi baskın geliyor. 10/10 doğruluk gerekli.
+3. **Excerpt eksikliği (major):** Doğru Dictionary kaydı dönen 21 sorgunun 10'unda `excerpt` alanı boş; S1'de hi/fr/de, S2'de en/tr/zh/hi/fr/de/ru. Güvenli tam cümle excerpt'i bu sorgularda da dönmeli.
+4. **Son cron çalışması `sitemap_fetch_failed` (operasyonel blocker):** 04:17 UTC çalışması başarısız; sistem güvenli kaldı (snapshot/içerik korundu) ancak kök neden ve sonraki zamanlanmış çalışmanın başarısı doğrulanmalı.
+
+Bu maddeler major olduğu için Phase 10 backlog'una minör madde olarak kaydedilmedi; Gate 9 kapanışından önce ayrı onaylı düzeltme + production yeniden doğrulama gerekir. Bu görev yalnızca doğrulama/raporlamadır; **commit, push, deploy, cron değişikliği veya manuel sync yapılmadı.** Ürün sahibinin Gate 9 nihai kararı ve düzeltmeler için ayrı onayı bekleniyor.
+
+## 35. Gate 9 Final Corrections — Yerel Uygulama ve Doğrulama (2 Ocak 2027; commit/push/deploy onayı bekliyor)
+
+### 35.1 Kapsam ve değişmezler
+
+Ürün sahibinin onayladığı dört sınırlı düzeltme yerel olarak uygulandı ve test edildi; **production'a yazılmadı, deploy/commit/push yapılmadı.** Manuel sync, force-rebuild, cron değişikliği, seed, DNS, WordPress/GA/Mini Warrior/SEO değişikliği yoktur. Geçmiş production job raporları, snapshot, record store, model cache ve canlı kanıtlar değiştirilmedi. Ek maliyet **0 USD**; yeni ücretli API/servis/LLM/hosting yükseltmesi yok; Phase 10/11 başlatılmadı; canlı yük testi yapılmadı.
+
+### 35.2 Yapılan düzeltmeler
+
+1. **Cron trigger raporlama:** `src/indexer/sync.js` `runLiveSync` artık `trigger` parametresini (`cron|manual`, varsayılan `manual`) doğrular ve rapora yazar; `deps.trigger` okuma bug'ı kaldırıldı. `scripts/index/sync-live.mjs` `--trigger cron|manual` (varsayılan `manual`, geçersiz değer hata) parametresini aktarır ve çıktıya `trigger` ekler. Mevcut production cron wrapper'ı `--trigger cron` taşıdığı için deploy sonrası yeni çalışmalar `trigger:"cron"` üretecektir; geçmiş `manual` raporlar değiştirilmedi.
+2. **Kaynak-doğrulanmış çok dilli kısaltma motoru:** Yeni `src/search/abbreviations.js`; yalnız yayımlanmış Dictionary `term.name`, `description` ve chunk metninden çıkarım yapar (hardcoded MAD haritası yoktur): terim adı parantezi, terim adından hemen sonra parantez içindeki alternatif kısaltmalar (yerel/İngilizce çoklu biçimler), açık `Abbreviation/缩写/...` etiketi ve yalnız yayımlanmış içerikte ayrı token olarak geçen terim baş harfleri. 10 dilde çalışır; büyük/küçük harf toleransı, kısaltma→terim ve terim→kısaltma çift yönlü kanıt, klinik bağlamla çok anlamlı kısaltma seçimi, çözülemeyen çok anlamda `no_results` (açıklama isteme) ve kısa token yanlış eşleşme koruması vardır. Klinik bağlamı uzun doğal sorgularda geçen kısaltmalar (ör. FDA/IND) ana terim sanılmaz. Yeni Dictionary içerikleri bir sonraki snapshot'ta otomatik çıkarılır; kaynakta doğrulanmamış açılımlar (ör. mevcut İngilizce içerikte PK/PD karşılığı yoksa) üretilmez.
+3. **Güvenli excerpt iyileştirmesi:** `src/search/excerpts.js` Hintçe `।`/`॥` cümle sınırlarını ekler; `detectNonDosingMedicalContextQuery` ile yalnızca doz kelimesinden kaynaklanan terim sorgularında (ör. “Multiple Ascending Dose”) sözlük tanım pasajı seçilebilirken gerçek medikal bağlam (kortikosteroid, anestezi, cerrahi vb.) güvenlik kapısını korur. Sözlük sonuçlarında güvenli tam cümle seçimi, 240 kod noktası sınırı, birebir kaynak metin ve tam cümle kuralları korunur; share/WhatsApp başlık cümleleri reddedilir; güvenli pasaj yoksa description/kaynak kartı fallback'i geçerlidir. SAD/MAD izolasyonu ve yanlış kaynaktan excerpt üretilmemesi korunur.
+4. **Sitemap fetch dayanıklılığı:** `src/indexer/sources/sitemaps.js` geçici ağ/timeout/DNS/TLS/HTTP 429-5xx/geçersiz XML hatalarında sınırlı retry + exponential backoff uygular (varsayılan 2 retry/3 deneme, 1 sn taban, 10 sn üst, `Retry-After` desteği); işin `deadlineAt` mutlak süre sınırına saygılıdır. HTTP 404/403 gibi non-retryable hatalarda hızlı başarısız olur; sonsuz retry yoktur. `src/indexer/sync.js` başarısızlıkta `report.sitemap_fetch` (`error_kind`, `http_status`, `attempts`, `retry_limit`) ve not ekler; sitemap hatası hiçbir içeriği silmez, ACTIVE/LAST_GOOD/snapshot'ı korur; deadline aşımı `interrupted` olarak raporlanır. 2 Ocak 04:17 UTC hatası job raporunda yalnız `error_class: sitemap_fetch_failed` ve 1.703 ms süreyle kalmıştır (ayrıntılı hata metni geçmiş raporda yoktur); bu nedenle kök neden kesin sınıflandırılamadı, geçici ağ/HTTP hatasına karşı sınırlı retry/backoff ve raporlama eklendi.
+
+### 35.3 Eklenen/güncellenen dosyalar ve testler
+
+- **Yeni:** `src/search/abbreviations.js`, `tests/unit/abbreviations.test.js`, `tests/integration/phase9-abbreviations.test.js`, `docs/phases/artifacts/phase9-gate9-fix-local-verification.json`.
+- **Güncellenen:** `src/search/{engine,excerpts,intents,query-focus}.js`, `src/indexer/sync.js`, `src/indexer/sources/{sitemaps,http}.js`, `scripts/index/sync-live.mjs`, `tests/unit/sitemaps.test.js`, `tests/integration/{phase9-sync,phase9-answer-quality}.test.js`, `PROJECT-STATUS.md`, bu rapor.
+- **Yeni test kapsamı:** trigger default/cron/manual + CLI parser; sitemap retry/backoff/http 429-5xx/404 hızlı başarısızlık/invalid XML/deadline + sync hata raporu ve ACTIVE/LAST_GOOD/record korunması; 10 dilde MAD/SAD sentetik arama + case-insensitive + çift yönlü + SAD/MAD izolasyonu + SMAD7 kısa token koruması; çok anlamlı BMD için `no_results` açıklama ve bağlamla çözüm; yeni Dictionary terimi GCP otomatik desteği; doğrulanmamış PK açılımı üretilmeme testi; Hintçe cümle sınırları + sözlük doz-terimi excerpt testi.
+
+### 35.4 Yerel doğrulama sonuçları
+
+- `npm test`: **319/319 PASS** (309 önceki + 10 yeni test); `npm run lint`: **0**; `npm run build`: **OK**.
+- Retrieval (`scripts/benchmark/evaluate.mjs`, `--out-prefix` temp; `docs` artifact yazılmadı): main 180 sorgu hybrid **100/100 pozitif**, lexical **100/100**, semantic **100/100**; exact 50/50, wrong exact 0; irrelevant 10/10 (hybrid/semantic; lexical 7/10 mevcut); holdout 40 sorgu **20/20 + 20/20**; regresyon 25 sorgu **25/25** (3 mod).
+- Answer quality: dev **120/120 PASS** (excerpt 81/81 güvenli, 0 ihlal; önceki 77/77 excerpt), holdout **60/60 PASS** (53/53 excerpt); concepts dev **320/320**, holdout **108/110** (önceki FR/DE doğal dil kapsam gap'i korunuyor); relevance audit **310/310 PASS**; `verify:phase9` **55/55 PASS**; security audit **PASS** (npm audit 0, secret 0, third-party 0, runtime outbound 0, 0 USD).
+- **Production snapshot yerel salt-okunur kopya testi** (`live-20270101T081714Z`, yerel offline E5, hybrid; canlı istek yok): 10 dil × 3 MAD sorusu (S1 lokalize terim, S2 “What is ...?”, S3 MAD anlamı) = **30/30 doğru Dictionary top-1**, **30/30 güvenli/verbatim/tam cümle excerpt** (43-174 kod noktası), **30/30 tek sonuç/ilgisiz yok**, **30/30 SAD kaydı yok**; SAD kontrolü **10/10 doğru `single-ascending-dose`**, **10/10 excerpt**, **10/10 MAD yok**. Kanıt: `docs/phases/artifacts/phase9-gate9-fix-local-verification.json`. Bu, production'da manuel sync/deploy yapılmadan önce mevcut snapshot kopyası üzerinde yapılan yerel doğrulamadır.
+- **Ek doğrulama:** mevcut snapshot validation/retention/hot reload/pending/checkpoint/reconciliation testleri `npm test` içinde PASS (`phase9-sync`, `phase9-ops`, `phase9-search`); yeni sitemap retry testleri; yeni abbreviation testleri.
+
+### 35.5 Gate 9 yerel kabul matrisi (production yeniden doğrulama öncesi)
+
+| Kriter | Yerel sonuç | Production durumu |
+|---|---|---|
+| `trigger: cron` raporlama düzeltmesi | **PASS** (birim/entegrasyon + CLI parser) | Deploy sonrası yeni cron çalışması bekliyor |
+| MAD kısaltması 10 dilde doğru ilk sonuç | **PASS** (30/30 yerel prod snapshot kopyası + sentetik 10 dil) | Deploy sonrası canlı 10 dil testi bekliyor |
+| SAD/MAD izolasyonu | **PASS** (10/10 + 30/30) | Deploy sonrası canlı doğrulama |
+| Kısaltma mekanizması diğer Dictionary terimleri | **PASS** (CK/GCP/BMD/SAE/TEAE vb. çıkarım+rank; BMD bağlam/çok anlam) | Deploy sonrası canlı smoke |
+| Güvenli excerpt + fallback | **PASS** (30/30 MAD + 10/10 SAD + answer-quality 120/120 + holdout 60/60; 0 safety ihlali) | Deploy sonrası canlı test |
+| Sitemap hata dayanıklılığı | **PASS** (retry/backoff/hata raporu/ACTIVE+LAST_GOOD korunması testleri) | Deploy sonrası en az 2 cron çalışması izlenecek |
+| Mevcut arama doğruluğu regresyonu | **PASS** (main 100/100, holdout 20/20, regresyon 25/25, relevance 310/310, concepts 320/320 + 108/110 mevcut) | Deploy sonrası canlı smoke |
+| Yeni içerik otomatik keşfi / snapshot / hot reload / pending / retention | **PASS** (mevcut testler + değişmeyen mimari) | Mevcut production MAD kanıtları korunuyor |
+| Production deploy + 2 ardışık gerçek cron `trigger:"cron"` | — | **BEKLEYEN / NOT VERIFIED** (ayrı onay) |
+| hPanel job ID/`17 */4 * * *` ve kaynak grafikleri | — | **NOT VERIFIED** (ürün sahibi hPanel kontrolü gerekli) |
+
+### 35.6 STOP — onay bekleyen adımlar
+
+Yerel düzeltmeler ve testler tamamlandı; **commit, push ve production deploy için ayrı ürün sahibi onayı bekleniyor.** Onay sonrası: (1) commit/push/deploy, (2) en az iki ardışık gerçek zamanlanmış Cron Job çalışmasının başarılı olması ve raporlarda `trigger:"cron"` görülmesi, (3) mevcut Multiple Ascending Dose otomatik indeksleme kanıtlarının korunması, (4) 10 dilde canlı arama testlerinin tekrarı (30 MAD + 10 SAD; excerpt dahil), (5) hPanel kaynak ve Cron Job (`17 */4 * * *`) doğrulaması için ürün sahibi kontrolü, (6) Gate 9 kabul matrisinin güncellenmesi. Gate 9 şu an **kapatılmadı**; ek maliyet 0 USD; Phase 10/11 başlatılmadı.
