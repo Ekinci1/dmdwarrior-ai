@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2027-01-02T15:04:22.998Z",
+  "scope": "Production record inventory read-only URL structure audit (9,040 docs; no live HTTP requests)",
+  "inventorySource": "Read-only export of production DATA_DIR/content/records JSON records via SSH (document_id,url,source_type,locale,status); analyzed locally",
+  "totals": {
+    "documents": 9040,
+    "uniqueUrls": 9040,
+    "byType": {
+      "article": 4180,
+      "clinical_trial": 520,
+      "dictionary": 3950,
+      "tool": 390
+    },
+    "byLocale": {
+      "ar": 904,
+      "de": 904,
+      "en": 904,
+      "es": 904,
+      "fr": 904,
+      "hi": 904,
+      "pt": 904,
+      "ru": 904,
+      "tr": 904,
+      "zh": 904
+    }
+  },
+  "findings": {
+    "articlesWithoutHyphen": {
+      "documentCount": 0,
+      "uniqueSlugs": 0,
+      "note": "All 4,180 article docs (418 unique slugs across 10 locales) have hyphenated lowercase alphanumeric+hyphen slugs; zero hyphenless slugs."
+    },
+    "nonStandardUrls": {
+      "count": 10,
+      "description": "10 Exon Deletion Tool index/landing URLs (1 per locale) use shorter paths: en /duchenne-exon-deletion-tool/ and non-en /duchenne-exon-deletion-tool/<locale>; the 380 exon pages use /.../exon-<n>-deletion (or duplication/range variants).",
+      "examples": [
+        "https://dmdwarrior.com/duchenne-exon-deletion-tool/",
+        "https://dmdwarrior.com/duchenne-exon-deletion-tool/ar"
+      ]
+    },
+    "uppercasePath": 0,
+    "underscorePath": 0,
+    "percentEncodedPath": 0,
+    "nonAsciiPath": 0,
+    "spaceEncodedPath": 0,
+    "queryParams": 0,
+    "fragments": 0,
+    "doubleSlashPath": 0,
+    "pathLengthGt350": 0,
+    "maxPathLength": 204,
+    "maxPathLengthExample": "https://dmdwarrior.com/ar/entrada-therapeutics-receives-uk-authorization-to-begin-elevate-45-201-a-phase-1-2-multiple-ascending-dose-clinical-study-of-entr-601-45-in-duchenne-muscular-dystrophy-patients-amenable-to-exon-45-sk/",
+    "multiLevelUrls": {
+      "segments1": 419,
+      "segments2": 4256,
+      "segments3": 4365,
+      "note": "3-segment URLs are all non-English clinical-trial (468), dictionary (3,555) and exon-tool page (342) URLs. No URL has >3 path segments."
+    },
+    "trailingSlashByType": {
+      "article": {
+        "yes": 4180,
+        "no": 0
+      },
+      "clinical_trial": {
+        "yes": 0,
+        "no": 520
+      },
+      "dictionary": {
+        "yes": 0,
+        "no": 3950
+      },
+      "tool": {
+        "yes": 1,
+        "no": 389
+      }
+    },
+    "urlVariationsByType": {
+      "article": "en /<slug>/ ; non-en /<locale>/<slug>/ ; 4,180 docs; all lowercase alnum+hyphen, trailing slash present; no query/fragment",
+      "dictionary": "en /duchenne-dictionary/<slug> ; non-en /duchenne-dictionary/<locale>/<slug> ; 3,950 docs; no trailing slash",
+      "clinical_trial": "en /clinical-trials/<slug> ; non-en /clinical-trials/<locale>/<slug> ; 520 docs; no trailing slash",
+      "tool": "10 index/landing URLs (en /duchenne-exon-deletion-tool/ + non-en /duchenne-exon-deletion-tool/<locale>) and 380 exon pages: en /duchenne-exon-deletion-tool/<exon-slug> (38) + non-en /duchenne-exon-deletion-tool/<locale>/<exon-slug> (342); exon pages have no trailing slash"
+    },
+    "allHttpsDmdwarrior": 9040
+  },
+  "liveRequestsSent": 0,
+  "selected50ForLowVolumeTest": {
+    "byKind": {
+      "article": 20,
+      "dictionary": 10,
+      "clinical_trial": 10,
+      "tool_exon": 10
+    },
+    "byLocale": {
+      "en": 5,
+      "tr": 5,
+      "zh": 5,
+      "hi": 5,
+      "es": 5,
+      "fr": 5,
+      "de": 5,
+      "pt": 5,
+      "ru": 5,
+      "ar": 5
+    },
+    "excludedPreviousSixUrls": 6,
+    "excludedPreviousSixArticleSlugs": 6,
+    "note": "Previous six article slugs excluded across all locales, not just Arabic URLs.",
+    "selectionFile": "docs/phases/artifacts/phase9-cloudflare-50-url-selection-2027-01-02.json"
+  }
+}

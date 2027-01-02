@@ -1,0 +1,456 @@
+{
+  "generatedAt": "2027-01-02T16:42:46.123Z",
+  "scope": "Phase 9 CPU Protection Final Validation 2.1–2.6 pre-deployment mandatory checks (local, offline/fixture; no production writes)",
+  "overall": {
+    "allPass": true,
+    "prechecks": [
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.4",
+      "2.5",
+      "2.6"
+    ],
+    "conditionalProductionActionsAuthorized": true,
+    "cronJobCreationAuthorized": false,
+    "manualSyncAuthorized": false,
+    "productionMigrationStartAuthorized": false
+  },
+  "checks": {
+    "2.1_peak_cpu_analysis": {
+      "status": "PASS",
+      "method": {
+        "cpuMeasurement": "process.cpuUsage() (user+system across all process threads). Phase CPU is measured exactly at synchronous phase boundaries (onPhase callbacks); 100ms setInterval samples provide 100ms/1s/5s rolling peaks. Native inference and synchronous JS blocks the event loop, so 100ms callbacks pause during those blocks and resume with aggregate delta over the actual wall gap; boundary CPU accounting remains exact for each phase.",
+        "windows": [
+          "100ms sampler",
+          "1s rolling max (actual wall/cpu deltas)",
+          "5s rolling max (actual wall/cpu deltas)",
+          "exact phase-boundary CPU/wall",
+          "whole-run average"
+        ],
+        "note": "Short peaks are distinguished from sustained averages; local benchmark is not a production capacity guarantee."
+      },
+      "total": {
+        "wallMs": 157458.2,
+        "cpuMs": 169702,
+        "avgCpuPercent": 107.8,
+        "peak100ms": 373.8,
+        "rolling1s": {
+          "peakCpuPercent": 335.5,
+          "atMs": 784.4
+        },
+        "rolling5s": {
+          "peakCpuPercent": 222.3,
+          "atMs": 157469
+        },
+        "peakRssMb": 993.2
+      },
+      "phaseSegments": [
+        {
+          "phase": "profiler_start",
+          "event": "profiler_start",
+          "startedAtMs": 184.7,
+          "wallMs": 0.5,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "cpuTotalMs": 0,
+          "avgCpuPercent": 0,
+          "extra": null
+        },
+        {
+          "phase": "records_load",
+          "event": "start",
+          "startedAtMs": 185.2,
+          "wallMs": 711.9,
+          "cpuUserMs": 1109,
+          "cpuSystemMs": 922,
+          "cpuTotalMs": 2031,
+          "avgCpuPercent": 285.3,
+          "extra": null
+        },
+        {
+          "phase": "prepare_inputs",
+          "event": "records_loaded",
+          "startedAtMs": 897.1,
+          "wallMs": 1000.8,
+          "cpuUserMs": 1141,
+          "cpuSystemMs": 62,
+          "cpuTotalMs": 1203,
+          "avgCpuPercent": 120.2,
+          "extra": {
+            "records": 9040,
+            "ms": 712
+          }
+        },
+        {
+          "phase": "reuse_and_vector_copy",
+          "event": "inputs_prepared",
+          "startedAtMs": 1897.9,
+          "wallMs": 875.7,
+          "cpuUserMs": 1594,
+          "cpuSystemMs": 188,
+          "cpuTotalMs": 1782,
+          "avgCpuPercent": 203.5,
+          "extra": {
+            "documents": 9040,
+            "chunks": 42391,
+            "ms": 1001
+          }
+        },
+        {
+          "phase": "cache_lookup",
+          "event": "reuse_done",
+          "startedAtMs": 2773.6,
+          "wallMs": 78.8,
+          "cpuUserMs": 203,
+          "cpuSystemMs": 15,
+          "cpuTotalMs": 218,
+          "avgCpuPercent": 276.6,
+          "extra": {
+            "reused": 40534,
+            "toEmbed": 1857,
+            "ms": 846
+          }
+        },
+        {
+          "phase": "model_load_pre",
+          "event": "cache_lookup_done",
+          "startedAtMs": 2852.4,
+          "wallMs": 0.9,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "cpuTotalMs": 0,
+          "avgCpuPercent": 0,
+          "extra": {
+            "cacheReusedChunks": 0,
+            "pending": 1857,
+            "lookup": {
+              "compatible": false,
+              "reason": "meta_missing",
+              "scanned": 0
+            }
+          }
+        },
+        {
+          "phase": "model_initialization",
+          "event": "model_load_start",
+          "startedAtMs": 2853.3,
+          "wallMs": 1201.1,
+          "cpuUserMs": 1125,
+          "cpuSystemMs": 219,
+          "cpuTotalMs": 1344,
+          "avgCpuPercent": 111.9,
+          "extra": null
+        },
+        {
+          "phase": "embedding_tokenization_inference",
+          "event": "model_loaded",
+          "startedAtMs": 4054.4,
+          "wallMs": 145133.1,
+          "cpuUserMs": 147843,
+          "cpuSystemMs": 3172,
+          "cpuTotalMs": 151015,
+          "avgCpuPercent": 104.1,
+          "extra": {
+            "model_load_ms": 1201,
+            "runtime": {
+              "intraOpNumThreads": 1,
+              "interOpNumThreads": 1,
+              "executionMode": "sequential",
+              "embeddingConcurrency": 1,
+              "batchSize": 8,
+              "sessionOptionsApplied": true
+            }
+          }
+        },
+        {
+          "phase": "post_embedding",
+          "event": "embedding_done",
+          "startedAtMs": 149187.5,
+          "wallMs": 0.1,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "cpuTotalMs": 0,
+          "avgCpuPercent": 0,
+          "extra": {
+            "embeddedChunks": 1857,
+            "embeddedTokens": 388357,
+            "cacheReusedChunks": 0,
+            "embed_ms": 145106
+          }
+        },
+        {
+          "phase": "lexical_build",
+          "event": "lexical_start",
+          "startedAtMs": 149187.6,
+          "wallMs": 6624.1,
+          "cpuUserMs": 8469,
+          "cpuSystemMs": 297,
+          "cpuTotalMs": 8766,
+          "avgCpuPercent": 132.3,
+          "extra": null
+        },
+        {
+          "phase": "pre_stage",
+          "event": "lexical_done",
+          "startedAtMs": 155811.7,
+          "wallMs": 31.5,
+          "cpuUserMs": 94,
+          "cpuSystemMs": 0,
+          "cpuTotalMs": 94,
+          "avgCpuPercent": 298.4,
+          "extra": {
+            "ms": 6624
+          }
+        },
+        {
+          "phase": "snapshot_serialization_stage",
+          "event": "stage_start",
+          "startedAtMs": 155843.2,
+          "wallMs": 881.8,
+          "cpuUserMs": 1141,
+          "cpuSystemMs": 172,
+          "cpuTotalMs": 1313,
+          "avgCpuPercent": 148.9,
+          "extra": null
+        },
+        {
+          "phase": "pre_validation",
+          "event": "stage_done",
+          "startedAtMs": 156725,
+          "wallMs": 0.2,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "cpuTotalMs": 0,
+          "avgCpuPercent": 0,
+          "extra": {
+            "ms": 880
+          }
+        },
+        {
+          "phase": "validation",
+          "event": "validation",
+          "startedAtMs": 156725.2,
+          "wallMs": 917.7,
+          "cpuUserMs": 1437,
+          "cpuSystemMs": 265,
+          "cpuTotalMs": 1702,
+          "avgCpuPercent": 185.5,
+          "extra": null
+        }
+      ],
+      "isolatedTokenization": {
+        "sampleChunks": 200,
+        "tokensCounted": 36493,
+        "modelLoadMs": 898,
+        "tokenizationWallMs": 234,
+        "tokenizationCpuMs": 297,
+        "tokenizationAvgCpuPercent": 126.9
+      },
+      "runtimePolicy": {
+        "policy": {
+          "embeddingConcurrency": 1,
+          "intraOpNumThreads": 1,
+          "interOpNumThreads": 1,
+          "executionMode": "sequential",
+          "batchSize": 8
+        },
+        "runtimePolicy": {
+          "intraOpNumThreads": 1,
+          "interOpNumThreads": 1,
+          "executionMode": "sequential",
+          "embeddingConcurrency": 1,
+          "batchSize": 8,
+          "sessionOptionsApplied": true
+        },
+        "runtimePolicyReportedInManifest": {
+          "intraOpNumThreads": 1,
+          "interOpNumThreads": 1,
+          "executionMode": "sequential",
+          "embeddingConcurrency": 1,
+          "batchSize": 8
+        }
+      },
+      "runtimePolicyAB": {
+        "indexerPolicy40Chunks": {
+          "cpuMs": 251,
+          "wallMs": 189,
+          "cpuPercent": 132.8
+        },
+        "defaultSearchRuntime40Chunks": {
+          "cpuMs": 765,
+          "wallMs": 101,
+          "cpuPercent": 757.4
+        },
+        "sessionOptionsApplied": true
+      },
+      "conclusion": "100ms peak 373.8% (1s rolling 335.5% at 784ms) occurred during records_load (parallel async file reads/JSON parse, 712ms, avg 285%); short 5s rolling peak 222.3% at finalization; sustained embedding/tokenization 145.1s avg 104.1% (~1 core), lexical 6.6s avg 132.3%, stage 0.88s avg 148.9%, validation 0.92s avg 185.5%; model initialization 1.20s avg 111.9%. No sustained high CPU; peaks are short load/serialization/validation bursts. Indexer ONNX session_options genuinely applied (runtimePolicy sessionOptionsApplied true; CPU 251ms vs 765ms default in A/B). GC not separately measurable via process.cpuUsage and is included in phase totals."
+    },
+    "2.2_hard_deadline": {
+      "status": "PASS",
+      "coverage": [
+        "sitemap",
+        "fetch",
+        "parsing/chunking",
+        "embedding",
+        "lexical build",
+        "snapshot serialization/stage",
+        "validation",
+        "activation gate",
+        "worker shutdown",
+        "temp cleanup",
+        "lock release",
+        "final job report"
+      ],
+      "evidence": [
+        "src/indexer/sync.js workDeadlineAt with 5000ms reserve; checkDeadline before/after sitemap, build, validation, activation gate",
+        "src/indexer/build-supervisor.js parent timer SIGKILLs only its own forked worker child at work deadline; wait exit bounded; staged temp cleanup for version; lock release in finalize",
+        "tests/unit/embedder-policy.test.js deadline before native batch",
+        "tests/integration/phase9-cpu-protection.test.js supervisor hard kill/temp cleanup + whole-job deadline test: report status interrupted/deadline_exceeded phase build, elapsed <=5000ms, report duration <=5000ms, ACTIVE unchanged, pending preserved, no .tmp-*, sync.lock absent, only own worker PID killed, final report written",
+        "tests/integration/phase9-sync.test.js existing deadline budget covers snapshot build/validation, activation false, pending durable"
+      ],
+      "note": "No partial snapshot/activation after deadline; validation check gates activation; cleanup/report within reserve."
+    },
+    "2.3_durable_cache": {
+      "status": "PASS",
+      "evidence": [
+        "append fsync per micro-batch; partial trailing record ignored and truncated before next append",
+        "corrupt meta.json treated invalid; read rejects safely; append resets cache instead of failing job",
+        "model/dtype/dim/input_format/tokenizer_sha256 fingerprint compatibility enforced; mismatch safe reject + reset",
+        "SIGKILL-safe: only committed batches persist; supervisor test leaves no partial snapshot/lock",
+        "128MB max bytes guard prevents uncontrolled growth",
+        "post-activation compaction keeps only pending record keys (normally clears cache; active snapshot is durable reuse source)"
+      ],
+      "tests": [
+        "tests/unit/embedding-cache.test.js append/read/incompatible/reset, corrupt meta/tokenizer/preprocessing/cap, crash-tail",
+        "tests/integration/phase9-cpu-protection.test.js budget cache persistence + post-activation compaction"
+      ],
+      "modelFiles": {
+        "model": "Xenova/multilingual-e5-small",
+        "dtype": "q8",
+        "dim": 384
+      }
+    },
+    "2.4_pending_recovery": {
+      "status": "PASS",
+      "evidence": [
+        "report.embedding_progress fields: newly_embedded_chunks, cache_reused_chunks, remaining_embedding_chunks, processed_document_count, pending_before, pending_after, snapshot_activated, budget_exhausted, expected_progress",
+        "report.expected_progress true only for embedding_budget_exhausted with durable progress; zero-progress budget => status failed / error_class embedding_budget_no_progress / expected_progress false",
+        "pending current-version backlog pauses further legacy migration; new content priority preserved (test)",
+        "pending 300 may remain unchanged until snapshot activation while cache/remaining_embedding_chunks prove actual embedding progress"
+      ],
+      "tests": [
+        "tests/integration/phase9-cpu-protection.test.js budget resume + zero-progress failure + report fields",
+        "tests/unit/chunking-coverage.test.js pending backlog pauses legacy migration"
+      ]
+    },
+    "2.5_normal_migration_benchmark": {
+      "status": "PASS",
+      "artifact": "docs/phases/artifacts/phase9-normal-migration-benchmark.json",
+      "scenarios": {
+        "50_legacy_refresh": {
+          "status": "success",
+          "wall_ms": 63709,
+          "avg_cpu_percent": 28.9,
+          "peak_rss_mb": 716.2,
+          "embedded_chunks": 312,
+          "reused_chunks": 40741,
+          "snapshot_mb": 159.66,
+          "chunks": 41053,
+          "pending_after": 0,
+          "validation_ok": true
+        },
+        "new_content_plus_legacy": {
+          "status": "success",
+          "wall_ms": 64477,
+          "avg_cpu_percent": 27.9,
+          "peak_rss_mb": 858.4,
+          "embedded_chunks": 312,
+          "snapshot_mb": 159.67,
+          "chunks": 41054,
+          "new_content_present": true,
+          "pending_after": 0
+        },
+        "75_legacy_refresh": {
+          "status": "success",
+          "wall_ms": 82079,
+          "avg_cpu_percent": 21.4,
+          "peak_rss_mb": 879.5,
+          "embedded_chunks": 501,
+          "snapshot_mb": 160.39,
+          "chunks": 41216,
+          "pending_after": 0
+        },
+        "100_legacy_refresh": {
+          "status": "interrupted",
+          "error_class": "embedding_budget_exhausted",
+          "expected_progress": true,
+          "wall_ms": 83586,
+          "avg_cpu_percent": 12.7,
+          "peak_rss_mb": 815.9,
+          "embedded_progress": {
+            "newly_embedded_chunks": 712,
+            "cache_reused_chunks": 0,
+            "remaining_embedding_chunks": 40,
+            "processed_document_count": 94,
+            "pending_before": 0,
+            "pending_after": 100,
+            "snapshot_activated": false,
+            "budget_exhausted": true,
+            "expected_progress": true
+          },
+          "note": "With scaled 150k token budget, 100-doc refresh hit approved-style token cap after 94 docs/712 chunks; expected budget pause with durable cache progress and no snapshot activation (safe controlled behavior; not a failure)."
+        },
+        "late_stage_snapshot_growth": {
+          "status": "success",
+          "wall_ms": 31987,
+          "avg_cpu_percent": 54.8,
+          "peak_rss_mb": 1292.4,
+          "embedded_chunks": 44,
+          "snapshot_mb": 312.77,
+          "chunks": 84039,
+          "pending_after": 0
+        },
+        "final_full_coverage_snapshot": {
+          "documents": 9040,
+          "chunks": 84307,
+          "mb": 313.9
+        },
+        "concurrent_hybrid_search_during_build": {
+          "baseline_idle": {
+            "queries": 25,
+            "errors": 0,
+            "p50Ms": 67.9,
+            "p95Ms": 166.83,
+            "maxMs": 475.28
+          },
+          "during_supervised_build": {
+            "queries": 25,
+            "errors": 0,
+            "p50Ms": 43.04,
+            "p95Ms": 57.34,
+            "maxMs": 63.03
+          },
+          "build_outcome": {
+            "ok": false,
+            "error": "embedding_budget_exhausted",
+            "message": "embedding_budget_exhausted:max_documents"
+          },
+          "note": "Parent process serves hybrid search with public-search E5Embedder while supervised build worker runs in a separate child process with indexer CPU policy; local machine only, not production capacity guarantee."
+        }
+      },
+      "note": "Local fixtures/raw cache only; rateMs=0 for local raw fixture fetch; production uses rate-ms 500; not production load test. 100-doc scenario safely exercised embedding_budget_exhausted expected progress."
+    },
+    "2.6_documentation_corrections": {
+      "status": "PASS",
+      "corrections": [
+        "Cron Job deleted by product owner via hPanel; Cron inactive; wrapper preserved; no auto-create; other Cron Jobs untouched",
+        "838,377 - 300,000 = 538,377 ms deadline overrun corrected in docs/artifacts",
+        "42,390 production total_chunks vs 42,391 local copy +1 chunk (0.002%) explained; production authoritative; no root-cause/reuse impact",
+        "13:17 UTC PASS correctly recorded in acceptance matrix",
+        "Historical 300 batch instructions superseded by approved start config 50/50/1/1/500/8/1/1/sequential/300000ms/budget50-600-75000-120000",
+        "Current production code 186d71a/deploy 01a2d692-3624-7591-bfc5-f68bb173eb6a and next-deploy primary rollback 186d71a recorded"
+      ]
+    }
+  }
+}

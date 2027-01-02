@@ -172,44 +172,68 @@ test('migration planning refreshes outdated chunking version even when sitemap l
   assert.ok(newIndex < migrationIndex, 'new content precedes migration refresh');
 });
 
-test('progressive migration batch defaults to 300 pages, respects total page limit, and preserves new-content priority', () => {
+test('progressive migration batch defaults to 50 pages, respects total page limit, and preserves new-content priority', () => {
   const now = new Date('2027-01-02T12:00:00.000Z');
   const entries = [];
-  for (let i = 0; i < 350; i++) entries.push(makeEntry({ source_id: `legacy-${String(i).padStart(3, '0')}` }));
+  for (let i = 0; i < 120; i++) entries.push(makeEntry({ source_id: `legacy-${String(i).padStart(3, '0')}` }));
   const newEntry = makeEntry({ source_id: 'brand-new', lastmod: '2027-01-02T00:00:00+00:00' });
   entries.push(newEntry);
   const records = new Map();
-  for (const entry of entries.slice(0, 350)) {
+  for (const entry of entries.slice(0, 120)) {
     records.set(entry.document_id, {
       document_id: entry.document_id, source_type: 'article', locale: 'en', url: entry.url,
       status: 'published', title: entry.source_id, description: 'x', source_lastmod: entry.lastmod,
       last_verified_at: now.toISOString(), last_fetched_at: now.toISOString(), content_hash: 'h', chunks: [{ text: 'x' }],
     });
   }
-  // Production-like total page limit (300) binds before the migration cap:
-  // 1 new content + 299 migration upgrades, remaining 51 legacy deferred.
+  // CPU-protected total page limit (50) binds before the migration cap:
+  // 1 new content + 49 migration upgrades, remaining 71 legacy deferred.
   const bounded = planIndexJob({
-    inventory: makeInventory(entries), records, mode: 'incremental', limit: 300, now,
+    inventory: makeInventory(entries), records, mode: 'incremental', limit: 50, now,
     reconcileAfterHours: 0, migrationMaxPages: undefined,
   });
-  assert.equal(bounded.summary.migration_batch_limit, 300);
+  assert.equal(bounded.summary.migration_batch_limit, 50);
   assert.equal(bounded.summary.reasons['add:new'], 1);
-  assert.equal(bounded.executed.length, 300, 'total maxPages limit is respected');
+  assert.equal(bounded.executed.length, 50, 'total maxPages limit is respected');
   assert.equal(bounded.executed[0].action, 'add');
   assert.equal(bounded.executed[0].entry.source_id, 'brand-new');
-  assert.equal(bounded.executed.filter((a) => a.reason === 'chunking_version_upgrade').length, 299);
-  assert.equal(bounded.deferred.length, 51);
+  assert.equal(bounded.executed.filter((a) => a.reason === 'chunking_version_upgrade').length, 49);
+  assert.equal(bounded.deferred.length, 71);
   assert.ok(bounded.deferred.every((a) => a.reason === 'chunking_version_upgrade'));
 
-  // Without the overall limit, the migration cap itself holds at 300 upgrades.
+  // Without the overall limit, the migration cap itself holds at 50 upgrades.
   const capOnly = planIndexJob({
     inventory: makeInventory(entries), records, mode: 'incremental', limit: null, now,
     reconcileAfterHours: 0, migrationMaxPages: undefined,
   });
-  assert.equal(capOnly.summary.migration_batch_limit, 300);
-  assert.equal(capOnly.summary.migration_batch_deferred, 50);
-  assert.equal(capOnly.executed.length, 301, '1 new content + 300 migration upgrades');
-  assert.equal(capOnly.deferred.length, 50);
+  assert.equal(capOnly.summary.migration_batch_limit, 50);
+  assert.equal(capOnly.summary.migration_batch_deferred, 70);
+  assert.equal(capOnly.executed.length, 51, '1 new content + 50 migration upgrades');
+  assert.equal(capOnly.deferred.length, 70);
+});
+
+test('pending snapshot backlog pauses further legacy migration fetches while keeping new content priority', () => {
+  const now = new Date('2027-01-02T12:00:00.000Z');
+  const entries = [
+    makeEntry({ source_id: 'legacy-a' }),
+    makeEntry({ source_id: 'brand-new', lastmod: '2027-01-02T00:00:00+00:00' }),
+  ];
+  const records = new Map();
+  const legacy = makeEntry({ source_id: 'legacy-a' });
+  records.set(legacy.document_id, {
+    document_id: legacy.document_id, source_type: 'article', locale: 'en', url: legacy.url,
+    status: 'published', title: 'legacy-a', description: 'x', source_lastmod: legacy.lastmod,
+    last_verified_at: now.toISOString(), last_fetched_at: now.toISOString(), content_hash: 'h', chunks: [{ text: 'x' }],
+  });
+  const plan = planIndexJob({
+    inventory: makeInventory(entries), records, mode: 'incremental', limit: 50, now,
+    reconcileAfterHours: 0, migrationPaused: true,
+  });
+  assert.equal(plan.summary.migration_paused, true);
+  assert.equal(plan.summary.migration_batch_limit, 50);
+  assert.equal(plan.executed.length, 1);
+  assert.equal(plan.executed[0].action, 'add');
+  assert.ok(plan.deferred.every((a) => a.reason === 'chunking_version_upgrade'));
 });
 
 test('current-version permanently truncated or incomplete records do not cause a refresh loop', () => {
@@ -249,7 +273,7 @@ test('coverage exceptions stay visible and are not counted as successfully migra
     ['no-meta', rec('no-meta', { chunking_version: CHUNKING_VERSION, chunks: [{ text: 'x' }] })],
   ]);
   const progress = computeMigrationProgress({
-    records, migrationMaxPages: 300, cronIntervalHours: 4, now: new Date('2027-01-02T12:00:00Z'),
+    records, migrationMaxPages: 50, cronIntervalHours: 4, now: new Date('2027-01-02T12:00:00Z'),
   });
   assert.equal(progress.total_documents, 6);
   assert.equal(progress.migrated_documents, 1, 'only full covered current-version record counts as migrated');

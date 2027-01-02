@@ -153,7 +153,7 @@ test('live sync: old chunking version is detected and refreshed even when sitema
     assert.equal(second.report.status, 'success');
     assert.equal(second.report.plan.reasons['refresh:chunking_version_upgrade'], 1);
     assert.equal(second.report.migration.planned_upgrades, 1);
-    assert.equal(second.report.migration.batch_limit, 300);
+    assert.equal(second.report.migration.batch_limit, 50);
     assert.equal(second.report.migration_progress.total_documents, 1);
     assert.equal(second.report.migration_progress.migrated_documents, 1);
     assert.equal(second.report.migration_progress.remaining_legacy_documents, 0);

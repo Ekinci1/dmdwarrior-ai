@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2027-01-02T14:54:52.908Z",
+  "checkedAtUtc": "2027-01-02T14:54:26.524Z",
+  "scope": "Read-only Cloudflare limited test-rule validation from Hostinger production using real indexer User-Agent and HTTP client semantics; no manual sync/migration/snapshot/deploy",
+  "cloudflareContext": {
+    "blockingService": "Super Bot Fight Mode",
+    "rule": "manage definite bots",
+    "action": "Managed Challenge",
+    "limitedTestRuleId": "80dc25fd04e5481e98c030deaa5422ec",
+    "limitedRuleCovers": "only the 6 previously 403 articles"
+  },
+  "requestMethod": {
+    "environment": "Hostinger production server (SSH u574320886@147.93.48.34)",
+    "httpClient": "Node.js v24 global fetch (same undici fetch used by src/indexer/sources/http.js)",
+    "userAgent": "DMDWarrior-AI-feasibility/0.1 (+https://dmdwarrior.com; low-volume public content check)",
+    "accept": "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.1",
+    "redirect": "manual",
+    "timeoutMs": 25000,
+    "maxBytes": 4000000,
+    "requestsPerUrl": 1,
+    "concurrency": 1,
+    "delayBetweenRequestsMs": 2100
+  },
+  "summary": {
+    "urlsChecked": 6,
+    "http200Count": 6,
+    "realArticleHtmlCount": 6,
+    "challengePageCount": 0,
+    "cfMitigatedCount": 0,
+    "parsedOkCount": 6,
+    "allSixSuccessful": true
+  },
+  "results": [
+    {
+      "url": "https://dmdwarrior.com/ar/18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "cfRay": "a73a99139e8d7597-CDG",
+      "cfMitigated": null,
+      "cfCacheStatus": "HIT",
+      "server": "cloudflare",
+      "location": null,
+      "bytesRead": 402802,
+      "durationMs": 179,
+      "error": null,
+      "realArticleHtmlReceived": true,
+      "challengePageDetected": false,
+      "challengeMarkerStringPresent": true,
+      "challengeMarkerNote": "Body contained incidental \"challenge-platform\" script marker; no CF-Mitigated header, HTTP 200 full WordPress article HTML with parsed title/main content, no \"Just a moment\"/interactive challenge page.",
+      "contentParsed": {
+        "mainTextChars": 2108,
+        "cleanedChars": 2103,
+        "title": "╪¿╪º╪¡╪½┘ê┘å ┘è┘â╪¬╪┤┘ü┘ê┘å ╪┤┘ü╪▒╪⌐ ┘à┘â┘ê┘å╪⌐ ┘à┘å 18 ╪▒┘é┘à┘ï╪º (Wnt7a) ╪¬╪│┘à╪¡ ┘ä┘ä╪¿╪▒┘ê╪¬┘è┘å╪º╪¬ ╪¿╪º┘ä╪¬┘å┘é┘ä ┘ü┘è ╪¼┘à┘è╪╣ ╪ú┘å╪¡╪º╪í ╪º┘ä╪¼╪│┘à",
+        "parseOk": true,
+        "parseError": null
+      }
+    },
+    {
+      "url": "https://dmdwarrior.com/ar/3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "cfRay": "a73a99215dde7597-CDG",
+      "cfMitigated": null,
+      "cfCacheStatus": "HIT",
+      "server": "cloudflare",
+      "location": null,
+      "bytesRead": 404280,
+      "durationMs": 64,
+      "error": null,
+      "realArticleHtmlReceived": true,
+      "challengePageDetected": false,
+      "challengeMarkerStringPresent": true,
+      "challengeMarkerNote": "Body contained incidental \"challenge-platform\" script marker; no CF-Mitigated header, HTTP 200 full WordPress article HTML with parsed title/main content, no \"Just a moment\"/interactive challenge page.",
+      "contentParsed": {
+        "mainTextChars": 369,
+        "cleanedChars": 358,
+        "title": "3 ╪ú╪»┘ê┘è╪⌐ ╪¡╪╡┘ä╪¬ ╪╣┘ä┘ë ┘à┘ê╪º┘ü┘é╪⌐ ╪│╪▒┘è╪╣╪⌐ ┘à┘å ┘ä╪¼┘å╪⌐ FDA ┘ê╪▒╪º╪¼╪╣┘ç╪º ┘à┘â╪¬╪¿ ╪º┘ä┘à┘ü╪¬╪┤ ╪º┘ä╪╣╪º┘à ┘à┘à╪º ╪ú╪½╪º╪▒ ╪º┘ä┘à╪«╪º┘ê┘ü",
+        "parseOk": true,
+        "parseError": null
+      }
+    },
+    {
+      "url": "https://dmdwarrior.com/ar/a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "cfRay": "a73a992eebc87597-CDG",
+      "cfMitigated": null,
+      "cfCacheStatus": "HIT",
+      "server": "cloudflare",
+      "location": null,
+      "bytesRead": 404914,
+      "durationMs": 62,
+      "error": null,
+      "realArticleHtmlReceived": true,
+      "challengePageDetected": false,
+      "challengeMarkerStringPresent": true,
+      "challengeMarkerNote": "Body contained incidental \"challenge-platform\" script marker; no CF-Mitigated header, HTTP 200 full WordPress article HTML with parsed title/main content, no \"Just a moment\"/interactive challenge page.",
+      "contentParsed": {
+        "mainTextChars": 1534,
+        "cleanedChars": 1523,
+        "title": "┘é╪» ┘è┘â┘ê┘å \"┘à┘è┘å┘è ┘â╪▒┘è╪│╪¿╪▒\" ╪º┘ä╪¼╪»┘è╪» ╪ú┘â╪½╪▒ ┘å╪¼╪º╪¡┘ï╪º ┘ü┘è ╪¬╪╣╪»┘è┘ä ╪¼┘è┘å ╪º┘ä╪»┘è╪│╪¬╪▒┘ê┘ü┘è┘å",
+        "parseOk": true,
+        "parseError": null
+      }
+    },
+    {
+      "url": "https://dmdwarrior.com/ar/aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "cfRay": "a73a993c6adf7597-CDG",
+      "cfMitigated": null,
+      "cfCacheStatus": "HIT",
+      "server": "cloudflare",
+      "location": null,
+      "bytesRead": 419179,
+      "durationMs": 56,
+      "error": null,
+      "realArticleHtmlReceived": true,
+      "challengePageDetected": false,
+      "challengeMarkerStringPresent": true,
+      "challengeMarkerNote": "Body contained incidental \"challenge-platform\" script marker; no CF-Mitigated header, HTTP 200 full WordPress article HTML with parsed title/main content, no \"Just a moment\"/interactive challenge page.",
+      "contentParsed": {
+        "mainTextChars": 6620,
+        "cleanedChars": 6609,
+        "title": "╪¿╪╣╪» ┘ê┘ü╪º╪⌐ ┘à╪▒┘è╪╢ ╪½╪º┘å┘ì╪î ┘à╪¼╪¬┘à╪╣╪º╪¬ ┘à╪▒╪╢┘ë ╪╢┘à┘ê╪▒ ╪º┘ä╪╣╪╢┘ä╪º╪¬ ╪»┘ê╪┤┘è┘å ╪¬╪╖╪º┘ä╪¿ ╪¿╪Ñ╪¼╪º╪¿╪º╪¬ ╪¡┘ê┘ä ╪º┘ä╪╣┘ä╪º╪¼ ╪º┘ä╪¼┘è┘å┘è Elevidys",
+        "parseOk": true,
+        "parseError": null
+      }
+    },
+    {
+      "url": "https://dmdwarrior.com/ar/accredited-duchenne-centers-adc-global-program/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "cfRay": "a73a9949e9027597-CDG",
+      "cfMitigated": null,
+      "cfCacheStatus": "HIT",
+      "server": "cloudflare",
+      "location": null,
+      "bytesRead": 416136,
+      "durationMs": 63,
+      "error": null,
+      "realArticleHtmlReceived": true,
+      "challengePageDetected": false,
+      "challengeMarkerStringPresent": true,
+      "challengeMarkerNote": "Body contained incidental \"challenge-platform\" script marker; no CF-Mitigated header, HTTP 200 full WordPress article HTML with parsed title/main content, no \"Just a moment\"/interactive challenge page.",
+      "contentParsed": {
+        "mainTextChars": 3812,
+        "cleanedChars": 3801,
+        "title": "┘à╪▒╪º┘â╪▓ ╪»┘ê╪┤┘è┘å ╪º┘ä┘à╪╣╪¬┘à╪»╪⌐ (ADC) ┘ä┘à╪▒╪╢ ╪╢┘à┘ê╪▒ ╪º┘ä╪╣╪╢┘ä╪º╪¬ ╪»┘ê╪┤┘è┘å - DMD Warrior",
+        "parseOk": true,
+        "parseError": null
+      }
+    },
+    {
+      "url": "https://dmdwarrior.com/ar/agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "cfRay": "a73a99576bdf7597-CDG",
+      "cfMitigated": null,
+      "cfCacheStatus": "HIT",
+      "server": "cloudflare",
+      "location": null,
+      "bytesRead": 410657,
+      "durationMs": 60,
+      "error": null,
+      "realArticleHtmlReceived": true,
+      "challengePageDetected": false,
+      "challengeMarkerStringPresent": true,
+      "challengeMarkerNote": "Body contained incidental \"challenge-platform\" script marker; no CF-Mitigated header, HTTP 200 full WordPress article HTML with parsed title/main content, no \"Just a moment\"/interactive challenge page.",
+      "contentParsed": {
+        "mainTextChars": 2145,
+        "cleanedChars": 2134,
+        "title": "╪│┘è╪¬┘à ╪¿┘è╪╣ Agamree ┘ü┘è ╪º┘ä╪Ñ┘à╪º╪▒╪º╪¬ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ ╪º┘ä┘à╪¬╪¡╪»╪⌐ ┘ê╪º┘ä┘à┘à┘ä┘â╪⌐ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ ╪º┘ä╪│╪╣┘ê╪»┘è╪⌐ ┘ê╪º┘ä┘â┘ê┘è╪¬ ┘ê╪╣┘à╪º┘å ┘ê╪º┘ä╪¿╪¡╪▒┘è┘å ╪º╪╣╪¬╪¿╪º╪▒┘ï╪º ┘à┘å ╪╣╪º┘à 2026",
+        "parseOk": true,
+        "parseError": null
+      }
+    }
+  ],
+  "conclusion": "6/6 tested URLs returned HTTP 200 real article HTML from Hostinger production with the indexer User-Agent; CF-Mitigated was absent; all 6 parsed successfully. The only challenge-related token was an incidental \"challenge-platform\" string in otherwise full article HTML, not a challenge page. No CF-Ray 403 or challenge response observed. This validates only the 6 URLs covered by limited test rule 80dc25fd04e5481e98c030deaa5422ec; it does NOT prove migration across the remaining ~9,034 records and must not be reported as full migration resolution.",
+  "nextStep": "STOP per instruction; product owner decides whether to broaden Cloudflare rule scope for all dmdwarrior.com content GETs (Cloudflare changes only with explicit owner action/approval) and whether to resume hourly/4-hour migration. Do not declare migration complete from 6/6 test.",
+  "productionModified": false,
+  "manualSyncExecuted": false
+}

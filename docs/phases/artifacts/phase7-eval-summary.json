@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T10:47:33.133Z",
+  "generatedAt": "2027-01-02T16:43:46.989Z",
   "snapshot": {
     "active": "snapshots/phase9-relevance-local-v1",
     "index_version": "phase9-relevance-local-v1",
@@ -129,8 +129,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 53.92,
-        "p95": 202.26
+        "p50": 52.13,
+        "p95": 191.98
       },
       "excerpts": {
         "results_with_excerpt": 209,
@@ -408,8 +408,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 34.1,
-        "p95": 155.54
+        "p50": 32.12,
+        "p95": 153.77
       },
       "excerpts": {
         "results_with_excerpt": 0,
@@ -687,8 +687,8 @@
         "returned_ids_outside_index": 0
       },
       "latency_ms": {
-        "p50": 54.08,
-        "p95": 193.17
+        "p50": 53.13,
+        "p95": 206.92
       },
       "excerpts": {
         "results_with_excerpt": 209,

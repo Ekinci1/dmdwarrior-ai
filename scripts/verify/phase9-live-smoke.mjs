@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
 import { HREFLANG_BY_LOCALE, LOCALE_ROUTES, canonicalUrl, escapeHtml, getLocaleMessages } from '../../src/server/seo.js';
 import { headerNavItems, languageLinkLabel } from '../../web/ui/ui-core.js';
+import { loadActiveSnapshotExpectations } from './active-snapshot-expectations.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BASE = process.env.AI_BASE_URL || 'https://ai.dmdwarrior.com';
@@ -48,9 +49,17 @@ async function search(body, headers = {}) {
   return res;
 }
 
-const expectedIndexVersion = process.env.EXPECTED_INDEX_VERSION || null;
+const expectedSnapshot = await loadActiveSnapshotExpectations({ rootDir: ROOT });
 const health = await req('/health', { headers: { 'User-Agent': 'DMDWarriorAI-phase9-live-smoke/1.0 (+https://ai.dmdwarrior.com)' } });
-check('health:ok', health.http === 200 && health.json?.status === 'ok' && (!expectedIndexVersion || health.json?.index_version === expectedIndexVersion) && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.mode === 'hybrid' && health.json?.modelReady === true, health.json);
+check('health:ok',
+  health.http === 200
+  && health.json?.status === 'ok'
+  && health.json?.index_version === expectedSnapshot.index_version
+  && health.json?.documents === expectedSnapshot.documents
+  && health.json?.chunks === expectedSnapshot.chunks
+  && health.json?.mode === 'hybrid'
+  && health.json?.modelReady === true,
+  { health: health.json, expected: { index_version: expectedSnapshot.index_version, documents: expectedSnapshot.documents, chunks: expectedSnapshot.chunks } });
 
 const titles = new Set();
 const descriptions = new Set();
@@ -163,6 +172,7 @@ const latencies = checks.length ? [baseline.ms, filtered.ms, wrong.ms, dict.ms] 
 const report = {
   generatedAt: new Date().toISOString(),
   baseUrl: BASE,
+  expectedSnapshot,
   index_version: health.json?.index_version || null,
   summary: { checks: checks.length, passed: checks.length - failures.length, failed: failures.length, allPass: failures.length === 0 },
   checks,

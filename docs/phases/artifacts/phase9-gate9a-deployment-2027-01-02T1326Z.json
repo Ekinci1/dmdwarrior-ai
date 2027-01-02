@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2027-01-02T13:26:51.643Z",
+  "scope": "Gate 9A conditional deployment + post-deploy verification record",
+  "gate9aPassed": true,
+  "gate9aArtifact": "docs/phases/artifacts/phase9-gate9a-verification-2027-01-02T1322Z.json",
+  "baselineArtifact": "docs/phases/artifacts/phase9-gate9a-dynamic-baseline-2027-01-02T1322Z.json",
+  "backup": {
+    "path": "/home/u574320886/dmdwarrior-ai-runtime/local-data/backups/records-pre-fullcoverage-20270102T1322Z.tar.gz",
+    "sha256": "df8326e951748bac5fdffc14f5f1af6cb575cb472844b332d578b41d56b65cb7",
+    "sizeBytes": 13582960,
+    "sourceRecords": 9040,
+    "verifiedRecords": 9040,
+    "allChecksumsVerified": true
+  },
+  "commit": {
+    "sha": "186d71ad6f25ae6ace9c4efb1dd92d23b18410ee",
+    "message": "feat: complete Phase 9 full-coverage migration and search updates",
+    "pushedTo": "origin/main",
+    "pushVerified": true
+  },
+  "deployment": {
+    "hostingerVersion": "01a2d692-3624-7591-bfc5-f68bb173eb6a",
+    "deployLog": "2027-01-02_13-23-57_deploy.log",
+    "status": "completed",
+    "checkedOutCommit": "186d71ad6f25ae6ace9c4efb1dd92d23b18410ee",
+    "buildCommand": "npm run build",
+    "buildOk": true,
+    "currentSymlinkTarget": "/home/u574320886/domains/ai.dmdwarrior.com/hbuilds/versions/01a2d692-3624-7591-bfc5-f68bb173eb6a/nodejs",
+    "deployDurationNote": "Cloning 2.3s, npm install 13.2s, build 0.2s, publish 8.6s, restart 0.1s, deployment completed 23.8s; health ok after model init",
+    "previousRollbackVersion": "01a2d4e7-cc4f-76c0-9884-0407a1648d72",
+    "previousRollbackCommit": "4c99d2a",
+    "secondaryRollbackVersion": "01a2cd8a-4114-77fb-8321-6e9044355cd5",
+    "secondaryRollbackCommit": "25695ca"
+  },
+  "postDeployState": {
+    "health": {
+      "status": "ok",
+      "service": "dmdwarrior-ai",
+      "index_version": "live-20270101T081714Z",
+      "documents": 9040,
+      "chunks": 40785,
+      "mode": "hybrid",
+      "modelReady": true
+    },
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z",
+    "lastGoodVerifiedAtUtc": "2027-01-02T13:25:00.696Z",
+    "recordStoreJsonFiles": 9040,
+    "pending": 0,
+    "cronWrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "cronWrapperUnchanged": true,
+    "hourlyScheduleStillActiveOwnerEvidence": "17 * * * * command /bin/sh /home/u574320886/dmdwarrior-ai-runtime/phase9-cron.sh"
+  },
+  "smokeTests": {
+    "phase8": {
+      "checks": 67,
+      "passed": 66,
+      "failed": 1,
+      "failedCheck": "health",
+      "reason": "Smoke script hard-codes expected documents=9030/chunks=40736 from older phase4 snapshot; actual live health returns documents=9040/chunks=40785 matching active snapshot live-20270101T081714Z and status ok/modelReady true. All other 66 checks passed."
+    },
+    "phase9": {
+      "checks": 31,
+      "passed": 30,
+      "failed": 1,
+      "failedCheck": "health:ok",
+      "reason": "Same stale hard-coded expected documents=9030/chunks=40736; actual health document/chunk counts match active snapshot and all other 30 checks passed."
+    },
+    "criticalProductionFailure": false,
+    "note": "Only health count expectations are stale in verification scripts; no production endpoint, search, UI, localization or health status failure observed. Not modifying/pushing smoke scripts now to avoid a second deployment (single-flight guard deployed)."
+  },
+  "deploymentGuard": {
+    "status": "deployed",
+    "preventsSecondDeployment": true
+  },
+  "nextScheduledHourlyRunUtc": "2027-01-02T14:17:00Z",
+  "hourlyMigration": {
+    "batchLimit": 300,
+    "overallPageLimit": 300,
+    "deadlineMs": 300000,
+    "namePriority": "new/updated content first",
+    "expectedRuns": "~31 hourly runs (~31 hours / ~1.3 days planning ETA; actual recalculated from first 3 runs)",
+    "currentCronSchedule": "17 * * * *",
+    "originalScheduleToRestore": "17 */4 * * *"
+  },
+  "gate9Closure": "OPEN - pending hourly progressive migration completion, coverage/validation, and original 4-hour Cron restoration"
+}

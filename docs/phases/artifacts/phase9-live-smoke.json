@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-31T16:33:29.992Z",
+  "generatedAt": "2027-01-02T13:25:52.458Z",
   "baseUrl": "https://ai.dmdwarrior.com",
-  "index_version": "live-20261231T063806Z",
+  "index_version": "live-20270101T081714Z",
   "summary": {
-    "checks": 27,
-    "passed": 27,
-    "failed": 0,
-    "allPass": true
+    "checks": 31,
+    "passed": 30,
+    "failed": 1,
+    "allPass": false
   },
   "checks": [
     {
       "name": "health:ok",
-      "ok": true,
+      "ok": false,
       "detail": {
         "status": "ok",
         "service": "dmdwarrior-ai",
-        "index_version": "live-20261231T063806Z",
-        "documents": 9030,
-        "chunks": 40736,
+        "index_version": "live-20270101T081714Z",
+        "documents": 9040,
+        "chunks": 40785,
         "mode": "hybrid",
         "modelReady": true
       }
@@ -251,6 +251,33 @@
       }
     },
     {
+      "name": "analytics:landing-csp-exact-ga-origins",
+      "ok": true,
+      "detail": "default-src 'none'; script-src 'self' 'sha256-bNQKJPcTBwoz5nbCD6o7OkO25KW/A2O+Cn2u7e/gPaE=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none', upgrade-insecure-requests"
+    },
+    {
+      "name": "analytics:consent-eligibility-endpoint",
+      "ok": true,
+      "detail": {
+        "load": true,
+        "measurementId": "G-K8M49QXNXQ"
+      }
+    },
+    {
+      "name": "analytics:gpc-fail-closed",
+      "ok": true,
+      "detail": {
+        "load": false
+      }
+    },
+    {
+      "name": "analytics:client-asset-consent-gated",
+      "ok": true,
+      "detail": {
+        "bytes": 25005
+      }
+    },
+    {
       "name": "robots",
       "ok": true,
       "detail": "User-agent: *\nAllow: /\nSitemap: https://ai.dmdwarrior.com/sitemap.xml\n"
@@ -275,14 +302,14 @@
       "name": "locale:phase9-keys",
       "ok": true,
       "detail": {
-        "keys": 90
+        "keys": 96
       }
     },
     {
       "name": "ui:phase9-client-bundle",
       "ok": true,
       "detail": {
-        "bytes": 50732
+        "bytes": 51613
       }
     },
     {
@@ -353,13 +380,27 @@
       "detail": "https://dmdwarrior.com/clinical-trials/wve-n531-forward-53-phase-1b-2"
     }
   ],
-  "failures": [],
+  "failures": [
+    {
+      "name": "health:ok",
+      "ok": false,
+      "detail": {
+        "status": "ok",
+        "service": "dmdwarrior-ai",
+        "index_version": "live-20270101T081714Z",
+        "documents": 9040,
+        "chunks": 40785,
+        "mode": "hybrid",
+        "modelReady": true
+      }
+    }
+  ],
   "performance": {
     "sampleMs": [
-      116.7,
-      168.2,
-      99.7,
-      268.7
+      265.9,
+      193.3,
+      96.4,
+      617
     ],
     "note": "Low-volume read-only smoke; not a load test. Excerpt may be omitted when no safe verbatim sentence exists; UI falls back to description."
   }

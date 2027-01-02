@@ -1,0 +1,339 @@
+{
+  "generatedAt": "2027-01-02T15:04:33.220Z",
+  "excludedPreviousSixUrls": [
+    "https://dmdwarrior.com/ar/18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body/",
+    "https://dmdwarrior.com/ar/3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns/",
+    "https://dmdwarrior.com/ar/a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene/",
+    "https://dmdwarrior.com/ar/aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy/",
+    "https://dmdwarrior.com/ar/accredited-duchenne-centers-adc-global-program/",
+    "https://dmdwarrior.com/ar/agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026/"
+  ],
+  "excludedPreviousSixArticleSlugs": [
+    "18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body",
+    "3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns",
+    "a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene",
+    "aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy",
+    "accredited-duchenne-centers-adc-global-program",
+    "agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026"
+  ],
+  "byKind": {
+    "article": 20,
+    "dictionary": 10,
+    "clinical_trial": 10,
+    "tool_exon": 10
+  },
+  "byLocale": {
+    "en": 5,
+    "tr": 5,
+    "zh": 5,
+    "hi": 5,
+    "es": 5,
+    "fr": 5,
+    "de": 5,
+    "pt": 5,
+    "ru": 5,
+    "ar": 5
+  },
+  "selection": [
+    {
+      "locale": "en",
+      "kind": "article",
+      "document_id": "article:en:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "en",
+      "kind": "article",
+      "document_id": "article:en:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "en",
+      "kind": "dictionary",
+      "document_id": "dictionary:en:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/95-confidence-interval"
+    },
+    {
+      "locale": "en",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:en:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "en",
+      "kind": "tool_exon",
+      "document_id": "tool:en:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/exon-12-deletion"
+    },
+    {
+      "locale": "tr",
+      "kind": "article",
+      "document_id": "article:tr:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/tr/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "tr",
+      "kind": "article",
+      "document_id": "article:tr:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/tr/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "tr",
+      "kind": "dictionary",
+      "document_id": "dictionary:tr:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/tr/95-confidence-interval"
+    },
+    {
+      "locale": "tr",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:tr:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/tr/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "tr",
+      "kind": "tool_exon",
+      "document_id": "tool:tr:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/tr/exon-12-deletion"
+    },
+    {
+      "locale": "zh",
+      "kind": "article",
+      "document_id": "article:zh:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/zh/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "zh",
+      "kind": "article",
+      "document_id": "article:zh:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/zh/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "zh",
+      "kind": "dictionary",
+      "document_id": "dictionary:zh:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/zh/95-confidence-interval"
+    },
+    {
+      "locale": "zh",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:zh:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/zh/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "zh",
+      "kind": "tool_exon",
+      "document_id": "tool:zh:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/zh/exon-12-deletion"
+    },
+    {
+      "locale": "hi",
+      "kind": "article",
+      "document_id": "article:hi:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/hi/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "hi",
+      "kind": "article",
+      "document_id": "article:hi:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/hi/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "hi",
+      "kind": "dictionary",
+      "document_id": "dictionary:hi:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/hi/95-confidence-interval"
+    },
+    {
+      "locale": "hi",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:hi:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/hi/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "hi",
+      "kind": "tool_exon",
+      "document_id": "tool:hi:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/hi/exon-12-deletion"
+    },
+    {
+      "locale": "es",
+      "kind": "article",
+      "document_id": "article:es:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/es/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "es",
+      "kind": "article",
+      "document_id": "article:es:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/es/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "es",
+      "kind": "dictionary",
+      "document_id": "dictionary:es:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/es/95-confidence-interval"
+    },
+    {
+      "locale": "es",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:es:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/es/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "es",
+      "kind": "tool_exon",
+      "document_id": "tool:es:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/es/exon-12-deletion"
+    },
+    {
+      "locale": "fr",
+      "kind": "article",
+      "document_id": "article:fr:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/fr/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "fr",
+      "kind": "article",
+      "document_id": "article:fr:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/fr/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "fr",
+      "kind": "dictionary",
+      "document_id": "dictionary:fr:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/fr/95-confidence-interval"
+    },
+    {
+      "locale": "fr",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:fr:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/fr/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "fr",
+      "kind": "tool_exon",
+      "document_id": "tool:fr:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/fr/exon-12-deletion"
+    },
+    {
+      "locale": "de",
+      "kind": "article",
+      "document_id": "article:de:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/de/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "de",
+      "kind": "article",
+      "document_id": "article:de:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/de/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "de",
+      "kind": "dictionary",
+      "document_id": "dictionary:de:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/de/95-confidence-interval"
+    },
+    {
+      "locale": "de",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:de:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/de/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "de",
+      "kind": "tool_exon",
+      "document_id": "tool:de:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/de/exon-12-deletion"
+    },
+    {
+      "locale": "pt",
+      "kind": "article",
+      "document_id": "article:pt:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/pt/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "pt",
+      "kind": "article",
+      "document_id": "article:pt:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/pt/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "pt",
+      "kind": "dictionary",
+      "document_id": "dictionary:pt:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/pt/95-confidence-interval"
+    },
+    {
+      "locale": "pt",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:pt:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/pt/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "pt",
+      "kind": "tool_exon",
+      "document_id": "tool:pt:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/pt/exon-12-deletion"
+    },
+    {
+      "locale": "ru",
+      "kind": "article",
+      "document_id": "article:ru:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/ru/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "ru",
+      "kind": "article",
+      "document_id": "article:ru:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/ru/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "ru",
+      "kind": "dictionary",
+      "document_id": "dictionary:ru:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/ru/95-confidence-interval"
+    },
+    {
+      "locale": "ru",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:ru:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/ru/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "ru",
+      "kind": "tool_exon",
+      "document_id": "tool:ru:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/ru/exon-12-deletion"
+    },
+    {
+      "locale": "ar",
+      "kind": "article",
+      "document_id": "article:ar:agamree-vamorolone-five-year-data",
+      "url": "https://dmdwarrior.com/ar/agamree-vamorolone-five-year-data/"
+    },
+    {
+      "locale": "ar",
+      "kind": "article",
+      "document_id": "article:ar:agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic",
+      "url": "https://dmdwarrior.com/ar/agamree-vamorolone-has-been-approved-in-switzerland-by-swissmedic/"
+    },
+    {
+      "locale": "ar",
+      "kind": "dictionary",
+      "document_id": "dictionary:ar:95-confidence-interval",
+      "url": "https://dmdwarrior.com/duchenne-dictionary/ar/95-confidence-interval"
+    },
+    {
+      "locale": "ar",
+      "kind": "clinical_trial",
+      "document_id": "clinical_trial:ar:affinity-beyond-anti-aav8-antibody-study",
+      "url": "https://dmdwarrior.com/clinical-trials/ar/affinity-beyond-anti-aav8-antibody-study"
+    },
+    {
+      "locale": "ar",
+      "kind": "tool_exon",
+      "document_id": "tool:ar:exon-12-deletion",
+      "url": "https://dmdwarrior.com/duchenne-exon-deletion-tool/ar/exon-12-deletion"
+    }
+  ]
+}

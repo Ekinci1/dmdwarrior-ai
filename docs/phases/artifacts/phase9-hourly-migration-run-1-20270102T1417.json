@@ -1,0 +1,340 @@
+{
+  "generatedAt": "2027-01-02T14:25:53.829Z",
+  "checkedAtUtc": "2027-01-02T14:25:07Z",
+  "scope": "Gate 9 hourly progressive migration run 1 monitoring (14:17 UTC scheduled run; read-only SSH)",
+  "runUtc": "2027-01-02T14:17:00Z",
+  "status": "CRITICAL_STOP_REPEATED_HTTP_403_MIGRATION_HALTED",
+  "job": {
+    "jobId": "sync-2027-01-02T14-17-02-540Z-251x",
+    "trigger": "cron",
+    "mode": "incremental",
+    "startedAt": "2027-01-02T14:17:02.540Z",
+    "finishedAt": "2027-01-02T14:17:13.518Z",
+    "durationMs": 10978,
+    "status": "failed",
+    "errorClass": "migration_halted_repeated_blocked",
+    "deadline": {
+      "max_duration_ms": 300000,
+      "exceeded": false,
+      "exceeded_phase": null
+    },
+    "lock": {
+      "acquired": true,
+      "path": "/home/u574320886/dmdwarrior-ai-runtime/local-data/content/sync.lock"
+    },
+    "plan": {
+      "totalInventory": 9040,
+      "totalRecords": 9040,
+      "add": 0,
+      "refresh": 9040,
+      "skip": 0,
+      "verify_removed": 0,
+      "deferred": 8740,
+      "migration_batch_limit": 300,
+      "migration_batch_deferred": 8740,
+      "reasons": {
+        "refresh:chunking_version_upgrade": 9040
+      }
+    },
+    "migration": {
+      "chunking_version": "adaptive-full-v1",
+      "planned_upgrades": 9040,
+      "executed_upgrades_planned": 300,
+      "batch_limit": 300,
+      "batch_deferred_upgrades": 8740,
+      "deferred_upgrades": 8740,
+      "upgraded_records": 0,
+      "remaining_legacy_records": 9040
+    },
+    "migrationProgress": {
+      "chunking_version": "adaptive-full-v1",
+      "total_documents": 9040,
+      "migrated_documents": 0,
+      "remaining_legacy_documents": 9040,
+      "unresolved_documents": 9040,
+      "migration_percentage": 0,
+      "total_chunks": 40785,
+      "fully_covered_documents": 0,
+      "coverage_exception_documents": 0,
+      "coverage_exceptions": [],
+      "truncated_documents": 0,
+      "failed_documents": 6,
+      "coverage_percentage": 0,
+      "coverage_percentage_current_documents": null,
+      "blocking_coverage_exceptions": 0,
+      "coverage_gate_ready": false,
+      "migration_batch_limit": 300,
+      "cron_interval_hours": 4,
+      "estimated_remaining_runs": 31,
+      "estimated_completion_date": "2027-01-07T18:17:13.516Z",
+      "new_content_written_documents": 0,
+      "new_content_chunking_current": true
+    },
+    "migrationHalted": {
+      "reason": "repeated_blocked_fetches",
+      "failed_blocked": 6
+    },
+    "batch": {
+      "max_pages": 300,
+      "processed": 6,
+      "deferred": 8740,
+      "duration_limit_reached": false
+    },
+    "counters": {
+      "added": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "kept": 0,
+      "failed": 6,
+      "failed_transient": 0,
+      "failed_blocked": 6,
+      "fetched": 6,
+      "skipped_unchanged": 0
+    },
+    "failures": [
+      {
+        "document_id": "article:ar:18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body",
+        "url": "https://dmdwarrior.com/ar/18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body/",
+        "action": "refresh",
+        "outcome": "blocked",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "document_id": "article:ar:3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns",
+        "url": "https://dmdwarrior.com/ar/3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns/",
+        "action": "refresh",
+        "outcome": "blocked",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "document_id": "article:ar:a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene",
+        "url": "https://dmdwarrior.com/ar/a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene/",
+        "action": "refresh",
+        "outcome": "blocked",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "document_id": "article:ar:aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy",
+        "url": "https://dmdwarrior.com/ar/aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy/",
+        "action": "refresh",
+        "outcome": "blocked",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "document_id": "article:ar:accredited-duchenne-centers-adc-global-program",
+        "url": "https://dmdwarrior.com/ar/accredited-duchenne-centers-adc-global-program/",
+        "action": "refresh",
+        "outcome": "blocked",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "document_id": "article:ar:agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026",
+        "url": "https://dmdwarrior.com/ar/agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026/",
+        "action": "refresh",
+        "outcome": "blocked",
+        "status": 403,
+        "error": "HTTP 403"
+      }
+    ],
+    "warnings": [
+      {
+        "type": "migration_halted_repeated_blocked_fetches",
+        "failed_blocked": 5,
+        "last_document_id": "article:ar:accredited-duchenne-centers-adc-global-program"
+      },
+      {
+        "type": "migration_halted_repeated_blocked_fetches",
+        "failed_blocked": 6,
+        "last_document_id": "article:ar:agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026"
+      }
+    ],
+    "pending": {
+      "before": {
+        "addIds": [],
+        "updateIds": [],
+        "removeIds": [],
+        "orphanActiveIds": [],
+        "add": 0,
+        "update": 0,
+        "remove": 0,
+        "orphanActive": 0,
+        "total": 0
+      },
+      "after": {
+        "addIds": [],
+        "updateIds": [],
+        "removeIds": [],
+        "orphanActiveIds": [],
+        "add": 0,
+        "update": 0,
+        "remove": 0,
+        "orphanActive": 0,
+        "total": 0
+      }
+    },
+    "snapshot": {
+      "needed": false,
+      "built": false,
+      "version": null,
+      "previous": "live-20270101T081714Z",
+      "validation": null,
+      "activated": false,
+      "embedded_chunks": 0,
+      "reused_chunks": 0,
+      "documents": 0,
+      "chunks": 0,
+      "metrics": null
+    },
+    "resources": {
+      "scope": "sync process only (server CPU/RAM via hPanel)",
+      "rss_start_mb": 87.9,
+      "rss_peak_mb": 501.4,
+      "rss_end_mb": 501.4,
+      "heap_used_mb": 270.1,
+      "cpu_user_ms": 4813.1,
+      "cpu_system_ms": 3021.5
+    },
+    "notes": [
+      "Migration halted safely after repeated blocked page fetches; durable records and pending state are retained and the active snapshot is unchanged."
+    ]
+  },
+  "observedProductionState": {
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z",
+    "lastGoodVerifiedAtUtc": "2027-01-02T14:20:26.058Z",
+    "recordStoreJsonFiles": 9040,
+    "pending": 0,
+    "snapshotCount": 5,
+    "snapshots": [
+      "live-20270101T081714Z",
+      "live-20261231T063806Z",
+      "live-20261230T183009Z",
+      "phase4-full-v1",
+      "phase3-full-v1"
+    ],
+    "health": {
+      "status": "ok",
+      "index_version": "live-20270101T081714Z",
+      "documents": 9040,
+      "chunks": 40785,
+      "mode": "hybrid",
+      "modelReady": true
+    },
+    "wrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "deployVersion": "01a2d692-3624-7591-bfc5-f68bb173eb6a",
+    "deployCommit": "186d71a",
+    "diskUsageMb": {
+      "localData": 845,
+      "modelCache": 134
+    },
+    "filesystem": {
+      "availKb": 9525032364,
+      "freeInodes": 386831266,
+      "note": "shared filesystem df; account quota owner evidence 250 GB / 241.21 GB available"
+    },
+    "noManualSync": true,
+    "noDuplicateOverlap": true
+  },
+  "metrics": {
+    "plannedUpgrades": 9040,
+    "fetched": 6,
+    "processed": 6,
+    "upgraded": 0,
+    "batchLimit": 300,
+    "deferred": 8740,
+    "deadlineExceeded": false,
+    "pendingBefore": 0,
+    "pendingAfter": 0,
+    "snapshotBuilt": false,
+    "snapshotValidated": false,
+    "snapshotActivated": false,
+    "embeddedChunks": 0,
+    "reusedChunks": 0,
+    "embeddingDurationMs": null,
+    "snapshotBuildDurationMs": null,
+    "totalDurationMs": 10978,
+    "cpuUserMs": 4813.1,
+    "cpuSystemMs": 3021.5,
+    "rssPeakMb": 501.4,
+    "http403Count": 6,
+    "http429Count": 0,
+    "duplicateOverlap": false,
+    "lockAcquired": true,
+    "migrationProgress": {
+      "totalDocuments": 9040,
+      "migratedDocuments": 0,
+      "remainingLegacyDocuments": 9040,
+      "migrationPercentage": 0,
+      "coveragePercentage": 0,
+      "fullyCoveredDocuments": 0,
+      "truncatedDocuments": 0,
+      "failedDocuments": 6,
+      "unresolvedDocuments": 9040,
+      "coverageExceptionDocuments": 0,
+      "blockingCoverageExceptions": 0,
+      "coverageGateReady": false,
+      "totalChunks": 40785,
+      "estimatedRemainingRuns": 31,
+      "estimatedCompletionDate": "2027-01-07T18:17:13.516Z",
+      "newContentWrittenDocuments": 0,
+      "newContentChunkingCurrent": true,
+      "etaNote": "Report estimate uses cron_interval_hours=4 (wrapper unchanged); actual hourly execution is currently blocked by repeated HTTP 403 and upgraded 0 docs, so throughput-based ETA cannot be projected until 403 resolution; nominal hourly ~31 runs/~31h if unblocked."
+    },
+    "blockedUrls": [
+      {
+        "documentId": "article:ar:18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body",
+        "url": "https://dmdwarrior.com/ar/18-digit-code-wnt7a-that-allows-proteins-to-hitch-a-ride-around-the-body/",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "documentId": "article:ar:3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns",
+        "url": "https://dmdwarrior.com/ar/3-drugs-receiving-accelerated-approval-from-the-fda-and-reviewed-by-the-office-of-inspector-general-raised-concerns/",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "documentId": "article:ar:a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene",
+        "url": "https://dmdwarrior.com/ar/a-novel-mini-crispr-could-be-more-successful-at-editing-the-dystrophin-gene/",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "documentId": "article:ar:aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy",
+        "url": "https://dmdwarrior.com/ar/aan-report-reviews-the-state-of-evidence-on-elevidys-gene-therapy-cure-for-duchenne-muscular-dystrophy/",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "documentId": "article:ar:accredited-duchenne-centers-adc-global-program",
+        "url": "https://dmdwarrior.com/ar/accredited-duchenne-centers-adc-global-program/",
+        "status": 403,
+        "error": "HTTP 403"
+      },
+      {
+        "documentId": "article:ar:agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026",
+        "url": "https://dmdwarrior.com/ar/agamree-to-be-sold-in-united-arab-emirates-saudi-arabia-kuwait-oman-and-bahrain-starting-in-2026/",
+        "status": 403,
+        "error": "HTTP 403"
+      }
+    ]
+  },
+  "criticalConditionsTriggered": [
+    "repeated_http_403",
+    "migration_halted_repeated_blocked"
+  ],
+  "dataSafety": "Migration halted safely after repeated blocked fetches; durable records and pending state retained; ACTIVE and LAST_GOOD unchanged; no snapshot built or activated; no data loss.",
+  "recommendedOwnerActions": [
+    "Treat repeated HTTP 403 as critical stop condition: pause/restore original 17 */4 * * * Cron schedule via Hostinger hPanel until 403 root cause resolved (agent has no hPanel/Cloudflare access; do not modify Cloudflare settings).",
+    "Investigate Cloudflare WAF/bot/security events for Hostinger source IP and crawler User-Agent on dmdwarrior.com page GETs (including /ar/ content pages). Existing owner-created SBFM rule covers sitemap endpoints only, not content pages.",
+    "After 403 is resolved via settings owned by product owner, verify a single scheduled hourly migration run (or controlled validation) upgrades records without blocked fetches, then restore temporary hourly schedule only if approved; keep batch 300, deadline 300000ms, 0 USD, safety guards."
+  ],
+  "productionModified": false,
+  "manualSyncExecuted": false
+}

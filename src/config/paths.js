@@ -28,6 +28,7 @@ export function resolveContentPaths(dataDir) {
     recordsDir: path.join(root, 'content', 'records'),
     checkpointPath: path.join(root, 'content', 'checkpoint.json'),
     pendingPath: path.join(root, 'content', 'pending.json'),
+    embeddingCacheDir: path.join(root, 'content', 'embedding-cache'),
     syncLockPath: path.join(root, 'content', 'sync.lock'),
     inventoryDir: path.join(root, 'inventory'),
     inventoryPath: path.join(root, 'inventory', 'inventory.json'),

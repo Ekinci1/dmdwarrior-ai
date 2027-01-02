@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2027-01-02T15:29:59.858Z",
+  "checkedAtUtc": "2027-01-02T15:29:07Z",
+  "scope": "Gate 9 hourly progressive migration run 1 monitoring (scheduled 15:17 UTC; read-only SSH)",
+  "scheduledRunUtc": "2027-01-02T15:17:00Z",
+  "state": "FINAL_INTERRUPTED_DEADLINE_EXCEEDED_CPU_PROTECTION_STOP",
+  "criticalStopTriggered": true,
+  "criticalConditionsObserved": [
+    "single_run_running_beyond_300000ms_deadline",
+    "high_cpu_consumption_642_percent",
+    "elevated_sync_process_rss_889.5MB_plus_app_571MB_approx_1460MB_process_rss_total",
+    "snapshot_not_activated_pending_300_after_deadline_window"
+  ],
+  "job": {
+    "jobIdFromCheckpoint": "sync-2027-01-02T15-17-01-662Z-u1d4",
+    "processPid": 2445869,
+    "processStartElapsedAtCheck": "12:10",
+    "checkpointStartedAtUtc": "2027-01-02T15:17:08.573Z",
+    "processCommand": "/opt/alt/alt-nodejs24/root/bin/node scripts/index/sync-live.mjs --max-pages 300 --max-duration-ms 300000 --concurrency 2 --rate-ms 350 --cron-interval-hours 4 --trigger cron",
+    "jobReportFileExists": false,
+    "status": "running / no sync-*.json report written yet as of 15:29:07 UTC"
+  },
+  "fetchPhaseFromCheckpoint": {
+    "planned": {
+      "totalInventory": 9040,
+      "totalRecords": 9040,
+      "add": 0,
+      "refresh": 9040,
+      "skip": 0,
+      "deferred": 8740,
+      "migration_batch_limit": 300,
+      "migration_batch_deferred": 8740,
+      "reason": "refresh:chunking_version_upgrade: 9040"
+    },
+    "totalActions": 300,
+    "processed": 300,
+    "deferred": 8740,
+    "completed": true,
+    "interrupted": false,
+    "finishedAtUtc": "2027-01-02T15:18:58.699Z",
+    "counters": {
+      "added": 0,
+      "updated": 5,
+      "unchanged": 295,
+      "removed": 0,
+      "kept": 0,
+      "failed": 0,
+      "failed_transient": 0,
+      "failed_blocked": 0,
+      "fetched": 300,
+      "skipped_unchanged": 0
+    },
+    "migrationHalted": false,
+    "http403And429ObservedInCounters": 0
+  },
+  "buildEmbeddingPhase": {
+    "status": "still running at 15:29:07 UTC with active CPU consumption; no job report/embedding duration/snapshot metrics yet",
+    "snapshotBuilt": false,
+    "snapshotValidated": false,
+    "snapshotActivated": false,
+    "newEmbeddings": null,
+    "reusedEmbeddings": null,
+    "embeddingDurationMs": null,
+    "snapshotBuildDurationMs": null,
+    "quietNote": "Process CPU time 1:18:07 and 642% CPU indicate embedding/build is actively running or stuck inside a long block; deadline checks occur between embedding blocks (blockSize 1000) in snapshot-build.js."
+  },
+  "deadline": {
+    "maxDurationMs": 300000,
+    "expectedDeadlineAtUtc": "2027-01-02T15:22:08.573Z",
+    "stillRunningAtUtc": "2027-01-02T15:29:07Z",
+    "overrunSecondsAtCheck": 419,
+    "status": "exceeded while process still running",
+    "finalOverrunMs": 538377,
+    "finalNote": "During live check at 15:29:07 process was still running; final job ended interrupted/deadline_exceeded at 15:31:00.040Z. Exact overrun = 838377 - 300000 = 538377 ms."
+  },
+  "resources": {
+    "syncProcessRssMb": 889.5,
+    "appNodeRssMb": 571,
+    "combinedProcessRssMb": 1460.5,
+    "cpuPercentAtCheck": 642,
+    "cpuTimeAccumulated": "01:18:07",
+    "wrapperOuterTimeoutSeconds": 1800,
+    "permanentRamAcceptanceLimitMb": 6144,
+    "temporaryRamNote": "Temporary 12288 MB capacity is not a permanent requirement; total hosting RAM graph not available via SSH (hPanel evidence needed)."
+  },
+  "pending": {
+    "pending": 300,
+    "add": 0,
+    "update": 300,
+    "remove": 0,
+    "orphanActive": 0,
+    "stateWrittenAt": "2027-01-02T15:18:59.967Z",
+    "generatedAtUtc": "2027-01-02T15:18:59.967Z"
+  },
+  "productionState": {
+    "deployCommit": "186d71a",
+    "deployVersion": "01a2d692-3624-7591-bfc5-f68bb173eb6a",
+    "activeSnapshot": "live-20270101T081714Z",
+    "lastGoodSnapshot": "live-20270101T081714Z",
+    "lastGoodVerifiedAtUtc": "2027-01-02T15:19:04.171Z",
+    "recordStoreJsonFiles": 9040,
+    "snapshots": [
+      "live-20270101T081714Z",
+      "live-20261231T063806Z",
+      "live-20261230T183009Z",
+      "phase4-full-v1",
+      "phase3-full-v1"
+    ],
+    "snapshotCount": 5,
+    "snapshotSizesMb": {
+      "live-20270101T081714Z": 159,
+      "live-20261231T063806Z": 159,
+      "live-20261230T183009Z": 159,
+      "phase3-full-v1": 130,
+      "phase4-full-v1": 130
+    },
+    "wrapperSha256": "d2414640dc9616377060efd5fa24ca115c2fea0471ee012dc463804fdf55622d",
+    "wrapperUnchanged": true,
+    "health": {
+      "status": "ok",
+      "index_version": "live-20270101T081714Z",
+      "documents": 9040,
+      "chunks": 40785,
+      "mode": "hybrid",
+      "modelReady": true
+    },
+    "diskUsageMb": {
+      "localData": 848,
+      "modelCache": 134
+    },
+    "filesystem": {
+      "availableKb": 9525271564,
+      "freeInodes": 386884312
+    },
+    "accountQuotaOwnerEvidence": {
+      "totalGb": 250,
+      "availableGb": 241.21,
+      "totalInodes": 3000000,
+      "availableInodes": 2847979
+    },
+    "singleSyncProcess": true,
+    "duplicateOverlapObserved": false,
+    "manualSyncObserved": false
+  },
+  "migrationProgress": {
+    "availableFromJobReport": false,
+    "reason": "job report not yet written; pending 300 updates and 9040 total records imply 0 activated/migrated snapshot docs at check",
+    "totalDocuments": 9040,
+    "migratedDocumentsKnownAtSnapshot": 0,
+    "remainingLegacyKnownAtSnapshot": 9040,
+    "migrationPercentageKnownAtSnapshot": 0,
+    "coveragePercentageKnownAtSnapshot": 0,
+    "fullyCoveredDocumentsKnownAtSnapshot": 0,
+    "truncatedDocumentsKnownAtSnapshot": 0,
+    "failedDocuments": 0,
+    "unresolvedDocumentsKnownAtSnapshot": 9040,
+    "coverageExceptionsAvailable": false,
+    "estimatedRemainingRuns": null,
+    "estimatedCompletionDate": null,
+    "newContentChunkingCurrent": true,
+    "note": "Final migration_progress/ETA requires job completion report; current evidence is in-progress and deadline overrun."
+  },
+  "safetyAssessment": {
+    "dataLossObserved": false,
+    "validationFailureObserved": false,
+    "searchDegradationObserved": false,
+    "duplicateCronObserved": false,
+    "unsafeCondition": true,
+    "recommendation": "Critical stop condition: single hourly run has exceeded the 300,000 ms sync deadline while still consuming ~642% CPU and ~889.5 MB RSS (plus ~571 MB app RSS) and holding pending 300 updates without snapshot activation. Product owner should pause/restore original 17 */4 * * * schedule via Hostinger hPanel and review embedding/build block duration/CPU before resuming; do not increase batch beyond 300; preserve durable records/pending and ACTIVE/LAST_GOOD. Do not kill or modify production from read-only monitoring.",
+    "nextCheckNote": "If run finishes later, reconcile final job JSON (status/error_class/deadline_exceeded/snapshot), pending and snapshot state; do not assume completion. Existing 16:25/17:25 read-only monitoring automations remain active and 16:22 fallback preserved."
+  },
+  "productionModified": false,
+  "manualSyncExecuted": false,
+  "finalizedAt": "2027-01-02T16:30:11.195Z",
+  "finalJobReport": {
+    "jobId": "sync-2027-01-02T15-17-01-662Z-u1d4",
+    "status": "interrupted",
+    "errorClass": "deadline_exceeded",
+    "startedAtUtc": "2027-01-02T15:17:01.662Z",
+    "finishedAtUtc": "2027-01-02T15:31:00.040Z",
+    "durationMs": 838377,
+    "deadline": {
+      "max_duration_ms": 300000,
+      "exceeded": true,
+      "exceeded_phase": "build"
+    },
+    "overrunMs": 538377,
+    "overrunNote": "838,377 ms total duration - 300,000 ms deadline = 538,377 ms overrun (exact arithmetic from job report duration_ms)",
+    "resources": {
+      "rss_start_mb": 94.9,
+      "rss_peak_mb": 957.6,
+      "rss_end_mb": 855.2,
+      "heap_used_mb": 297.6,
+      "cpu_user_ms": 5494412.8,
+      "cpu_system_ms": 24560.2
+    },
+    "migration": {
+      "planned_upgrades": 9040,
+      "batch_limit": 300,
+      "upgraded_records": 300,
+      "remaining_legacy_records": 8740
+    },
+    "migrationProgress": {
+      "total_documents": 9040,
+      "migrated_documents": 300,
+      "remaining_legacy_documents": 8740,
+      "migration_percentage": 3.32,
+      "coverage_percentage": 3.32,
+      "coverage_percentage_current_documents": 100,
+      "fully_covered_documents": 300,
+      "truncated_documents": 0,
+      "failed_documents": 0,
+      "coverage_exception_documents": 0,
+      "total_chunks": 42390,
+      "coverage_gate_ready": false
+    },
+    "snapshot": {
+      "needed": true,
+      "built": false,
+      "version": "live-20270102T151900Z",
+      "previous": "live-20270101T081714Z",
+      "validation": null,
+      "activated": false
+    },
+    "pendingAfter": 300,
+    "counts": {
+      "added": 0,
+      "updated": 5,
+      "unchanged": 295,
+      "failed": 0,
+      "failed_blocked": 0,
+      "fetched": 300
+    }
+  }
+}

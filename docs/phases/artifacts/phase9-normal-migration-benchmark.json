@@ -1,0 +1,553 @@
+{
+  "generatedAt": "2027-01-02T16:38:08.822Z",
+  "scope": "Local normal migration benchmark with production snapshot/record copies and local raw HTML cache fixtures; no production access/load test",
+  "approvedStartConfig": {
+    "maxPages": 50,
+    "migrationMaxPages": 50,
+    "concurrency": 1,
+    "embeddingConcurrency": 1,
+    "rateMs": 500,
+    "embeddingBatchSize": 8,
+    "deadlineMs": 300000,
+    "embeddingBudget": {
+      "maxDocuments": 50,
+      "maxChunks": 600,
+      "maxTokens": 75000,
+      "maxDurationMs": 120000
+    }
+  },
+  "scenarios": {
+    "50_legacy_refresh": {
+      "scenario": "50-legacy",
+      "batch_documents": 50,
+      "embedding_budget": {
+        "maxDocuments": 50,
+        "maxChunks": 600,
+        "maxTokens": 75000,
+        "maxDurationMs": 180000
+      },
+      "status": "success",
+      "error_class": null,
+      "wall_ms": 63709,
+      "cpu_user_ms": 11015,
+      "cpu_system_ms": 7406,
+      "avg_cpu_percent": 28.9,
+      "peak_rss_mb": 716.2,
+      "plan": {
+        "add": 0,
+        "refresh": 9040,
+        "skip": 0,
+        "deferred": 8990,
+        "reasons": {
+          "refresh:chunking_version_upgrade": 9040
+        },
+        "migration_batch_limit": 50
+      },
+      "counters": {
+        "added": 0,
+        "updated": 0,
+        "unchanged": 50,
+        "removed": 0,
+        "kept": 0,
+        "failed": 0,
+        "failed_transient": 0,
+        "failed_blocked": 0,
+        "fetched": 50,
+        "skipped_unchanged": 0
+      },
+      "migration": {
+        "chunking_version": "adaptive-full-v1",
+        "planned_upgrades": 9040,
+        "executed_upgrades_planned": 50,
+        "batch_limit": 50,
+        "batch_deferred_upgrades": 8990,
+        "deferred_upgrades": 8990,
+        "upgraded_records": 50,
+        "remaining_legacy_records": 8990
+      },
+      "migration_progress": {
+        "migrated": 50,
+        "remaining_legacy": 8990,
+        "migration_percentage": 0.55,
+        "total_chunks": 41053,
+        "estimated_remaining_runs": 180,
+        "estimated_completion_date": "2027-02-01T16:31:11.490Z",
+        "coverage_gate_ready": false
+      },
+      "snapshot": {
+        "built": true,
+        "activated": true,
+        "version": "live-20270102T163021Z",
+        "bytes": 167417293,
+        "mb": 159.66,
+        "documents": 9040,
+        "chunks": 41053,
+        "embedded_chunks": 312,
+        "reused_chunks": 40741,
+        "cache_reused_chunks": 0,
+        "active_snapshot_reused_chunks": 40741,
+        "metrics": {
+          "embedding_ms": 31853,
+          "lexical_build_ms": 8789,
+          "total_build_ms": 46484
+        },
+        "validation": {
+          "ok": true,
+          "checks": 26,
+          "passed": 26
+        }
+      },
+      "pending_before": 0,
+      "pending_after": 0,
+      "embedding_progress": {
+        "newly_embedded_chunks": 312,
+        "cache_reused_chunks": 0,
+        "remaining_embedding_chunks": 0,
+        "processed_document_count": 49,
+        "pending_before": 0,
+        "pending_after": 0,
+        "snapshot_activated": true,
+        "budget_exhausted": false,
+        "expected_progress": false
+      },
+      "expected_progress": false,
+      "new_content_present": null,
+      "notes": [
+        "Candidate snapshot validated and activated atomically; running runtime will update LAST_GOOD after loading it."
+      ]
+    },
+    "new_content_plus_legacy": {
+      "scenario": "new-content-legacy",
+      "batch_documents": 50,
+      "embedding_budget": {
+        "maxDocuments": 50,
+        "maxChunks": 600,
+        "maxTokens": 75000,
+        "maxDurationMs": 180000
+      },
+      "status": "success",
+      "error_class": null,
+      "wall_ms": 64477,
+      "cpu_user_ms": 11360,
+      "cpu_system_ms": 6610,
+      "avg_cpu_percent": 27.9,
+      "peak_rss_mb": 858.4,
+      "plan": {
+        "add": 1,
+        "refresh": 9040,
+        "skip": 0,
+        "deferred": 8991,
+        "reasons": {
+          "refresh:chunking_version_upgrade": 9040,
+          "add:new": 1
+        },
+        "migration_batch_limit": 50
+      },
+      "counters": {
+        "added": 1,
+        "updated": 0,
+        "unchanged": 49,
+        "removed": 0,
+        "kept": 0,
+        "failed": 0,
+        "failed_transient": 0,
+        "failed_blocked": 0,
+        "fetched": 50,
+        "skipped_unchanged": 0
+      },
+      "migration": {
+        "chunking_version": "adaptive-full-v1",
+        "planned_upgrades": 9040,
+        "executed_upgrades_planned": 50,
+        "batch_limit": 50,
+        "batch_deferred_upgrades": 8990,
+        "deferred_upgrades": 8991,
+        "upgraded_records": 49,
+        "remaining_legacy_records": 8991
+      },
+      "migration_progress": {
+        "migrated": 50,
+        "remaining_legacy": 8991,
+        "migration_percentage": 0.55,
+        "total_chunks": 41054,
+        "estimated_remaining_runs": 180,
+        "estimated_completion_date": "2027-02-01T16:32:28.143Z",
+        "coverage_gate_ready": false
+      },
+      "snapshot": {
+        "built": true,
+        "activated": true,
+        "version": "live-20270102T163136Z",
+        "bytes": 167421106,
+        "mb": 159.67,
+        "documents": 9041,
+        "chunks": 41054,
+        "embedded_chunks": 312,
+        "reused_chunks": 40742,
+        "cache_reused_chunks": 0,
+        "active_snapshot_reused_chunks": 40742,
+        "metrics": {
+          "embedding_ms": 33435,
+          "lexical_build_ms": 8755,
+          "total_build_ms": 47855
+        },
+        "validation": {
+          "ok": true,
+          "checks": 26,
+          "passed": 26
+        }
+      },
+      "pending_before": 0,
+      "pending_after": 0,
+      "embedding_progress": {
+        "newly_embedded_chunks": 312,
+        "cache_reused_chunks": 0,
+        "remaining_embedding_chunks": 0,
+        "processed_document_count": 49,
+        "pending_before": 0,
+        "pending_after": 0,
+        "snapshot_activated": true,
+        "budget_exhausted": false,
+        "expected_progress": false
+      },
+      "expected_progress": false,
+      "new_content_present": true,
+      "notes": [
+        "Candidate snapshot validated and activated atomically; running runtime will update LAST_GOOD after loading it."
+      ]
+    },
+    "75_legacy_refresh": {
+      "scenario": "75-legacy",
+      "batch_documents": 75,
+      "embedding_budget": {
+        "maxDocuments": 75,
+        "maxChunks": 900,
+        "maxTokens": 112500,
+        "maxDurationMs": 180000
+      },
+      "status": "success",
+      "error_class": null,
+      "wall_ms": 82079,
+      "cpu_user_ms": 10672,
+      "cpu_system_ms": 6860,
+      "avg_cpu_percent": 21.4,
+      "peak_rss_mb": 879.5,
+      "plan": {
+        "add": 0,
+        "refresh": 9040,
+        "skip": 0,
+        "deferred": 8965,
+        "reasons": {
+          "refresh:chunking_version_upgrade": 9040
+        },
+        "migration_batch_limit": 75
+      },
+      "counters": {
+        "added": 0,
+        "updated": 0,
+        "unchanged": 75,
+        "removed": 0,
+        "kept": 0,
+        "failed": 0,
+        "failed_transient": 0,
+        "failed_blocked": 0,
+        "fetched": 75,
+        "skipped_unchanged": 0
+      },
+      "migration": {
+        "chunking_version": "adaptive-full-v1",
+        "planned_upgrades": 9040,
+        "executed_upgrades_planned": 75,
+        "batch_limit": 75,
+        "batch_deferred_upgrades": 8965,
+        "deferred_upgrades": 8965,
+        "upgraded_records": 75,
+        "remaining_legacy_records": 8965
+      },
+      "migration_progress": {
+        "migrated": 75,
+        "remaining_legacy": 8965,
+        "migration_percentage": 0.83,
+        "total_chunks": 41216,
+        "estimated_remaining_runs": 120,
+        "estimated_completion_date": "2027-01-22T16:34:03.102Z",
+        "coverage_gate_ready": false
+      },
+      "snapshot": {
+        "built": true,
+        "activated": true,
+        "version": "live-20270102T163256Z",
+        "bytes": 168178275,
+        "mb": 160.39,
+        "documents": 9040,
+        "chunks": 41216,
+        "embedded_chunks": 501,
+        "reused_chunks": 40715,
+        "cache_reused_chunks": 0,
+        "active_snapshot_reused_chunks": 40715,
+        "metrics": {
+          "embedding_ms": 49805,
+          "lexical_build_ms": 7878,
+          "total_build_ms": 63834
+        },
+        "validation": {
+          "ok": true,
+          "checks": 26,
+          "passed": 26
+        }
+      },
+      "pending_before": 0,
+      "pending_after": 0,
+      "embedding_progress": {
+        "newly_embedded_chunks": 501,
+        "cache_reused_chunks": 0,
+        "remaining_embedding_chunks": 0,
+        "processed_document_count": 74,
+        "pending_before": 0,
+        "pending_after": 0,
+        "snapshot_activated": true,
+        "budget_exhausted": false,
+        "expected_progress": false
+      },
+      "expected_progress": false,
+      "new_content_present": null,
+      "notes": [
+        "Candidate snapshot validated and activated atomically; running runtime will update LAST_GOOD after loading it."
+      ]
+    },
+    "100_legacy_refresh": {
+      "scenario": "100-legacy",
+      "batch_documents": 100,
+      "embedding_budget": {
+        "maxDocuments": 100,
+        "maxChunks": 1200,
+        "maxTokens": 150000,
+        "maxDurationMs": 180000
+      },
+      "status": "interrupted",
+      "error_class": "embedding_budget_exhausted",
+      "wall_ms": 83586,
+      "cpu_user_ms": 5187,
+      "cpu_system_ms": 5437,
+      "avg_cpu_percent": 12.7,
+      "peak_rss_mb": 815.9,
+      "plan": {
+        "add": 0,
+        "refresh": 9040,
+        "skip": 0,
+        "deferred": 8940,
+        "reasons": {
+          "refresh:chunking_version_upgrade": 9040
+        },
+        "migration_batch_limit": 100
+      },
+      "counters": {
+        "added": 0,
+        "updated": 0,
+        "unchanged": 100,
+        "removed": 0,
+        "kept": 0,
+        "failed": 0,
+        "failed_transient": 0,
+        "failed_blocked": 0,
+        "fetched": 100,
+        "skipped_unchanged": 0
+      },
+      "migration": {
+        "chunking_version": "adaptive-full-v1",
+        "planned_upgrades": 9040,
+        "executed_upgrades_planned": 100,
+        "batch_limit": 100,
+        "batch_deferred_upgrades": 8940,
+        "deferred_upgrades": 8940,
+        "upgraded_records": 100,
+        "remaining_legacy_records": 8940
+      },
+      "migration_progress": {
+        "migrated": 100,
+        "remaining_legacy": 8940,
+        "migration_percentage": 1.11,
+        "total_chunks": 41457,
+        "estimated_remaining_runs": 90,
+        "estimated_completion_date": "2027-01-17T16:34:28.909Z",
+        "coverage_gate_ready": false
+      },
+      "snapshot": {
+        "built": false,
+        "activated": false,
+        "version": "live-20270102T163428Z",
+        "documents": 0,
+        "chunks": 0,
+        "embedded_chunks": 0,
+        "reused_chunks": 0,
+        "cache_reused_chunks": 0,
+        "active_snapshot_reused_chunks": 0,
+        "metrics": null,
+        "validation": null
+      },
+      "pending_before": 0,
+      "pending_after": 100,
+      "embedding_progress": {
+        "newly_embedded_chunks": 712,
+        "cache_reused_chunks": 0,
+        "remaining_embedding_chunks": 40,
+        "processed_document_count": 94,
+        "pending_before": 0,
+        "pending_after": 100,
+        "snapshot_activated": false,
+        "budget_exhausted": true,
+        "expected_progress": true
+      },
+      "expected_progress": true,
+      "new_content_present": null,
+      "notes": [
+        "Embedding budget reached with durable progress; computed embeddings were saved to the durable cache and pending/records remain for the next run. ACTIVE snapshot is unchanged."
+      ]
+    },
+    "late_stage_snapshot_growth": {
+      "scenario": "late-stage",
+      "batch_documents": 50,
+      "embedding_budget": {
+        "maxDocuments": 50,
+        "maxChunks": 600,
+        "maxTokens": 75000,
+        "maxDurationMs": 180000
+      },
+      "status": "success",
+      "error_class": null,
+      "wall_ms": 31987,
+      "cpu_user_ms": 11657,
+      "cpu_system_ms": 5859,
+      "avg_cpu_percent": 54.8,
+      "peak_rss_mb": 1292.4,
+      "plan": {
+        "add": 0,
+        "refresh": 9040,
+        "skip": 0,
+        "deferred": 8990,
+        "reasons": {
+          "refresh:chunking_version_upgrade": 50,
+          "refresh:lastmod_changed": 8990
+        },
+        "migration_batch_limit": 50
+      },
+      "counters": {
+        "added": 0,
+        "updated": 0,
+        "unchanged": 50,
+        "removed": 0,
+        "kept": 0,
+        "failed": 0,
+        "failed_transient": 0,
+        "failed_blocked": 0,
+        "fetched": 50,
+        "skipped_unchanged": 0
+      },
+      "migration": {
+        "chunking_version": "adaptive-full-v1",
+        "planned_upgrades": 50,
+        "executed_upgrades_planned": 50,
+        "batch_limit": 50,
+        "batch_deferred_upgrades": 0,
+        "deferred_upgrades": 8990,
+        "upgraded_records": 0,
+        "remaining_legacy_records": 50
+      },
+      "migration_progress": {
+        "migrated": 8990,
+        "remaining_legacy": 50,
+        "migration_percentage": 99.45,
+        "total_chunks": 84039,
+        "estimated_remaining_runs": 1,
+        "estimated_completion_date": "2027-01-02T20:37:43.829Z",
+        "coverage_gate_ready": false
+      },
+      "snapshot": {
+        "built": true,
+        "activated": true,
+        "version": "live-20270102T163714Z",
+        "bytes": 327963791,
+        "mb": 312.77,
+        "documents": 9040,
+        "chunks": 84039,
+        "embedded_chunks": 44,
+        "reused_chunks": 83995,
+        "cache_reused_chunks": 0,
+        "active_snapshot_reused_chunks": 83995,
+        "metrics": {
+          "embedding_ms": 3673,
+          "lexical_build_ms": 12555,
+          "total_build_ms": 24290
+        },
+        "validation": {
+          "ok": true,
+          "checks": 26,
+          "passed": 26
+        }
+      },
+      "pending_before": 50,
+      "pending_after": 0,
+      "embedding_progress": {
+        "newly_embedded_chunks": 44,
+        "cache_reused_chunks": 0,
+        "remaining_embedding_chunks": 0,
+        "processed_document_count": 37,
+        "pending_before": 50,
+        "pending_after": 0,
+        "snapshot_activated": true,
+        "budget_exhausted": false,
+        "expected_progress": false
+      },
+      "expected_progress": false,
+      "new_content_present": null,
+      "notes": [
+        "Candidate snapshot validated and activated atomically; running runtime will update LAST_GOOD after loading it."
+      ]
+    },
+    "final_full_coverage_snapshot": {
+      "version": "full-coverage-v1",
+      "documents": 9040,
+      "chunks": 84307,
+      "bytes": 329152241,
+      "mb": 313.9,
+      "files": {
+        "documents.json": 12370379,
+        "chunks.json": 87713385,
+        "vectors.f32": 129495552,
+        "lexical.json": 3699716,
+        "lexical.bin": 34179472,
+        "excerpts.json": 1264611,
+        "excerpts.bin": 60429126
+      },
+      "note": "Existing verified local full-coverage-v1 manifest; final expected full-migration snapshot size."
+    },
+    "concurrent_hybrid_search_during_build": {
+      "baseline_idle": {
+        "queries": 25,
+        "errors": 0,
+        "p50Ms": 67.9,
+        "p95Ms": 166.83,
+        "maxMs": 475.28
+      },
+      "during_supervised_build": {
+        "queries": 25,
+        "errors": 0,
+        "p50Ms": 43.04,
+        "p95Ms": 57.34,
+        "maxMs": 63.03
+      },
+      "build_outcome": {
+        "ok": false,
+        "error": "embedding_budget_exhausted",
+        "message": "embedding_budget_exhausted:max_documents"
+      },
+      "note": "Parent process serves hybrid search with public-search E5Embedder while supervised build worker runs in a separate child process with indexer CPU policy; local machine only, not production capacity guarantee."
+    }
+  },
+  "interpretation": {
+    "overall": "All required normal-migration scenarios executed locally; 50/75 refresh, new content+legacy, late-stage growth and concurrent hybrid search succeeded; 100 refresh safely stopped at budget with expected durable progress (not a real failure).",
+    "budgetNote101": "100_legacy_refresh used scaled 150k token budget and hit max_tokens after 712 chunks / 94 docs (40 chunks remaining cached). This validates expected embedding_budget_exhausted progress with no snapshot activation; production approved budget is fixed 50 docs/600 chunks/75k tokens/120s.",
+    "concurrentHybrid": "No search errors during supervised build worker; local hybrid latencies measured (not a production load test).",
+    "localOnly": "Local production snapshot/record copies + local raw HTML fixtures; rateMs=0; production uses rate-ms=500."
+  }
+}

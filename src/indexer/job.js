@@ -17,7 +17,7 @@ import path from 'node:path';
 import { buildUnavailableRecord, processPageToRecord } from './page-processor.js';
 import { CURRENT_CHUNKING_VERSION } from './normalize/chunk.js';
 
-export const DEFAULT_MIGRATION_MAX_PAGES = 300;
+export const DEFAULT_MIGRATION_MAX_PAGES = 50;
 export const MAX_MIGRATION_BLOCKED_FAILURES = 5;
 
 /**
@@ -79,6 +79,7 @@ export function planIndexJob({
   unknownLastmodRefreshHours = 24,
   reconcileAfterHours = 168,
   migrationMaxPages = DEFAULT_MIGRATION_MAX_PAGES,
+  migrationPaused = false,
 }) {
   const actions = [];
   const reconcileCutoff = reconcileAfterHours > 0 ? now.getTime() - reconcileAfterHours * 3_600_000 : null;
@@ -159,6 +160,7 @@ export function planIndexJob({
     add: 0, refresh: 0, skip: 0, verify_removed: 0, deferred: 0,
     migration_batch_limit: Math.max(1, Math.trunc(Number(migrationMaxPages) || DEFAULT_MIGRATION_MAX_PAGES)),
     migration_batch_deferred: 0,
+    migration_paused: Boolean(migrationPaused),
     reasons: {},
   };
   for (const a of actions) {
@@ -190,10 +192,11 @@ export function planIndexJob({
     .sort((a, b) => priorityOf(a.action) - priorityOf(b.action) || a.index - b.index)
     .map(({ action }) => action);
 
-  // Progressive migration is separately capped per run (default 300 pages,
-  // product-owner approved 2 January 2027) while new content/updates keep
-  // priority ahead of migration and can still use the remaining batch capacity.
-  // The overall maxPages limit and shared sync deadline still bound every run.
+  // Progressive migration is separately capped per run (CPU-protected default
+  // 50 pages; a pending backlog pauses legacy migration until it is drained)
+  // while new content/updates keep priority ahead of migration and can still
+  // use the remaining batch capacity. The overall maxPages limit and shared
+  // sync deadline still bound every run.
   const migrationCap = summary.migration_batch_limit;
   let migrationSeen = 0;
   const cappedExecuted = [];
@@ -201,7 +204,7 @@ export function planIndexJob({
   for (const action of orderedExecuted) {
     if (action.action === 'refresh' && action.reason === 'chunking_version_upgrade') {
       migrationSeen++;
-      if (migrationSeen > migrationCap) {
+      if (migrationPaused || migrationSeen > migrationCap) {
         migrationDeferred.push(action);
         continue;
       }
@@ -261,12 +264,13 @@ export async function runIndexJob({
   jobId = null,
   concurrency = 1,
   migrationMaxPages = DEFAULT_MIGRATION_MAX_PAGES,
+  migrationPaused = false,
   maxMigrationBlockedFailures = MAX_MIGRATION_BLOCKED_FAILURES,
 }) {
   const started = now();
   const id = jobId || defaultJobId(started);
   const records = await store.loadMap();
-  const plan = planIndexJob({ inventory, records, mode, limit, now: started, unknownLastmodRefreshHours, reconcileAfterHours, migrationMaxPages });
+  const plan = planIndexJob({ inventory, records, mode, limit, now: started, unknownLastmodRefreshHours, reconcileAfterHours, migrationMaxPages, migrationPaused });
   const base = {
     job_id: id,
     mode,

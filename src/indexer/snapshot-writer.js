@@ -145,6 +145,21 @@ export async function removeStagedSnapshot(stagedDir) {
   await rm(stagedDir, { recursive: true, force: true }).catch(() => {});
 }
 
+/** Remove any abandoned staged snapshot directories for a specific version. */
+export async function cleanupStagedSnapshotsForVersion(indexRoot, version) {
+  if (!indexRoot || !version) return [];
+  const snapshotsDir = path.join(indexRoot, 'snapshots');
+  const names = await readdir(snapshotsDir).catch(() => []);
+  const removed = [];
+  const prefix = `${version}.tmp-`;
+  for (const name of names) {
+    if (!name.startsWith(prefix)) continue;
+    await rm(path.join(snapshotsDir, name), { recursive: true, force: true }).catch(() => {});
+    removed.push(name);
+  }
+  return removed;
+}
+
 export async function writeSnapshot({
   indexRoot,
   version,

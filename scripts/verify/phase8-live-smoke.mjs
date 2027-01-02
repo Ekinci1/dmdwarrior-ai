@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED_LOCALES } from '../../src/search/text.js';
 import { HREFLANG_BY_LOCALE, LOCALE_ROUTES, canonicalUrl, escapeHtml, getLocaleMessages } from '../../src/server/seo.js';
+import { loadActiveSnapshotExpectations } from './active-snapshot-expectations.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BASE = process.env.AI_BASE_URL || 'https://ai.dmdwarrior.com';
@@ -32,9 +33,17 @@ async function req(pathname, init = {}) {
   return { http: res.status, headers: res.headers, text, json, ms: Number((performance.now() - t0).toFixed(1)) };
 }
 
-const expectedIndexVersion = process.env.EXPECTED_INDEX_VERSION || null;
+const expectedSnapshot = await loadActiveSnapshotExpectations({ rootDir: ROOT });
 const health = await req('/health');
-check('health', health.http === 200 && health.json?.status === 'ok' && (!expectedIndexVersion || health.json?.index_version === expectedIndexVersion) && health.json?.documents === 9030 && health.json?.chunks === 40736 && health.json?.mode === 'hybrid' && health.json?.modelReady === true, health.json);
+check('health',
+  health.http === 200
+  && health.json?.status === 'ok'
+  && health.json?.index_version === expectedSnapshot.index_version
+  && health.json?.documents === expectedSnapshot.documents
+  && health.json?.chunks === expectedSnapshot.chunks
+  && health.json?.mode === 'hybrid'
+  && health.json?.modelReady === true,
+  { health: health.json, expected: { index_version: expectedSnapshot.index_version, documents: expectedSnapshot.documents, chunks: expectedSnapshot.chunks } });
 
 const landingTitles = new Set();
 for (const locale of SUPPORTED_LOCALES) {
@@ -135,6 +144,7 @@ check('no-results', weather.http === 200 && weather.json?.status === 'no_results
 const report = {
   generatedAt: new Date().toISOString(),
   baseUrl: BASE,
+  expectedSnapshot,
   summary: { checks: checks.length, passed: checks.filter((c) => c.ok).length, failed: failures.length, allPass: failures.length === 0 },
   regressions: regressionResults,
   failures,

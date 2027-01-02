@@ -25,12 +25,14 @@ import { acquireLock } from './lock.js';
 import { resolveDataDir, resolveModelDir, resolveContentPaths, resolveIndexPaths } from '../config/paths.js';
 import { resolveSnapshotDir } from './snapshot.js';
 import { computePendingIndexChanges, writePendingState } from './pending.js';
-import { buildIncrementalSnapshot, defaultSnapshotVersion } from './snapshot-build.js';
+import { buildIncrementalSnapshot, defaultSnapshotVersion, DEFAULT_EMBEDDING_BUDGET } from './snapshot-build.js';
+import { buildIncrementalSnapshotSupervised } from './build-supervisor.js';
 import { validateSnapshotCandidate } from './snapshot-validation.js';
 import { promoteStagedSnapshot, removeStagedSnapshot, activateSnapshot } from './snapshot-writer.js';
 import { rotateFileIfNeeded, pruneJobReports, pruneSnapshots } from './log-rotation.js';
 import { E5_DIMENSIONS, E5_MODEL_ID } from '../model/embedder.js';
 import { CURRENT_CHUNKING_VERSION } from './normalize/chunk.js';
+import { compactEmbeddingCache, EMBEDDING_INPUT_FORMAT } from './embedding-cache.js';
 
 function jobIdFor(now) {
   return `sync-${now.toISOString().replace(/[:.]/g, '-')}-${Math.random().toString(36).slice(2, 6)}`;
@@ -201,10 +203,10 @@ export async function runLiveSync({
   mode = 'incremental',
   dryRun = false,
   trigger = 'manual',
-  maxPages = 300,
+  maxPages = 50,
   maxDurationMs = 300_000,
-  concurrency = 2,
-  rateMs = 350,
+  concurrency = 1,
+  rateMs = 500,
   timeoutMs = 25_000,
   retries = 2,
   baseDelayMs = 1_000,
@@ -213,6 +215,11 @@ export async function runLiveSync({
   unknownLastmodRefreshHours = 24,
   migrationMaxPages = DEFAULT_MIGRATION_MAX_PAGES,
   maxMigrationBlockedFailures = MAX_MIGRATION_BLOCKED_FAILURES,
+  deadlineReserveMs = 5_000,
+  embeddingPolicy = null,
+  embeddingBudget = DEFAULT_EMBEDDING_BUDGET,
+  embeddingBatchSize = 8,
+  embeddingConcurrency = 1,
   allowLargeRemoval = false,
   keepSnapshots = 5,
   forceRebuild = false,
@@ -225,11 +232,19 @@ export async function runLiveSync({
   if (trigger !== 'cron' && trigger !== 'manual') {
     throw new Error(`Invalid trigger "${String(trigger)}" (expected "cron" or "manual")`);
   }
+  if (Number(embeddingConcurrency) !== 1) {
+    throw new Error(`Invalid embeddingConcurrency "${String(embeddingConcurrency)}" (CPU protection requires sequential embeddingConcurrency=1)`);
+  }
   const nowFn = deps.now || (() => new Date());
   const startedAtDate = nowFn();
   const jobId = jobIdFor(startedAtDate);
   const startedMs = Date.now();
   const deadlineAt = Number.isFinite(maxDurationMs) && maxDurationMs > 0 ? startedMs + maxDurationMs : null;
+  // Keep a graceful-shutdown reserve so report writing/lock release finish before the hard deadline.
+  const reserveMs = deadlineAt !== null
+    ? Math.min(Math.max(0, Number(deadlineReserveMs) || 0), Math.max(0, Math.floor((deadlineAt - startedMs) * 0.1)))
+    : 0;
+  const workDeadlineAt = deadlineAt !== null ? deadlineAt - reserveMs : null;
   const resolvedDataDir = resolveDataDir({ env, rootDir, override: dataDir });
   const resolvedModelDir = resolveModelDir({ env, rootDir, override: modelDir });
   const contentPaths = resolveContentPaths(resolvedDataDir);
@@ -265,13 +280,16 @@ export async function runLiveSync({
     duration_ms: 0,
     status: 'running',
     error_class: null,
-    deadline: { max_duration_ms: maxDurationMs, exceeded: false, exceeded_phase: null },
+    deadline: { max_duration_ms: maxDurationMs, exceeded: false, exceeded_phase: null, reserve_ms: reserveMs },
     lock: { acquired: false, path: null },
     plan: null,
     reconcile: null,
     migration: null,
     migration_progress: null,
     migration_halted: null,
+    embedding_budget: null,
+    embedding_progress: null,
+    expected_progress: false,
     batch: { max_pages: maxPages, processed: 0, deferred: 0, duration_limit_reached: false },
     counters: { added: 0, updated: 0, removed: 0, unchanged: 0, kept: 0, skipped_unchanged: 0, failed: 0, failed_transient: 0, failed_blocked: 0 },
     failures: [],
@@ -286,6 +304,8 @@ export async function runLiveSync({
       activated: false,
       embedded_chunks: 0,
       reused_chunks: 0,
+      cache_reused_chunks: 0,
+      active_snapshot_reused_chunks: 0,
       documents: 0,
       chunks: 0,
       metrics: null,
@@ -303,7 +323,7 @@ export async function runLiveSync({
   let exitCode = 0;
 
   const checkDeadline = (phase) => {
-    if (deadlineAt !== null && Date.now() >= deadlineAt) {
+    if (workDeadlineAt !== null && Date.now() >= workDeadlineAt) {
       report.deadline.exceeded = true;
       report.deadline.exceeded_phase = report.deadline.exceeded_phase || phase;
       return true;
@@ -405,6 +425,16 @@ export async function runLiveSync({
     const activeInfo = await readSnapshotDocuments(indexPaths.indexRoot);
     report.snapshot.previous = activeInfo.version;
     const pendingBefore = computePendingIndexChanges({ records: recordsBefore, activeDocuments: activeInfo.documents || [] });
+    const pendingIdsForPause = [
+      ...(pendingBefore.updateIds || []),
+      ...(pendingBefore.addIds || []),
+    ];
+    const hasCurrentVersionPendingBacklog = pendingIdsForPause.some(
+      (id) => recordsBefore.get(id)?.chunking_version === CURRENT_CHUNKING_VERSION,
+    );
+    const pauseLegacyMigration = Boolean(activeInfo.version)
+      && pendingBefore.total > 0
+      && hasCurrentVersionPendingBacklog;
     report.pending.before = pendingBefore;
     report.snapshot.needed = pendingBefore.total > 0 || forceRebuild;
 
@@ -419,7 +449,7 @@ export async function runLiveSync({
         timeoutMs: Math.max(timeoutMs, 30_000),
         retries,
         baseDelayMs,
-        deadlineAt,
+        deadlineAt: workDeadlineAt,
       });
     } catch (err) {
       const kind = err?.kind || err?.code || err?.name || 'unknown';
@@ -474,6 +504,10 @@ export async function runLiveSync({
       unknownLastmodRefreshHours,
       reconcileAfterHours,
       migrationMaxPages,
+      // Drain existing pending snapshot changes (e.g. the 300 durable upgraded
+      // records) before fetching more legacy migration pages; new/updated
+      // content remains priority 0/1 and is unaffected.
+      migrationPaused: pauseLegacyMigration,
     });
     report.plan = plan.summary;
     report.reconcile = {
@@ -503,10 +537,10 @@ export async function runLiveSync({
 
     // ---- Incremental fetch job ----
     controller = new AbortController();
-    if (deadlineAt !== null) {
+    if (workDeadlineAt !== null) {
       deadlineTimer = setTimeout(() => {
         try { controller.abort(); } catch { /* noop */ }
-      }, Math.max(0, deadlineAt - Date.now()));
+      }, Math.max(0, workDeadlineAt - Date.now()));
       if (typeof deadlineTimer.unref === 'function') deadlineTimer.unref();
     }
     const limiter = createRateLimiter({ minIntervalMs: rateMs });
@@ -528,6 +562,7 @@ export async function runLiveSync({
         concurrency,
         jobId,
         migrationMaxPages,
+        migrationPaused: pauseLegacyMigration,
         maxMigrationBlockedFailures,
       });
     } catch (err) {
@@ -658,18 +693,70 @@ export async function runLiveSync({
     if (await fileExists(path.join(indexPaths.snapshotsDir, version))) version = `${version}-${Date.now() % 100000}`;
     report.snapshot.version = version;
     let build;
+    const buildPayload = {
+      recordsDir: contentPaths.recordsDir,
+      indexRoot: indexPaths.indexRoot,
+      modelDir: resolvedModelDir,
+      version,
+      embedder: deps.embedder || null,
+      deadlineAt: workDeadlineAt,
+      inventoryPath: contentPaths.inventoryPath,
+      batchSize: embeddingBatchSize,
+      embeddingCacheDir: contentPaths.embeddingCacheDir,
+      embeddingPolicy: { embeddingConcurrency: 1, ...(embeddingPolicy || {}) },
+      embeddingBudget,
+    };
+    const useSupervisor = !deps.embedder && deps.buildSupervisor !== false;
     try {
-      build = await buildIncrementalSnapshot({
-        recordsDir: contentPaths.recordsDir,
-        indexRoot: indexPaths.indexRoot,
-        modelDir: resolvedModelDir,
-        version,
-        embedder: deps.embedder || null,
-        deadlineAt,
-        inventoryPath: contentPaths.inventoryPath,
-      });
+      if (useSupervisor) {
+        const workerPayload = { ...buildPayload };
+        delete workerPayload.embedder;
+        build = await buildIncrementalSnapshotSupervised({
+          payload: workerPayload,
+          indexRoot: indexPaths.indexRoot,
+          version,
+          deadlineAt: workDeadlineAt,
+          workerPath: deps.buildWorkerPath || null,
+        });
+      } else {
+        build = await buildIncrementalSnapshot(buildPayload);
+      }
     } catch (err) {
+      const wasBudget = err?.code === 'embedding_budget_exhausted';
       const wasDeadline = err?.code === 'deadline_exceeded' || checkDeadline('build');
+      if (wasBudget) {
+        const details = err.details || {};
+        const newly = Number(details.embedded_chunks_this_run) || 0;
+        const reused = Number(details.cache_reused_chunks) || 0;
+        const remaining = Number.isFinite(Number(details.remaining_chunks_this_run)) ? Number(details.remaining_chunks_this_run) : null;
+        const processedDocs = Number(details.embedded_documents_this_run) || 0;
+        const hasProgress = newly > 0 || (remaining === 0);
+        report.embedding_budget = details;
+        report.embedding_progress = {
+          newly_embedded_chunks: newly,
+          cache_reused_chunks: reused,
+          remaining_embedding_chunks: remaining,
+          processed_document_count: processedDocs,
+          pending_before: report.pending.before?.total ?? null,
+          pending_after: report.pending.after?.total ?? null,
+          snapshot_activated: false,
+          budget_exhausted: true,
+          expected_progress: hasProgress,
+        };
+        report.expected_progress = hasProgress;
+        if (hasProgress) {
+          report.status = 'interrupted';
+          report.error_class = 'embedding_budget_exhausted';
+          report.notes.push('Embedding budget reached with durable progress; computed embeddings were saved to the durable cache and pending/records remain for the next run. ACTIVE snapshot is unchanged.');
+          exitCode = 0;
+        } else {
+          report.status = 'failed';
+          report.error_class = 'embedding_budget_no_progress';
+          report.notes.push('Embedding budget reached without any new embedding progress; stopping safely instead of repeating a no-progress loop. ACTIVE snapshot is unchanged.');
+          exitCode = 1;
+        }
+        return await finalize();
+      }
       if (wasDeadline) {
         report.deadline.exceeded = true;
         report.deadline.exceeded_phase = report.deadline.exceeded_phase || 'build';
@@ -683,13 +770,37 @@ export async function runLiveSync({
     report.snapshot.built = true;
     report.snapshot.embedded_chunks = build.counts.embeddedChunks;
     report.snapshot.reused_chunks = build.counts.reusedChunks;
+    report.snapshot.cache_reused_chunks = build.counts.embeddingCacheReusedChunks ?? 0;
+    report.snapshot.active_snapshot_reused_chunks = build.counts.activeSnapshotReusedChunks ?? 0;
     report.snapshot.documents = build.documentsCount;
     report.snapshot.chunks = build.chunksCount;
     report.snapshot.metrics = build.metrics;
+    report.snapshot.embedding_policy = build.metrics?.embedding_policy ?? null;
+    report.snapshot.embedding_budget = build.metrics?.embedding_budget ?? null;
+    report.snapshot.embedding_cache = build.metrics?.embedding_cache ?? null;
+    report.embedding_progress = {
+      newly_embedded_chunks: build.counts.embeddedChunks,
+      cache_reused_chunks: build.counts.embeddingCacheReusedChunks ?? 0,
+      remaining_embedding_chunks: 0,
+      processed_document_count: build.metrics?.embedded_documents ?? 0,
+      pending_before: report.pending.before?.total ?? null,
+      pending_after: report.pending.after?.total ?? null,
+      snapshot_activated: false,
+      budget_exhausted: false,
+      expected_progress: false,
+    };
     const snapshotFilesMeta = build.manifest?.files || build.files || {};
     const snapshotBytes = Object.values(snapshotFilesMeta).reduce((sum, f) => sum + (Number(f?.bytes) || 0), 0);
     report.snapshot.bytes = snapshotBytes;
     report.snapshot.mb = Number((snapshotBytes / 1048576).toFixed(2));
+
+    if (checkDeadline('validation')) {
+      await removeStagedSnapshot(build.stagedDir);
+      report.status = 'interrupted';
+      report.error_class = 'deadline_exceeded';
+      report.notes.push('Deadline reached before validation; staged snapshot discarded and ACTIVE snapshot unchanged.');
+      return await finalize();
+    }
 
     // ---- Validation (before promotion/activation) ----
     const validation = await validateSnapshotCandidate({
@@ -754,6 +865,33 @@ export async function runLiveSync({
         activeVersion: newActiveInfo.version,
       });
       report.counts = summarizePublishedRecords(recordsFinal);
+      report.embedding_progress.pending_after = pendingAfterActivation.total;
+      report.embedding_progress.snapshot_activated = true;
+      // Post-activation cache retention: keep only vectors for still-pending
+      // records (normally none once activated); active snapshot itself is the
+      // durable reuse source. This bounds cache disk usage.
+      try {
+        const keepKeys = new Set();
+        const pendingIds = [...(pendingAfterActivation.addIds || []), ...(pendingAfterActivation.updateIds || [])];
+        for (const id of pendingIds) {
+          const rec = recordsFinal.get(id);
+          if (!rec || !Array.isArray(rec.chunks)) continue;
+          for (const chunk of rec.chunks) {
+            if (chunk && typeof chunk.text === 'string' && chunk.text.length > 0) {
+              keepKeys.add(sha256Hex(`${rec.title}\n${chunk.text}`));
+            }
+          }
+        }
+        report.retention.embedding_cache = await compactEmbeddingCache({
+          cacheDir: contentPaths.embeddingCacheDir,
+          model: E5_MODEL_ID,
+          dtype: 'q8',
+          dim: E5_DIMENSIONS,
+          inputFormat: build.metrics?.embedding_cache?.input_format || EMBEDDING_INPUT_FORMAT,
+          tokenizerSha256: build.metrics?.embedding_cache?.tokenizer_sha256 ?? null,
+          keepKeys,
+        });
+      } catch { /* non-fatal cache retention cleanup */ }
       report.migration_progress = computeMigrationProgress({
         records: recordsFinal,
         migrationMaxPages,

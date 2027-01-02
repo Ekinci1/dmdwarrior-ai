@@ -10,6 +10,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runLiveSync } from '../../src/indexer/sync.js';
+import { DEFAULT_EMBEDDING_BUDGET } from '../../src/indexer/snapshot-build.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 function arg(name, fallback) {
@@ -35,7 +36,7 @@ export function parseTriggerArg(argv = process.argv.slice(2)) {
 
 async function main() {
   if (flag('help')) {
-    console.log('Usage: node scripts/index/sync-live.mjs [--dry-run] [--mode incremental|full] [--trigger cron|manual] [--max-pages 300] [--migration-max-pages 300] [--migration-blocked-stop 5] [--max-duration-ms 300000] [--concurrency 2] [--rate-ms 350] [--cron-interval-hours 4] [--reconcile-after-hours 168] [--keep 5] [--data-dir <dir>] [--model-dir <dir>] [--force-rebuild] [--allow-large-removal]');
+    console.log('Usage: node scripts/index/sync-live.mjs [--dry-run] [--mode incremental|full] [--trigger cron|manual] [--max-pages 50] [--migration-max-pages 50] [--migration-blocked-stop 5] [--max-duration-ms 300000] [--deadline-reserve-ms 5000] [--concurrency 1] [--rate-ms 500] [--embedding-concurrency 1] [--embedding-batch-size 8] [--embedding-max-documents 50] [--embedding-max-chunks 600] [--embedding-max-tokens 75000] [--embedding-max-duration-ms 120000] [--cron-interval-hours 4] [--reconcile-after-hours 168] [--keep 5] [--data-dir <dir>] [--model-dir <dir>] [--force-rebuild] [--allow-large-removal]');
     return;
   }
   const mode = arg('mode', 'incremental');
@@ -47,12 +48,22 @@ async function main() {
     modelDir: arg('model-dir', null),
     mode,
     dryRun: flag('dry-run'),
-    maxPages: num('max-pages', 300),
-    migrationMaxPages: num('migration-max-pages', 300),
+    maxPages: num('max-pages', 50),
+    migrationMaxPages: num('migration-max-pages', 50),
     maxMigrationBlockedFailures: num('migration-blocked-stop', 5),
     maxDurationMs: num('max-duration-ms', 300_000),
-    concurrency: num('concurrency', 2),
-    rateMs: num('rate-ms', 350),
+    deadlineReserveMs: num('deadline-reserve-ms', 5_000),
+    embeddingConcurrency: num('embedding-concurrency', 1),
+    concurrency: num('concurrency', 1),
+    rateMs: num('rate-ms', 500),
+    embeddingBatchSize: num('embedding-batch-size', 8),
+    embeddingBudget: {
+      ...DEFAULT_EMBEDDING_BUDGET,
+      maxDocuments: num('embedding-max-documents', DEFAULT_EMBEDDING_BUDGET.maxDocuments),
+      maxChunks: num('embedding-max-chunks', DEFAULT_EMBEDDING_BUDGET.maxChunks),
+      maxTokens: num('embedding-max-tokens', DEFAULT_EMBEDDING_BUDGET.maxTokens),
+      maxDurationMs: num('embedding-max-duration-ms', DEFAULT_EMBEDDING_BUDGET.maxDurationMs),
+    },
     timeoutMs: num('timeout-ms', 25_000),
     retries: num('retries', 2),
     baseDelayMs: num('base-delay-ms', 1_000),
@@ -77,6 +88,8 @@ async function main() {
     migration: report.migration,
     migration_progress: report.migration_progress,
     migration_halted: report.migration_halted,
+    embedding_progress: report.embedding_progress,
+    expected_progress: report.expected_progress,
     counters: report.counters,
     batch: report.batch,
     pending: report.pending,
@@ -89,11 +102,18 @@ async function main() {
       activated: report.snapshot.activated,
       embedded_chunks: report.snapshot.embedded_chunks,
       reused_chunks: report.snapshot.reused_chunks,
+      cache_reused_chunks: report.snapshot.cache_reused_chunks,
+      active_snapshot_reused_chunks: report.snapshot.active_snapshot_reused_chunks,
       documents: report.snapshot.documents,
       chunks: report.snapshot.chunks,
       bytes: report.snapshot.bytes,
       mb: report.snapshot.mb,
+      embedding_policy: report.snapshot.embedding_policy,
+      embedding_budget: report.snapshot.embedding_budget,
+      embedding_cache: report.snapshot.embedding_cache,
     },
+    embedding_budget_exhausted: report.embedding_budget || null,
+    retention: report.retention,
     failures_total: report.failures?.length ?? 0,
     warnings_total: report.warnings?.length ?? 0,
     resources: report.resources,
